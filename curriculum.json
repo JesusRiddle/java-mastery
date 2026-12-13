@@ -1,5 +1,5 @@
 {
-  "version": "3.10",
+  "version": "3.11",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -419,8 +419,8 @@
       "modules": [
         {
           "id": "M61",
-          "title": "Integración de conocimientos, razonamiento de código y simulación del examen",
-          "scope": "Convenciones oficiales del examen y ejercicios originales integradores.",
+          "title": "Integración de conocimientos, razonamiento de código y preparación del examen",
+          "scope": "Aplicar las cinco convenciones oficiales registradas en exam-objectives.json: imports y paquetes omitidos, organización de archivos, saltos de línea accidentales, fragmentos sin contexto y comentarios descriptivos; no presumir correcciones de errores que sí son objeto de la pregunta. Desarrollar estrategias de análisis de código: distinguir errores de compilación, excepciones en ejecución, resultados válidos y resultados no deterministas; rastrear tipos, alcance, estado, orden de evaluación e interacciones entre conceptos. Interpretar preguntas de respuesta única o múltiple según sus instrucciones, gestionar tiempo y revisar respuestas justificando cada opción. Integrar los 24 objetivos de evaluación y los tres conocimientos suplementarios mediante ejercicios originales, diagnósticos mixtos y simulaciones generadas bajo demanda a partir de los niveles 1–8, con distribución basada en cobertura y lagunas reales, sin inventar ponderaciones oficiales. Registrar el dominio únicamente tras evidencia de comprensión y retención; usar errores para orientar refuerzos en los microtemas existentes. Distinguir los microtemas de técnica de examen de las evaluaciones dinámicas: no duplicar contenidos técnicos ni insertar repasos artificiales en el currículo. Mantener sesiones habituales de aproximadamente diez minutos; dividir simulaciones y ejercicios extensos en bloques cuando sea necesario. Ofrecer simulaciones completas cronometradas solo como actividad específica, verificando previamente formato, duración y condiciones vigentes en Oracle MyLearn. No utilizar preguntas reales protegidas ni garantizar aprobación a partir de una sola evaluación.",
           "topics": []
         }
       ]
