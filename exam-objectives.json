@@ -9,9 +9,11 @@
       "description": "Valores primitivos y wrappers, expresiones aritméticas y booleanas, Math, precedencia, conversiones y casting",
       "modules": [
         "M05",
+        "M06",
         "M07",
         "M09",
-        "M10"
+        "M10",
+        "M19"
       ]
     },
     {
@@ -44,7 +46,9 @@
       "kind": "E",
       "description": "Instanciación de objetos y clases anidadas; creación, reasignación de referencias y recolección de basura",
       "modules": [
+        "M09",
         "M13",
+        "M15",
         "M17",
         "M22"
       ]
@@ -75,7 +79,9 @@
       "modules": [
         "M06",
         "M16",
-        "M25"
+        "M22",
+        "M25",
+        "M43"
       ]
     },
     {
@@ -89,7 +95,8 @@
         "M24",
         "M26",
         "M27",
-        "M28"
+        "M28",
+        "M31"
       ]
     },
     {
@@ -114,6 +121,7 @@
       "kind": "E",
       "description": "try/catch/finally, try-with-resources, multi-catch y excepciones personalizadas",
       "modules": [
+        "M19",
         "M29"
       ]
     },
@@ -139,7 +147,9 @@
       "modules": [
         "M43",
         "M45",
-        "M46"
+        "M46",
+        "M47",
+        "M53"
       ]
     },
     {
@@ -169,6 +179,7 @@
       "modules": [
         "M02",
         "M57",
+        "M58",
         "M60"
       ]
     },
@@ -187,6 +198,7 @@
       "kind": "E",
       "description": "Código seguro entre hilos, mecanismos de bloqueo y API concurrente",
       "modules": [
+        "M50",
         "M51",
         "M52"
       ]
