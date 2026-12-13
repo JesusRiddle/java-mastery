@@ -1,0 +1,383 @@
+{
+  "version": "3.1",
+  "javaVersion": 21,
+  "exam": "1Z0-830",
+  "language": "es",
+  "sessionMinutes": 10,
+  "levels": [
+    {
+      "id": "L01",
+      "title": "Fundamentos del lenguaje",
+      "modules": [
+        {
+          "id": "M01",
+          "title": "Historia, ecosistema y arquitectura de Java",
+          "topics": []
+        },
+        {
+          "id": "M02",
+          "title": "Entorno de desarrollo, compilación y ejecución básica",
+          "topics": []
+        },
+        {
+          "id": "M03",
+          "title": "Estructura del código, sintaxis y reglas léxicas",
+          "topics": []
+        },
+        {
+          "id": "M04",
+          "title": "Paquetes, importaciones y resolución de nombres",
+          "topics": []
+        },
+        {
+          "id": "M05",
+          "title": "Tipos de datos primitivos y literales",
+          "topics": []
+        },
+        {
+          "id": "M06",
+          "title": "Variables, constantes, inicialización, alcance e inferencia de tipos",
+          "topics": []
+        },
+        {
+          "id": "M07",
+          "title": "Operadores, expresiones, conversiones y precedencia",
+          "topics": []
+        },
+        {
+          "id": "M08",
+          "title": "Estructuras de control de flujo",
+          "scope": "if/else, switch como sentencia y expresión, ciclos, break y continue.",
+          "topics": []
+        },
+        {
+          "id": "M09",
+          "title": "Tipos de referencia, valores nulos y clases envolventes (Wrappers)",
+          "topics": []
+        },
+        {
+          "id": "M10",
+          "title": "API matemática y comportamiento numérico",
+          "topics": []
+        },
+        {
+          "id": "M11",
+          "title": "Cadenas de caracteres, StringBuilder y bloques de texto",
+          "topics": []
+        },
+        {
+          "id": "M12",
+          "title": "Arreglos unidimensionales y multidimensionales",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "title": "Programación orientada a objetos",
+      "modules": [
+        {
+          "id": "M13",
+          "title": "Clases, objetos, atributos y miembros estáticos",
+          "topics": []
+        },
+        {
+          "id": "M14",
+          "title": "Métodos, parámetros, paso por valor, sobrecarga y varargs",
+          "topics": []
+        },
+        {
+          "id": "M15",
+          "title": "Constructores y bloques de inicialización",
+          "topics": []
+        },
+        {
+          "id": "M16",
+          "title": "Modificadores, control de acceso y encapsulamiento",
+          "topics": []
+        },
+        {
+          "id": "M17",
+          "title": "Ciclo de vida de objetos, referencias, memoria y Garbage Collection",
+          "scope": "Creación, reasignación de referencias y elegibilidad para GC.",
+          "topics": []
+        },
+        {
+          "id": "M18",
+          "title": "Herencia, composición y reutilización",
+          "topics": []
+        },
+        {
+          "id": "M19",
+          "title": "Polimorfismo, sobrescritura y conversión de referencias",
+          "topics": []
+        },
+        {
+          "id": "M20",
+          "title": "Clases abstractas",
+          "topics": []
+        },
+        {
+          "id": "M21",
+          "title": "Interfaces",
+          "scope": "Métodos privados, estáticos y default.",
+          "topics": []
+        },
+        {
+          "id": "M22",
+          "title": "Clases anidadas, internas, locales y anónimas",
+          "topics": []
+        },
+        {
+          "id": "M23",
+          "title": "Enumeraciones (Enums)",
+          "topics": []
+        },
+        {
+          "id": "M24",
+          "title": "Identidad, igualdad y contratos de la clase Object",
+          "topics": []
+        },
+        {
+          "id": "M25",
+          "title": "Mutabilidad, inmutabilidad y diseño de objetos",
+          "topics": []
+        },
+        {
+          "id": "M26",
+          "title": "Records",
+          "topics": []
+        },
+        {
+          "id": "M27",
+          "title": "Clases e interfaces selladas (Sealed Types)",
+          "topics": []
+        },
+        {
+          "id": "M28",
+          "title": "Pattern Matching y Record Patterns",
+          "scope": "instanceof, switch, patrones de records y exhaustividad.",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "title": "Características y API intermedias",
+      "modules": [
+        {
+          "id": "M29",
+          "title": "Excepciones, propagación de errores y gestión de recursos",
+          "scope": "try/catch/finally, try-with-resources, multi-catch y excepciones personalizadas.",
+          "topics": []
+        },
+        {
+          "id": "M30",
+          "title": "Aserciones e invariantes",
+          "topics": []
+        },
+        {
+          "id": "M31",
+          "title": "Genéricos, límites de tipos, wildcards y borrado de tipos",
+          "topics": []
+        },
+        {
+          "id": "M32",
+          "title": "Anotaciones",
+          "scope": "Override, FunctionalInterface, Deprecated, SuppressWarnings y SafeVarargs.",
+          "topics": []
+        },
+        {
+          "id": "M33",
+          "title": "Java Logging API",
+          "topics": []
+        },
+        {
+          "id": "M34",
+          "title": "API de fechas, horas, duraciones y zonas horarias",
+          "scope": "Date-Time API, Instant, Period, Duration, zonas horarias y DST.",
+          "topics": []
+        },
+        {
+          "id": "M35",
+          "title": "Internacionalización, localización, análisis y formateo de valores",
+          "scope": "Locale, ResourceBundle, mensajes, fechas, horas, números, monedas y porcentajes.",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "title": "Estructuras de datos y colecciones",
+      "modules": [
+        {
+          "id": "M36",
+          "title": "Fundamentos de Collections Framework e iteración",
+          "topics": []
+        },
+        {
+          "id": "M37",
+          "title": "Comparación, búsqueda y ordenamiento",
+          "topics": []
+        },
+        {
+          "id": "M38",
+          "title": "Listas (List)",
+          "topics": []
+        },
+        {
+          "id": "M39",
+          "title": "Conjuntos (Set)",
+          "topics": []
+        },
+        {
+          "id": "M40",
+          "title": "Colas y colas de doble extremo (Queue y Deque)",
+          "topics": []
+        },
+        {
+          "id": "M41",
+          "title": "Mapas (Map)",
+          "topics": []
+        },
+        {
+          "id": "M42",
+          "title": "Colecciones secuenciadas (Sequenced Collections)",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "title": "Programación funcional",
+      "modules": [
+        {
+          "id": "M43",
+          "title": "Interfaces funcionales, expresiones lambda y referencias a métodos",
+          "topics": []
+        },
+        {
+          "id": "M44",
+          "title": "Optional y tratamiento funcional de valores ausentes",
+          "topics": []
+        },
+        {
+          "id": "M45",
+          "title": "Stream API de objetos y operaciones de procesamiento",
+          "topics": []
+        },
+        {
+          "id": "M46",
+          "title": "Streams de tipos primitivos",
+          "topics": []
+        },
+        {
+          "id": "M47",
+          "title": "Reducción, colectores, agrupación y particionamiento",
+          "scope": "Descomposición, concatenación, reducción, agrupación y particionamiento; coordinar con 45 y 53.",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "title": "Concurrencia y paralelismo",
+      "modules": [
+        {
+          "id": "M48",
+          "title": "Hilos de plataforma y ciclo de vida de los hilos",
+          "topics": []
+        },
+        {
+          "id": "M49",
+          "title": "Tareas concurrentes, Executor Framework y Future",
+          "scope": "Runnable, Callable, Future y diferentes Executor Services.",
+          "topics": []
+        },
+        {
+          "id": "M50",
+          "title": "Hilos virtuales (Virtual Threads)",
+          "topics": []
+        },
+        {
+          "id": "M51",
+          "title": "Modelo de memoria de Java, sincronización y seguridad de hilos",
+          "scope": "Mecanismos de bloqueo, sincronización y seguridad de hilos.",
+          "topics": []
+        },
+        {
+          "id": "M52",
+          "title": "Colecciones concurrentes y estructuras de datos thread-safe",
+          "topics": []
+        },
+        {
+          "id": "M53",
+          "title": "Streams paralelos y procesamiento paralelo",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "title": "Entrada y salida de datos",
+      "modules": [
+        {
+          "id": "M54",
+          "title": "Java I/O, flujos de datos y entrada y salida por consola",
+          "topics": []
+        },
+        {
+          "id": "M55",
+          "title": "Sistema de archivos, rutas y NIO.2",
+          "scope": "Construcción y recorrido de Path, archivos, lectura, escritura y atributos.",
+          "topics": []
+        },
+        {
+          "id": "M56",
+          "title": "Serialización y deserialización de objetos",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "title": "Infraestructura y distribución",
+      "modules": [
+        {
+          "id": "M57",
+          "title": "Compilación avanzada, classpath y empaquetado JAR",
+          "topics": []
+        },
+        {
+          "id": "M58",
+          "title": "Sistema de módulos de Java (JPMS), dependencias y acceso reflexivo",
+          "scope": "Dependencias, exports, opens y acceso reflexivo.",
+          "topics": []
+        },
+        {
+          "id": "M59",
+          "title": "Servicios, proveedores y consumidores de módulos",
+          "topics": []
+        },
+        {
+          "id": "M60",
+          "title": "Migración modular, imágenes de ejecución y despliegue",
+          "scope": "Módulos automáticos, sin nombre e imágenes de ejecución.",
+          "topics": []
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "title": "Certificación profesional",
+      "modules": [
+        {
+          "id": "M61",
+          "title": "Integración de conocimientos, razonamiento de código y simulación del examen",
+          "scope": "Convenciones oficiales del examen y ejercicios originales integradores.",
+          "topics": []
+        }
+      ]
+    }
+  ]
+}
