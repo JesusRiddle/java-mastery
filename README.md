@@ -3,7 +3,7 @@
 Dominar Java SE 21 desde los fundamentos y preparar la certificación Oracle 1Z0-830 mediante sesiones diarias de aproximadamente 10 minutos.
 
 - [Visor del temario](https://jesusriddle.github.io/java-mastery/) (requiere activar GitHub Pages en Settings → Pages, rama main, carpeta /root).
-- [Temario maestro v3.10](curriculum.json): 9 niveles y 61 módulos; se ampliará progresivamente hasta microtemas.
+- [Temario maestro v3.11](curriculum.json): 9 niveles y 61 módulos; se ampliará progresivamente hasta microtemas.
 - [Objetivos del examen](exam-objectives.json): resumen y correspondencia con los módulos.
 - [Guía de aprendizaje](AGENTS.md): reglas para desarrollar el índice y generar sesiones bajo demanda.
 
