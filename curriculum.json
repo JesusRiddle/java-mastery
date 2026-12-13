@@ -1,5 +1,5 @@
 {
-  "version": "3.8",
+  "version": "3.9",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -365,19 +365,21 @@
       "modules": [
         {
           "id": "M54",
-          "title": "Java I/O, flujos de datos y entrada y salida por consola",
-          "topics": []
+          "title": "Java I/O: flujos de bytes, caracteres, archivos y consola",
+          "topics": [],
+          "scope": "Jerarquías InputStream/OutputStream y Reader/Writer, flujos de bajo y alto nivel, File y operaciones básicas de archivos como puente a NIO.2; FileInputStream/FileOutputStream, FileReader/FileWriter, BufferedInputStream/BufferedOutputStream, BufferedReader/BufferedWriter, InputStreamReader/OutputStreamWriter y codificaciones (UTF-8 predeterminado en Java 21, charset explícito cuando proceda). Lectura y escritura, fin de flujo, lecturas parciales, readNBytes, readAllBytes, transferTo, skip, mark/reset según soporte, buffering, flush y close; PrintStream, PrintWriter, System.in/out/err, Console (incluida ausencia de consola), lectura de líneas y contraseñas, Scanner como complemento. Composición de flujos, excepciones y cierre con M29, sin confundir flujos I/O con Stream API de M45. Operaciones de rutas y archivos mediante Files en M55; ObjectInputStream/ObjectOutputStream en M56."
         },
         {
           "id": "M55",
-          "title": "Sistema de archivos, rutas y NIO.2",
-          "scope": "Construcción y recorrido de Path, archivos, lectura, escritura y atributos.",
+          "title": "Sistema de archivos, Path y API NIO.2",
+          "scope": "Path.of y Paths.get, rutas absolutas y relativas, componentes, getRoot/getParent/getFileName/getName/subpath, resolve/resolveSibling, relativize, normalize, toAbsolutePath y toRealPath; igualdad léxica frente a identidad de archivo, proveedor, separadores y enlaces simbólicos. Files: exists/notExists, isSameFile, isRegularFile/isDirectory/isSymbolicLink, permisos básicos, creación de archivos y directorios, copy, move, delete/deleteIfExists, opciones de reemplazo, seguimiento de enlaces y movimiento atómico según soporte. Lectura y escritura mediante readString/writeString, readAllLines, readAllBytes, write, newBufferedReader/newBufferedWriter y flujos de bytes; opciones de apertura, charset y excepciones. Atributos básicos, tamaño, tiempos, BasicFileAttributes y vistas de atributos según plataforma. list, walk, find y lines con Stream API (M45), profundidad, recorrido, filtros, cierre explícito y errores diferidos; diferencias entre comprobaciones de existencia y operaciones reales. FileVisitor y sistemas de archivos alternativos como profundización; canales, buffers y networking NIO fuera del núcleo del examen. Java I/O en M54.",
           "topics": []
         },
         {
           "id": "M56",
           "title": "Serialización y deserialización de objetos",
-          "topics": []
+          "topics": [],
+          "scope": "Serializable como interfaz marcadora, ObjectOutputStream.writeObject y ObjectInputStream.readObject, conversión de tipos y excepciones; grafo de objetos, referencias compartidas y ciclos, requisitos de serialización transitiva, campos de instancia frente a static y transient, serialVersionUID y compatibilidad de clases, NotSerializableException e InvalidClassException. Reconstrucción de objetos, constructor accesible sin argumentos de la primera superclase no serializable, campos restaurados y valores por defecto; distinguir serialización de clases ordinarias, enums y records (constructor canónico). Personalización básica con writeObject/readObject y defaultWriteObject/defaultReadObject, readResolve/writeReplace y Externalizable como profundización; riesgos de deserializar datos no confiables y filtros ObjectInputFilter como complemento. Composición y cierre de flujos en M54/M29; evitar formatos externos y no usar datos reales no confiables en ejemplos."
         }
       ]
     },
