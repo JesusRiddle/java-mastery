@@ -1,5 +1,5 @@
 {
-  "version": "3.1",
+  "version": "3.2",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -11,63 +11,74 @@
       "modules": [
         {
           "id": "M01",
-          "title": "Historia, ecosistema y arquitectura de Java",
-          "topics": []
+          "title": "Plataforma Java, ecosistema y arquitectura básica",
+          "topics": [],
+          "scope": "Java SE frente a JDK, JVM y entorno de ejecución; código fuente, bytecode, portabilidad y ejecución. Historia y versiones LTS solo como contexto; internals de memoria y GC en M17."
         },
         {
           "id": "M02",
           "title": "Entorno de desarrollo, compilación y ejecución básica",
-          "topics": []
+          "topics": [],
+          "scope": "Configurar JDK 21, verificar versiones, compilar con javac, ejecutar con java y modo de archivo fuente; distinguir errores de compilación y ejecución. Sin preview; empaquetado avanzado y classpath detallado en M57."
         },
         {
           "id": "M03",
-          "title": "Estructura del código, sintaxis y reglas léxicas",
-          "topics": []
+          "title": "Estructura del programa, sintaxis y reglas léxicas",
+          "topics": [],
+          "scope": "Unidad de compilación, clase mínima, punto de entrada main estándar, argumentos de línea de comandos, bloques, sentencias, expresiones, identificadores, palabras reservadas y contextuales, comentarios, separadores y escapes Unicode. Uso inicial de llamadas a métodos y salida estándar sin estudiar aún su declaración ni I/O avanzada."
         },
         {
           "id": "M04",
-          "title": "Paquetes, importaciones y resolución de nombres",
-          "topics": []
+          "title": "Paquetes, importaciones y resolución básica de nombres",
+          "topics": [],
+          "scope": "Declaración de paquetes, paquete sin nombre, java.lang, nombres simples y cualificados, imports de tipos y estáticos, comodines y ambigüedad. Acceso avanzado en M16 y resolución de miembros heredados en M19; módulos JPMS en M58."
         },
         {
           "id": "M05",
-          "title": "Tipos de datos primitivos y literales",
-          "topics": []
+          "title": "Tipos primitivos, valores y literales",
+          "topics": [],
+          "scope": "Ocho tipos primitivos, rangos, representación de enteros y punto flotante, boolean y char; literales numéricos, bases, sufijos, separadores y escapes de caracteres. Operaciones y conversiones en M07; particularidades numéricas de Math en M10."
         },
         {
           "id": "M06",
-          "title": "Variables, constantes, inicialización, alcance e inferencia de tipos",
-          "topics": []
-        },
-        {
-          "id": "M07",
-          "title": "Operadores, expresiones, conversiones y precedencia",
-          "topics": []
-        },
-        {
-          "id": "M08",
-          "title": "Estructuras de control de flujo",
-          "scope": "if/else, switch como sentencia y expresión, ciclos, break y continue.",
-          "topics": []
+          "title": "Variables, constantes, inicialización, alcance e inferencia local de tipos",
+          "topics": [],
+          "scope": "Declaración y asignación, variables locales y panorama de campos y parámetros, inicialización definida y valores por defecto según categoría, final y constantes de compilación, alcance léxico, sombreado local y var. Campos e inicializadores de objetos en M13 y M15; alcance de patrones en M28."
         },
         {
           "id": "M09",
-          "title": "Tipos de referencia, valores nulos y clases envolventes (Wrappers)",
-          "topics": []
+          "title": "Tipos de referencia, null y clases envolventes (wrappers)",
+          "topics": [],
+          "scope": "Distinguir valor primitivo y referencia, declaración, asignación, alias, null y uso básico de objetos; wrappers, boxing/unboxing, caché, igualdad básica, parsing y conversiones de sus API. Casting entre tipos de referencia y polimorfismo en M19; contratos de igualdad en M24."
+        },
+        {
+          "id": "M07",
+          "title": "Operadores, expresiones, evaluación y conversiones de tipos",
+          "topics": [],
+          "scope": "Operadores aritméticos, unarios, relacionales, lógicos, bit a bit, desplazamiento, asignación y ternario; precedencia, asociatividad, orden de evaluación, cortocircuito, promoción numérica, widening/narrowing y casting primitivo; interacción con boxing/unboxing, concatenación básica y efectos secundarios. Casting de referencias en M19 y patrones en M28."
         },
         {
           "id": "M10",
-          "title": "API matemática y comportamiento numérico",
-          "topics": []
+          "title": "API Math y comportamiento de las operaciones numéricas",
+          "topics": [],
+          "scope": "Math: métodos y constantes pertinentes, redondeo, valores absolutos, mínimos y máximos, potencias y raíces; desbordamiento, división y resto, precisión, NaN, infinitos y cero con signo. M05 cubre representación y M07 reglas de operadores; aquí se profundiza en resultados numéricos y contratos de Math."
         },
         {
           "id": "M11",
-          "title": "Cadenas de caracteres, StringBuilder y bloques de texto",
-          "topics": []
+          "title": "Texto: String, StringBuilder y bloques de texto",
+          "topics": [],
+          "scope": "Creación y manipulación de cadenas, inmutabilidad, pool, igualdad de contenido frente a identidad, concatenación, métodos de String y StringBuilder, índices UTF-16 y bloques de texto. Contratos generales de igualdad en M24 y formateo localizado en M35."
         },
         {
           "id": "M12",
-          "title": "Arreglos unidimensionales y multidimensionales",
+          "title": "Arreglos y API java.util.Arrays",
+          "topics": [],
+          "scope": "Declaración, creación, inicialización, acceso y modificación de elementos, longitud, valores por defecto, arreglos de primitivos y referencias, multidimensionales e irregulares; copia, comparación, búsqueda y ordenación básica con Arrays. Recorrido con ciclos en M08; comparadores avanzados en M37 y covarianza en M19."
+        },
+        {
+          "id": "M08",
+          "title": "Control de flujo: decisiones, switch, ciclos y transferencias",
+          "scope": "if/else, switch tradicional y expresiones switch con tipos básicos compatibles, case, default, flechas, fall-through y yield; for, while, do-while, for-each sobre arreglos, ciclos anidados, break y continue con y sin etiquetas, return básico y alcanzabilidad elemental. Switch con enums se retoma en M23 y con patrones en M28; for-each con colecciones en M36.",
           "topics": []
         }
       ]
