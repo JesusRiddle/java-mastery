@@ -1,5 +1,5 @@
 {
-  "version": "3.7",
+  "version": "3.8",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -324,34 +324,38 @@
         {
           "id": "M48",
           "title": "Hilos de plataforma y ciclo de vida de los hilos",
-          "topics": []
+          "topics": [],
+          "scope": "Concurrencia frente a paralelismo, Thread y Runnable, creación mediante constructores y Thread.ofPlatform, start frente a run, currentThread, nombres, daemon, prioridades, estados NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING y TERMINATED, isAlive, join, sleep, yield, interrupción cooperativa, InterruptedException y estado de interrupción; excepciones no capturadas y terminación de la JVM. No garantizar orden de ejecución. Coordinación de memoria en M51."
         },
         {
           "id": "M49",
           "title": "Tareas concurrentes, Executor Framework y Future",
-          "scope": "Runnable, Callable, Future y diferentes Executor Services.",
+          "scope": "Executor, ExecutorService, ScheduledExecutorService, Runnable y Callable; execute frente a submit, Future, get con y sin timeout, cancel, isDone, isCancelled y estados de Future en Java 21; ExecutionException, InterruptedException y TimeoutException; invokeAll e invokeAny. Fábricas de executors de un hilo, tamaño fijo, caché, programados y work-stealing; planificación única, a tasa fija y con demora fija. shutdown, shutdownNow, awaitTermination, close y try-with-resources; rechazo de tareas y límites de recursos. ThreadFactory, ThreadPoolExecutor, ForkJoinPool y CompletableFuture como profundización delimitada; executor de hilos virtuales en M50.",
           "topics": []
         },
         {
           "id": "M50",
-          "title": "Hilos virtuales (Virtual Threads)",
-          "topics": []
+          "title": "Hilos virtuales (Virtual Threads) de Java 21",
+          "topics": [],
+          "scope": "Thread.ofVirtual, Thread.startVirtualThread, isVirtual, creación y ejecución con newVirtualThreadPerTaskExecutor y ThreadFactory; mismas reglas de ciclo de vida e interrupción de Thread, daemon y prioridad fija; planificación M:N, carrier threads, montaje y desmontaje, bloqueo y pinning específico de Java 21, diferencias entre tareas I/O-bound y CPU-bound, escalabilidad frente a velocidad individual. No agrupar hilos virtuales en pools; limitar acceso a recursos mediante mecanismos apropiados de M51. ThreadLocal como profundización y coste por hilo; excluir Structured Concurrency y Scoped Values preview de Java 21."
         },
         {
           "id": "M51",
           "title": "Modelo de memoria de Java, sincronización y seguridad de hilos",
-          "scope": "Mecanismos de bloqueo, sincronización y seguridad de hilos.",
+          "scope": "Estado compartido, condiciones de carrera y data races, atomicidad, visibilidad, orden y happens-before (start, join, monitores, volatile y finalización de tareas); publicación segura, inmutabilidad y confinamiento. synchronized de instancia y estático, bloques, monitores, reentrancia, wait/notify/notifyAll y espera en bucle; volatile y límites en operaciones compuestas. Lock y ReentrantLock, lock/tryLock/lockInterruptibly/unlock con finally, Condition; tipos atómicos y operaciones CAS, diferencias frente a bloqueo. Deadlock, livelock y starvation; Semaphore, CountDownLatch y CyclicBarrier como profundización, sin confundir exclusión con coordinación. Colecciones concurrentes en M52.",
           "topics": []
         },
         {
           "id": "M52",
-          "title": "Colecciones concurrentes y estructuras de datos thread-safe",
-          "topics": []
+          "title": "Colecciones concurrentes y operaciones thread-safe",
+          "topics": [],
+          "scope": "ConcurrentHashMap, ConcurrentSkipListMap/Set, CopyOnWriteArrayList/Set, ConcurrentLinkedQueue/Deque y BlockingQueue/BlockingDeque con implementaciones representativas; contratos de null, orden, iteración débilmente consistente o instantánea, operaciones atómicas por clave, putIfAbsent, compute y merge según implementación. put/take, offer/poll con timeout, productor-consumidor; Collections.synchronized* y sincronización externa al iterar según contrato. Diferenciar seguridad individual de operaciones compuestas y garantías de consistencia de memoria; elegir implementación según patrón de acceso. Contratos generales en M36–M42."
         },
         {
           "id": "M53",
           "title": "Streams paralelos y procesamiento paralelo",
-          "topics": []
+          "topics": [],
+          "scope": "parallelStream, parallel, sequential, isParallel, orden de encuentro y unordered, forEach frente a forEachOrdered, findAny frente a findFirst, operaciones con estado y cortocircuito, partición del trabajo y Spliterator como profundización. Reutilizar contratos de reduce y collect de M47: identidad, asociatividad, compatibilidad, acumulación mutable y combinación. Colectores CONCURRENT, UNORDERED e IDENTITY_FINISH, groupingByConcurrent y toConcurrentMap; distinguir colectores concurrentes de reducción paralela no concurrente. No interferencia, funciones sin estado, efectos secundarios, seguridad de hilos, resultados no deterministas y límites de rendimiento; relación con ForkJoinPool sin asumir garantías de selección de pool por la API Stream. No confundir hilos virtuales con paralelismo de streams."
         }
       ]
     },
