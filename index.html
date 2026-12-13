@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Java Mastery · Temario</title>
+<style>
+:root{color-scheme:light;--bg:#f5f7fa;--paper:#fff;--ink:#172335;--muted:#536477;--line:#dce4ec;--accent:#195a9b;--soft:#eaf2fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}a{color:var(--accent)}header{background:#172b43;color:white;padding:32px 20px}header a{color:#d3e6ff}header h1{font-size:clamp(28px,5vw,44px);margin:4px 0}header p{margin:4px 0;color:#d2dfef}.wrap{max-width:1080px;margin:auto}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}.stat strong{display:block;font-size:26px;line-height:1.2}.stat span,.muted{color:var(--muted);font-size:14px}main{padding:0 20px 40px}.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}input,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:white;padding:10px 12px}input{flex:1;min-width:200px}button{cursor:pointer}button:hover{background:var(--soft)}:focus-visible{outline:3px solid #528ac7;outline-offset:2px}details{border:1px solid var(--line);border-radius:10px;background:white;margin:10px 0}summary{cursor:pointer;padding:14px 16px;font-weight:600}summary:hover{background:var(--soft);border-radius:10px}.level>summary{background:#eaf0f7;font-size:18px}.level-body{padding:4px 14px 14px}.module>summary{font-size:15px}.body{padding:0 16px 12px}.id{font:12px ui-monospace,monospace;color:var(--accent);margin-right:8px}.count{font-size:13px;color:var(--muted);font-weight:400;margin-left:8px}.leaf{padding:10px 0;border-top:1px solid var(--line)}.leaf p{margin:4px 0}.objective{font-size:14px;margin:8px 0}.tag{display:inline-block;background:var(--soft);border-radius:5px;padding:2px 6px;font-size:12px;color:var(--accent);margin-right:6px}.notice{padding:12px 16px;border-left:3px solid var(--accent);background:var(--soft);border-radius:4px}footer{border-top:1px solid var(--line);padding-top:16px;margin-top:28px;font-size:14px}h2{font-size:21px} [hidden]{display:none!important}@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}main{padding:0 12px 24px}.level-body{padding:2px 8px 8px}.body{padding:0 10px 10px}summary{padding:12px 10px}.toolbar input,.toolbar select{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Ruta de aprendizaje</div><h1>Java Mastery</h1><p id="subtitle">Java SE 21 · Oracle 1Z0-830</p><p><a href="https://github.com/JesusRiddle/java-mastery">Repositorio en GitHub</a></p></div></header>
+<main class="wrap">
+<p id="status" role="status">Cargando temario…</p>
+<section id="content" hidden>
+<div class="stats" id="stats"></div>
+<p id="notice" class="notice"></p>
+<div class="toolbar"><input id="search" type="search" placeholder="Buscar tema, módulo o identificador…" aria-label="Buscar en el temario"><select id="levelFilter" aria-label="Filtrar nivel"><option value="">Todos los niveles</option></select><button id="expand" type="button">Expandir todo</button><button id="collapse" type="button">Contraer todo</button></div>
+<p class="muted" id="results" aria-live="polite"></p>
+<div id="tree"></div>
+<details id="examPanel"><summary>Objetivos de certificación</summary><div class="body" id="objectives"></div></details>
+<footer><a href="curriculum.json">Temario JSON</a> · <a href="exam-objectives.json">Objetivos JSON</a> · <a href="https://github.com/JesusRiddle/java-mastery/blob/main/AGENTS.md">Metodología</a></footer>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
+const children=n=>[...(n.modules||[]),...(n.topics||[]),...(n.subtopics||[]),...(n.microtopics||[])];
+const countMicro=n=>(n.microtopics||[]).length+children(n).filter(x=>!(n.microtopics||[]).includes(x)).reduce((a,x)=>a+countMicro(x),0);
+const normalize=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const matches=(n,q)=>normalize([n.id,n.title,n.description,n.scope].join(' ')).includes(q)||children(n).some(x=>matches(x,q));
+async function read(path){const r=await fetch(path);if(!r.ok)throw Error(path+': HTTP '+r.status);return r.json()}
+async function init(){
+const [c,examResult]=await Promise.all([read('curriculum.json'),read('exam-objectives.json').catch(()=>null)]);
+const levels=c.levels, modules=levels.flatMap(l=>l.modules), objectives=examResult?.objectives||[], total=levels.reduce((a,l)=>a+countMicro(l),0);
+$('subtitle').textContent='Java SE '+c.javaVersion+' · Oracle '+c.exam+' · Temario v'+c.version;
+for(const [v,label] of [[levels.length,'Niveles'],[modules.length,'Módulos'],[total,'Microtemas'],[c.sessionMinutes+' min','Por sesión']]){const s=el('div',undefined,'stat');s.append(el('strong',v),el('span',label));$('stats').append(s)}
+$('notice').textContent=total?'Consulta los microtemas y su descripción para solicitar una sesión de estudio.':'Índice maestro aprobado. El desglose de temas y microtemas todavía está pendiente.';
+for(const l of levels){const o=el('option',l.title);o.value=l.id;$('levelFilter').append(o)}
+function node(n,depth,q,ancestorMatch=false){
+ const kids=children(n), own=ancestorMatch||!q||normalize([n.id,n.title,n.description,n.scope].join(' ')).includes(q);
+ if(depth>=4){const leaf=el('div',undefined,'leaf');const title=el('strong',n.title);leaf.append(el('span',n.id,'id'),title);if(n.description)leaf.append(el('p',n.description,'muted'));return leaf}
+ const d=el('details',undefined,depth===0?'level':depth===1?'module':'');d.id=n.id;
+ const s=el('summary');s.append(el('span',n.id,'id'),document.createTextNode(n.title));
+ if(depth===0)s.append(el('span',n.modules.length+' módulos','count'));
+ else if(countMicro(n))s.append(el('span',countMicro(n)+' microtemas','count'));
+ d.append(s);const b=el('div',undefined,depth===0?'level-body':'body');
+ if(n.scope||n.description)b.append(el('p',n.scope||n.description,'muted'));
+ if(depth===1){const linked=objectives.filter(o=>o.modules.includes(n.id));if(linked.length){const p=el('p',undefined,'muted');p.append(document.createTextNode('Objetivos vinculados: '));for(const o of linked){const span=el('span',o.id,'tag');span.title=o.description;p.append(span)}b.append(p)}}
+ for(const k of kids)if(own||matches(k,q))b.append(node(k,depth+1,q,own));
+ if(!kids.length)b.append(el('p','Desglose pendiente.','muted'));d.append(b);d.open=depth===0||Boolean(q);return d
+}
+function render(){const q=normalize($('search').value.trim()), filter=$('levelFilter').value;const tree=$('tree');tree.replaceChildren();let shown=0;for(const l of levels){if(filter&&filter!==l.id)continue;if(q&&!matches(l,q))continue;shown+=l.modules.filter(m=>!q||normalize(l.title+' '+l.id).includes(q)||matches(m,q)).length;tree.append(node(l,0,q))}$('results').textContent=shown+' de '+modules.length+' módulos';if(!shown)tree.append(el('p','No hay coincidencias.','muted'))}
+$('search').addEventListener('input',render);$('levelFilter').addEventListener('change',render);$('expand').onclick=()=>{$('tree').querySelectorAll('details').forEach(d=>d.open=true)};$('collapse').onclick=()=>{$('tree').querySelectorAll('details').forEach(d=>d.open=false)};
+if(examResult){$('objectives').append(el('p',objectives.filter(o=>o.kind==='E').length+' objetivos de evaluación · '+objectives.filter(o=>o.kind==='S').length+' conocimientos suplementarios','muted'));for(const o of objectives){const p=el('p',undefined,'objective');p.append(el('span',o.id,'tag'),document.createTextNode(o.description+' · '+o.modules.join(', ')));$('objectives').append(p)}$('objectives').append(el('p','Correspondencia estructural; no equivale a cobertura granular ni a dominio.','muted'))}else{$('objectives').append(el('p','No fue posible cargar los objetivos. El temario sigue disponible.','muted'))}
+render();$('status').hidden=true;$('content').hidden=false;
+}
+init().catch(e=>{$('status').textContent='No se pudo cargar el temario. Abre la página desde un servidor HTTP o GitHub Pages y vuelve a intentar. '+e.message});
+</script>
+</body></html>
