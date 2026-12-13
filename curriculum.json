@@ -1,5 +1,5 @@
 {
-  "version": "3.2",
+  "version": "3.3",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -89,85 +89,98 @@
       "modules": [
         {
           "id": "M13",
-          "title": "Clases, objetos, atributos y miembros estáticos",
-          "topics": []
+          "title": "Clases, objetos, campos y miembros estáticos",
+          "topics": [],
+          "scope": "Declaración de clases, instanciación con new, estado y comportamiento, campos de instancia y de clase, acceso a miembros, this y contexto estático; distinguir referencia y objeto. Métodos en M14, inicialización en M15."
         },
         {
           "id": "M14",
           "title": "Métodos, parámetros, paso por valor, sobrecarga y varargs",
-          "topics": []
+          "topics": [],
+          "scope": "Declaraciones, firmas, retornos, invocación, métodos estáticos y de instancia, parámetros y argumentos, paso por valor de primitivos y referencias, sobrecarga y resolución por fases (conversiones estrictas, boxing y varargs), ambigüedad y argumentos null. Sobrescritura en M19; genéricos en M31."
         },
         {
           "id": "M15",
-          "title": "Constructores y bloques de inicialización",
-          "topics": []
+          "title": "Constructores y orden de inicialización",
+          "topics": [],
+          "scope": "Constructores explícitos y por defecto, sobrecarga, this(), super() y reglas de Java 21; inicializadores de campos, bloques estáticos y de instancia, orden textual y campos final sin inicializar. Cadenas de inicialización entre superclases se completan en M18."
         },
         {
           "id": "M16",
           "title": "Modificadores, control de acceso y encapsulamiento",
-          "topics": []
+          "topics": [],
+          "scope": "Visibilidad public, protected, acceso de paquete y private; reglas de acceso a tipos y miembros, encapsulación, getters/setters, final y modificadores pertinentes según declaración. Acceso protected entre paquetes se completa en M18; abstract, sealed y sincronización en sus módulos propios."
         },
         {
           "id": "M17",
           "title": "Ciclo de vida de objetos, referencias, memoria y Garbage Collection",
-          "scope": "Creación, reasignación de referencias y elegibilidad para GC.",
+          "scope": "Creación, alias, reasignación y pérdida de referencias, alcance frente a alcanzabilidad, elegibilidad para GC, ciclos de referencias y ausencia de garantía de recolección; stack y heap como modelo conceptual, sin asumir ubicación física de variables. No profundizar en algoritmos de GC fuera del objetivo.",
           "topics": []
         },
         {
           "id": "M18",
           "title": "Herencia, composición y reutilización",
-          "topics": []
+          "topics": [],
+          "scope": "extends, jerarquía de clases, relación es-un y tiene-un, Object como raíz, miembros heredados y no heredados, super, acceso protected entre paquetes, clases final, encadenamiento de constructores y orden de inicialización entre clases. Despacho y ocultamiento en M19."
         },
         {
           "id": "M19",
-          "title": "Polimorfismo, sobrescritura y conversión de referencias",
-          "topics": []
+          "title": "Polimorfismo, sobrescritura, ocultamiento y conversión de referencias",
+          "topics": [],
+          "scope": "Tipo declarado frente a tipo real, despacho dinámico, sobrescritura y restricciones de firma, retorno covariante, acceso y excepciones declaradas (detalle en M29); ocultamiento de métodos estáticos y campos, widening/narrowing de referencias, casting, instanceof clásico, covarianza de arreglos y errores de casting. Patrones en M28."
         },
         {
           "id": "M20",
-          "title": "Clases abstractas",
-          "topics": []
+          "title": "Clases y métodos abstractos",
+          "topics": [],
+          "scope": "Declaración, restricciones de instanciación, constructores, métodos concretos y abstractos, obligaciones de implementación, combinaciones válidas de modificadores y herencia de clases abstractas."
         },
         {
           "id": "M21",
-          "title": "Interfaces",
-          "scope": "Métodos privados, estáticos y default.",
+          "title": "Interfaces y contratos de comportamiento",
+          "scope": "Declaración, implementación, herencia múltiple de interfaces, campos constantes, métodos abstractos, default, static y private, conflictos de métodos y reglas de resolución, Interface.super y criterios básicos de interfaz funcional. Lambdas y referencias a métodos en M43.",
           "topics": []
         },
         {
           "id": "M22",
           "title": "Clases anidadas, internas, locales y anónimas",
-          "topics": []
+          "topics": [],
+          "scope": "Clases miembro estáticas y no estáticas, clases locales y anónimas, instanciación, referencia a instancia envolvente, acceso y sombreado, captura de variables final o efectivamente final, restricciones de declaraciones y miembros en Java 21."
         },
         {
           "id": "M23",
           "title": "Enumeraciones (Enums)",
-          "topics": []
+          "topics": [],
+          "scope": "Constantes enum, campos, constructores, métodos, cuerpos específicos por constante, values(), valueOf(), name(), ordinal(), interfaces y switch con enums; restricciones de instanciación y herencia."
         },
         {
           "id": "M24",
-          "title": "Identidad, igualdad y contratos de la clase Object",
-          "topics": []
+          "title": "Identidad, igualdad y contratos de Object",
+          "topics": [],
+          "scope": "Identidad y == frente a equals, contrato de equals y hashCode, consistencia y efectos de mutabilidad, sobrescritura de toString, getClass y papel de Object. Clone y mecanismos de monitor solo como referencias complementarias; concurrencia en M51."
         },
         {
           "id": "M25",
           "title": "Mutabilidad, inmutabilidad y diseño de objetos",
-          "topics": []
+          "topics": [],
+          "scope": "Estado mutable e inmutable, final frente a inmutabilidad real, alias y exposición de referencias, copias defensivas, inmutabilidad superficial y profunda, diseño de clases inmutables. Records en M26; colecciones inmutables en M36–M42."
         },
         {
           "id": "M26",
-          "title": "Records",
-          "topics": []
+          "title": "Records y sus reglas de declaración",
+          "topics": [],
+          "scope": "Componentes, accesores, campos implícitos, constructor canónico y compacto, validación y normalización, constructores alternativos, métodos generados y sobrescritos, restricciones de miembros y herencia, implementación de interfaces e inmutabilidad superficial. Record patterns en M28."
         },
         {
           "id": "M27",
           "title": "Clases e interfaces selladas (Sealed Types)",
-          "topics": []
+          "topics": [],
+          "scope": "sealed, permits, final y non-sealed, subtipos directos permitidos, inferencia de permits y restricciones de paquetes y módulos (JPMS en M58); jerarquías cerradas, abstractas y records como implementaciones. Exhaustividad de patrones en M28."
         },
         {
           "id": "M28",
-          "title": "Pattern Matching y Record Patterns",
-          "scope": "instanceof, switch, patrones de records y exhaustividad.",
+          "title": "Pattern Matching con instanceof, switch y Record Patterns",
+          "scope": "Patrones de tipo y de record, variables de patrón y alcance dependiente del flujo, desestructuración anidada, guardas when, case null, dominancia, exhaustividad y reglas de compatibilidad en Java 21; integración con jerarquías selladas, sin características preview. Patrones con tipos genéricos se completan tras M31 cuando requieran ese conocimiento.",
           "topics": []
         }
       ]
