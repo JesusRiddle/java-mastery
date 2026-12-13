@@ -7,3 +7,11 @@ Dominar Java SE 21 desde los fundamentos y preparar la certificación Oracle 1Z0
 - [Guía de aprendizaje](AGENTS.md): reglas para desarrollar el índice y generar sesiones bajo demanda.
 
 No se almacenan lecciones ni exámenes pregenerados. Para estudiar, indica el identificador o nombre del microtema a ChatGPT y solicita la sesión correspondiente. El temario es la fuente de verdad; todavía no contiene microtemas desarrollados.
+
+## Retomar el proyecto en un chat nuevo
+
+Copia y pega este prompt en ChatGPT:
+
+> Retomemos mi proyecto de aprendizaje Java Mastery: https://github.com/JesusRiddle/java-mastery
+>
+> Lee todos los archivos del repositorio para recuperar el contexto, la metodología, el índice maestro y los objetivos de certificación. Respeta las reglas de AGENTS.md y continúa desde el estado actual del proyecto, sin desarrollar lecciones anticipadamente.
