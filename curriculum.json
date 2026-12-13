@@ -1,5 +1,5 @@
 {
-  "version": "3.6",
+  "version": "3.7",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -288,27 +288,31 @@
         {
           "id": "M43",
           "title": "Interfaces funcionales, expresiones lambda y referencias a métodos",
-          "topics": []
+          "topics": [],
+          "scope": "Tipo objetivo, contrato de interfaz funcional y método abstracto único, excepciones por métodos de Object, sintaxis de lambdas con parámetros implícitos, explícitos y var, cuerpos de expresión y bloque, retorno, captura de variables final o efectivamente final, this y alcance, inferencia y ambigüedad de sobrecarga, compatibilidad de excepciones. Predicate, Consumer, Supplier, Function, UnaryOperator, BinaryOperator y variantes Bi y primitivas de java.util.function; composición, negación, identidad y evaluación. Referencias a métodos estáticos, de instancia ligada y no ligada, constructores y arreglos. Aplicar a Comparator y operaciones funcionales de Collection, List y Map introducidas en M36–M41; contratos de interfaces en M21."
         },
         {
           "id": "M44",
           "title": "Optional y tratamiento funcional de valores ausentes",
-          "topics": []
+          "topics": [],
+          "scope": "Optional<T> como contenedor de presencia o ausencia, empty, of, ofNullable, isPresent/isEmpty, get y orElseThrow, orElse frente a orElseGet (evaluación ansiosa y diferida), ifPresent, ifPresentOrElse, filter, map, flatMap y or; comportamiento ante null, excepciones y semántica basada en valores. Uso apropiado como retorno y evitar identidad o sincronización sobre Optional. Conversión a stream se completa en M45; variantes OptionalInt, OptionalLong y OptionalDouble en M46."
         },
         {
           "id": "M45",
-          "title": "Stream API de objetos y operaciones de procesamiento",
-          "topics": []
+          "title": "Stream API de objetos: creación, transformación y procesamiento",
+          "topics": [],
+          "scope": "Fuentes de streams, Collection.stream, Arrays.stream, of, ofNullable, empty, builder, iterate, generate y concat; pipeline, evaluación diferida, consumo único, orden de encuentro, streams finitos e infinitos, cierre y onClose (recursos I/O en M54–M55). Operaciones intermedias filter, map, flatMap, mapMulti, distinct, sorted, peek, limit, skip, takeWhile y dropWhile; descomposición, concatenación y Optional.stream. Operaciones terminales forEach, forEachOrdered, count, min, max, findFirst/findAny, anyMatch/allMatch/noneMatch, toArray y toList; cortocircuito, vacíos, orden, efectos secundarios, no interferencia y optimización que puede omitir operaciones. Reducción general y collect en M47, conversiones primitivas en M46 y paralelismo en M53."
         },
         {
           "id": "M46",
-          "title": "Streams de tipos primitivos",
-          "topics": []
+          "title": "Streams de tipos primitivos y estadísticas numéricas",
+          "topics": [],
+          "scope": "IntStream, LongStream y DoubleStream, fábricas y rangos inclusivos/exclusivos cuando corresponda, conversiones mapToInt/mapToLong/mapToDouble, mapToObj, boxed, asLongStream/asDoubleStream, flatMap y mapMulti especializados, concatenación y operaciones intermedias y terminales equivalentes; sum, average, min, max, count, summaryStatistics y resultados para streams vacíos, desbordamiento y precisión. OptionalInt, OptionalLong y OptionalDouble, extracción y valores alternativos. Reducción y collect especializados se completan en M47; evitar repetir contratos comunes de M45."
         },
         {
           "id": "M47",
           "title": "Reducción, colectores, agrupación y particionamiento",
-          "scope": "Descomposición, concatenación, reducción, agrupación y particionamiento; coordinar con 45 y 53.",
+          "scope": "Reduce con y sin identidad, sobrecarga de tres argumentos, asociatividad, identidad neutra y compatibilidad de acumulador y combinador; diferencias entre reducción de valores y acumulación mutable con collect, incluidas variantes primitivas. Collector y características básicas, supplier, accumulator, combiner y finisher; Collectors.toList, toSet, toCollection, toUnmodifiableList/Set/Map, toMap con claves duplicadas y función de fusión, joining, counting, summing, averaging, summarizing, minBy/maxBy, reducing, groupingBy, partitioningBy y colectores downstream (mapping, filtering, flatMapping, collectingAndThen, teeing). Tipos de resultado, mutabilidad no garantizada, resultados vacíos y orden; aplicar descomposición y concatenación de M45–M46 en ejercicios integradores. Fundamentos de reducción válidos para secuencial y paralelo; ejecución paralela, colectores concurrentes y restricciones de seguridad en M53.",
           "topics": []
         }
       ]
