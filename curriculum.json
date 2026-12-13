@@ -1,5 +1,5 @@
 {
-  "version": "3.9",
+  "version": "3.10",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -390,23 +390,25 @@
         {
           "id": "M57",
           "title": "Compilación avanzada, classpath y empaquetado JAR",
-          "topics": []
+          "topics": [],
+          "scope": "Compilar múltiples archivos y paquetes con javac, opciones -d, -classpath/--class-path, --source-path y --release; distinguir rutas de fuentes, clases y recursos, resolución de dependencias y errores de compilación frente a carga y enlace. Ejecutar clases por nombre cualificado con java y classpath, directorios y JAR, separadores según plataforma. Crear, listar, extraer y actualizar JAR no modulares con jar, manifiesto Main-Class y Class-Path, ejecución mediante java -jar y sus diferencias con -cp. javap como complemento de diagnóstico. Compilación y empaquetado modular en M58; migración e imágenes en M60."
         },
         {
           "id": "M58",
           "title": "Sistema de módulos de Java (JPMS), dependencias y acceso reflexivo",
-          "scope": "Dependencias, exports, opens y acceso reflexivo.",
+          "scope": "Módulos explícitos, module-info.java, nombres, paquetes, grafo de dependencias, resolución, legibilidad y accesibilidad; java.base implícito y módulos de plataforma como java.logging. Directivas requires, requires transitive, requires static y combinaciones válidas, exports y exports to, opens y opens to, open module; distinguir acceso ordinario y reflexión profunda, Class y miembros reflectivos como fundamento, restricciones de setAccessible/trySetAccessible. Compilar módulos con --module-path, --module-source-path y -d; crear JAR modular con jar, module-info.class y clase principal modular; ejecutar mediante java --module-path y --module; describir módulos con jar --describe-module y java --describe-module. Detectar dependencias ausentes, ciclos y conflictos de paquetes. Servicios en M59; módulos automáticos y sin nombre en M60.",
           "topics": []
         },
         {
           "id": "M59",
           "title": "Servicios, proveedores y consumidores de módulos",
-          "topics": []
+          "topics": [],
+          "scope": "Diseño de servicio mediante interfaz o clase, separación de API, proveedor y consumidor; directivas uses y provides ... with, dependencias requires y visibilidad de paquetes de servicio sin exportar innecesariamente implementaciones. Requisitos de proveedores explícitos (constructor público sin argumentos o método provider público estático válido), restricciones para proveedores automáticos y classpath. ServiceLoader.load, descubrimiento diferido, iteración, stream de Provider, type/get, errores ServiceConfigurationError; configuración META-INF/services para JAR no modulares. Distinguir legibilidad ordinaria de resolución de proveedores y enlace de servicios en imágenes (M60)."
         },
         {
           "id": "M60",
           "title": "Migración modular, imágenes de ejecución y despliegue",
-          "scope": "Módulos automáticos, sin nombre e imágenes de ejecución.",
+          "scope": "Comparar módulos explícitos, automáticos y sin nombre; ubicación de JAR en classpath frente a module path, Automatic-Module-Name y nombre derivado del archivo, reglas de legibilidad, exportación y apertura, dependencias desde módulos explícitos hacia automáticos y limitaciones respecto al módulo sin nombre. Migración ascendente y descendente, paquetes divididos y dependencias incompatibles; analizar con jdeps, --print-module-deps y --generate-module-info, revisar resultados antes de aplicar. Opciones --add-modules, --add-reads, --add-exports y --add-opens como mecanismos delimitados de compatibilidad. Crear imágenes de ejecución con jlink, --module-path, --add-modules, --output y --bind-services, requisitos de módulos explícitos (no admite módulos automáticos), verificar y ejecutar imagen generada; JMOD como formato complementario y distinguir imagen de ejecución de JAR y empaquetadores como jpackage. No introducir herramientas externas.",
           "topics": []
         }
       ]
