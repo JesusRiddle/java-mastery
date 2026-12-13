@@ -1,5 +1,5 @@
 {
-  "version": "3.4",
+  "version": "3.5",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -239,38 +239,45 @@
       "modules": [
         {
           "id": "M36",
-          "title": "Fundamentos de Collections Framework e iteración",
-          "topics": []
+          "title": "Fundamentos del Collections Framework, operaciones e iteración",
+          "topics": [],
+          "scope": "Jerarquías Iterable, Collection y Map (Map no extiende Collection), contratos de orden, duplicados, null y operaciones opcionales; add, remove, contains, size, clear y operaciones masivas, Iterator, for-each, eliminación segura y modificaciones estructurales, fail-fast sin garantía absoluta, toArray y elección de implementación. Distinguir copias, vistas respaldadas, colecciones no modificables y objetos inmutables; fábricas específicas en M38–M42. Operaciones con lambdas se retoman en M43; concurrencia en M52."
         },
         {
           "id": "M37",
-          "title": "Comparación, búsqueda y ordenamiento",
-          "topics": []
+          "title": "Comparación, búsqueda y ordenamiento de elementos",
+          "topics": [],
+          "scope": "Comparable y Comparator, orden natural y personalizado, contratos, transitividad, consistencia con equals, comparación de null y desbordamiento al comparar números; Collections.sort, binarySearch y precondiciones de búsqueda, min, max y reverse. Usar primero comparadores mediante clases o clases anónimas; composición funcional en M43. Listas concretas en M38 y Arrays básico en M12."
         },
         {
           "id": "M38",
-          "title": "Listas (List)",
-          "topics": []
+          "title": "Listas (List) y sus implementaciones",
+          "topics": [],
+          "scope": "ArrayList y LinkedList, orden posicional y duplicados, acceso por índice, add, set, get, remove por índice frente a objeto, indexOf, ListIterator, subList como vista, List.of, List.copyOf, Arrays.asList de tamaño fijo y respaldo por arreglo; mutabilidad, null, igualdad y costes típicos de operaciones. List.sort aplica M37; extremos y vistas inversas en M42."
         },
         {
           "id": "M39",
-          "title": "Conjuntos (Set)",
-          "topics": []
+          "title": "Conjuntos (Set), conjuntos ordenados y navegables",
+          "topics": [],
+          "scope": "HashSet, LinkedHashSet y TreeSet; unicidad, equals/hashCode, orden de encuentro frente a orden de comparación, SortedSet y NavigableSet, operaciones de navegación y vistas de rango; Set.of y Set.copyOf, null según implementación, elementos mutables y consistencia del comparador. EnumSet como profundización; operaciones secuenciadas en M42."
         },
         {
           "id": "M40",
-          "title": "Colas y colas de doble extremo (Queue y Deque)",
-          "topics": []
+          "title": "Colas (Queue) y colas de doble extremo (Deque)",
+          "topics": [],
+          "scope": "FIFO, LIFO y prioridad, ArrayDeque, LinkedList y PriorityQueue; add/offer, remove/poll, element/peek y variantes First/Last, push/pop, diferencias ante vacío o capacidad limitada y políticas de null. Orden de extracción frente a iteración de PriorityQueue, comparación y costes típicos. Operaciones secuenciadas en M42 y colas concurrentes en M52."
         },
         {
           "id": "M41",
-          "title": "Mapas (Map)",
-          "topics": []
+          "title": "Mapas (Map), mapas ordenados y navegables",
+          "topics": [],
+          "scope": "HashMap, LinkedHashMap y TreeMap; claves únicas, valores repetidos, put/get/remove/replace, containsKey/containsValue, getOrDefault, putIfAbsent, valores null frente a ausencia; keySet, values, entrySet y Map.Entry como vistas o entradas según contrato, iteración y eliminación; Map.of, ofEntries, entry y copyOf, igualdad y claves mutables; SortedMap y NavigableMap, rangos y navegación, orden de inserción frente a acceso. compute, merge, replaceAll y forEach: contratos y uso con clases anónimas o tras M43 para lambdas; concurrencia en M52."
         },
         {
           "id": "M42",
-          "title": "Colecciones secuenciadas (Sequenced Collections)",
-          "topics": []
+          "title": "Colecciones secuenciadas de Java 21 (Sequenced Collections)",
+          "topics": [],
+          "scope": "SequencedCollection, SequencedSet y SequencedMap, jerarquía y orden de encuentro definido, getFirst/getLast, addFirst/addLast, removeFirst/removeLast, reversed como vista respaldada según contrato; firstEntry/lastEntry, pollFirstEntry/pollLastEntry, putFirst/putLast y vistas sequencedKeySet, sequencedValues, sequencedEntrySet. Distinguir instantáneas de entradas y vistas, reposicionamiento, colecciones vacías, operaciones opcionales y restricciones de colecciones ordenadas por comparador. Aplicar sobre List, Deque, LinkedHashSet, LinkedHashMap y tipos ordenados; distinguir orden de encuentro de orden natural."
         }
       ]
     },
