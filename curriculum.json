@@ -1,5 +1,5 @@
 {
-  "version": "3.3",
+  "version": "3.4",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -191,41 +191,44 @@
       "modules": [
         {
           "id": "M29",
-          "title": "Excepciones, propagación de errores y gestión de recursos",
-          "scope": "try/catch/finally, try-with-resources, multi-catch y excepciones personalizadas.",
+          "title": "Excepciones, propagación y gestión de recursos",
+          "scope": "Jerarquía Throwable, Error, Exception y RuntimeException; checked y unchecked, throw y throws, propagación, reglas de captura y orden de catch, multi-catch, finally y terminación abrupta, excepciones personalizadas, encadenamiento de causas y reglas de sobrescritura (M19). AutoCloseable, try-with-resources, variables final o efectivamente final, orden inverso de cierre, fallos de inicialización y excepciones suprimidas. Recursos concretos de I/O en M54–M56.",
           "topics": []
         },
         {
           "id": "M30",
           "title": "Aserciones e invariantes",
-          "topics": []
+          "topics": [],
+          "scope": "assert con y sin mensaje, habilitación y deshabilitación mediante opciones de java, AssertionError, evaluación condicional de expresiones, precondiciones, poscondiciones e invariantes; evitar efectos secundarios y distinguir aserciones internas de validación de entradas y manejo de excepciones. Complementario al examen."
         },
         {
           "id": "M31",
           "title": "Genéricos, límites de tipos, wildcards y borrado de tipos",
-          "topics": []
+          "topics": [],
+          "scope": "Clases, interfaces, constructores y métodos genéricos, parámetros de tipo, inferencia y diamante, límites simples y múltiples, invariancia, wildcards sin límite y con extends/super, captura y PECS, raw types, conversiones unchecked, borrado de tipos, tipos reificables, heap pollution, varargs genéricos y restricciones de creación de arreglos e instanceof. Métodos puente como profundización. Aplicaciones en colecciones y streams en niveles posteriores; retomar patrones genéricos de M28 cuando corresponda."
         },
         {
           "id": "M32",
-          "title": "Anotaciones",
-          "scope": "Override, FunctionalInterface, Deprecated, SuppressWarnings y SafeVarargs.",
+          "title": "Anotaciones estándar y reglas de uso",
+          "scope": "Sintaxis y aplicación de anotaciones, efectos en compilación, advertencias y restricciones de Override, FunctionalInterface, Deprecated, SuppressWarnings y SafeVarargs; distinguir declaración de anotaciones, elementos, Target, Retention y demás metaanotaciones como profundización, sin exigir reflexión avanzada. Relacionar SafeVarargs con heap pollution de M31 y FunctionalInterface con M21 y M43.",
           "topics": []
         },
         {
           "id": "M33",
-          "title": "Java Logging API",
-          "topics": []
+          "title": "Fundamentos de Java Logging API",
+          "topics": [],
+          "scope": "java.util.logging: Logger, obtención y jerarquía de registradores, Level, mensajes y parámetros, métodos de registro, registro de excepciones, filtrado por nivel efectivo, nociones de Handler, Formatter y configuración básica. Evitar frameworks externos y configuración avanzada; dependencia java.logging en proyectos modulares se retoma en M58."
         },
         {
           "id": "M34",
-          "title": "API de fechas, horas, duraciones y zonas horarias",
-          "scope": "Date-Time API, Instant, Period, Duration, zonas horarias y DST.",
+          "title": "API java.time: fechas, horas, instantes, duraciones y zonas horarias",
+          "scope": "LocalDate, LocalTime, LocalDateTime, Instant, OffsetDateTime, ZonedDateTime, ZoneId y ZoneOffset; creación, acceso, comparación y operaciones inmutables; Period frente a Duration, unidades y ajustes temporales, diferencias entre valores locales e instantes, conversiones y horario de verano (huecos y solapamientos), excepciones por operaciones incompatibles. Parsing y formateo ISO básico; formateo localizado y patrones personalizados en M35.",
           "topics": []
         },
         {
           "id": "M35",
-          "title": "Internacionalización, localización, análisis y formateo de valores",
-          "scope": "Locale, ResourceBundle, mensajes, fechas, horas, números, monedas y porcentajes.",
+          "title": "Internacionalización, localización, parsing y formateo",
+          "scope": "Locale y locales predeterminados, categorías, etiquetas de idioma, ResourceBundle de propiedades y clases, búsqueda de candidatos, fallback y claves ausentes. NumberFormat y DecimalFormat para números, monedas y porcentajes, patrones y parsing, MessageFormat y sus argumentos, DateTimeFormatter con estilos, patrones y Locale; distinguir formato de valor subyacente y tratar errores de análisis. API temporal y DST en M34; API heredada solo como contexto cuando sea útil.",
           "topics": []
         }
       ]
