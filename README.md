@@ -1,2 +1,9 @@
-# java-mastery
-Comprehensive Java mastery curriculum through daily 10-minute microlearning sessions, starting with Oracle Java SE 21 certification (1Z0-830).
+# Java Mastery
+
+Dominar Java SE 21 desde los fundamentos y preparar la certificación Oracle 1Z0-830 mediante sesiones diarias de aproximadamente 10 minutos.
+
+- [Temario maestro v3.1](curriculum.json): 9 niveles y 61 módulos; se ampliará progresivamente hasta microtemas.
+- [Objetivos del examen](exam-objectives.json): resumen y correspondencia con los módulos.
+- [Guía de aprendizaje](AGENTS.md): reglas para desarrollar el índice y generar sesiones bajo demanda.
+
+No se almacenan lecciones ni exámenes pregenerados. Para estudiar, indica el identificador o nombre del microtema a ChatGPT y solicita la sesión correspondiente. El temario es la fuente de verdad; todavía no contiene microtemas desarrollados.
