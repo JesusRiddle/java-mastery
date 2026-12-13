@@ -11,8 +11,8 @@ No se almacenan lecciones ni exámenes pregenerados. Para estudiar, indica el id
 
 ## Retomar el proyecto en un chat nuevo
 
-Copia y pega este prompt en ChatGPT:
+Copia y pega este prompt en ChatGPT, sustituyendo [N] por el nivel que corresponda:
 
-> Retomemos mi proyecto de aprendizaje Java Mastery: https://github.com/JesusRiddle/java-mastery
+> Retomemos mi proyecto Java Mastery: https://github.com/JesusRiddle/java-mastery
 >
-> Lee todos los archivos del repositorio para recuperar el contexto, la metodología, el índice maestro y los objetivos de certificación. Respeta las reglas de AGENTS.md y continúa desde el estado actual del proyecto, sin desarrollar lecciones anticipadamente.
+> Lee README.md, AGENTS.md, curriculum.json y exam-objectives.json para recuperar el contexto. Estamos auditando y optimizando el índice maestro de Java SE 21 (1Z0-830), nivel por nivel, antes de granularlo. Revisa exclusivamente el Nivel [N] y asegúrate de que sus módulos sean correctos, completos, apropiados y estén ordenados según sus dependencias. Contrasta con los objetivos oficiales de Oracle registrados en el repositorio, la JLS 21 y la documentación oficial pertinente. Corrige errores y aplica mejoras directamente en el repositorio; delimita el alcance de los módulos, evita duplicidades, conserva los IDs permanentes y deja intactos los demás niveles. No desarrolles todavía temas, subtemas, microtemas ni lecciones. Actualiza la versión del índice maestro y su referencia en el README si modificas el currículo. Verifica los cambios y dame únicamente un resumen muy breve y luz verde para avanzar al siguiente nivel si consideras óptimo el nivel revisado a escala estructural; señala cualquier limitación pendiente.
