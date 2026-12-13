@@ -1,5 +1,5 @@
 {
-  "version": "3.5",
+  "version": "3.6",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -13,7 +13,7 @@
           "id": "M01",
           "title": "Plataforma Java, ecosistema y arquitectura básica",
           "topics": [],
-          "scope": "Java SE frente a JDK, JVM y entorno de ejecución; código fuente, bytecode, portabilidad y ejecución. Historia y versiones LTS solo como contexto; internals de memoria y GC en M17."
+          "scope": "Java SE frente a JDK, JVM y entorno de ejecución; código fuente, bytecode, portabilidad y ejecución. Historia y versiones LTS solo como contexto; detalles internos de memoria y GC en M17."
         },
         {
           "id": "M02",
@@ -43,19 +43,19 @@
           "id": "M06",
           "title": "Variables, constantes, inicialización, alcance e inferencia local de tipos",
           "topics": [],
-          "scope": "Declaración y asignación, variables locales y panorama de campos y parámetros, inicialización definida y valores por defecto según categoría, final y constantes de compilación, alcance léxico, sombreado local y var. Campos e inicializadores de objetos en M13 y M15; alcance de patrones en M28."
+          "scope": "Declaración y asignación, variables locales y panorama de campos y parámetros, inicialización definida y valores por defecto según categoría, final y constantes de compilación, alcance léxico, sombreado local y var con inicializadores simples; inferencia con referencias y arreglos se completa en M09 y M12, respectivamente. Campos e inicializadores de objetos en M13 y M15; alcance de patrones en M28."
         },
         {
           "id": "M09",
           "title": "Tipos de referencia, null y clases envolventes (wrappers)",
           "topics": [],
-          "scope": "Distinguir valor primitivo y referencia, declaración, asignación, alias, null y uso básico de objetos; wrappers, boxing/unboxing, caché, igualdad básica, parsing y conversiones de sus API. Casting entre tipos de referencia y polimorfismo en M19; contratos de igualdad en M24."
+          "scope": "Distinguir valor primitivo y referencia, declaración, asignación, alias, null y uso básico de objetos; wrappers, boxing/unboxing, caché, parsing y conversiones de sus API; presentar identidad de referencias y unboxing de null, dejando las reglas de == y promoción mixta para M07. Casting entre tipos de referencia y polimorfismo en M19; contratos de igualdad en M24."
         },
         {
           "id": "M07",
           "title": "Operadores, expresiones, evaluación y conversiones de tipos",
           "topics": [],
-          "scope": "Operadores aritméticos, unarios, relacionales, lógicos, bit a bit, desplazamiento, asignación y ternario; precedencia, asociatividad, orden de evaluación, cortocircuito, promoción numérica, widening/narrowing y casting primitivo; interacción con boxing/unboxing, concatenación básica y efectos secundarios. Casting de referencias en M19 y patrones en M28."
+          "scope": "Operadores aritméticos, unarios, relacionales, lógicos, bit a bit, desplazamiento, asignación y ternario; precedencia, asociatividad, orden de evaluación, cortocircuito, promoción numérica, widening/narrowing y casting primitivo; interacción con boxing/unboxing, igualdad primitiva y de referencias (incluidas comparaciones mixtas), concatenación básica y efectos secundarios. Casting de referencias en M19 y patrones en M28."
         },
         {
           "id": "M10",
@@ -73,7 +73,7 @@
           "id": "M12",
           "title": "Arreglos y API java.util.Arrays",
           "topics": [],
-          "scope": "Declaración, creación, inicialización, acceso y modificación de elementos, longitud, valores por defecto, arreglos de primitivos y referencias, multidimensionales e irregulares; copia, comparación, búsqueda y ordenación básica con Arrays. Recorrido con ciclos en M08; comparadores avanzados en M37 y covarianza en M19."
+          "scope": "Declaración, creación, inicialización, acceso y modificación de elementos, longitud, valores por defecto, arreglos de primitivos y referencias, multidimensionales e irregulares; copia, comparación, búsqueda binaria con precondición de ordenación y ordenación básica de primitivos y cadenas con Arrays; no exigir ciclos para los primeros ejemplos. Recorrido con ciclos en M08; comparadores avanzados en M37 y covarianza en M19."
         },
         {
           "id": "M08",
@@ -103,7 +103,7 @@
           "id": "M15",
           "title": "Constructores y orden de inicialización",
           "topics": [],
-          "scope": "Constructores explícitos y por defecto, sobrecarga, this(), super() y reglas de Java 21; inicializadores de campos, bloques estáticos y de instancia, orden textual y campos final sin inicializar. Cadenas de inicialización entre superclases se completan en M18."
+          "scope": "Constructores declarados explícitamente y constructor por defecto implícito, sobrecarga, this(), super() y reglas de Java 21; inicializadores de campos, bloques estáticos y de instancia, orden textual y campos final sin inicializar. Cadenas de inicialización entre superclases se completan en M18."
         },
         {
           "id": "M16",
@@ -163,7 +163,7 @@
           "id": "M25",
           "title": "Mutabilidad, inmutabilidad y diseño de objetos",
           "topics": [],
-          "scope": "Estado mutable e inmutable, final frente a inmutabilidad real, alias y exposición de referencias, copias defensivas, inmutabilidad superficial y profunda, diseño de clases inmutables. Records en M26; colecciones inmutables en M36–M42."
+          "scope": "Estado mutable e inmutable, final frente a inmutabilidad real, alias y exposición de referencias, copias defensivas, inmutabilidad superficial y profunda, diseño de clases inmutables. Records en M26; colecciones no modificables y mutabilidad de sus elementos en M36–M42."
         },
         {
           "id": "M26",
@@ -180,7 +180,7 @@
         {
           "id": "M28",
           "title": "Pattern Matching con instanceof, switch y Record Patterns",
-          "scope": "Patrones de tipo y de record, variables de patrón y alcance dependiente del flujo, desestructuración anidada, guardas when, case null, dominancia, exhaustividad y reglas de compatibilidad en Java 21; integración con jerarquías selladas, sin características preview. Patrones con tipos genéricos se completan tras M31 cuando requieran ese conocimiento.",
+          "scope": "Patrones de tipo y de record, variables de patrón y alcance dependiente del flujo, desestructuración anidada, guardas when, case null, dominancia, exhaustividad y reglas de compatibilidad en Java 21; integración con jerarquías selladas, sin características preview. Limitar los ejemplos iniciales a tipos no genéricos; los patrones parametrizados que requieran genéricos se completan en M31, con referencia cruzada a este módulo.",
           "topics": []
         }
       ]
@@ -205,7 +205,7 @@
           "id": "M31",
           "title": "Genéricos, límites de tipos, wildcards y borrado de tipos",
           "topics": [],
-          "scope": "Clases, interfaces, constructores y métodos genéricos, parámetros de tipo, inferencia y diamante, límites simples y múltiples, invariancia, wildcards sin límite y con extends/super, captura y PECS, raw types, conversiones unchecked, borrado de tipos, tipos reificables, heap pollution, varargs genéricos y restricciones de creación de arreglos e instanceof. Métodos puente como profundización. Aplicaciones en colecciones y streams en niveles posteriores; retomar patrones genéricos de M28 cuando corresponda."
+          "scope": "Clases, interfaces, constructores y métodos genéricos, parámetros de tipo, inferencia y diamante, límites simples y múltiples, invariancia, wildcards sin límite y con extends/super, captura y PECS, raw types, conversiones unchecked, borrado de tipos, tipos reificables, heap pollution, varargs genéricos y restricciones de creación de arreglos e instanceof. Métodos puente como profundización. Aplicaciones en colecciones y streams en niveles posteriores; completar las reglas de instanceof y patrones parametrizados de M28 que dependan de genéricos."
         },
         {
           "id": "M32",
@@ -241,13 +241,13 @@
           "id": "M36",
           "title": "Fundamentos del Collections Framework, operaciones e iteración",
           "topics": [],
-          "scope": "Jerarquías Iterable, Collection y Map (Map no extiende Collection), contratos de orden, duplicados, null y operaciones opcionales; add, remove, contains, size, clear y operaciones masivas, Iterator, for-each, eliminación segura y modificaciones estructurales, fail-fast sin garantía absoluta, toArray y elección de implementación. Distinguir copias, vistas respaldadas, colecciones no modificables y objetos inmutables; fábricas específicas en M38–M42. Operaciones con lambdas se retoman en M43; concurrencia en M52."
+          "scope": "Jerarquías Iterable, Collection y Map (Map no extiende Collection), contratos de orden, duplicados, null y operaciones opcionales; add, remove, contains, size, clear y operaciones masivas, Iterator, for-each, eliminación segura y modificaciones estructurales, fail-fast sin garantía absoluta, toArray y criterios de elección de implementación. Introducir List y ArrayList solo como ejemplo mínimo para preparar M37; sus contratos específicos pertenecen a M38. Distinguir copias, vistas respaldadas, colecciones no modificables y objetos inmutables; fábricas específicas en M38–M42. Operaciones con lambdas se retoman en M43; concurrencia en M52."
         },
         {
           "id": "M37",
           "title": "Comparación, búsqueda y ordenamiento de elementos",
           "topics": [],
-          "scope": "Comparable y Comparator, orden natural y personalizado, contratos, transitividad, consistencia con equals, comparación de null y desbordamiento al comparar números; Collections.sort, binarySearch y precondiciones de búsqueda, min, max y reverse. Usar primero comparadores mediante clases o clases anónimas; composición funcional en M43. Listas concretas en M38 y Arrays básico en M12."
+          "scope": "Comparable y Comparator, orden natural y personalizado, contratos, transitividad, consistencia con equals, comparación de null y desbordamiento al comparar números; Collections.sort, binarySearch y precondiciones de búsqueda, min, max y reverse. Usar primero comparadores mediante clases o clases anónimas; composición funcional en M43. Usar el ejemplo mínimo de List introducido en M36 para ordenar y buscar; listas concretas en M38 y Arrays básico en M12."
         },
         {
           "id": "M38",
@@ -277,7 +277,7 @@
           "id": "M42",
           "title": "Colecciones secuenciadas de Java 21 (Sequenced Collections)",
           "topics": [],
-          "scope": "SequencedCollection, SequencedSet y SequencedMap, jerarquía y orden de encuentro definido, getFirst/getLast, addFirst/addLast, removeFirst/removeLast, reversed como vista respaldada según contrato; firstEntry/lastEntry, pollFirstEntry/pollLastEntry, putFirst/putLast y vistas sequencedKeySet, sequencedValues, sequencedEntrySet. Distinguir instantáneas de entradas y vistas, reposicionamiento, colecciones vacías, operaciones opcionales y restricciones de colecciones ordenadas por comparador. Aplicar sobre List, Deque, LinkedHashSet, LinkedHashMap y tipos ordenados; distinguir orden de encuentro de orden natural."
+          "scope": "SequencedCollection, SequencedSet y SequencedMap, jerarquía y orden de encuentro definido, getFirst/getLast, addFirst/addLast, removeFirst/removeLast, reversed como vista de orden inverso, con propagación de cambios según contrato; firstEntry/lastEntry, pollFirstEntry/pollLastEntry, putFirst/putLast y vistas sequencedKeySet, sequencedValues, sequencedEntrySet. Distinguir instantáneas de entradas y vistas, reposicionamiento, colecciones vacías, operaciones opcionales y restricciones de colecciones ordenadas por comparador. Aplicar sobre List, Deque, LinkedHashSet, LinkedHashMap y tipos ordenados; distinguir orden de encuentro de orden natural."
         }
       ]
     },
