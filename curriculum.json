@@ -1,5 +1,5 @@
 {
-  "version": "3.11",
+  "version": "3.12",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -37,13 +37,13 @@
           "id": "M05",
           "title": "Tipos primitivos, valores y literales",
           "topics": [],
-          "scope": "Ocho tipos primitivos, rangos, representación de enteros y punto flotante, boolean y char; literales numéricos, bases, sufijos, separadores y escapes de caracteres. Operaciones y conversiones en M07; particularidades numéricas de Math en M10."
+          "scope": "Ocho tipos primitivos, rangos, representación de enteros y punto flotante, boolean y char como unidad de código UTF-16; literales numéricos, bases, sufijos, separadores y escapes de caracteres. Operaciones y conversiones en M07; particularidades numéricas de Math en M10."
         },
         {
           "id": "M06",
           "title": "Variables, constantes, inicialización, alcance e inferencia local de tipos",
           "topics": [],
-          "scope": "Declaración y asignación, variables locales y panorama de campos y parámetros, inicialización definida y valores por defecto según categoría, final y constantes de compilación, alcance léxico, sombreado local y var con inicializadores simples; inferencia con referencias y arreglos se completa en M09 y M12, respectivamente. Campos e inicializadores de objetos en M13 y M15; alcance de patrones en M28."
+          "scope": "Declaración y asignación, variables locales y panorama de campos y parámetros, asignación definida y valores por defecto según categoría, final y constantes de compilación, alcance léxico, sombreado local y var con inicializadores simples; inferencia con referencias y arreglos se completa en M09 y M12, respectivamente. Campos e inicializadores de objetos en M13 y M15; alcance de patrones en M28."
         },
         {
           "id": "M09",
@@ -97,7 +97,7 @@
           "id": "M14",
           "title": "Métodos, parámetros, paso por valor, sobrecarga y varargs",
           "topics": [],
-          "scope": "Declaraciones, firmas, retornos, invocación, métodos estáticos y de instancia, parámetros y argumentos, paso por valor de primitivos y referencias, sobrecarga y resolución por fases (conversiones estrictas, boxing y varargs), ambigüedad y argumentos null. Sobrescritura en M19; genéricos en M31."
+          "scope": "Declaraciones, firmas, retornos, invocación, métodos estáticos y de instancia, parámetros y argumentos, paso por valor de primitivos y referencias, sobrecarga y resolución por fases (invocación estricta, invocación flexible y aridad variable; selección del método más específico), ambigüedad y argumentos null. Sobrescritura en M19; genéricos en M31."
         },
         {
           "id": "M15",
@@ -127,7 +127,7 @@
           "id": "M19",
           "title": "Polimorfismo, sobrescritura, ocultamiento y conversión de referencias",
           "topics": [],
-          "scope": "Tipo declarado frente a tipo real, despacho dinámico, sobrescritura y restricciones de firma, retorno covariante, acceso y excepciones declaradas (detalle en M29); ocultamiento de métodos estáticos y campos, widening/narrowing de referencias, casting, instanceof clásico, covarianza de arreglos y errores de casting. Patrones en M28."
+          "scope": "Tipo declarado frente a tipo real, despacho dinámico, sobrescritura y restricciones de firma, retorno covariante, acceso y excepciones declaradas (introducción a checked y unchecked; reglas completas en M29); ocultamiento de métodos estáticos y campos, widening/narrowing de referencias, casting, instanceof clásico, covarianza de arreglos y errores de casting. Patrones en M28."
         },
         {
           "id": "M20",
@@ -180,7 +180,7 @@
         {
           "id": "M28",
           "title": "Pattern Matching con instanceof, switch y Record Patterns",
-          "scope": "Patrones de tipo y de record, variables de patrón y alcance dependiente del flujo, desestructuración anidada, guardas when, case null, dominancia, exhaustividad y reglas de compatibilidad en Java 21; integración con jerarquías selladas, sin características preview. Limitar los ejemplos iniciales a tipos no genéricos; los patrones parametrizados que requieran genéricos se completan en M31, con referencia cruzada a este módulo.",
+          "scope": "Patrones de tipo y de record, variables de patrón y alcance dependiente del flujo, desestructuración anidada, guardas when, case null, dominancia, exhaustividad, MatchException y diferencia entre switch tradicional y switch mejorado y reglas de compatibilidad en Java 21; integración con jerarquías selladas, sin características preview. Limitar los ejemplos iniciales a tipos no genéricos; los patrones parametrizados que requieran genéricos se completan en M31, con referencia cruzada a este módulo.",
           "topics": []
         }
       ]
@@ -205,7 +205,7 @@
           "id": "M31",
           "title": "Genéricos, límites de tipos, wildcards y borrado de tipos",
           "topics": [],
-          "scope": "Clases, interfaces, constructores y métodos genéricos, parámetros de tipo, inferencia y diamante, límites simples y múltiples, invariancia, wildcards sin límite y con extends/super, captura y PECS, raw types, conversiones unchecked, borrado de tipos, tipos reificables, heap pollution, varargs genéricos y restricciones de creación de arreglos e instanceof. Métodos puente como profundización. Aplicaciones en colecciones y streams en niveles posteriores; completar las reglas de instanceof y patrones parametrizados de M28 que dependan de genéricos."
+          "scope": "Clases, interfaces, constructores y métodos genéricos, parámetros de tipo, inferencia y diamante, límites simples y múltiples, invariancia, wildcards sin límite y con extends/super, captura y PECS, raw types, conversiones unchecked, borrado de tipos, tipos reificables, heap pollution, varargs genéricos y restricciones de creación de arreglos e instanceof. Inferencia en invocaciones y sobrecarga genérica, límites de la inferencia con var; métodos puente como profundización. Aplicaciones en colecciones y streams en niveles posteriores; completar las reglas de instanceof y patrones parametrizados de M28 que dependan de genéricos."
         },
         {
           "id": "M32",
@@ -289,7 +289,7 @@
           "id": "M43",
           "title": "Interfaces funcionales, expresiones lambda y referencias a métodos",
           "topics": [],
-          "scope": "Tipo objetivo, contrato de interfaz funcional y método abstracto único, excepciones por métodos de Object, sintaxis de lambdas con parámetros implícitos, explícitos y var, cuerpos de expresión y bloque, retorno, captura de variables final o efectivamente final, this y alcance, inferencia y ambigüedad de sobrecarga, compatibilidad de excepciones. Predicate, Consumer, Supplier, Function, UnaryOperator, BinaryOperator y variantes Bi y primitivas de java.util.function; composición, negación, identidad y evaluación. Referencias a métodos estáticos, de instancia ligada y no ligada, constructores y arreglos. Aplicar a Comparator y operaciones funcionales de Collection, List y Map introducidas en M36–M41; contratos de interfaces en M21."
+          "scope": "Tipo objetivo, contrato de interfaz funcional y método abstracto único, exclusión de métodos abstractos que coinciden con métodos públicos de Object al determinar el método funcional, sintaxis de lambdas con parámetros implícitos, explícitos y var, cuerpos de expresión y bloque, retorno, captura de variables final o efectivamente final, this y alcance, inferencia y ambigüedad de sobrecarga, compatibilidad de excepciones. Predicate, Consumer, Supplier, Function, UnaryOperator, BinaryOperator y variantes Bi y primitivas de java.util.function; composición, negación, identidad y evaluación. Referencias a métodos estáticos, de instancia ligada y no ligada, constructores y arreglos. Aplicar a Comparator y operaciones funcionales de Collection, List y Map introducidas en M36–M41; contratos de interfaces en M21."
         },
         {
           "id": "M44",
@@ -312,7 +312,7 @@
         {
           "id": "M47",
           "title": "Reducción, colectores, agrupación y particionamiento",
-          "scope": "Reduce con y sin identidad, sobrecarga de tres argumentos, asociatividad, identidad neutra y compatibilidad de acumulador y combinador; diferencias entre reducción de valores y acumulación mutable con collect, incluidas variantes primitivas. Collector y características básicas, supplier, accumulator, combiner y finisher; Collectors.toList, toSet, toCollection, toUnmodifiableList/Set/Map, toMap con claves duplicadas y función de fusión, joining, counting, summing, averaging, summarizing, minBy/maxBy, reducing, groupingBy, partitioningBy y colectores downstream (mapping, filtering, flatMapping, collectingAndThen, teeing). Tipos de resultado, mutabilidad no garantizada, resultados vacíos y orden; aplicar descomposición y concatenación de M45–M46 en ejercicios integradores. Fundamentos de reducción válidos para secuencial y paralelo; ejecución paralela, colectores concurrentes y restricciones de seguridad en M53.",
+          "scope": "Reduce con y sin identidad, sobrecarga de tres argumentos, asociatividad, identidad neutra y compatibilidad de acumulador y combinador; diferencias entre reducción de valores y acumulación mutable con collect, incluidas variantes primitivas. Collector y características básicas, supplier, accumulator, combiner y finisher; Collectors.toList, toSet, toCollection, toUnmodifiableList/Set/Map, toMap con claves duplicadas y función de fusión, joining, counting, summing, averaging, summarizing, minBy/maxBy, reducing, groupingBy, partitioningBy y colectores downstream (mapping, filtering, flatMapping, collectingAndThen, teeing). Tipos de resultado, diferencias entre Stream.toList y Collectors.toList, mutabilidad no garantizada para este último, resultados vacíos y orden; aplicar descomposición y concatenación de M45–M46 en ejercicios integradores. Fundamentos de reducción válidos para secuencial y paralelo; ejecución paralela, colectores concurrentes y restricciones de seguridad en M53.",
           "topics": []
         }
       ]
@@ -330,7 +330,7 @@
         {
           "id": "M49",
           "title": "Tareas concurrentes, Executor Framework y Future",
-          "scope": "Executor, ExecutorService, ScheduledExecutorService, Runnable y Callable; execute frente a submit, Future, get con y sin timeout, cancel, isDone, isCancelled y estados de Future en Java 21; ExecutionException, InterruptedException y TimeoutException; invokeAll e invokeAny. Fábricas de executors de un hilo, tamaño fijo, caché, programados y work-stealing; planificación única, a tasa fija y con demora fija. shutdown, shutdownNow, awaitTermination, close y try-with-resources; rechazo de tareas y límites de recursos. ThreadFactory, ThreadPoolExecutor, ForkJoinPool y CompletableFuture como profundización delimitada; executor de hilos virtuales en M50.",
+          "scope": "Executor, ExecutorService, ScheduledExecutorService, Runnable y Callable; execute frente a submit, Future, get con y sin timeout, cancel, isDone, isCancelled y estados de Future y métodos state, resultNow y exceptionNow en Java 21; ExecutionException, InterruptedException y TimeoutException; invokeAll e invokeAny. Fábricas de executors de un hilo, tamaño fijo, caché, programados y work-stealing; planificación única, a tasa fija y con demora fija. shutdown, shutdownNow, awaitTermination, close y try-with-resources; rechazo de tareas y límites de recursos. ThreadFactory, ThreadPoolExecutor, ForkJoinPool y CompletableFuture como profundización delimitada; executor de hilos virtuales en M50.",
           "topics": []
         },
         {
@@ -342,7 +342,7 @@
         {
           "id": "M51",
           "title": "Modelo de memoria de Java, sincronización y seguridad de hilos",
-          "scope": "Estado compartido, condiciones de carrera y data races, atomicidad, visibilidad, orden y happens-before (start, join, monitores, volatile y finalización de tareas); publicación segura, inmutabilidad y confinamiento. synchronized de instancia y estático, bloques, monitores, reentrancia, wait/notify/notifyAll y espera en bucle; volatile y límites en operaciones compuestas. Lock y ReentrantLock, lock/tryLock/lockInterruptibly/unlock con finally, Condition; tipos atómicos y operaciones CAS, diferencias frente a bloqueo. Deadlock, livelock y starvation; Semaphore, CountDownLatch y CyclicBarrier como profundización, sin confundir exclusión con coordinación. Colecciones concurrentes en M52.",
+          "scope": "Estado compartido, condiciones de carrera y data races, atomicidad, visibilidad, orden y happens-before (start, join, monitores, volatile envío de tareas a Executor y recuperación mediante Future.get); publicación segura, inmutabilidad y confinamiento. synchronized de instancia y estático, bloques, monitores, reentrancia, wait/notify/notifyAll y espera en bucle; volatile y límites en operaciones compuestas. Lock y ReentrantLock, lock/tryLock/lockInterruptibly/unlock con finally, Condition; tipos atómicos y operaciones CAS, diferencias frente a bloqueo. Deadlock, livelock y starvation; Semaphore, CountDownLatch y CyclicBarrier como profundización, sin confundir exclusión con coordinación. Colecciones concurrentes en M52.",
           "topics": []
         },
         {
@@ -367,7 +367,7 @@
           "id": "M54",
           "title": "Java I/O: flujos de bytes, caracteres, archivos y consola",
           "topics": [],
-          "scope": "Jerarquías InputStream/OutputStream y Reader/Writer, flujos de bajo y alto nivel, File y operaciones básicas de archivos como puente a NIO.2; FileInputStream/FileOutputStream, FileReader/FileWriter, BufferedInputStream/BufferedOutputStream, BufferedReader/BufferedWriter, InputStreamReader/OutputStreamWriter y codificaciones (UTF-8 predeterminado en Java 21, charset explícito cuando proceda). Lectura y escritura, fin de flujo, lecturas parciales, readNBytes, readAllBytes, transferTo, skip, mark/reset según soporte, buffering, flush y close; PrintStream, PrintWriter, System.in/out/err, Console (incluida ausencia de consola), lectura de líneas y contraseñas, Scanner como complemento. Composición de flujos, excepciones y cierre con M29, sin confundir flujos I/O con Stream API de M45. Operaciones de rutas y archivos mediante Files en M55; ObjectInputStream/ObjectOutputStream en M56."
+          "scope": "Jerarquías InputStream/OutputStream y Reader/Writer, flujos de bajo y alto nivel, File y operaciones básicas de archivos como puente a NIO.2; FileInputStream/FileOutputStream, FileReader/FileWriter, BufferedInputStream/BufferedOutputStream, BufferedReader/BufferedWriter, InputStreamReader/OutputStreamWriter y codificaciones (UTF-8 como charset predeterminado en Java 21 salvo configuración específica; distinguir codificación de consola y charset explícito). Lectura y escritura, fin de flujo, lecturas parciales, readNBytes, readAllBytes, transferTo, skip, mark/reset según soporte, buffering, flush y close; PrintStream, PrintWriter, System.in/out/err, Console (incluida ausencia de consola), lectura de líneas y contraseñas, Scanner como complemento. Composición de flujos, excepciones y cierre con M29, sin confundir flujos I/O con Stream API de M45. Operaciones de rutas y archivos mediante Files en M55; ObjectInputStream/ObjectOutputStream en M56."
         },
         {
           "id": "M55",
@@ -379,7 +379,7 @@
           "id": "M56",
           "title": "Serialización y deserialización de objetos",
           "topics": [],
-          "scope": "Serializable como interfaz marcadora, ObjectOutputStream.writeObject y ObjectInputStream.readObject, conversión de tipos y excepciones; grafo de objetos, referencias compartidas y ciclos, requisitos de serialización transitiva, campos de instancia frente a static y transient, serialVersionUID y compatibilidad de clases, NotSerializableException e InvalidClassException. Reconstrucción de objetos, constructor accesible sin argumentos de la primera superclase no serializable, campos restaurados y valores por defecto; distinguir serialización de clases ordinarias, enums y records (constructor canónico). Personalización básica con writeObject/readObject y defaultWriteObject/defaultReadObject, readResolve/writeReplace y Externalizable como profundización; riesgos de deserializar datos no confiables y filtros ObjectInputFilter como complemento. Composición y cierre de flujos en M54/M29; evitar formatos externos y no usar datos reales no confiables en ejemplos."
+          "scope": "Serializable como interfaz marcadora, ObjectOutputStream.writeObject y ObjectInputStream.readObject, conversión de tipos y excepciones; grafo de objetos, referencias compartidas y ciclos, requisitos de serialización transitiva, campos de instancia frente a static y transient, serialVersionUID y compatibilidad de clases, NotSerializableException e InvalidClassException. Reconstrucción de objetos, constructor sin argumentos accesible a la subclase serializable en la primera superclase no serializable, campos restaurados y valores por defecto; distinguir serialización de clases ordinarias, enums y records (constructor canónico). Personalización básica con writeObject/readObject y defaultWriteObject/defaultReadObject, readResolve/writeReplace y Externalizable como profundización; riesgos de deserializar datos no confiables y filtros ObjectInputFilter como complemento. Composición y cierre de flujos en M54/M29; evitar formatos externos y no usar datos reales no confiables en ejemplos."
         }
       ]
     },
@@ -396,19 +396,19 @@
         {
           "id": "M58",
           "title": "Sistema de módulos de Java (JPMS), dependencias y acceso reflexivo",
-          "scope": "Módulos explícitos, module-info.java, nombres, paquetes, grafo de dependencias, resolución, legibilidad y accesibilidad; java.base implícito y módulos de plataforma como java.logging. Directivas requires, requires transitive, requires static y combinaciones válidas, exports y exports to, opens y opens to, open module; distinguir acceso ordinario y reflexión profunda, Class y miembros reflectivos como fundamento, restricciones de setAccessible/trySetAccessible. Compilar módulos con --module-path, --module-source-path y -d; crear JAR modular con jar, module-info.class y clase principal modular; ejecutar mediante java --module-path y --module; describir módulos con jar --describe-module y java --describe-module. Detectar dependencias ausentes, ciclos y conflictos de paquetes. Servicios en M59; módulos automáticos y sin nombre en M60.",
+          "scope": "Módulos explícitos, module-info.java, nombres, paquetes, grafo de dependencias, resolución, legibilidad y accesibilidad; java.base implícito y módulos de plataforma como java.logging. Directivas requires, requires transitive, requires static y combinaciones válidas, restricciones de módulos y paquetes aplicables a tipos sellados de M27, exports y exports to, opens y opens to, open module; distinguir acceso ordinario y reflexión profunda, Class y miembros reflectivos como fundamento, restricciones de setAccessible/trySetAccessible. Compilar módulos con --module-path, --module-source-path y -d; crear JAR modular con jar, module-info.class y clase principal modular; ejecutar mediante java --module-path y --module; describir módulos con jar --describe-module y java --describe-module. Detectar dependencias ausentes, ciclos y conflictos de paquetes. Servicios en M59; módulos automáticos y sin nombre en M60.",
           "topics": []
         },
         {
           "id": "M59",
           "title": "Servicios, proveedores y consumidores de módulos",
           "topics": [],
-          "scope": "Diseño de servicio mediante interfaz o clase, separación de API, proveedor y consumidor; directivas uses y provides ... with, dependencias requires y visibilidad de paquetes de servicio sin exportar innecesariamente implementaciones. Requisitos de proveedores explícitos (constructor público sin argumentos o método provider público estático válido), restricciones para proveedores automáticos y classpath. ServiceLoader.load, descubrimiento diferido, iteración, stream de Provider, type/get, errores ServiceConfigurationError; configuración META-INF/services para JAR no modulares. Distinguir legibilidad ordinaria de resolución de proveedores y enlace de servicios en imágenes (M60)."
+          "scope": "Diseño de servicio mediante interfaz o clase, separación de API, proveedor y consumidor; directivas uses y provides ... with, dependencias requires y visibilidad de paquetes de servicio sin exportar innecesariamente implementaciones. Requisitos de proveedores explícitos (clase pública con constructor público sin argumentos y subtipo del servicio, o método provider público estático sin argumentos con retorno compatible), restricciones para proveedores automáticos y classpath. ServiceLoader.load, descubrimiento diferido, iteración, stream de Provider, type/get, errores ServiceConfigurationError; configuración META-INF/services para JAR no modulares. Distinguir legibilidad ordinaria de resolución de proveedores y enlace de servicios en imágenes (M60)."
         },
         {
           "id": "M60",
           "title": "Migración modular, imágenes de ejecución y despliegue",
-          "scope": "Comparar módulos explícitos, automáticos y sin nombre; ubicación de JAR en classpath frente a module path, Automatic-Module-Name y nombre derivado del archivo, reglas de legibilidad, exportación y apertura, dependencias desde módulos explícitos hacia automáticos y limitaciones respecto al módulo sin nombre. Migración ascendente y descendente, paquetes divididos y dependencias incompatibles; analizar con jdeps, --print-module-deps y --generate-module-info, revisar resultados antes de aplicar. Opciones --add-modules, --add-reads, --add-exports y --add-opens como mecanismos delimitados de compatibilidad. Crear imágenes de ejecución con jlink, --module-path, --add-modules, --output y --bind-services, requisitos de módulos explícitos (no admite módulos automáticos), verificar y ejecutar imagen generada; JMOD como formato complementario y distinguir imagen de ejecución de JAR y empaquetadores como jpackage. No introducir herramientas externas.",
+          "scope": "Comparar módulos explícitos, automáticos y sin nombre; ubicación de JAR en classpath frente a module path, Automatic-Module-Name y nombre derivado del archivo cuando no existe Automatic-Module-Name, reglas de legibilidad, exportación y apertura, dependencias desde módulos explícitos hacia automáticos y limitaciones respecto al módulo sin nombre. Migración ascendente y descendente, paquetes divididos y dependencias incompatibles; analizar con jdeps, --print-module-deps y --generate-module-info, revisar resultados antes de aplicar. Opciones --add-modules, --add-reads, --add-exports y --add-opens como mecanismos delimitados de compatibilidad. Crear imágenes de ejecución con jlink, --module-path, --add-modules, --output y --bind-services, requisitos de módulos explícitos (no admite módulos automáticos), verificar y ejecutar imagen generada; JMOD como formato complementario y distinguir imagen de ejecución de JAR y empaquetadores como jpackage. No introducir herramientas externas.",
           "topics": []
         }
       ]
