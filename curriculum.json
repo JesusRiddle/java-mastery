@@ -1,5 +1,5 @@
 {
-  "version": "3.15",
+  "version": "3.16",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -12183,43 +12183,2846 @@
         {
           "id": "M36",
           "title": "Fundamentos del Collections Framework, operaciones e iteración",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M36T1",
+              "title": "Contratos del framework",
+              "subtopics": [
+                {
+                  "id": "M36T1S1",
+                  "title": "Familias y tipos",
+                  "microtopics": [
+                    {
+                      "id": "U3601",
+                      "title": "Iterable y Collection",
+                      "description": "Determinar qué operaciones permite cada tipo declarado y por qué Collection hereda la capacidad de iterar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3104",
+                        "U1902"
+                      ]
+                    },
+                    {
+                      "id": "U3626",
+                      "title": "Collection y Collections",
+                      "description": "Distinguir métodos de instancia de Collection de algoritmos estáticos de la clase de utilidad Collections al seleccionar una llamada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3601"
+                      ]
+                    },
+                    {
+                      "id": "U3602",
+                      "title": "Familias de contenedores",
+                      "description": "Distinguir List, Set y Queue como colecciones de elementos de Map como asociación de claves y valores fuera de Collection.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3601"
+                      ]
+                    },
+                    {
+                      "id": "U3603",
+                      "title": "Lista mínima para operaciones comunes",
+                      "description": "Crear un ArrayList parametrizado y deducir los métodos visibles a través de List o Collection.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3602",
+                        "U3122"
+                      ]
+                    },
+                    {
+                      "id": "U3604",
+                      "title": "Orden y multiplicidad",
+                      "description": "Identificar por separado si un contrato garantiza orden de encuentro y si permite elementos repetidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3602"
+                      ]
+                    },
+                    {
+                      "id": "U3605",
+                      "title": "Elementos no admisibles",
+                      "description": "Distinguir rechazo al insertar null o un tipo incompatible de una consulta que puede devolver false o lanzar una excepción.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3602",
+                        "U2901"
+                      ]
+                    },
+                    {
+                      "id": "U3606",
+                      "title": "Operaciones opcionales",
+                      "description": "Distinguir un método disponible al compilar de una modificación que puede lanzar UnsupportedOperationException incluso si no cambiaría el contenido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3602",
+                        "U2901"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M36T1S2",
+                  "title": "Operaciones elementales",
+                  "microtopics": [
+                    {
+                      "id": "U3607",
+                      "title": "Resultado de add",
+                      "description": "Predecir el booleano de add según cambie la colección y distinguir un duplicado rechazado de una inserción prohibida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3603",
+                        "U3606"
+                      ]
+                    },
+                    {
+                      "id": "U3608",
+                      "title": "Tamaño lógico",
+                      "description": "Determinar size e isEmpty tras inserciones y el efecto de clear cuando se admite.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3607"
+                      ]
+                    },
+                    {
+                      "id": "U3609",
+                      "title": "Pertenencia con contains",
+                      "description": "Explicar por qué contains recibe Object y decidir la pertenencia por igualdad en una lista.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3603",
+                        "U2403"
+                      ]
+                    },
+                    {
+                      "id": "U3610",
+                      "title": "Eliminación mediante Collection",
+                      "description": "Determinar el resultado de remove(Object) y cuántas ocurrencias se retiran por llamada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3609",
+                        "U3606"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M36T1S3",
+                  "title": "Operaciones masivas",
+                  "microtopics": [
+                    {
+                      "id": "U3611",
+                      "title": "Fuentes de addAll",
+                      "description": "Verificar la compatibilidad de Collection<? extends E> y determinar si la incorporación cambia el destino.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3607",
+                        "U3115"
+                      ]
+                    },
+                    {
+                      "id": "U3627",
+                      "title": "Fuente y destino compartidos",
+                      "description": "Reconocer la falta de garantías de addAll cuando la fuente no vacía se modifica durante la operación por ser también el destino.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3611"
+                      ]
+                    },
+                    {
+                      "id": "U3612",
+                      "title": "Inclusión con containsAll",
+                      "description": "Evaluar pertenencia conjunta sin exigir el mismo número de apariciones de cada elemento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3609"
+                      ]
+                    },
+                    {
+                      "id": "U3613",
+                      "title": "Eliminación masiva",
+                      "description": "Determinar qué ocurrencias desaparecen con removeAll y cuándo devuelve false.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3610"
+                      ]
+                    },
+                    {
+                      "id": "U3614",
+                      "title": "Retención por pertenencia",
+                      "description": "Determinar el contenido restante y el indicador de cambio de retainAll incluso con una fuente vacía.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3610"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M36T2",
+              "title": "Recorrido de elementos",
+              "subtopics": [
+                {
+                  "id": "M36T2S1",
+                  "title": "Protocolo de Iterator",
+                  "microtopics": [
+                    {
+                      "id": "U3615",
+                      "title": "Avance del iterador",
+                      "description": "Distinguir la consulta hasNext del avance next y localizar NoSuchElementException al agotar el recorrido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3601",
+                        "U3102",
+                        "U2901"
+                      ]
+                    },
+                    {
+                      "id": "U3616",
+                      "title": "For-each sobre Iterable",
+                      "description": "Relacionar la traducción de for-each con una sola obtención del iterador y el tipo de la variable de iteración.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3615",
+                        "U830"
+                      ]
+                    },
+                    {
+                      "id": "U3628",
+                      "title": "Desempaquetado durante el recorrido",
+                      "description": "Localizar la iteración que falla al asignar un elemento null a la variable primitiva de un for-each.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3616"
+                      ]
+                    },
+                    {
+                      "id": "U3617",
+                      "title": "Eliminación con Iterator.remove",
+                      "description": "Identificar el último elemento devuelto y detectar remove antes de next o repetido sin nuevo avance en un iterador modificable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3615",
+                        "U3606"
+                      ]
+                    },
+                    {
+                      "id": "U3618",
+                      "title": "Modificación estructural durante el recorrido",
+                      "description": "Distinguir cambios directos de tamaño de una lista de la mutación del objeto visitado y de la eliminación por el iterador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3617",
+                        "U3603"
+                      ]
+                    },
+                    {
+                      "id": "U3619",
+                      "title": "Límites de fail-fast",
+                      "description": "Reconocer cuándo puede aparecer ConcurrentModificationException incluso en un hilo y por qué su ausencia no valida la modificación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3618"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M36T3",
+              "title": "Representaciones y respaldo",
+              "subtopics": [
+                {
+                  "id": "M36T3S1",
+                  "title": "Conversión a arreglo",
+                  "microtopics": [
+                    {
+                      "id": "U3620",
+                      "title": "Resultado de toArray sin argumentos",
+                      "description": "Deducir el tipo real Object[], el orden garantizado y la independencia del contenedor resultante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3604",
+                        "U1218"
+                      ]
+                    },
+                    {
+                      "id": "U3621",
+                      "title": "Arreglo destino de toArray",
+                      "description": "Determinar cuándo se reutiliza el arreglo tipado, dónde se coloca el null final si sobra espacio y cuándo falla la escritura.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3620",
+                        "U1924"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M36T3S2",
+                  "title": "Relación entre contenedores",
+                  "microtopics": [
+                    {
+                      "id": "U3622",
+                      "title": "Copia mediante constructor",
+                      "description": "Distinguir los cambios estructurales independientes de los cambios compartidos en elementos mutables al copiar a un ArrayList.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3603",
+                        "U2507"
+                      ]
+                    },
+                    {
+                      "id": "U3623",
+                      "title": "Vista respaldada de solo lectura",
+                      "description": "Deducir qué cambios se observan mediante Collections.unmodifiableCollection y por qué su contenido puede variar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3622",
+                        "U3606"
+                      ]
+                    },
+                    {
+                      "id": "U3624",
+                      "title": "Límites de la no modificabilidad",
+                      "description": "Identificar qué mutaciones de elementos siguen siendo posibles aun sin un alias modificable del contenedor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3623"
+                      ]
+                    },
+                    {
+                      "id": "U3625",
+                      "title": "Selección por contrato",
+                      "description": "Descartar familias incompatibles con requisitos de duplicados, orden de encuentro, recuperación y admisión de null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3604",
+                        "U3605"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Jerarquías Iterable, Collection y Map (Map no extiende Collection), contratos de orden, duplicados, null y operaciones opcionales; add, remove, contains, size, clear y operaciones masivas, Iterator, for-each, eliminación segura y modificaciones estructurales, fail-fast sin garantía absoluta, toArray y criterios de elección de implementación. Introducir List y ArrayList solo como ejemplo mínimo para preparar M37; sus contratos específicos pertenecen a M38. Distinguir copias, vistas respaldadas, colecciones no modificables y objetos inmutables; fábricas específicas en M38–M42. Operaciones con lambdas se retoman en M43; concurrencia en M52."
         },
         {
           "id": "M37",
           "title": "Comparación, búsqueda y ordenamiento de elementos",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M37T1",
+              "title": "Relaciones de orden",
+              "subtopics": [
+                {
+                  "id": "M37T1S1",
+                  "title": "Definición de la comparación",
+                  "microtopics": [
+                    {
+                      "id": "U3701",
+                      "title": "Orden natural con Comparable",
+                      "description": "Implementar compareTo para un tipo propio e interpretar el signo sin exigir resultados de magnitud uno.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3104",
+                        "U1111"
+                      ]
+                    },
+                    {
+                      "id": "U3702",
+                      "title": "Orden externo con Comparator",
+                      "description": "Definir compare en una clase ordinaria o anónima y distinguir su criterio del orden natural.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3701",
+                        "U2214"
+                      ]
+                    },
+                    {
+                      "id": "U3703",
+                      "title": "Desbordamiento al comparar",
+                      "description": "Detectar la inversión de signo al restar enteros extremos y sustituir la resta por Integer.compare o Long.compare.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3702",
+                        "U1001"
+                      ]
+                    },
+                    {
+                      "id": "U3704",
+                      "title": "Comparación de flotantes",
+                      "description": "Aplicar Double.compare para ordenar NaN y ceros con signo sin perder distinciones por una resta seguida de cast.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3702",
+                        "U1015"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M37T1S2",
+                  "title": "Propiedades del contrato",
+                  "microtopics": [
+                    {
+                      "id": "U3705",
+                      "title": "Simetría de signos",
+                      "description": "Verificar que invertir los argumentos invierta el signo y que un elemento comparable consigo mismo dé cero.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3701"
+                      ]
+                    },
+                    {
+                      "id": "U3719",
+                      "title": "Comparación excepcional",
+                      "description": "Detectar la ruptura del contrato si una comparación lanza una excepción y la comparación inversa termina normalmente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3705",
+                        "U2901"
+                      ]
+                    },
+                    {
+                      "id": "U3706",
+                      "title": "Transitividad del orden",
+                      "description": "Detectar una terna en la que dos comparaciones positivas no implican la tercera.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3705"
+                      ]
+                    },
+                    {
+                      "id": "U3707",
+                      "title": "Equivalencia en la comparación",
+                      "description": "Comprobar que dos elementos empatados conservan el mismo signo frente a cualquier tercero.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3705"
+                      ]
+                    },
+                    {
+                      "id": "U3708",
+                      "title": "Coherencia con equals",
+                      "description": "Detectar empates entre objetos no iguales y distinguir la recomendación de consistencia de las obligaciones del orden.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3707",
+                        "U2403"
+                      ]
+                    },
+                    {
+                      "id": "U3709",
+                      "title": "Posición de null",
+                      "description": "Contrastar el rechazo de null en compareTo con nullsFirst y nullsLast aplicados a un comparador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3702",
+                        "U3605"
+                      ]
+                    },
+                    {
+                      "id": "U3710",
+                      "title": "Inversión del criterio",
+                      "description": "Predecir el efecto de Collections.reverseOrder y de invertir los argumentos de compare sin negar un entero extremo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3702"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M37T2",
+              "title": "Algoritmos de Collections",
+              "subtopics": [
+                {
+                  "id": "M37T2S1",
+                  "title": "Ordenación de listas",
+                  "microtopics": [
+                    {
+                      "id": "U3711",
+                      "title": "Ordenación natural de una lista",
+                      "description": "Verificar la cota Comparable<? super T> de Collections.sort y la necesidad de poder reemplazar elementos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3701",
+                        "U3603",
+                        "U3116",
+                        "U3606"
+                      ]
+                    },
+                    {
+                      "id": "U3712",
+                      "title": "Ordenación personalizada",
+                      "description": "Elegir la sobrecarga con Comparator<? super T> y determinar el criterio usado cuando el comparador es null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3711",
+                        "U3702"
+                      ]
+                    },
+                    {
+                      "id": "U3713",
+                      "title": "Estabilidad al ordenar",
+                      "description": "Determinar la posición relativa de elementos distintos que empatan según el criterio elegido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3712",
+                        "U3707"
+                      ]
+                    },
+                    {
+                      "id": "U3714",
+                      "title": "Inversión de posiciones",
+                      "description": "Predecir el cambio in situ de Collections.reverse sin asumir que la lista ya estaba ordenada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3710",
+                        "U3603"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M37T2S2",
+                  "title": "Búsqueda y extremos",
+                  "microtopics": [
+                    {
+                      "id": "U3715",
+                      "title": "Orden previo de binarySearch",
+                      "description": "Comprobar si la lista está ordenada según el criterio de búsqueda y reconocer que un resultado sin esa precondición es indefinido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3712"
+                      ]
+                    },
+                    {
+                      "id": "U3716",
+                      "title": "Coincidencia por comparación",
+                      "description": "Interpretar el índice encontrado sin exigir equals ni la primera posición entre elementos empatados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3715",
+                        "U3708"
+                      ]
+                    },
+                    {
+                      "id": "U3717",
+                      "title": "Inserción en una lista ordenada",
+                      "description": "Deducir el índice de inserción a partir del resultado negativo de Collections.binarySearch incluso con orden descendente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3715",
+                        "U1233"
+                      ]
+                    },
+                    {
+                      "id": "U3718",
+                      "title": "Extremos de una colección",
+                      "description": "Seleccionar min o max según el criterio natural o explícito y reconocer NoSuchElementException en una colección vacía.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3702",
+                        "U3608"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Comparable y Comparator, orden natural y personalizado, contratos, transitividad, consistencia con equals, comparación de null y desbordamiento al comparar números; Collections.sort, binarySearch y precondiciones de búsqueda, min, max y reverse. Usar primero comparadores mediante clases o clases anónimas; composición funcional en M43. Usar el ejemplo mínimo de List introducido en M36 para ordenar y buscar; listas concretas en M38 y Arrays básico en M12."
         },
         {
           "id": "M38",
           "title": "Listas (List) y sus implementaciones",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M38T1",
+              "title": "Secuencias indexadas",
+              "subtopics": [
+                {
+                  "id": "M38T1S1",
+                  "title": "Posiciones y cambios",
+                  "microtopics": [
+                    {
+                      "id": "U3801",
+                      "title": "Acceso con List.get",
+                      "description": "Validar índices desde cero en ArrayList y LinkedList, que mantienen posiciones independientes para duplicados y admiten null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3608",
+                        "U3605"
+                      ]
+                    },
+                    {
+                      "id": "U3802",
+                      "title": "Inserción posicional",
+                      "description": "Distinguir el intervalo admitido por add(index, elemento) del de get y seguir el desplazamiento del sufijo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3801"
+                      ]
+                    },
+                    {
+                      "id": "U3803",
+                      "title": "Inserción de un bloque",
+                      "description": "Predecir el orden de los elementos incorporados por addAll(index, fuente) para una fuente independiente con recorrido definido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3802",
+                        "U3611"
+                      ]
+                    },
+                    {
+                      "id": "U3804",
+                      "title": "Sustitución con set",
+                      "description": "Identificar el valor anterior devuelto y comprobar qué posiciones permanecen sin cambios.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3801"
+                      ]
+                    },
+                    {
+                      "id": "U3805",
+                      "title": "Eliminación posicional",
+                      "description": "Determinar el elemento que devuelve remove(int) y los nuevos índices del sufijo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3801"
+                      ]
+                    },
+                    {
+                      "id": "U3806",
+                      "title": "Sobrecargas de remove en listas numéricas",
+                      "description": "Resolver remove(int) frente a remove(Object) según el tipo del argumento y el tipo estático del receptor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3805",
+                        "U3610"
+                      ]
+                    },
+                    {
+                      "id": "U3826",
+                      "title": "Eliminación de duplicados en List",
+                      "description": "Determinar qué posición se elimina al solicitar remove(Object) cuando varias posiciones contienen elementos iguales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3806"
+                      ]
+                    },
+                    {
+                      "id": "U3807",
+                      "title": "Índices de coincidencias",
+                      "description": "Determinar indexOf y lastIndexOf para valores repetidos, ausentes o nulos admitidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3801",
+                        "U3609"
+                      ]
+                    },
+                    {
+                      "id": "U3808",
+                      "title": "Igualdad entre listas",
+                      "description": "Comparar listas de implementaciones distintas por tamaño y elementos en posiciones correspondientes y deducir la obligación de hash.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3801",
+                        "U2413"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M38T1S2",
+                  "title": "Implementaciones",
+                  "microtopics": [
+                    {
+                      "id": "U3809",
+                      "title": "Capacidad de ArrayList",
+                      "description": "Distinguir la capacidad inicial de las posiciones existentes y el efecto de ensureCapacity en size.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3802"
+                      ]
+                    },
+                    {
+                      "id": "U3810",
+                      "title": "Costes de ArrayList",
+                      "description": "Relacionar acceso constante, adición final amortizada y desplazamiento lineal de elementos con el arreglo interno.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3802",
+                        "U3805"
+                      ]
+                    },
+                    {
+                      "id": "U3811",
+                      "title": "Acceso en LinkedList",
+                      "description": "Distinguir el coste de llegar al nodo desde el extremo más próximo del coste de enlazar un nodo en una posición ya localizada.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3802"
+                      ]
+                    },
+                    {
+                      "id": "U3827",
+                      "title": "Selección de implementación de List",
+                      "description": "Comparar ArrayList y LinkedList para recorridos secuenciales y accesos repetidos por índice considerando el coste de localizar cada posición.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3810",
+                        "U3811"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M38T2",
+              "title": "Recorrido y ventanas",
+              "subtopics": [
+                {
+                  "id": "M38T2S1",
+                  "title": "Cursor bidireccional",
+                  "microtopics": [
+                    {
+                      "id": "U3812",
+                      "title": "Posición de ListIterator",
+                      "description": "Situar el cursor inicial de listIterator(index) y deducir nextIndex y previousIndex en ambos extremos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3615",
+                        "U3801"
+                      ]
+                    },
+                    {
+                      "id": "U3813",
+                      "title": "Avance y retroceso",
+                      "description": "Predecir el elemento devuelto al alternar next y previous y detectar cuándo no hay vecino disponible.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3812"
+                      ]
+                    },
+                    {
+                      "id": "U3814",
+                      "title": "Eliminación bidireccional",
+                      "description": "Determinar qué elemento retira remove después de previous o next y dónde queda el cursor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3813",
+                        "U3617"
+                      ]
+                    },
+                    {
+                      "id": "U3815",
+                      "title": "Reemplazo por el cursor",
+                      "description": "Validar set sobre el último elemento devuelto y distinguir su efecto de mover el cursor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3813",
+                        "U3804"
+                      ]
+                    },
+                    {
+                      "id": "U3816",
+                      "title": "Inserción por el cursor",
+                      "description": "Localizar el elemento añadido por ListIterator.add y determinar cuándo vuelven a ser legales set y remove.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3815",
+                        "U3814"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M38T2S2",
+                  "title": "Segmentos",
+                  "microtopics": [
+                    {
+                      "id": "U3817",
+                      "title": "Límites de subList",
+                      "description": "Traducir índices relativos al intervalo semiabierto de la lista original y detectar límites invertidos o fuera de rango.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3801",
+                        "U3623"
+                      ]
+                    },
+                    {
+                      "id": "U3818",
+                      "title": "Escritura en una sublista",
+                      "description": "Seguir sustituciones en ambas direcciones y el efecto de subList.clear sobre la lista de origen modificable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3817",
+                        "U3804"
+                      ]
+                    },
+                    {
+                      "id": "U3819",
+                      "title": "Validez de una sublista",
+                      "description": "Reconocer cuándo una modificación estructural externa deja indefinido el comportamiento de la vista.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3818",
+                        "U3618"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M38T3",
+              "title": "Construcción y modificación",
+              "subtopics": [
+                {
+                  "id": "M38T3S1",
+                  "title": "Tamaño fijo",
+                  "microtopics": [
+                    {
+                      "id": "U3820",
+                      "title": "Respaldo de Arrays.asList",
+                      "description": "Seguir las escrituras entre el arreglo de referencias y la lista de tamaño fijo y distinguir set de cambios de tamaño.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3804"
+                      ]
+                    },
+                    {
+                      "id": "U3828",
+                      "title": "Copia modificable desde un arreglo",
+                      "description": "Distinguir el efecto de modificar la lista de Arrays.asList de hacerlo sobre un ArrayList construido a partir de ella, incluidos elementos nulos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3820",
+                        "U3622"
+                      ]
+                    },
+                    {
+                      "id": "U3821",
+                      "title": "Arreglo primitivo como argumento",
+                      "description": "Deducir el tipo y tamaño de la lista al pasar int[] frente a Integer[] a Arrays.asList.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3820"
+                      ]
+                    },
+                    {
+                      "id": "U3822",
+                      "title": "Ordenación con List.sort",
+                      "description": "Determinar si se puede ordenar una lista de tamaño fijo y cómo queda el arreglo de respaldo tras aplicar un comparador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3820",
+                        "U3712"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M38T3S2",
+                  "title": "Listas no modificables",
+                  "microtopics": [
+                    {
+                      "id": "U3823",
+                      "title": "Creación con List.of",
+                      "description": "Validar orden, duplicados y rechazo de null y determinar qué escrituras están prohibidas incluso sin cambiar el tamaño.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3801"
+                      ]
+                    },
+                    {
+                      "id": "U3824",
+                      "title": "Instantánea con List.copyOf",
+                      "description": "Predecir el orden y la independencia estructural frente a la fuente sin asumir una instancia nueva ni copias profundas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3823",
+                        "U3622"
+                      ]
+                    },
+                    {
+                      "id": "U3825",
+                      "title": "Vista con unmodifiableList",
+                      "description": "Contrastar la propagación de cambios desde la lista fuente con una copia no modificable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3824",
+                        "U3623"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "ArrayList y LinkedList, orden posicional y duplicados, acceso por índice, add, set, get, remove por índice frente a objeto, indexOf, ListIterator, subList como vista, List.of, List.copyOf, Arrays.asList de tamaño fijo y respaldo por arreglo; mutabilidad, null, igualdad y costes típicos de operaciones. List.sort aplica M37; extremos y vistas inversas en M42."
         },
         {
           "id": "M39",
           "title": "Conjuntos (Set), conjuntos ordenados y navegables",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M39T1",
+              "title": "Unicidad y orden de encuentro",
+              "subtopics": [
+                {
+                  "id": "M39T1S1",
+                  "title": "Conjuntos por dispersión",
+                  "microtopics": [
+                    {
+                      "id": "U3901",
+                      "title": "Inserción en HashSet",
+                      "description": "Distinguir una colisión de hash de un duplicado y determinar si add conserva el objeto existente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3607",
+                        "U2413"
+                      ]
+                    },
+                    {
+                      "id": "U3902",
+                      "title": "Mutación de un elemento de HashSet",
+                      "description": "Identificar cuándo cambiar campos de igualdad de un elemento almacenado invalida las garantías de búsqueda y eliminación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3901",
+                        "U2415"
+                      ]
+                    },
+                    {
+                      "id": "U3903",
+                      "title": "Null y recorrido en HashSet",
+                      "description": "Determinar la admisión de un único null sin inferir un orden de iteración a partir de las inserciones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3901",
+                        "U3605"
+                      ]
+                    },
+                    {
+                      "id": "U3904",
+                      "title": "Coste de dispersión",
+                      "description": "Distinguir el coste esperado de operaciones básicas con buena dispersión del recorrido dependiente de tamaño y capacidad.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3901"
+                      ]
+                    },
+                    {
+                      "id": "U3905",
+                      "title": "Orden de LinkedHashSet",
+                      "description": "Seguir el orden de inserción ante add repetido y ante eliminación seguida de reinserción, incluido null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3903"
+                      ]
+                    },
+                    {
+                      "id": "U3906",
+                      "title": "Igualdad entre conjuntos",
+                      "description": "Aplicar igualdad por tamaño y pertenencia sin exigir orden coincidente y distinguirla de la igualdad con una lista.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3905",
+                        "U3612"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M39T1S2",
+                  "title": "Fábricas",
+                  "microtopics": [
+                    {
+                      "id": "U3907",
+                      "title": "Creación con Set.of",
+                      "description": "Distinguir rechazo de duplicados y de null y evitar suponer un orden en el conjunto no modificable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3901"
+                      ]
+                    },
+                    {
+                      "id": "U3908",
+                      "title": "Consolidación con Set.copyOf",
+                      "description": "Determinar el tamaño al copiar una fuente con repetidos sin asumir qué representante igual se conserva ni el orden de recorrido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3907",
+                        "U3622"
+                      ]
+                    },
+                    {
+                      "id": "U3923",
+                      "title": "Copia con orden de encuentro",
+                      "description": "Determinar qué representante de cada grupo de duplicados y qué orden conserva un LinkedHashSet construido desde una lista.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3905",
+                        "U3801"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M39T2",
+              "title": "Conjuntos ordenados",
+              "subtopics": [
+                {
+                  "id": "M39T2S1",
+                  "title": "SortedSet y TreeSet",
+                  "microtopics": [
+                    {
+                      "id": "U3909",
+                      "title": "Orden de TreeSet",
+                      "description": "Deducir el recorrido y el valor de comparator() según se use orden natural o un criterio explícito.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3702",
+                        "U3602"
+                      ]
+                    },
+                    {
+                      "id": "U3910",
+                      "title": "Unicidad por comparación",
+                      "description": "Predecir add y contains cuando el comparador devuelve cero para objetos distintos según equals y reconocer la ruptura del contrato de Set.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3909",
+                        "U3708"
+                      ]
+                    },
+                    {
+                      "id": "U3911",
+                      "title": "Admisión en TreeSet",
+                      "description": "Distinguir fallos de comparabilidad de la admisión de null mediante un comparador compatible.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3909",
+                        "U3709"
+                      ]
+                    },
+                    {
+                      "id": "U3912",
+                      "title": "Extremos de SortedSet",
+                      "description": "Determinar first y last según el criterio vigente y el fallo de ambos sobre un conjunto vacío.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3909"
+                      ]
+                    },
+                    {
+                      "id": "U3913",
+                      "title": "Coste de TreeSet",
+                      "description": "Relacionar el árbol ordenado con el coste logarítmico de add, remove y contains.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3909"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M39T2S2",
+                  "title": "Navegación",
+                  "microtopics": [
+                    {
+                      "id": "U3914",
+                      "title": "Vecinos inferiores",
+                      "description": "Distinguir lower de floor según exista coincidencia y reconocer la ausencia de candidato en NavigableSet.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3912"
+                      ]
+                    },
+                    {
+                      "id": "U3915",
+                      "title": "Vecinos superiores",
+                      "description": "Distinguir ceiling de higher según el orden del conjunto incluso cuando sea descendente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3912"
+                      ]
+                    },
+                    {
+                      "id": "U3916",
+                      "title": "Extracción de extremos ordenados",
+                      "description": "Seguir pollFirst y pollLast al vaciar un NavigableSet modificable y distinguir el resultado de first y last.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3912"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M39T2S3",
+                  "title": "Vistas por intervalo",
+                  "microtopics": [
+                    {
+                      "id": "U3917",
+                      "title": "Rangos de SortedSet",
+                      "description": "Delimitar headSet, tailSet y subSet con sus extremos predeterminados según el orden vigente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3912",
+                        "U3623"
+                      ]
+                    },
+                    {
+                      "id": "U3918",
+                      "title": "Inclusión explícita de extremos",
+                      "description": "Determinar el intervalo de las sobrecargas de NavigableSet con indicadores de inclusión y límites coincidentes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3917"
+                      ]
+                    },
+                    {
+                      "id": "U3919",
+                      "title": "Escritura en un rango de conjunto",
+                      "description": "Seguir modificaciones compartidas y detectar inserciones fuera del intervalo o subrangos incompatibles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3918"
+                      ]
+                    },
+                    {
+                      "id": "U3920",
+                      "title": "Vista descendingSet",
+                      "description": "Traducir las consultas de navegación de descendingSet al criterio inverso de un NavigableSet respaldado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3914",
+                        "U3915"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M39T3",
+              "title": "Conjuntos especializados",
+              "subtopics": [
+                {
+                  "id": "M39T3S1",
+                  "title": "EnumSet",
+                  "microtopics": [
+                    {
+                      "id": "U3921",
+                      "title": "Dominio de EnumSet",
+                      "description": "Deducir el tipo único permitido y el orden de declaración al usar noneOf, allOf y of sin admitir null.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U2309",
+                        "U3906"
+                      ]
+                    },
+                    {
+                      "id": "U3922",
+                      "title": "Rangos y complementos de enum",
+                      "description": "Calcular range con extremos incluidos y complementOf dentro de las constantes del mismo tipo.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3921"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "HashSet, LinkedHashSet y TreeSet; unicidad, equals/hashCode, orden de encuentro frente a orden de comparación, SortedSet y NavigableSet, operaciones de navegación y vistas de rango; Set.of y Set.copyOf, null según implementación, elementos mutables y consistencia del comparador. EnumSet como profundización; operaciones secuenciadas en M42."
         },
         {
           "id": "M40",
           "title": "Colas (Queue) y colas de doble extremo (Deque)",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M40T1",
+              "title": "Políticas de Queue",
+              "subtopics": [
+                {
+                  "id": "M40T1S1",
+                  "title": "Cabeza y capacidad",
+                  "microtopics": [
+                    {
+                      "id": "U4001",
+                      "title": "Selección de la cabeza",
+                      "description": "Determinar qué elemento es el próximo en salir según una política FIFO o de prioridad sin asumir FIFO para toda Queue.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3604"
+                      ]
+                    },
+                    {
+                      "id": "U4002",
+                      "title": "Inserción con capacidad limitada",
+                      "description": "Contrastar add y offer ante falta de espacio sin confundirla con el rechazo de un elemento inválido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4001",
+                        "U3607"
+                      ]
+                    },
+                    {
+                      "id": "U4003",
+                      "title": "Consulta de la cabeza",
+                      "description": "Determinar element y peek sin retirar elementos y distinguir excepción de resultado null en vacío.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4001",
+                        "U3608"
+                      ]
+                    },
+                    {
+                      "id": "U4004",
+                      "title": "Retirada de la cabeza",
+                      "description": "Distinguir remove() y poll ante vacío y separar la extracción de remove(Object).",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4003",
+                        "U3610"
+                      ]
+                    },
+                    {
+                      "id": "U4005",
+                      "title": "Null como indicador de ausencia",
+                      "description": "Explicar la ambigüedad de peek o poll si la implementación admite almacenar null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4003",
+                        "U3605"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M40T2",
+              "title": "Colas de doble extremo",
+              "subtopics": [
+                {
+                  "id": "M40T2S1",
+                  "title": "Operaciones simétricas",
+                  "microtopics": [
+                    {
+                      "id": "U4006",
+                      "title": "Inserción en los extremos de Deque",
+                      "description": "Trazar addFirst, addLast, offerFirst y offerLast vinculando add y offer con el extremo final.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4002"
+                      ]
+                    },
+                    {
+                      "id": "U4007",
+                      "title": "Inspección en ambos extremos",
+                      "description": "Relacionar getFirst y getLast con peekFirst y peekLast y resolver las consultas heredadas de Queue.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4006",
+                        "U4003"
+                      ]
+                    },
+                    {
+                      "id": "U4008",
+                      "title": "Extracción en ambos extremos",
+                      "description": "Distinguir removeFirst y removeLast de pollFirst y pollLast y localizar el extremo usado por poll.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4007",
+                        "U4004"
+                      ]
+                    },
+                    {
+                      "id": "U4009",
+                      "title": "Pila con push y pop",
+                      "description": "Reconstruir el orden LIFO al combinar push, pop y peek en el primer extremo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4008"
+                      ]
+                    },
+                    {
+                      "id": "U4010",
+                      "title": "Eliminación de una ocurrencia",
+                      "description": "Determinar qué duplicado se retira con removeFirstOccurrence, removeLastOccurrence o remove(Object).",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4008"
+                      ]
+                    },
+                    {
+                      "id": "U4011",
+                      "title": "Recorrido de Deque",
+                      "description": "Predecir el orden de iterator y descendingIterator sin extraer elementos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4006",
+                        "U3615"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M40T2S2",
+                  "title": "Implementaciones",
+                  "microtopics": [
+                    {
+                      "id": "U4012",
+                      "title": "ArrayDeque redimensionable",
+                      "description": "Distinguir capacidad inicial de un límite fijo y detectar inserciones nulas rechazadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4005",
+                        "U4006"
+                      ]
+                    },
+                    {
+                      "id": "U4013",
+                      "title": "LinkedList como Deque",
+                      "description": "Deducir qué operaciones se exponen según el tipo estático List, Queue o Deque y contrastar su admisión de null con ArrayDeque.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4012",
+                        "U3811"
+                      ]
+                    },
+                    {
+                      "id": "U4021",
+                      "title": "Igualdad de implementaciones de Deque",
+                      "description": "Contrastar la igualdad heredada de Object en ArrayDeque con la igualdad posicional de LinkedList aun cuando ambas se declaren como Deque.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4013",
+                        "U3808"
+                      ]
+                    },
+                    {
+                      "id": "U4014",
+                      "title": "Costes de ArrayDeque",
+                      "description": "Distinguir el coste constante amortizado de los extremos de la búsqueda lineal de una ocurrencia.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4012",
+                        "U4010"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M40T3",
+              "title": "Prioridad de extracción",
+              "subtopics": [
+                {
+                  "id": "M40T3S1",
+                  "title": "PriorityQueue",
+                  "microtopics": [
+                    {
+                      "id": "U4015",
+                      "title": "Prioridad natural y personalizada",
+                      "description": "Identificar el menor elemento según el comparador de la cola y predecir cómo cambia la cabeza al insertar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4001",
+                        "U3702"
+                      ]
+                    },
+                    {
+                      "id": "U4016",
+                      "title": "Empates de prioridad",
+                      "description": "Determinar qué garantías quedan entre elementos empatados y por qué no se puede exigir estabilidad FIFO.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4015"
+                      ]
+                    },
+                    {
+                      "id": "U4017",
+                      "title": "Elementos de PriorityQueue",
+                      "description": "Detectar el rechazo de null aun con comparador tolerante y el riesgo de elementos no comparables bajo orden natural.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4015",
+                        "U4005"
+                      ]
+                    },
+                    {
+                      "id": "U4018",
+                      "title": "Extracción frente a recorrido",
+                      "description": "Distinguir el orden obtenido por poll repetido de los órdenes no garantizados del iterador y de toArray.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4015",
+                        "U4004",
+                        "U3620"
+                      ]
+                    },
+                    {
+                      "id": "U4019",
+                      "title": "Prioridad mutable",
+                      "description": "Reconocer la pérdida de garantías de prioridad al modificar un elemento en la cola e identificar cuándo retirarlo y reinsertarlo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4015",
+                        "U2501"
+                      ]
+                    },
+                    {
+                      "id": "U4020",
+                      "title": "Costes de PriorityQueue",
+                      "description": "Distinguir consulta constante de cabeza, inserción y extracción logarítmicas y búsqueda lineal por objeto.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4015",
+                        "U4004"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "FIFO, LIFO y prioridad, ArrayDeque, LinkedList y PriorityQueue; add/offer, remove/poll, element/peek y variantes First/Last, push/pop, diferencias ante vacío o capacidad limitada y políticas de null. Orden de extracción frente a iteración de PriorityQueue, comparación y costes típicos. Operaciones secuenciadas en M42 y colas concurrentes en M52."
         },
         {
           "id": "M41",
           "title": "Mapas (Map), mapas ordenados y navegables",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M41T1",
+              "title": "Asociaciones clave y valor",
+              "subtopics": [
+                {
+                  "id": "M41T1S1",
+                  "title": "Contrato de Map",
+                  "microtopics": [
+                    {
+                      "id": "U4101",
+                      "title": "Creación de HashMap",
+                      "description": "Relacionar K y V con claves únicas y valores repetibles sin exigir orden de recorrido ni excluir la clave null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3602",
+                        "U3122",
+                        "U2413"
+                      ]
+                    },
+                    {
+                      "id": "U4102",
+                      "title": "Resultado de put",
+                      "description": "Seguir el tamaño y el valor anterior al insertar o sustituir una asociación con una clave igual.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4101"
+                      ]
+                    },
+                    {
+                      "id": "U4140",
+                      "title": "Transferencia con putAll",
+                      "description": "Validar los límites de tipos de clave y valor y calcular qué asociaciones se reemplazan al incorporar un segundo mapa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4102",
+                        "U3115"
+                      ]
+                    },
+                    {
+                      "id": "U4103",
+                      "title": "Ausencia y valor null",
+                      "description": "Distinguir con get y containsKey una clave ausente de una asociación explícita a null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4102"
+                      ]
+                    },
+                    {
+                      "id": "U4104",
+                      "title": "Respaldo con getOrDefault",
+                      "description": "Determinar cuándo se devuelve el valor alternativo y comprobar que la consulta no crea una entrada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4103"
+                      ]
+                    },
+                    {
+                      "id": "U4105",
+                      "title": "Búsqueda de valores",
+                      "description": "Predecir containsValue ante repeticiones y cambios en distintas claves.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4102"
+                      ]
+                    },
+                    {
+                      "id": "U4106",
+                      "title": "Inserción con putIfAbsent",
+                      "description": "Distinguir el efecto y el retorno ante ausencia, asociación nula o valor no nulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4103"
+                      ]
+                    },
+                    {
+                      "id": "U4107",
+                      "title": "Eliminación por clave",
+                      "description": "Interpretar el resultado de remove(key) incluso con valor null y determinar el efecto de clear sobre el mapa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4103"
+                      ]
+                    },
+                    {
+                      "id": "U4141",
+                      "title": "Tamaño de un mapa",
+                      "description": "Deducir size e isEmpty a partir del número de claves presentes incluso con valores repetidos o nulos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4107",
+                        "U4105"
+                      ]
+                    },
+                    {
+                      "id": "U4108",
+                      "title": "Eliminación condicionada",
+                      "description": "Determinar si remove(key, value) elimina la entrada y qué booleano devuelve al comparar con null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4107"
+                      ]
+                    },
+                    {
+                      "id": "U4109",
+                      "title": "Sustitución de valores",
+                      "description": "Distinguir las dos formas de replace según presencia de la clave, coincidencia exigida y tipo de retorno.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4103"
+                      ]
+                    },
+                    {
+                      "id": "U4110",
+                      "title": "Claves mutables de HashMap",
+                      "description": "Detectar cuándo un cambio de estado de la clave afecta a su localización y distinguirlo de modificar el valor asociado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4102",
+                        "U3902"
+                      ]
+                    },
+                    {
+                      "id": "U4111",
+                      "title": "Igualdad de mapas",
+                      "description": "Comparar asociaciones por claves y valores con independencia del orden de recorrido y de la implementación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4102"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M41T1S2",
+                  "title": "LinkedHashMap",
+                  "microtopics": [
+                    {
+                      "id": "U4112",
+                      "title": "Orden de inserción de claves",
+                      "description": "Deducir la posición de una clave tras sustituir su valor o eliminarla e insertarla de nuevo en LinkedHashMap.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4102"
+                      ]
+                    },
+                    {
+                      "id": "U4113",
+                      "title": "Orden de acceso",
+                      "description": "Determinar el efecto del constructor con accessOrder activo y de get o getOrDefault sobre la posición de una clave presente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4112",
+                        "U4104"
+                      ]
+                    },
+                    {
+                      "id": "U4114",
+                      "title": "Accesos que reordenan",
+                      "description": "Distinguir el efecto de putIfAbsent y replace exitoso del de containsKey o una sustitución fallida sobre el orden de acceso.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4113",
+                        "U4109"
+                      ]
+                    },
+                    {
+                      "id": "U4142",
+                      "title": "Orden de acceso tras putAll",
+                      "description": "Seguir la actualización de posiciones en un LinkedHashMap por acceso según el recorrido de entradas de un mapa fuente independiente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4114",
+                        "U4140"
+                      ]
+                    },
+                    {
+                      "id": "U4115",
+                      "title": "Lectura estructural",
+                      "description": "Reconocer cuándo consultar una clave durante la iteración puede invalidar el iterador de un mapa ordenado por acceso.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4113",
+                        "U3619"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M41T2",
+              "title": "Vistas y entradas",
+              "subtopics": [
+                {
+                  "id": "M41T2S1",
+                  "title": "Recorrido respaldado",
+                  "microtopics": [
+                    {
+                      "id": "U4116",
+                      "title": "Vista keySet",
+                      "description": "Deducir cómo eliminar claves desde la vista modifica el mapa y por qué no admite agregar claves directamente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4107",
+                        "U3906"
+                      ]
+                    },
+                    {
+                      "id": "U4117",
+                      "title": "Vista values",
+                      "description": "Determinar cuántas entradas elimina values().remove cuando se repite el valor sin presuponer una clave concreta si no hay orden.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4105",
+                        "U4107"
+                      ]
+                    },
+                    {
+                      "id": "U4118",
+                      "title": "Recorrido de entrySet",
+                      "description": "Recuperar pares con getKey y getValue en un for-each sobre entradas y distinguirlos de las claves aisladas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4116",
+                        "U3616"
+                      ]
+                    },
+                    {
+                      "id": "U4119",
+                      "title": "Eliminación durante el recorrido de entradas",
+                      "description": "Determinar el cambio reflejado en el mapa al retirar la entrada actual mediante el iterador de entrySet.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4118",
+                        "U3617"
+                      ]
+                    },
+                    {
+                      "id": "U4120",
+                      "title": "Vigencia de Map.Entry",
+                      "description": "Precisar cuándo setValue escribe en el mapa y por qué una entrada del iterador no debe conservarse como instantánea fuera del recorrido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4118"
+                      ]
+                    },
+                    {
+                      "id": "U4143",
+                      "title": "Igualdad de entradas",
+                      "description": "Determinar si dos entradas son iguales por sus claves y valores y aplicar ese criterio al retirar un par mediante entrySet.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4120",
+                        "U4108"
+                      ]
+                    },
+                    {
+                      "id": "U4121",
+                      "title": "Entrada independiente",
+                      "description": "Distinguir Map.entry y Map.Entry.copyOf de una entrada vinculada al mapa y reconocer sus restricciones de null y modificación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4120"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M41T2S2",
+                  "title": "Mapas no modificables",
+                  "microtopics": [
+                    {
+                      "id": "U4122",
+                      "title": "Pares de Map.of",
+                      "description": "Determinar la aridad disponible hasta diez pares y detectar claves duplicadas o componentes nulos sin prohibir valores repetidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4101",
+                        "U3606"
+                      ]
+                    },
+                    {
+                      "id": "U4123",
+                      "title": "Construcción con Map.ofEntries",
+                      "description": "Validar una secuencia variable de entradas y distinguirla de argumentos alternados de clave y valor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4121",
+                        "U4122"
+                      ]
+                    },
+                    {
+                      "id": "U4124",
+                      "title": "Copia con Map.copyOf",
+                      "description": "Distinguir independencia estructural de copia profunda y reconocer el rechazo de null y la ausencia de orden garantizado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4122",
+                        "U3624"
+                      ]
+                    },
+                    {
+                      "id": "U4125",
+                      "title": "Vista con unmodifiableMap",
+                      "description": "Seguir cambios del mapa de respaldo e identificar escrituras bloqueadas también a través de vistas y entradas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4124"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M41T3",
+              "title": "Mapas ordenados por clave",
+              "subtopics": [
+                {
+                  "id": "M41T3S1",
+                  "title": "SortedMap y NavigableMap",
+                  "microtopics": [
+                    {
+                      "id": "U4126",
+                      "title": "Equivalencia de claves de TreeMap",
+                      "description": "Determinar si put crea una entrada o sustituye el valor según el orden natural o un comparador de claves.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4102",
+                        "U3910"
+                      ]
+                    },
+                    {
+                      "id": "U4127",
+                      "title": "Null en TreeMap",
+                      "description": "Distinguir la restricción de null en las claves según el comparador de la posibilidad de almacenar valores nulos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4126",
+                        "U3911"
+                      ]
+                    },
+                    {
+                      "id": "U4128",
+                      "title": "Claves extremas",
+                      "description": "Aplicar firstKey y lastKey en SortedMap y reconocer su fallo en vacío.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4126",
+                        "U3912"
+                      ]
+                    },
+                    {
+                      "id": "U4129",
+                      "title": "Navegación por clave",
+                      "description": "Determinar lowerKey, floorKey, ceilingKey y higherKey y distinguir falta de vecino de una clave null permitida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4126",
+                        "U3914",
+                        "U3915"
+                      ]
+                    },
+                    {
+                      "id": "U4130",
+                      "title": "Entradas de navegación",
+                      "description": "Identificar las instantáneas no modificables de lowerEntry, floorEntry, ceilingEntry y higherEntry y distinguir una entrada con valor null de un resultado ausente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4129",
+                        "U4120"
+                      ]
+                    },
+                    {
+                      "id": "U4131",
+                      "title": "Intervalos de claves",
+                      "description": "Delimitar subMap, headMap y tailMap con límites predeterminados o explícitos y detectar escrituras fuera de rango.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4126",
+                        "U3918"
+                      ]
+                    },
+                    {
+                      "id": "U4132",
+                      "title": "Navegación inversa del mapa",
+                      "description": "Relacionar descendingMap, navigableKeySet y descendingKeySet con el criterio de comparación y los cambios del mapa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4129",
+                        "U3920"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M41T4",
+              "title": "Actualizaciones calculadas",
+              "subtopics": [
+                {
+                  "id": "M41T4S1",
+                  "title": "Contratos con clases anónimas",
+                  "microtopics": [
+                    {
+                      "id": "U4133",
+                      "title": "Cálculo con computeIfAbsent",
+                      "description": "Seguir una Function anónima ante clave ausente o valor nulo y determinar el efecto de un resultado null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U2214",
+                        "U4106"
+                      ]
+                    },
+                    {
+                      "id": "U4134",
+                      "title": "Cálculo con computeIfPresent",
+                      "description": "Seguir una BiFunction anónima para una asociación no nula y localizar cuándo su resultado elimina la clave.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4133",
+                        "U4107"
+                      ]
+                    },
+                    {
+                      "id": "U4135",
+                      "title": "Recomputación con compute",
+                      "description": "Determinar el valor previo entregado a la función y el estado final al devolver null incluso con una asociación nula inicial.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4134"
+                      ]
+                    },
+                    {
+                      "id": "U4136",
+                      "title": "Combinación con merge",
+                      "description": "Distinguir inserción directa del valor no nulo suministrado de combinación de dos valores y eliminación por resultado null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4134"
+                      ]
+                    },
+                    {
+                      "id": "U4137",
+                      "title": "Fallo de una función de cálculo",
+                      "description": "Reconocer la propagación de una excepción sin aplicar el resultado y la restricción de no modificar el mapa desde la función.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4135",
+                        "U4136",
+                        "U2903"
+                      ]
+                    },
+                    {
+                      "id": "U4138",
+                      "title": "Transformación con replaceAll",
+                      "description": "Determinar el reemplazo de cada valor y distinguir almacenar null donde se permite de eliminar una asociación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4134",
+                        "U4120"
+                      ]
+                    },
+                    {
+                      "id": "U4139",
+                      "title": "Recorrido con Map.forEach",
+                      "description": "Seguir las llamadas a un BiConsumer anónimo según el orden de entradas disponible y determinar dónde se interrumpe el recorrido ante una excepción.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4118",
+                        "U2214",
+                        "U2903"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "HashMap, LinkedHashMap y TreeMap; claves únicas, valores repetidos, put/get/remove/replace, containsKey/containsValue, getOrDefault, putIfAbsent, valores null frente a ausencia; keySet, values, entrySet y Map.Entry como vistas o entradas según contrato, iteración y eliminación; Map.of, ofEntries, entry y copyOf, igualdad y claves mutables; SortedMap y NavigableMap, rangos y navegación, orden de inserción frente a acceso. compute, merge, replaceAll y forEach: contratos y uso con clases anónimas o tras M43 para lambdas; concurrencia en M52."
         },
         {
           "id": "M42",
           "title": "Colecciones secuenciadas de Java 21 (Sequenced Collections)",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M42T1",
+              "title": "Orden de encuentro en Java 21",
+              "subtopics": [
+                {
+                  "id": "M42T1S1",
+                  "title": "Jerarquía secuenciada",
+                  "microtopics": [
+                    {
+                      "id": "U4201",
+                      "title": "SequencedCollection",
+                      "description": "Identificar el contrato común de List y Deque y determinar qué operaciones de extremos se pierden al declarar solo Collection.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4006",
+                        "U3801"
+                      ]
+                    },
+                    {
+                      "id": "U4202",
+                      "title": "SequencedSet",
+                      "description": "Reconocer la combinación de unicidad y orden definido en LinkedHashSet y SortedSet sin extender esa garantía a HashSet.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4201",
+                        "U3905",
+                        "U3909"
+                      ]
+                    },
+                    {
+                      "id": "U4203",
+                      "title": "SequencedMap",
+                      "description": "Situar LinkedHashMap y SortedMap en la jerarquía de Map y distinguirlos de HashMap y de SequencedCollection.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4112",
+                        "U4126"
+                      ]
+                    },
+                    {
+                      "id": "U4204",
+                      "title": "Origen del orden de encuentro",
+                      "description": "Determinar si la posición depende de la inserción, el acceso o la comparación sin suponer que todo contenedor secuenciado esté ordenado por valor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4202",
+                        "U4203",
+                        "U4113"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M42T1S2",
+                  "title": "Operaciones de extremos",
+                  "microtopics": [
+                    {
+                      "id": "U4205",
+                      "title": "Lectura de extremos secuenciados",
+                      "description": "Resolver getFirst y getLast mediante SequencedCollection y distinguir NoSuchElementException en vacío de un elemento null legítimo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4201",
+                        "U4007"
+                      ]
+                    },
+                    {
+                      "id": "U4206",
+                      "title": "Inserción por extremo en listas",
+                      "description": "Traducir addFirst y addLast a posiciones de una lista modificable y determinar el resultado en una lista vacía.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4205",
+                        "U3802"
+                      ]
+                    },
+                    {
+                      "id": "U4207",
+                      "title": "Retirada por extremo en listas",
+                      "description": "Determinar qué devuelve removeFirst o removeLast y el efecto de vaciar una lista modificable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4205",
+                        "U3805"
+                      ]
+                    },
+                    {
+                      "id": "U4208",
+                      "title": "Restricciones de tamaño y escritura",
+                      "description": "Distinguir operaciones de extremo admitidas por una lista de tamaño fijo de las permitidas por una lista no modificable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4206",
+                        "U4207",
+                        "U3820",
+                        "U3823"
+                      ]
+                    },
+                    {
+                      "id": "U4209",
+                      "title": "Reposicionamiento en LinkedHashSet",
+                      "description": "Seguir addFirst y addLast sobre un elemento ya presente sin duplicarlo y contrastar con add ordinario.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4202"
+                      ]
+                    },
+                    {
+                      "id": "U4210",
+                      "title": "Extremos de un conjunto ordenado",
+                      "description": "Distinguir las extracciones permitidas en TreeSet de addFirst y addLast que lanzarían UnsupportedOperationException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4202",
+                        "U3916"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M42T2",
+              "title": "Vistas de orden inverso",
+              "subtopics": [
+                {
+                  "id": "M42T2S1",
+                  "title": "Contrato de reversed",
+                  "microtopics": [
+                    {
+                      "id": "U4211",
+                      "title": "Inversión mediante vista",
+                      "description": "Distinguir reversed de Collections.reverse por el efecto inmediato sobre la colección original y el orden de dos inversiones sucesivas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4201",
+                        "U3714"
+                      ]
+                    },
+                    {
+                      "id": "U4212",
+                      "title": "Tipo declarado de la vista inversa",
+                      "description": "Deducir el retorno covariante de reversed según la interfaz estática de la lista, deque, conjunto o mapa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4211",
+                        "U4202",
+                        "U4203"
+                      ]
+                    },
+                    {
+                      "id": "U4213",
+                      "title": "Propagación desde la vista",
+                      "description": "Determinar cómo las escrituras admitidas se transmiten al origen y cuándo la visibilidad de cambios del origen depende de la implementación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4211",
+                        "U3623"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M42T2S2",
+                  "title": "Aplicación por familia",
+                  "microtopics": [
+                    {
+                      "id": "U4214",
+                      "title": "Índices invertidos de List",
+                      "description": "Traducir get y set de una vista inversa de una lista modificable a la posición correspondiente del origen.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4213",
+                        "U3804"
+                      ]
+                    },
+                    {
+                      "id": "U4215",
+                      "title": "Inserción en una lista inversa",
+                      "description": "Determinar dónde aparece un elemento insertado en un hueco de la vista inversa incluido su extremo final.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4214",
+                        "U4206"
+                      ]
+                    },
+                    {
+                      "id": "U4216",
+                      "title": "Inversión de Deque",
+                      "description": "Traducir operaciones de cola y pila de la vista reversed a los extremos opuestos del deque original.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4213",
+                        "U4009"
+                      ]
+                    },
+                    {
+                      "id": "U4217",
+                      "title": "Orden inverso de LinkedHashSet",
+                      "description": "Deducir cómo cambia el orden original al reposicionar una entrada desde un extremo de la vista inversa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4213",
+                        "U4209"
+                      ]
+                    },
+                    {
+                      "id": "U4218",
+                      "title": "Vistas de tipos ordenados",
+                      "description": "Relacionar reversed con descendingSet y descendingMap en tipos navegables sin perder las restricciones de inserción por comparación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4212",
+                        "U4132"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M42T3",
+              "title": "Posiciones en mapas",
+              "subtopics": [
+                {
+                  "id": "M42T3S1",
+                  "title": "Entradas de extremo",
+                  "microtopics": [
+                    {
+                      "id": "U4219",
+                      "title": "Instantáneas de firstEntry y lastEntry",
+                      "description": "Identificar el par no modificable que representa cada extremo en el momento de la consulta y el resultado null en vacío.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4203",
+                        "U4130"
+                      ]
+                    },
+                    {
+                      "id": "U4220",
+                      "title": "Extracción con pollFirstEntry y pollLastEntry",
+                      "description": "Determinar la instantánea devuelta y la asociación eliminada de un mapa modificable incluso si el valor es null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4219"
+                      ]
+                    },
+                    {
+                      "id": "U4231",
+                      "title": "Extremos de un mapa ordenado vacío",
+                      "description": "Contrastar firstKey y lastKey con firstEntry y lastEntry cuando un TreeMap carece de asociaciones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4220",
+                        "U4128"
+                      ]
+                    },
+                    {
+                      "id": "U4221",
+                      "title": "Posición explícita en LinkedHashMap",
+                      "description": "Seguir putFirst y putLast con claves nuevas o existentes y deducir el valor anterior devuelto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4203"
+                      ]
+                    },
+                    {
+                      "id": "U4222",
+                      "title": "Posicionamiento frente a acceso",
+                      "description": "Distinguir una posición impuesta explícitamente en un LinkedHashMap de orden por acceso del desplazamiento provocado por una consulta posterior.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4221",
+                        "U4113"
+                      ]
+                    },
+                    {
+                      "id": "U4223",
+                      "title": "Posición en SortedMap",
+                      "description": "Reconocer por qué putFirst y putLast no están admitidos aunque TreeMap permita actualizar valores por clave.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4221"
+                      ]
+                    },
+                    {
+                      "id": "U4224",
+                      "title": "Acceso mediante un mapa invertido",
+                      "description": "Localizar el extremo al que se mueve una entrada tras get en reversed de un LinkedHashMap ordenado por acceso.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4222",
+                        "U4213"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M42T3S2",
+                  "title": "Vistas secuenciadas del mapa",
+                  "microtopics": [
+                    {
+                      "id": "U4225",
+                      "title": "Claves secuenciadas",
+                      "description": "Distinguir el tipo de sequencedKeySet del de keySet y seguir una eliminación por extremo hasta el mapa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4203",
+                        "U4116"
+                      ]
+                    },
+                    {
+                      "id": "U4226",
+                      "title": "Valores secuenciados",
+                      "description": "Identificar la asociación afectada al retirar un extremo de sequencedValues con valores repetidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4203",
+                        "U4117"
+                      ]
+                    },
+                    {
+                      "id": "U4227",
+                      "title": "Entradas secuenciadas",
+                      "description": "Distinguir las entradas recorridas mediante el iterador de sequencedEntrySet de las instantáneas de firstEntry y lastEntry.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4219"
+                      ]
+                    },
+                    {
+                      "id": "U4228",
+                      "title": "Restricciones de las vistas del mapa",
+                      "description": "Distinguir la eliminación respaldada de los intentos de añadir directamente elementos a las vistas secuenciadas de LinkedHashMap.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4225",
+                        "U4226",
+                        "U4227"
+                      ]
+                    },
+                    {
+                      "id": "U4229",
+                      "title": "Orden compartido de las vistas",
+                      "description": "Alinear las claves, valores y entradas de un mapa invertido con el recorrido inverso de las vistas correspondientes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4228",
+                        "U4213"
+                      ]
+                    },
+                    {
+                      "id": "U4230",
+                      "title": "Envoltorios secuenciados no modificables",
+                      "description": "Elegir unmodifiableSequencedCollection, unmodifiableSequencedSet o unmodifiableSequencedMap para conservar la interfaz y bloquear escrituras también desde la vista invertida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4213",
+                        "U4125",
+                        "U4202"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "SequencedCollection, SequencedSet y SequencedMap, jerarquía y orden de encuentro definido, getFirst/getLast, addFirst/addLast, removeFirst/removeLast, reversed como vista de orden inverso, con propagación de cambios según contrato; firstEntry/lastEntry, pollFirstEntry/pollLastEntry, putFirst/putLast y vistas sequencedKeySet, sequencedValues, sequencedEntrySet. Distinguir instantáneas de entradas y vistas, reposicionamiento, colecciones vacías, operaciones opcionales y restricciones de colecciones ordenadas por comparador. Aplicar sobre List, Deque, LinkedHashSet, LinkedHashMap y tipos ordenados; distinguir orden de encuentro de orden natural."
         }
       ]
