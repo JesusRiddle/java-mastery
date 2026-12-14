@@ -21,7 +21,8 @@
       "kind": "E",
       "description": "Manipulación de texto con String, StringBuilder y bloques de texto",
       "modules": [
-        "M11"
+        "M11",
+        "M12"
       ]
     },
     {
@@ -78,9 +79,16 @@
       "description": "Alcance de variables, encapsulamiento, inmutabilidad e inferencia local de tipos",
       "modules": [
         "M06",
+        "M08",
+        "M09",
+        "M11",
+        "M12",
         "M16",
+        "M19",
         "M22",
         "M25",
+        "M26",
+        "M28",
         "M43"
       ]
     },
