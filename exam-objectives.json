@@ -11,8 +11,8 @@
         "M05",
         "M06",
         "M07",
+        "M08",
         "M09",
-        "M10",
         "M19"
       ]
     },
@@ -21,8 +21,8 @@
       "kind": "E",
       "description": "Manipulación de texto con String, StringBuilder y bloques de texto",
       "modules": [
-        "M11",
-        "M12"
+        "M10",
+        "M11"
       ]
     },
     {
@@ -38,7 +38,7 @@
       "kind": "E",
       "description": "if/else, switch como sentencia y expresión, ciclos, break y continue",
       "modules": [
-        "M08",
+        "M12",
         "M28"
       ]
     },
@@ -47,7 +47,7 @@
       "kind": "E",
       "description": "Instanciación de objetos y clases anidadas; creación, reasignación de referencias y recolección de basura",
       "modules": [
-        "M09",
+        "M07",
         "M13",
         "M15",
         "M17",
@@ -79,8 +79,8 @@
       "description": "Alcance de variables, encapsulamiento, inmutabilidad e inferencia local de tipos",
       "modules": [
         "M06",
-        "M08",
-        "M09",
+        "M07",
+        "M10",
         "M11",
         "M12",
         "M16",
@@ -138,7 +138,7 @@
       "kind": "E",
       "description": "Crear arreglos, List, Set, Map y Deque; agregar, eliminar, actualizar, recuperar y ordenar elementos",
       "modules": [
-        "M12",
+        "M11",
         "M36",
         "M37",
         "M38",
