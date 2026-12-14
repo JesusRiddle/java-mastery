@@ -1,5 +1,5 @@
 {
-  "version": "3.21",
+  "version": "3.22",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -220,7 +220,7 @@
                     {
                       "id": "U207",
                       "title": "Lanzamiento de un .java",
-                      "description": "Identificar la compilación en memoria y la selección de la primera clase superior en el modo de archivo fuente de JDK 21.",
+                      "description": "Lanzar un archivo .java ya preparado con JDK 21 y distinguir la compilación en memoria de la generación de archivos .class persistentes.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -442,12 +442,24 @@
                     {
                       "id": "U312",
                       "title": "Punto de entrada main",
-                      "description": "Reconocer public static void main(String[] args) y su forma equivalente con String... en Java 21 sin preview.",
+                      "description": "Validar public static void main(String[] args) y la variante String... sin preview y distinguir el nombre del parámetro de las partes exigidas por el lanzador.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
                         "U310",
                         "U107"
+                      ]
+                    },
+                    {
+                      "id": "U319",
+                      "title": "Selección de clase en modo fuente",
+                      "description": "Identificar la primera clase de nivel superior que intenta ejecutar java al recibir un archivo fuente con varias clases, independientemente de cuál sea pública.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U312",
+                        "U311",
+                        "U207"
                       ]
                     },
                     {
@@ -459,6 +471,17 @@
                       "prerequisites": [
                         "U312",
                         "U206"
+                      ]
+                    },
+                    {
+                      "id": "U320",
+                      "title": "Separación de argumentos del lanzador",
+                      "description": "Distinguir las opciones que interpreta java antes de la clase o del archivo fuente de los argumentos que recibe main después del destino.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U313",
+                        "U207"
                       ]
                     }
                   ]
@@ -1165,7 +1188,7 @@
                     {
                       "id": "U611",
                       "title": "Variable constante primitiva",
-                      "description": "Distinguir una final primitiva inicializada con expresión constante de una final asignada después o mediante invocación.",
+                      "description": "Identificar los requisitos de tipo primitivo, modificador final e inicializador constante en la declaración y descartar una asignación posterior.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1173,6 +1196,18 @@
                       "prerequisites": [
                         "U610",
                         "U316"
+                      ]
+                    },
+                    {
+                      "id": "U615",
+                      "title": "Parámetros finales y constantes",
+                      "description": "Distinguir un parámetro final de una variable constante aunque se le pase un literal, a partir de una firma de método ya proporcionada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U611"
                       ]
                     }
                   ]
@@ -1326,8 +1361,10 @@
                       "id": "U908",
                       "title": "Inferencia con objetos",
                       "description": "Deducir el tipo de var con new y explicar por qué null solo no aporta un tipo inferible.",
-                      "kind": "F",
-                      "objectiveIds": [],
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
                       "prerequisites": [
                         "U906",
                         "U902",
@@ -2112,6 +2149,19 @@
                       ]
                     },
                     {
+                      "id": "U746",
+                      "title": "Constantes y estrechamiento de expresiones",
+                      "description": "Calcular si el resultado constante de una expresión promovida a int cabe en el destino y distinguirlo de la misma operación sobre una variable no constante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U737",
+                        "U706"
+                      ]
+                    },
+                    {
                       "id": "U745",
                       "title": "Expresiones permitidas como sentencias",
                       "description": "Identificar asignaciones, incrementos, decrementos, invocaciones y creación de instancias válidas como sentencias frente a cálculos aislados.",
@@ -2170,6 +2220,19 @@
                       ]
                     },
                     {
+                      "id": "U747",
+                      "title": "Condicional entre envolventes diferentes",
+                      "description": "Deducir cuándo dos ramas de wrappers numéricos distintos requieren desempaquetado y promoción y qué ocurre si la seleccionada es null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U740",
+                        "U739"
+                      ]
+                    },
+                    {
                       "id": "U741",
                       "title": "Condicional de referencia",
                       "description": "Comparar la asignación a un tipo explícito con la inferencia mediante var cuando una rama es null y la otra una referencia de tipo conocido.",
@@ -2178,7 +2241,8 @@
                         "DT1"
                       ],
                       "prerequisites": [
-                        "U738"
+                        "U738",
+                        "U908"
                       ]
                     }
                   ]
@@ -2483,6 +2547,18 @@
                       "prerequisites": [
                         "U1018"
                       ]
+                    },
+                    {
+                      "id": "U1030",
+                      "title": "Límites flotantes de clamp",
+                      "description": "Distinguir un argumento NaN de un límite NaN y validar el orden de los ceros con signo al acotar un double en Java 21.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1019"
+                      ]
                     }
                   ]
                 },
@@ -2633,7 +2709,8 @@
                       "description": "Determinar qué valor conserva una referencia al ignorar el resultado de una transformación.",
                       "kind": "E",
                       "objectiveIds": [
-                        "DT2"
+                        "DT2",
+                        "OO4"
                       ],
                       "prerequisites": [
                         "U1101",
@@ -2652,6 +2729,18 @@
                         "U1101",
                         "U718",
                         "U737"
+                      ]
+                    },
+                    {
+                      "id": "U1151",
+                      "title": "Variable constante de tipo String",
+                      "description": "Predecir cuándo una concatenación con una referencia final es constante y cuándo una inicialización mediante new o una llamada impide garantizar la identidad.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1103"
                       ]
                     },
                     {
@@ -3034,6 +3123,19 @@
                         "U1126",
                         "U1102"
                       ]
+                    },
+                    {
+                      "id": "U1152",
+                      "title": "Comparación con una secuencia mutable",
+                      "description": "Comparar una cadena con un StringBuilder de igual contenido y distinguir el resultado de equals del de contentEquals.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1130",
+                        "U1105"
+                      ]
                     }
                   ]
                 },
@@ -3381,8 +3483,10 @@
                       "id": "U1206",
                       "title": "Inferencia con arreglos",
                       "description": "Deducir el tipo de var con una expresión de creación y rechazar llaves aisladas o dimensiones en el declarador de var.",
-                      "kind": "F",
-                      "objectiveIds": [],
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
                       "prerequisites": [
                         "U1205",
                         "U612"
@@ -3421,7 +3525,7 @@
                     {
                       "id": "U1209",
                       "title": "Acceso a referencias almacenadas",
-                      "description": "Distinguir una referencia de arreglo nula de un elemento nulo y localizar la desreferencia que falla.",
+                      "description": "Localizar la desreferencia que falla al invocar un método sobre un elemento de referencia aún no inicializado explícitamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -3430,6 +3534,18 @@
                         "U1208",
                         "U1203",
                         "U907"
+                      ]
+                    },
+                    {
+                      "id": "U1235",
+                      "title": "Arreglos vacíos y referencias nulas",
+                      "description": "Contrastar length y el acceso al primer elemento en un arreglo vacío, una referencia nula y un arreglo de un elemento nulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1209"
                       ]
                     },
                     {
@@ -3473,8 +3589,10 @@
                       "id": "U1213",
                       "title": "Arreglo producido por split",
                       "description": "Determinar los elementos devueltos por String.split con un separador simple y el efecto del límite sobre elementos vacíos finales.",
-                      "kind": "F",
-                      "objectiveIds": [],
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
                       "prerequisites": [
                         "U1208",
                         "U1122"
@@ -3484,8 +3602,10 @@
                       "id": "U1234",
                       "title": "Separadores conservados",
                       "description": "Predecir las posiciones de las coincidencias no vacías en el arreglo de splitWithDelimiters de Java 21 con límite negativo.",
-                      "kind": "F",
-                      "objectiveIds": [],
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
                       "prerequisites": [
                         "U1213"
                       ]
@@ -3861,6 +3981,19 @@
                       ]
                     },
                     {
+                      "id": "U845",
+                      "title": "Asignación definida y cortocircuito",
+                      "description": "Determinar si una escritura en el operando derecho de una condición queda garantizada al entrar en la rama verdadera o falsa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U805",
+                        "U723"
+                      ]
+                    },
+                    {
                       "id": "U806",
                       "title": "Asignación final por ramas",
                       "description": "Verificar que cada escritura de una local final ocurra en un camino donde aún no se haya asignado.",
@@ -3998,7 +4131,8 @@
                       "description": "Detectar declaraciones que comparten bloque entre grupos y lecturas que omiten la inicialización al saltar de etiqueta.",
                       "kind": "E",
                       "objectiveIds": [
-                        "CF1"
+                        "CF1",
+                        "OO4"
                       ],
                       "prerequisites": [
                         "U813",
@@ -4113,6 +4247,19 @@
                         "U612",
                         "U739"
                       ]
+                    },
+                    {
+                      "id": "U846",
+                      "title": "Resultados booleanos de switch",
+                      "description": "Deducir el tipo de una expresión switch sin destino con ramas boolean y Boolean e identificar el desempaquetado de la rama seleccionada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U823",
+                        "U912"
+                      ]
                     }
                   ]
                 }
@@ -4189,7 +4336,8 @@
                       "description": "Delimitar la visibilidad de una variable declarada en la inicialización de for.",
                       "kind": "E",
                       "objectiveIds": [
-                        "CF1"
+                        "CF1",
+                        "OO4"
                       ],
                       "prerequisites": [
                         "U826",
@@ -4241,7 +4389,8 @@
                       "description": "Deducir el tipo de la variable declarada con var a partir del componente del arreglo.",
                       "kind": "E",
                       "objectiveIds": [
-                        "CF1"
+                        "CF1",
+                        "OO4"
                       ],
                       "prerequisites": [
                         "U830",
@@ -5030,7 +5179,7 @@
                     {
                       "id": "U1505",
                       "title": "Invocación de super()",
-                      "description": "Identificar la llamada al constructor de la superclase que se inserta si no hay delegación explícita en una clase ordinaria distinta de Object.",
+                      "description": "Reconocer super() implícito como la delegación al constructor de la clase de la que se deriva la actual, Object si no se declara otra en una clase ordinaria distinta de Object.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5805,6 +5954,18 @@
                       ]
                     },
                     {
+                      "id": "U1818",
+                      "title": "Constructor superior de aridad variable",
+                      "description": "Identificar cuándo el constructor por defecto puede invocar super() mediante un varargs vacío y cuándo la resolución resulta ambigua.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1812"
+                      ]
+                    },
+                    {
                       "id": "U1813",
                       "title": "Paso de argumentos a super",
                       "description": "Seguir la cadena de this y super explícitos hasta identificar el constructor elegido en cada clase.",
@@ -5838,7 +5999,7 @@
                     },
                     {
                       "id": "U1817",
-                      "title": "Herencia de miembros de clase",
+                      "title": "Campo estático compartido por subclases",
                       "description": "Distinguir el único campo estático heredado que comparten varias subclases de los campos propios de cada instancia.",
                       "kind": "E",
                       "objectiveIds": [
@@ -5925,7 +6086,8 @@
                       "description": "Determinar el tipo de var cuando una llamada devuelve un supertipo y produce un objeto derivado.",
                       "kind": "E",
                       "objectiveIds": [
-                        "OO5"
+                        "OO5",
+                        "OO4"
                       ],
                       "prerequisites": [
                         "U1901",
@@ -6137,6 +6299,33 @@
                       "prerequisites": [
                         "U1902",
                         "U1906"
+                      ]
+                    },
+                    {
+                      "id": "U1927",
+                      "title": "Comparación de envolventes a través de Object",
+                      "description": "Determinar qué implementación de equals se ejecuta al comparar dos referencias Object que apuntan a envolventes numéricos de clases distintas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1912",
+                        "U720",
+                        "U1105"
+                      ]
+                    },
+                    {
+                      "id": "U1928",
+                      "title": "Igualdad de envolventes flotantes",
+                      "description": "Explicar por qué el despacho a Double.equals produce resultados distintos de == entre primitivos para NaN y ceros con signo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1927",
+                        "U1015"
                       ]
                     },
                     {
@@ -6950,14 +7139,13 @@
                     {
                       "id": "U2213",
                       "title": "Captura en ciclos",
-                      "description": "Contrastar la variable nueva de cada iteración de for-each con un índice de for actualizado.",
+                      "description": "Determinar si una clase local creada dentro de un for básico puede capturar el índice o necesita una copia local por iteración.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
                       ],
                       "prerequisites": [
                         "U2211",
-                        "U830",
                         "U828"
                       ]
                     }
@@ -7037,7 +7225,8 @@
                       "description": "Determinar cuándo var permite llamar un método adicional que no está declarado por el supertipo explícito.",
                       "kind": "E",
                       "objectiveIds": [
-                        "OO1"
+                        "OO1",
+                        "OO4"
                       ],
                       "prerequisites": [
                         "U2214",
@@ -7325,7 +7514,7 @@
                     {
                       "id": "U2402",
                       "title": "getClass y clase en ejecución",
-                      "description": "Distinguir la clase exacta que devuelve getClass del tipo estático y de la compatibilidad por instanceof.",
+                      "description": "Contrastar la clase exacta devuelta por getClass con el literal Tipo.class y distinguir esa identidad de la compatibilidad que verifica instanceof.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7922,7 +8111,7 @@
                     {
                       "id": "U2614",
                       "title": "Validación compacta",
-                      "description": "Identificar el rechazo de argumentos inválidos mediante terminación excepcional y la prohibición de return dentro del constructor compacto.",
+                      "description": "Distinguir una ruta que rechaza argumentos por excepción de un return prohibido en un constructor compacto sin exigir todavía diseño de excepciones.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -8047,7 +8236,8 @@
                       "description": "Determinar qué cambios siguen siendo visibles con componentes mutables y cómo una copia defensiva de arreglo afecta a la igualdad generada.",
                       "kind": "E",
                       "objectiveIds": [
-                        "OO2"
+                        "OO2",
+                        "OO4"
                       ],
                       "prerequisites": [
                         "U2615",
@@ -8158,7 +8348,7 @@
                     {
                       "id": "U2707",
                       "title": "Proximidad de los subtipos",
-                      "description": "Aplicar la exigencia de mismo módulo nombrado o mismo paquete en el módulo sin nombre.",
+                      "description": "Comprobar el límite de permisos con el módulo ya identificado en el enunciado, mismo módulo si tiene nombre y mismo paquete si carece de él.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8345,7 +8535,8 @@
                       "description": "Localizar la rama que garantiza la coincidencia al aplicar o negar instanceof.",
                       "kind": "E",
                       "objectiveIds": [
-                        "OO5"
+                        "OO5",
+                        "OO4"
                       ],
                       "prerequisites": [
                         "U2801",
@@ -8649,6 +8840,19 @@
                       "prerequisites": [
                         "U2824",
                         "U2210"
+                      ]
+                    },
+                    {
+                      "id": "U2839",
+                      "title": "Variable de patrón leída por when",
+                      "description": "Detectar por qué reasignar en la rama una variable de patrón que aparece en la guarda incumple la exigencia de ser final o efectivamente final.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2825",
+                        "U2803"
                       ]
                     },
                     {
@@ -8959,6 +9163,18 @@
                       ]
                     },
                     {
+                      "id": "U2933",
+                      "title": "Excepción del constructor superior implícito",
+                      "description": "Detectar cuándo una excepción comprobada del constructor superior impide generar un constructor por defecto y obliga a declarar uno explícito.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2907"
+                      ]
+                    },
+                    {
                       "id": "U2930",
                       "title": "Excepciones en inicialización estática",
                       "description": "Detectar una excepción comprobada que escapa de un inicializador estático y distinguirla de un fallo no comprobado que puede provocar ExceptionInInitializerError.",
@@ -9066,7 +9282,7 @@
                     {
                       "id": "U2914",
                       "title": "Relanzamiento preciso",
-                      "description": "Inferir los tipos comprobados que puede propagar throw al relanzar un parámetro final o efectivamente final tras capturas previas.",
+                      "description": "Inferir las excepciones comprobadas que aún pueden llegar al relanzamiento de un parámetro final o efectivamente final después de los catch anteriores.",
                       "kind": "E",
                       "objectiveIds": [
                         "EX1"
@@ -9087,6 +9303,18 @@
                       ],
                       "prerequisites": [
                         "U2913",
+                        "U2914"
+                      ]
+                    },
+                    {
+                      "id": "U2935",
+                      "title": "Precisión perdida al reasignar un catch",
+                      "description": "Deducir qué cláusula throws se necesita si un parámetro de captura simple pierde su condición de efectivamente final antes del relanzamiento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
                         "U2914"
                       ]
                     }
@@ -9132,6 +9360,19 @@
                       ],
                       "prerequisites": [
                         "U2915"
+                      ]
+                    },
+                    {
+                      "id": "U2934",
+                      "title": "Finally y asignación definida",
+                      "description": "Determinar si una asignación dentro de finally garantiza un valor al continuar después del try y distinguir las rutas que nunca alcanzan esa lectura.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2917",
+                        "U805"
                       ]
                     }
                   ]
@@ -9864,6 +10105,19 @@
                       ]
                     },
                     {
+                      "id": "U3149",
+                      "title": "Inferencia en una llamada usada como receptor",
+                      "description": "Distinguir el tipo inferido al asignar una invocación genérica del inferido cuando la misma llamada es el receptor de una cadena sin destino propio.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3125",
+                        "U1423"
+                      ]
+                    },
+                    {
                       "id": "U3147",
                       "title": "Proyección de capturas con var",
                       "description": "Determinar por qué el tipo inferido para una lectura de Caja<? extends Number> puede ser Number aunque el tipo capturado sea desconocido.",
@@ -10018,6 +10272,18 @@
                       "prerequisites": [
                         "U3129",
                         "U3114"
+                      ]
+                    },
+                    {
+                      "id": "U3150",
+                      "title": "Advertencia al escribir mediante un tipo raw",
+                      "description": "Determinar cuándo invocar un método mediante un receptor raw genera una advertencia por cambiar sus parámetros formales tras el borrado.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3135"
                       ]
                     },
                     {
@@ -10549,7 +10815,7 @@
                     {
                       "id": "U3307",
                       "title": "Parámetros de un mensaje",
-                      "description": "Asociar marcadores numerados con un argumento o un Object[] cuando el formateador aplica formatMessage.",
+                      "description": "Seleccionar la sobrecarga de log que conserva un argumento u Object[] según la cantidad de parámetros del mensaje.",
                       "kind": "S",
                       "objectiveIds": [
                         "S1"
@@ -10557,6 +10823,18 @@
                       "prerequisites": [
                         "U3306",
                         "U1205"
+                      ]
+                    },
+                    {
+                      "id": "U3317",
+                      "title": "Plantillas de registro",
+                      "description": "Resolver marcadores numéricos a partir de los parámetros de un LogRecord mediante Formatter.formatMessage con una plantilla simple previamente suministrada.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3307"
                       ]
                     },
                     {
@@ -10644,14 +10922,14 @@
                     {
                       "id": "U3313",
                       "title": "Representación con Formatter",
-                      "description": "Distinguir el formato final producido por Formatter del mensaje parametrizado y del destino del Handler.",
+                      "description": "Identificar qué Formatter utiliza un Handler y distinguir el formato del registro completo de la sustitución de parámetros en el mensaje.",
                       "kind": "S",
                       "objectiveIds": [
                         "S1"
                       ],
                       "prerequisites": [
-                        "U3311",
-                        "U3307"
+                        "U3317",
+                        "U3311"
                       ]
                     },
                     {
@@ -10874,6 +11152,18 @@
                       ]
                     },
                     {
+                      "id": "U3452",
+                      "title": "Truncamiento de un valor temporal",
+                      "description": "Determinar qué campos descarta truncatedTo en LocalTime y cuándo una unidad no permite dividir el día en intervalos completos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3413"
+                      ]
+                    },
+                    {
                       "id": "U3414",
                       "title": "Campos de ChronoField",
                       "description": "Comprobar la disponibilidad de un campo con isSupported y distinguir lecturas con get y getLong cuando el rango no cabe en int.",
@@ -11052,6 +11342,19 @@
                         "U3422",
                         "U3418",
                         "U3413"
+                      ]
+                    },
+                    {
+                      "id": "U3453",
+                      "title": "Precisión necesaria para Duration.between",
+                      "description": "Identificar por qué Duration.between falla con dos LocalDate y qué interpretación local se adopta al convertir ambos extremos con atStartOfDay sin zona.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3426",
+                        "U3425"
                       ]
                     },
                     {
@@ -11342,6 +11645,19 @@
                       ]
                     },
                     {
+                      "id": "U3454",
+                      "title": "Intervalos que cruzan una transición",
+                      "description": "Calcular Duration.between sobre dos ZonedDateTime por sus instantes y contrastarla con el intervalo entre sus horas locales sin zona.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3445",
+                        "U3431"
+                      ]
+                    },
+                    {
                       "id": "U3446",
                       "title": "Desplazamiento preferido",
                       "description": "Determinar si se conserva el desplazamiento anterior al ajustar la fecha local de un ZonedDateTime hacia un solapamiento.",
@@ -11622,6 +11938,18 @@
                       ]
                     },
                     {
+                      "id": "U3553",
+                      "title": "Raíz solicitada y raíz de respaldo",
+                      "description": "Determinar cuándo una solicitud expresa de Locale.ROOT encuentra el recurso base sin consultar primero el idioma predeterminado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3514"
+                      ]
+                    },
+                    {
                       "id": "U3515",
                       "title": "Resultado de getBundle",
                       "description": "Identificar mediante getLocale el recurso finalmente elegido y detectar MissingResourceException cuando no hay ninguno.",
@@ -11784,6 +12112,18 @@
                       "id": "U3526",
                       "title": "Subpatrones de signo",
                       "description": "Resolver prefijos y sufijos positivos y negativos separados por punto y coma sin asignar una precisión independiente al negativo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3524"
+                      ]
+                    },
+                    {
+                      "id": "U3554",
+                      "title": "Formato decimal científico",
+                      "description": "Interpretar el exponente E y el mínimo de dígitos del exponente en un patrón válido de DecimalFormat.",
                       "kind": "E",
                       "objectiveIds": [
                         "LO1"
@@ -12014,6 +12354,19 @@
                       "prerequisites": [
                         "U3537",
                         "U3408"
+                      ]
+                    },
+                    {
+                      "id": "U3555",
+                      "title": "Locale capturado por una fábrica",
+                      "description": "Determinar si un cambio posterior de la categoría FORMAT modifica un DateTimeFormatter ya creado o solo interviene en nuevas selecciones predeterminadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3538",
+                        "U3506"
                       ]
                     },
                     {
@@ -12530,6 +12883,18 @@
                         "U3620",
                         "U1924"
                       ]
+                    },
+                    {
+                      "id": "U3629",
+                      "title": "Tipo de arreglo y colección de envolventes",
+                      "description": "Distinguir la conversión de Collection<Integer> a Integer[] de la incompatibilidad de int[] en toArray sin recurrir a streams.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3621"
+                      ]
                     }
                   ]
                 },
@@ -12827,7 +13192,7 @@
                     {
                       "id": "U3715",
                       "title": "Orden previo de binarySearch",
-                      "description": "Comprobar si la lista está ordenada según el criterio de búsqueda y reconocer que un resultado sin esa precondición es indefinido.",
+                      "description": "Reconocer que binarySearch requiere una secuencia ascendente bajo su criterio de búsqueda y que sin esa condición el resultado queda indefinido.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12860,6 +13225,18 @@
                       "prerequisites": [
                         "U3715",
                         "U1233"
+                      ]
+                    },
+                    {
+                      "id": "U3720",
+                      "title": "Criterio de búsqueda distinto del usado al ordenar",
+                      "description": "Verificar si una lista ordenada por dos campos sigue siendo apta para buscar solo por el primero o solo por el segundo y justificar el resultado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3715"
                       ]
                     },
                     {
@@ -13257,6 +13634,19 @@
                       ]
                     },
                     {
+                      "id": "U3829",
+                      "title": "Lista de elementos o lista de un arreglo",
+                      "description": "Deducir cuándo List.of recibe los componentes de un arreglo de referencias como varargs y cómo un argumento de tipo explícito conserva el arreglo como elemento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3823",
+                        "U3108"
+                      ]
+                    },
+                    {
                       "id": "U3824",
                       "title": "Instantánea con List.copyOf",
                       "description": "Predecir el orden y la independencia estructural frente a la fuente sin asumir una instancia nueva ni copias profundas.",
@@ -13373,6 +13763,21 @@
                       "prerequisites": [
                         "U3905",
                         "U3612"
+                      ]
+                    },
+                    {
+                      "id": "U3924",
+                      "title": "Operaciones entre conjuntos",
+                      "description": "Determinar si una unión, intersección o diferencia mediante addAll, retainAll o removeAll cambia el conjunto destino sin alterar una fuente independiente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U3906",
+                        "U3611",
+                        "U3613",
+                        "U3614"
                       ]
                     }
                   ]
@@ -14287,6 +14692,19 @@
                       "prerequisites": [
                         "U4120"
                       ]
+                    },
+                    {
+                      "id": "U4145",
+                      "title": "Comparadores de Map.Entry",
+                      "description": "Seleccionar comparingByKey o comparingByValue y comprobar la compatibilidad de la clave o el valor con el orden natural o un comparador proporcionado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4121",
+                        "U3712"
+                      ]
                     }
                   ]
                 },
@@ -14368,6 +14786,20 @@
                       "prerequisites": [
                         "U4102",
                         "U3910"
+                      ]
+                    },
+                    {
+                      "id": "U4144",
+                      "title": "Ordenación de asociaciones por clave o valor",
+                      "description": "Distinguir el orden por clave de un TreeMap de ordenar una lista independiente de entradas por valor mediante un comparador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4126",
+                        "U4145",
+                        "U3622"
                       ]
                     },
                     {
@@ -14795,6 +15227,19 @@
                       ]
                     },
                     {
+                      "id": "U4232",
+                      "title": "Ordenación desde una vista inversa",
+                      "description": "Predecir el orden del ArrayList original al ordenar con List.sort su vista reversed modificable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U4214",
+                        "U3822"
+                      ]
+                    },
+                    {
                       "id": "U4216",
                       "title": "Inversión de Deque",
                       "description": "Traducir operaciones de cola y pila de la vista reversed a los extremos opuestos del deque original.",
@@ -15114,13 +15559,26 @@
                     {
                       "id": "U4305",
                       "title": "Parámetros implícitos",
-                      "description": "Deducir tipos y aridad a partir del descriptor y reconocer cuándo se pueden omitir los paréntesis.",
+                      "description": "Deducir tipos de parámetros implícitos según el descriptor y reconocer la omisión de paréntesis solo para un identificador sin tipo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
                       ],
                       "prerequisites": [
                         "U4303"
+                      ]
+                    },
+                    {
+                      "id": "U4359",
+                      "title": "Lista vacía de parámetros",
+                      "description": "Validar la sintaxis de una lambda de aridad cero y distinguir los paréntesis de parámetros de los que invocan una operación en el cuerpo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4305",
+                        "U4304"
                       ]
                     },
                     {
@@ -15141,11 +15599,13 @@
                       "description": "Validar el uso uniforme de var con paréntesis y modificadores sin mezclar estilos de declaración.",
                       "kind": "E",
                       "objectiveIds": [
+                        "ST1",
                         "OO4"
                       ],
                       "prerequisites": [
                         "U4306",
-                        "U3201"
+                        "U3201",
+                        "U612"
                       ]
                     }
                   ]
@@ -15260,20 +15720,20 @@
                     {
                       "id": "U4314",
                       "title": "Captura desde una lambda",
-                      "description": "Verificar asignación definida antes de la lambda y carácter final o efectivamente final de locales y parámetros capturados.",
+                      "description": "Localizar el punto de creación de la lambda en el que cada local capturada debe estar definitivamente asignada, aun si la invocación se difiere.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
                       ],
                       "prerequisites": [
                         "U4313",
-                        "U2210"
+                        "U2211"
                       ]
                     },
                     {
                       "id": "U4353",
                       "title": "Captura de la variable de iteración",
-                      "description": "Determinar qué valor observa cada lambda creada en un for-each y por qué no se puede capturar directamente un índice que se incrementa.",
+                      "description": "Deducir qué valor observa cada lambda de un for-each al ejecutarse después del recorrido y distinguir una variable nueva por vuelta de un mismo objeto compartido.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -15807,6 +16267,19 @@
                       ]
                     },
                     {
+                      "id": "U4360",
+                      "title": "Conversión tipada de colecciones con generador",
+                      "description": "Deducir el componente de Collection.toArray con una referencia a constructor de arreglo y distinguir esta sobrecarga de la que recibe un arreglo ya creado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4341",
+                        "U3621"
+                      ]
+                    },
+                    {
                       "id": "U4348",
                       "title": "Transformación con List.replaceAll",
                       "description": "Verificar el operador unario y determinar si la lista admite reemplazos aunque tenga tamaño fijo.",
@@ -15922,7 +16395,7 @@
                     {
                       "id": "U4405",
                       "title": "Semántica basada en valores",
-                      "description": "Comparar contenedores por presencia y contenido y descartar supuestos de identidad singleton o uso como monitor.",
+                      "description": "Comparar contenedores por su contenido y descartar el uso de identidad de referencia para reconocer un Optional vacío.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16100,6 +16573,16 @@
                       "prerequisites": [
                         "U4413",
                         "U2903"
+                      ]
+                    },
+                    {
+                      "id": "U4419",
+                      "title": "Ausencia y valores anidados",
+                      "description": "Interpretar Optional.of(Optional.empty()) y determinar qué nivel de presencia examina isPresent antes de aplanar el resultado.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4414"
                       ]
                     }
                   ]
@@ -16686,7 +17169,7 @@
                     {
                       "id": "U4539",
                       "title": "Selección con findFirst y findAny",
-                      "description": "Determinar los resultados permitidos según el orden y distinguir ausencia de selección de un elemento null que provoca excepción.",
+                      "description": "Deducir la presencia o ausencia del Optional de findFirst y findAny y localizar el fallo cuando el elemento elegido es null.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16797,6 +17280,19 @@
                       "prerequisites": [
                         "U4510",
                         "U3823"
+                      ]
+                    },
+                    {
+                      "id": "U4549",
+                      "title": "Extracción manual de un iterador de stream",
+                      "description": "Identificar iterator como operación terminal y separar la obtención del iterador del recorrido diferido con next sin reutilizar el stream.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4508",
+                        "U3615"
                       ]
                     }
                   ]
@@ -17185,6 +17681,19 @@
                       "prerequisites": [
                         "U4618",
                         "U4622"
+                      ]
+                    },
+                    {
+                      "id": "U4632",
+                      "title": "Media y acumulación integral",
+                      "description": "Detectar cuándo el acumulador long de una media de LongStream puede desbordarse antes de producir el resultado double.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4625",
+                        "U4623"
                       ]
                     },
                     {
@@ -17680,6 +18189,18 @@
                       ]
                     },
                     {
+                      "id": "U4750",
+                      "title": "Valores nulos en la recolección de mapas",
+                      "description": "Distinguir el rechazo de un valor null producido por el extractor de toMap en el JDK 21 de la eliminación al devolver null desde la función de fusión.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4726"
+                      ]
+                    },
+                    {
                       "id": "U4727",
                       "title": "Proveedor de mapas",
                       "description": "Determinar cuándo la variante de cuatro argumentos permite exigir un LinkedHashMap o TreeMap en vez de suponer el orden del mapa predeterminado.",
@@ -17895,6 +18416,18 @@
                       "prerequisites": [
                         "U4739",
                         "U4737"
+                      ]
+                    },
+                    {
+                      "id": "U4751",
+                      "title": "Partición seguida de agrupación",
+                      "description": "Deducir el tipo de mapa anidado y distinguir una partición sin elementos de una clave de clasificación inexistente dentro de ella.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4740"
                       ]
                     }
                   ]
@@ -18280,7 +18813,7 @@
                     {
                       "id": "U4819",
                       "title": "Espera limitada con join",
-                      "description": "Distinguir el retorno void de join(long), el significado de cero y el booleano o fallo de join(Duration) según inicio y duración.",
+                      "description": "Contrastar join(0) con join(Duration.ZERO) sobre un hilo vivo y detectar IllegalThreadStateException al usar la variante Duration antes del arranque.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18474,7 +19007,7 @@
                       ],
                       "prerequisites": [
                         "U4903",
-                        "U4317"
+                        "U4319"
                       ]
                     }
                   ]
@@ -18604,7 +19137,7 @@
                     {
                       "id": "U4912",
                       "title": "Intento de cancelación",
-                      "description": "Interpretar cancel(false) y cancel(true) según si la tarea comenzó y distinguir una interrupción solicitada del cese efectivo.",
+                      "description": "Determinar si cancel puede impedir el inicio o solicitar interrupción según mayInterruptIfRunning sin interpretar su retorno como prueba de que el código se detuvo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18616,7 +19149,7 @@
                     {
                       "id": "U4913",
                       "title": "Consulta de finalización",
-                      "description": "Relacionar isDone e isCancelled con éxito, fallo y cancelación y reconocer CancellationException al recuperar un resultado cancelado.",
+                      "description": "Usar isCancelled para confirmar la cancelación y distinguir el get que falla con CancellationException de un resultado normal o excepcional ya terminado.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18855,7 +19388,7 @@
                     {
                       "id": "U4928",
                       "title": "Cierre automático del servicio",
-                      "description": "Determinar cuándo close espera a las tareas aceptadas al salir de try con recursos y cómo responde a una interrupción.",
+                      "description": "Determinar en qué momento el cierre implícito inicia shutdown y por qué salir de try con recursos puede esperar a tareas pendientes sin recuperar sus resultados.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18864,6 +19397,18 @@
                         "U4926",
                         "U4927",
                         "U2921"
+                      ]
+                    },
+                    {
+                      "id": "U4938",
+                      "title": "Interrupción durante ExecutorService.close",
+                      "description": "Trazar el intento de detener las tareas, la espera por las activas y la restauración del indicador antes del retorno de close.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4928"
                       ]
                     },
                     {
@@ -19422,6 +19967,20 @@
                       ]
                     },
                     {
+                      "id": "U5150",
+                      "title": "Objetos basados en valores como monitores",
+                      "description": "Identificar por qué un Optional o un wrapper compartido no proporciona una identidad estable para coordinar acceso y elegir un monitor dedicado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5113",
+                        "U4405",
+                        "U913"
+                      ]
+                    },
+                    {
                       "id": "U5114",
                       "title": "Método sincronizado de instancia",
                       "description": "Relacionar el monitor de this con llamadas simultáneas sobre receptores iguales o distintos.",
@@ -19526,6 +20085,19 @@
                       ]
                     },
                     {
+                      "id": "U5149",
+                      "title": "Interrupción y conservación del monitor",
+                      "description": "Determinar por qué interrumpir una tarea virtual que duerme dentro de synchronized no transfiere el monitor antes de abandonar la sección.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5120",
+                        "U5011"
+                      ]
+                    },
+                    {
                       "id": "U5121",
                       "title": "Notificación individual",
                       "description": "Determinar qué hilo puede seleccionar notify y por qué el notificador conserva el monitor hasta liberarlo.",
@@ -19596,6 +20168,19 @@
                       "prerequisites": [
                         "U5124",
                         "U5102"
+                      ]
+                    },
+                    {
+                      "id": "U5151",
+                      "title": "Terminación por indicador compartido",
+                      "description": "Distinguir la visibilidad de una solicitud de parada mediante volatile de la necesidad de despertar un hilo detenido en una espera interrumpible.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5125",
+                        "U4823"
                       ]
                     },
                     {
@@ -19904,7 +20489,7 @@
                     {
                       "id": "U5201",
                       "title": "Seguridad de métodos y secuencias",
-                      "description": "Detectar una carrera entre consultar y modificar una colección aunque cada llamada sea segura por separado.",
+                      "description": "Determinar si una secuencia de comprobación y actualización se puede intercalar con otra llamada aunque cada operación individual sea segura.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -20124,6 +20709,18 @@
                         "U5202",
                         "U5207"
                       ]
+                    },
+                    {
+                      "id": "U5236",
+                      "title": "Suma concurrente por clave",
+                      "description": "Contrastar get seguido de put con una única llamada a merge para acumular contadores sin perder actualizaciones concurrentes de la misma clave.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5212"
+                      ]
                     }
                   ]
                 },
@@ -20147,7 +20744,7 @@
                     {
                       "id": "U5216",
                       "title": "Reintentos en mapas ordenados concurrentes",
-                      "description": "Distinguir la aplicación atómica de funciones de compute y merge en ConcurrentHashMap de la posible reevaluación en ConcurrentSkipListMap.",
+                      "description": "Distinguir la garantía por invocación de las funciones de compute y merge en ConcurrentHashMap de su posible reevaluación en ConcurrentSkipListMap.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20534,7 +21131,7 @@
                     {
                       "id": "U5308",
                       "title": "Selección paralela de un elemento",
-                      "description": "Delimitar los resultados permitidos de findFirst y findAny según se conserve o relaje el orden de encuentro.",
+                      "description": "Distinguir el primer resultado disponible de una partición del primer elemento global exigido por findFirst y evaluar el efecto de unordered.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -20615,6 +21212,20 @@
                         "U5303",
                         "U4526"
                       ]
+                    },
+                    {
+                      "id": "U5334",
+                      "title": "Descomposición paralela y orden",
+                      "description": "Distinguir el orden de finalización de las particiones del orden preservado por flatMap y toList al consumir una fuente paralela ordenada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4517",
+                        "U4545",
+                        "U5303"
+                      ]
                     }
                   ]
                 },
@@ -20653,7 +21264,7 @@
                     {
                       "id": "U5331",
                       "title": "Estado seguro frente a orden de encuentro",
-                      "description": "Distinguir la integridad de una colección concurrente de la preservación del orden al insertar desde forEach paralelo.",
+                      "description": "Distinguir inserciones seguras en una cola concurrente de la conservación del orden de la fuente al publicar desde forEach paralelo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -20847,6 +21458,19 @@
                       "prerequisites": [
                         "U5326",
                         "U5214"
+                      ]
+                    },
+                    {
+                      "id": "U5333",
+                      "title": "Particiones booleanas en paralelo",
+                      "description": "Determinar cómo se combinan particiones parciales vacías y por qué partitioningBy conserva ambas claves sin requerir un mapa compartido concurrente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4740",
+                        "U5323"
                       ]
                     },
                     {
@@ -21323,7 +21947,7 @@
                     {
                       "id": "U5427",
                       "title": "Codificación de texto",
-                      "description": "Distinguir longitud en unidades UTF-16 de número de bytes codificados en UTF-8 para caracteres multibyte.",
+                      "description": "Calcular bytes UTF-8 frente a unidades UTF-16 para un punto de código a partir de su intervalo y explicar una diferencia de longitud.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21478,6 +22102,19 @@
                       ],
                       "prerequisites": [
                         "U5433"
+                      ]
+                    },
+                    {
+                      "id": "U5458",
+                      "title": "Copia de texto hasta fin de entrada",
+                      "description": "Determinar si una copia de texto que usa ready como condición puede perder datos aunque ya haya leído varios bloques.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5434",
+                        "U5436"
                       ]
                     },
                     {
@@ -21679,6 +22316,20 @@
                       "prerequisites": [
                         "U5448",
                         "U1222"
+                      ]
+                    },
+                    {
+                      "id": "U5459",
+                      "title": "Lectura mediante System.in sin Console",
+                      "description": "Construir la cadena de conversión a líneas cuando System.console devuelve null, seleccionando el charset del origen redirigido sin cerrar un flujo compartido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5447",
+                        "U5442",
+                        "U5437"
                       ]
                     }
                   ]
@@ -21901,6 +22552,18 @@
                       ],
                       "prerequisites": [
                         "U5506"
+                      ]
+                    },
+                    {
+                      "id": "U5562",
+                      "title": "Rutas vacías tras normalizar",
+                      "description": "Distinguir la ruta vacía de la raíz tras cancelar todos los nombres de una ruta relativa o absoluta y deducir el efecto sobre getNameCount.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5512"
                       ]
                     },
                     {
@@ -22372,6 +23035,19 @@
                       ]
                     },
                     {
+                      "id": "U5563",
+                      "title": "Primera diferencia entre archivos",
+                      "description": "Interpretar Files.mismatch en bytes para contenidos iguales, prefijos de distinta longitud o una diferencia interna sin confundirlo con isSameFile.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5543",
+                        "U5517"
+                      ]
+                    },
+                    {
                       "id": "U5544",
                       "title": "Texto completo con readString",
                       "description": "Determinar si se conservan terminadores y cuándo una secuencia de bytes inválida para el charset provoca IOException.",
@@ -22502,7 +23178,7 @@
                     {
                       "id": "U5552",
                       "title": "Líneas diferidas de Files.lines",
-                      "description": "Distinguir la lectura materializada de la fuente de líneas que exige cierre incluso tras una terminal corta.",
+                      "description": "Contrastar la evaluación diferida de Files.lines con la materialización de readAllLines y determinar qué parte puede consumir una operación de cortocircuito.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22510,6 +23186,19 @@
                       "prerequisites": [
                         "U5545",
                         "U4513"
+                      ]
+                    },
+                    {
+                      "id": "U5564",
+                      "title": "Cierre de streams de líneas",
+                      "description": "Distinguir quién debe cerrarse al usar Files.lines y BufferedReader.lines y por qué la terminal no libera automáticamente el recurso subyacente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5552",
+                        "U5438"
                       ]
                     },
                     {
@@ -22781,6 +23470,19 @@
                       ]
                     },
                     {
+                      "id": "U5649",
+                      "title": "Serialización de contenedores y componentes",
+                      "description": "Determinar si un campo de tipo interfaz contiene en ejecución una implementación serializable y distinguirla de la serializabilidad de sus elementos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5613",
+                        "U3603"
+                      ]
+                    },
+                    {
                       "id": "U5614",
                       "title": "Referencia envolvente de una clase interna",
                       "description": "Reconocer por qué una referencia sintética a la instancia exterior puede ampliar el grafo persistido de una clase interna.",
@@ -22986,6 +23688,18 @@
                       ],
                       "prerequisites": [
                         "U5625"
+                      ]
+                    },
+                    {
+                      "id": "U5650",
+                      "title": "Cambio de campo persistente a transient",
+                      "description": "Predecir la restauración de una clase ordinaria compatible al cambiar un campo de instancia entre persistente y transient sin métodos personalizados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5626"
                       ]
                     }
                   ]
@@ -23562,13 +24276,14 @@
                     {
                       "id": "U5727",
                       "title": "Nombres de entrada y recursos",
-                      "description": "Relacionar la ruta de un recurso dentro del JAR con la búsqueda relativa al paquete de una clase o a la raíz mediante Class.getResource en el classpath.",
+                      "description": "Resolver el nombre de un recurso mediante Clase.class.getResource con o sin barra inicial y distinguir un recurso ausente de una clase no localizada.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
                       ],
                       "prerequisites": [
-                        "U5718"
+                        "U5718",
+                        "U2402"
                       ]
                     },
                     {
@@ -23735,7 +24450,7 @@
                     {
                       "id": "U5804",
                       "title": "Subtipos sellados entre paquetes",
-                      "description": "Determinar si una implementación permitida puede residir en otro paquete del mismo módulo nombrado o en otro módulo.",
+                      "description": "Relacionar paquetes y descriptores reales para detectar una cláusula permits inválida aunque las dependencias y exportaciones permitan nombrar todos los tipos.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -23941,7 +24656,7 @@
                     {
                       "id": "U5816",
                       "title": "Obtención de Class",
-                      "description": "Distinguir el tipo representado por un literal de clase, getClass y Class.forName a partir de un nombre binario.",
+                      "description": "Elegir entre nombre binario con Class.forName, literal de clase y getClass para obtener metadatos sin confundir carga e inicialización.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -24047,6 +24762,20 @@
                       ],
                       "prerequisites": [
                         "U5822"
+                      ]
+                    },
+                    {
+                      "id": "U5837",
+                      "title": "Límites de escritura reflexiva",
+                      "description": "Reconocer que permitir acceso reflexivo no autoriza escribir un campo static final ni el campo final de un record.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5822",
+                        "U2603",
+                        "U1516"
                       ]
                     }
                   ]
@@ -24191,6 +24920,18 @@
                       "prerequisites": [
                         "U5830",
                         "U5808"
+                      ]
+                    },
+                    {
+                      "id": "U5838",
+                      "title": "Grafo efectivo al arrancar",
+                      "description": "Interpretar java --show-module-resolution para distinguir una dependencia resuelta de un módulo simplemente disponible en la ruta.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5833"
                       ]
                     }
                   ]
@@ -24392,6 +25133,19 @@
                       ],
                       "prerequisites": [
                         "U5912"
+                      ]
+                    },
+                    {
+                      "id": "U5925",
+                      "title": "Iterador tras recargar servicios",
+                      "description": "Determinar cuándo reload invalida un iterador obtenido previamente y por qué debe solicitarse otro antes de continuar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5913",
+                        "U3619"
                       ]
                     },
                     {
@@ -24801,6 +25555,18 @@
                       ]
                     },
                     {
+                      "id": "U6036",
+                      "title": "Dependencias internas del JDK",
+                      "description": "Interpretar jdeps --jdk-internals durante la migración y reconocer las referencias dinámicas que el análisis estático puede omitir.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6016"
+                      ]
+                    },
+                    {
                       "id": "U6017",
                       "title": "Lista de dependencias modulares",
                       "description": "Interpretar --print-module-deps como lista reducida de módulos y distinguirla del grafo completo de dependencias transitivas.",
@@ -25115,7 +25881,7 @@
                     {
                       "id": "U6104",
                       "title": "Contexto mínimo de un fragmento",
-                      "description": "Suponer únicamente el código de soporte válido que falta sin añadir conversiones, inicializaciones ni manejadores que corrijan el fragmento visible.",
+                      "description": "Presuponer soporte válido solo para partes omitidas sin corregir conversiones, inicializaciones o capturas que el enunciado evalúe.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -25210,6 +25976,17 @@
                       "prerequisites": [
                         "U6110",
                         "U5713"
+                      ]
+                    },
+                    {
+                      "id": "U6125",
+                      "title": "Interacción entre fragmentos",
+                      "description": "Determinar qué errores afectan al fragmento consultado según el enunciado presente una sola unidad de compilación o alternativas independientes.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U6111",
+                        "U6102"
                       ]
                     }
                   ]
@@ -25312,6 +26089,19 @@
                         "U6117",
                         "U5105"
                       ]
+                    },
+                    {
+                      "id": "U6126",
+                      "title": "Resultado dependiente del entorno",
+                      "description": "Identificar qué conclusiones siguen siendo válidas al variar un dato de entorno no especificado, como zona horaria, locale o sistema de archivos.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U6117",
+                        "U3433",
+                        "U3505",
+                        "U5502"
+                      ]
                     }
                   ]
                 }
@@ -25351,6 +26141,16 @@
                       "id": "U6122",
                       "title": "Control final de selección",
                       "description": "Comprobar que las opciones elegidas respondan a la polaridad del enunciado y a la cantidad solicitada sin alterar el análisis para forzar un recuento.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U6121"
+                      ]
+                    },
+                    {
+                      "id": "U6127",
+                      "title": "Localización del primer error de razonamiento",
+                      "description": "Comparar la justificación propia con la regla aplicable y asociar la primera inferencia incorrecta al microtema que requiere refuerzo.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
