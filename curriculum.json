@@ -1,5 +1,5 @@
 {
-  "version": "3.12",
+  "version": "3.13",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -12,74 +12,4421 @@
         {
           "id": "M01",
           "title": "Plataforma Java, ecosistema y arquitectura básica",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M01T1",
+              "title": "Componentes de la plataforma",
+              "subtopics": [
+                {
+                  "id": "M01T1S1",
+                  "title": "Especificación e implementación",
+                  "microtopics": [
+                    {
+                      "id": "U101",
+                      "title": "Java SE",
+                      "description": "Distinguir la especificación de la plataforma y sus API de una distribución concreta del JDK.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": []
+                    },
+                    {
+                      "id": "U102",
+                      "title": "Entorno de ejecución",
+                      "description": "Identificar el papel de la JVM y las bibliotecas necesarias para ejecutar un programa.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U101"
+                      ]
+                    },
+                    {
+                      "id": "U103",
+                      "title": "Kit de desarrollo",
+                      "description": "Reconocer qué herramientas añade el JDK al entorno de ejecución.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U102"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M01T1S2",
+                  "title": "Versiones de Java",
+                  "microtopics": [
+                    {
+                      "id": "U104",
+                      "title": "Evolución y soporte LTS",
+                      "description": "Situar Java 21 en la evolución de Java SE y distinguir el soporte prolongado del proveedor de las reglas del lenguaje.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U101"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M01T2",
+              "title": "Del programa a la ejecución",
+              "subtopics": [
+                {
+                  "id": "M01T2S1",
+                  "title": "Artefactos y portabilidad",
+                  "microtopics": [
+                    {
+                      "id": "U105",
+                      "title": "Del fuente al archivo de clase",
+                      "description": "Relacionar el texto .java con el bytecode contenido en los archivos .class producidos por el compilador.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U103"
+                      ]
+                    },
+                    {
+                      "id": "U106",
+                      "title": "Compatibilidad del bytecode",
+                      "description": "Determinar cuándo puede reutilizarse un archivo de clase en otra plataforma según la versión admitida por la JVM y las API disponibles.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U105"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M01T2S2",
+                  "title": "Arranque",
+                  "microtopics": [
+                    {
+                      "id": "U107",
+                      "title": "Inicio de la aplicación",
+                      "description": "Ordenar la carga, el enlace y la inicialización de la clase inicial antes de invocar el punto de entrada.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U105"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Java SE frente a JDK, JVM y entorno de ejecución; código fuente, bytecode, portabilidad y ejecución. Historia y versiones LTS solo como contexto; detalles internos de memoria y GC en M17."
         },
         {
           "id": "M02",
           "title": "Entorno de desarrollo, compilación y ejecución básica",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M02T1",
+              "title": "Preparación del JDK",
+              "subtopics": [
+                {
+                  "id": "M02T1S1",
+                  "title": "Selección de herramientas",
+                  "microtopics": [
+                    {
+                      "id": "U201",
+                      "title": "Instalación del JDK 21",
+                      "description": "Seleccionar una distribución para el sistema y la arquitectura locales y localizar su directorio bin.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U103",
+                        "U104"
+                      ]
+                    },
+                    {
+                      "id": "U202",
+                      "title": "Resolución de ejecutables",
+                      "description": "Distinguir el papel de JAVA_HOME del orden de búsqueda en PATH al seleccionar el JDK.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U201"
+                      ]
+                    },
+                    {
+                      "id": "U203",
+                      "title": "Versión efectiva",
+                      "description": "Detectar instalaciones mezcladas a partir de java --version y javac --version.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U202"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M02T2",
+              "title": "Ejecución desde la terminal",
+              "subtopics": [
+                {
+                  "id": "M02T2S1",
+                  "title": "Compilación separada",
+                  "microtopics": [
+                    {
+                      "id": "U204",
+                      "title": "Compilación con javac",
+                      "description": "Determinar qué archivo fuente pasar a javac y dónde queda la clase generada por defecto para un programa simple.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U203",
+                        "U105"
+                      ]
+                    },
+                    {
+                      "id": "U205",
+                      "title": "Destino de la compilación",
+                      "description": "Localizar la salida de javac -d para una clase sin paquete declarado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U204"
+                      ]
+                    },
+                    {
+                      "id": "U206",
+                      "title": "Lanzamiento por nombre",
+                      "description": "Elegir el nombre de clase sin extensión para java desde el directorio de salida de un programa sin paquete declarado.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U204",
+                        "U107"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M02T2S2",
+                  "title": "Archivo fuente único",
+                  "microtopics": [
+                    {
+                      "id": "U207",
+                      "title": "Lanzamiento de un .java",
+                      "description": "Identificar la compilación en memoria y la selección de la primera clase superior en el modo de archivo fuente de JDK 21.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U203",
+                        "U107"
+                      ]
+                    },
+                    {
+                      "id": "U212",
+                      "title": "Límites del modo fuente de JDK 21",
+                      "description": "Determinar por qué el lanzador de Java 21 no compila automáticamente otros archivos fuente de la aplicación.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U207"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M02T2S3",
+                  "title": "Diagnóstico por fase",
+                  "microtopics": [
+                    {
+                      "id": "U208",
+                      "title": "Diagnóstico de javac",
+                      "description": "Localizar el primer error de compilación mediante archivo, línea e indicador de posición.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U204"
+                      ]
+                    },
+                    {
+                      "id": "U209",
+                      "title": "Fallo de arranque",
+                      "description": "Distinguir una clase inicial no localizada de una clase encontrada sin punto de entrada válido.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U206"
+                      ]
+                    },
+                    {
+                      "id": "U210",
+                      "title": "Fallo durante la ejecución",
+                      "description": "Reconocer por la traza si el programa arrancó y falló dentro del código ejecutado.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U209"
+                      ]
+                    },
+                    {
+                      "id": "U211",
+                      "title": "Bytecode desactualizado",
+                      "description": "Explicar por qué java puede ejecutar una compilación anterior después de editar el fuente o fallar javac.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U206",
+                        "U208"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Configurar JDK 21, verificar versiones, compilar con javac, ejecutar con java y modo de archivo fuente; distinguir errores de compilación y ejecución. Sin preview; empaquetado avanzado y classpath detallado en M57."
         },
         {
           "id": "M03",
           "title": "Estructura del programa, sintaxis y reglas léxicas",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M03T1",
+              "title": "Lectura del código fuente",
+              "subtopics": [
+                {
+                  "id": "M03T1S1",
+                  "title": "Traducción léxica",
+                  "microtopics": [
+                    {
+                      "id": "U301",
+                      "title": "Escapes Unicode",
+                      "description": "Reconocer una barra elegible seguida de una o más u y cuatro dígitos hexadecimales antes de formar los tokens.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": []
+                    },
+                    {
+                      "id": "U302",
+                      "title": "Barras consecutivas",
+                      "description": "Determinar si una barra inicia un escape según las barras precedentes y la procedencia del último carácter traducido.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U301"
+                      ]
+                    },
+                    {
+                      "id": "U303",
+                      "title": "Comentarios",
+                      "description": "Delimitar comentarios de línea, tradicionales y de documentación sin anidar delimitadores de bloque.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U301"
+                      ]
+                    },
+                    {
+                      "id": "U304",
+                      "title": "Terminadores introducidos por escapes",
+                      "description": "Predecir dónde acaba un comentario de línea tras traducir escapes Unicode.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U303"
+                      ]
+                    },
+                    {
+                      "id": "U305",
+                      "title": "Fronteras entre tokens",
+                      "description": "Determinar cuándo el espacio o un comentario impide que dos fragmentos formen un solo token.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U303"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M03T1S2",
+                  "title": "Nombres del lenguaje",
+                  "microtopics": [
+                    {
+                      "id": "U306",
+                      "title": "Identificadores Java",
+                      "description": "Validar el primer carácter y los siguientes según las reglas Unicode de Java y distinguir mayúsculas.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U305"
+                      ]
+                    },
+                    {
+                      "id": "U307",
+                      "title": "Palabras reservadas",
+                      "description": "Descartar nombres reservados como _ y distinguirlos de los literales true, false y null.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U306"
+                      ]
+                    },
+                    {
+                      "id": "U308",
+                      "title": "Palabras contextuales",
+                      "description": "Determinar cuándo nombres como var, record o yield están restringidos por su posición sintáctica.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U307"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M03T2",
+              "title": "Organización de una aplicación",
+              "subtopics": [
+                {
+                  "id": "M03T2S1",
+                  "title": "Declaraciones superiores",
+                  "microtopics": [
+                    {
+                      "id": "U309",
+                      "title": "Unidad de compilación ordinaria",
+                      "description": "Ordenar la declaración opcional de paquete, las importaciones y las declaraciones superiores.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U308"
+                      ]
+                    },
+                    {
+                      "id": "U310",
+                      "title": "Clase mínima",
+                      "description": "Identificar la palabra class, el nombre y las llaves que delimitan su cuerpo.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U309"
+                      ]
+                    },
+                    {
+                      "id": "U311",
+                      "title": "Nombre del archivo fuente",
+                      "description": "Aplicar la correspondencia que exige javac entre el tipo público superior y el nombre del archivo al coexistir varias clases.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U310",
+                        "U204"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M03T2S2",
+                  "title": "Entrada estándar del lanzador",
+                  "microtopics": [
+                    {
+                      "id": "U312",
+                      "title": "Punto de entrada main",
+                      "description": "Reconocer public static void main(String[] args) y su forma equivalente con String... en Java 21 sin preview.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U310",
+                        "U107"
+                      ]
+                    },
+                    {
+                      "id": "U313",
+                      "title": "Argumentos del programa",
+                      "description": "Determinar qué argumentos posteriores a la clase llegan a main y en qué orden, excluyendo el nombre de la clase.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U312",
+                        "U206"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M03T2S3",
+                  "title": "Cuerpo ejecutable",
+                  "microtopics": [
+                    {
+                      "id": "U314",
+                      "title": "Bloques y separadores",
+                      "description": "Delimitar bloques anidados y reconocer la función de llaves, paréntesis, comas, puntos, corchetes y punto y coma.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U312"
+                      ]
+                    },
+                    {
+                      "id": "U315",
+                      "title": "Expresión y sentencia",
+                      "description": "Distinguir una expresión que produce un valor de una sentencia y reconocer la sentencia vacía.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U314"
+                      ]
+                    },
+                    {
+                      "id": "U316",
+                      "title": "Invocación de un método",
+                      "description": "Identificar el destinatario, el nombre y los argumentos de una invocación simple.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U315"
+                      ]
+                    },
+                    {
+                      "id": "U318",
+                      "title": "Llamadas con y sin resultado",
+                      "description": "Decidir si una invocación puede usarse como argumento de otra llamada a partir de su tipo de retorno.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U316"
+                      ]
+                    },
+                    {
+                      "id": "U317",
+                      "title": "Salida estándar",
+                      "description": "Predecir los saltos de línea de llamadas sucesivas a System.out.print y System.out.println.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U316"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Unidad de compilación, clase mínima, punto de entrada main estándar, argumentos de línea de comandos, bloques, sentencias, expresiones, identificadores, palabras reservadas y contextuales, comentarios, separadores y escapes Unicode. Uso inicial de llamadas a métodos y salida estándar sin estudiar aún su declaración ni I/O avanzada."
         },
         {
           "id": "M04",
           "title": "Paquetes, importaciones y resolución básica de nombres",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M04T1",
+              "title": "Organización por paquetes",
+              "subtopics": [
+                {
+                  "id": "M04T1S1",
+                  "title": "Pertenencia y nombres",
+                  "microtopics": [
+                    {
+                      "id": "U401",
+                      "title": "Paquete declarado",
+                      "description": "Determinar el paquete de los tipos superiores a partir de package sin inferirlo del directorio.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U309"
+                      ]
+                    },
+                    {
+                      "id": "U402",
+                      "title": "Paquete sin nombre",
+                      "description": "Reconocer las consecuencias de omitir package y la imposibilidad de importar sus tipos desde un paquete con nombre.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U401"
+                      ]
+                    },
+                    {
+                      "id": "U403",
+                      "title": "Nombre cualificado de un tipo",
+                      "description": "Resolver un tipo superior por su paquete y nombre simple aunque otro tipo comparta el nombre simple.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U401",
+                        "U310"
+                      ]
+                    },
+                    {
+                      "id": "U404",
+                      "title": "Ejecución de una clase en paquete",
+                      "description": "Relacionar el árbol generado con -d y el nombre cualificado que recibe java desde la raíz de salida.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U403",
+                        "U205",
+                        "U206"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M04T2",
+              "title": "Resolución dentro de un archivo",
+              "subtopics": [
+                {
+                  "id": "M04T2S1",
+                  "title": "Disponibilidad de tipos",
+                  "microtopics": [
+                    {
+                      "id": "U405",
+                      "title": "Tipos del mismo paquete",
+                      "description": "Determinar qué tipos superiores del paquete pueden nombrarse directamente desde otra unidad.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U403"
+                      ]
+                    },
+                    {
+                      "id": "U406",
+                      "title": "Importación implícita de java.lang",
+                      "description": "Reconocer los tipos públicos disponibles como si se hubiera escrito import java.lang.*.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U403"
+                      ]
+                    },
+                    {
+                      "id": "U407",
+                      "title": "Importación de un tipo",
+                      "description": "Delimitar el efecto de importar un tipo accesible por su nombre canónico en una unidad.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U403"
+                      ]
+                    },
+                    {
+                      "id": "U408",
+                      "title": "Tipos bajo demanda",
+                      "description": "Determinar qué tipos hace disponibles un comodín de paquete sin incluir subpaquetes.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U407"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M04T2S2",
+                  "title": "Conflictos de nombres",
+                  "microtopics": [
+                    {
+                      "id": "U409",
+                      "title": "Conflictos de importaciones explícitas",
+                      "description": "Detectar el error al importar tipos distintos con igual nombre simple o entrar en conflicto con un tipo declarado en el archivo.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U407"
+                      ]
+                    },
+                    {
+                      "id": "U410",
+                      "title": "Prioridad de los tipos visibles",
+                      "description": "Resolver un nombre entre una importación explícita, un tipo del paquete declarado en otro archivo y las importaciones bajo demanda.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U405",
+                        "U408"
+                      ]
+                    },
+                    {
+                      "id": "U411",
+                      "title": "Ambigüedad bajo demanda",
+                      "description": "Localizar el uso de un nombre simple ambiguo entre comodines y desambiguarlo mediante cualificación.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U408",
+                        "U406"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M04T2S3",
+                  "title": "Miembros estáticos",
+                  "microtopics": [
+                    {
+                      "id": "U412",
+                      "title": "Importación estática individual",
+                      "description": "Identificar qué miembros estáticos accesibles de un nombre pueden usarse sin anteponer el tipo.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U316",
+                        "U407"
+                      ]
+                    },
+                    {
+                      "id": "U413",
+                      "title": "Importación estática bajo demanda",
+                      "description": "Distinguir los miembros disponibles con import static java.lang.Math.* de los tipos importados desde un paquete.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U412"
+                      ]
+                    },
+                    {
+                      "id": "U414",
+                      "title": "Campos estáticos homónimos",
+                      "description": "Determinar cuándo dos importaciones estáticas bajo demanda vuelven ambiguo el uso de un campo.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U413"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Declaración de paquetes, paquete sin nombre, java.lang, nombres simples y cualificados, imports de tipos y estáticos, comodines y ambigüedad. Acceso avanzado en M16 y resolución de miembros heredados en M19; módulos JPMS en M58."
         },
         {
           "id": "M05",
           "title": "Tipos primitivos, valores y literales",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M05T1",
+              "title": "Dominio de los primitivos",
+              "subtopics": [
+                {
+                  "id": "M05T1S1",
+                  "title": "Valores lógicos e integrales",
+                  "microtopics": [
+                    {
+                      "id": "U501",
+                      "title": "Tipos primitivos",
+                      "description": "Clasificar los ocho tipos entre booleanos, enteros y flotantes sin confundir char con texto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": []
+                    },
+                    {
+                      "id": "U502",
+                      "title": "Dominio de boolean",
+                      "description": "Reconocer true y false como únicos valores sin equivalencia implícita con números.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U501"
+                      ]
+                    },
+                    {
+                      "id": "U503",
+                      "title": "Enteros con signo",
+                      "description": "Deducir los intervalos de byte, short, int y long a partir del ancho y del complemento a dos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U501"
+                      ]
+                    },
+                    {
+                      "id": "U504",
+                      "title": "Unidad UTF-16",
+                      "description": "Relacionar el intervalo sin signo de char con una unidad de código y distinguirla de un punto de código suplementario.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U501"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M05T1S2",
+                  "title": "Valores flotantes",
+                  "microtopics": [
+                    {
+                      "id": "U505",
+                      "title": "Formatos binarios",
+                      "description": "Comparar rango y precisión de float y double mediante los formatos binary32 y binary64.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U501"
+                      ]
+                    },
+                    {
+                      "id": "U506",
+                      "title": "Extremos finitos",
+                      "description": "Distinguir MAX_VALUE, MIN_NORMAL y MIN_VALUE en la frontera de los valores subnormales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U505"
+                      ]
+                    },
+                    {
+                      "id": "U507",
+                      "title": "Valores especiales",
+                      "description": "Identificar las representaciones de infinito, NaN y los dos ceros en el dominio flotante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U505"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M05T2",
+              "title": "Notación de valores",
+              "subtopics": [
+                {
+                  "id": "M05T2S1",
+                  "title": "Literales enteros",
+                  "microtopics": [
+                    {
+                      "id": "U508",
+                      "title": "Bases de numeración",
+                      "description": "Interpretar prefijos binarios, octales y hexadecimales y detectar dígitos incompatibles con la base.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U503"
+                      ]
+                    },
+                    {
+                      "id": "U509",
+                      "title": "Tipo de un literal entero",
+                      "description": "Determinar int o long según el sufijo L o l y detectar magnitudes decimales excesivas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U508"
+                      ]
+                    },
+                    {
+                      "id": "U510",
+                      "title": "Magnitud del mínimo negativo",
+                      "description": "Reconocer la excepción del operando decimal de menos unario para los mínimos de int y long.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U509"
+                      ]
+                    },
+                    {
+                      "id": "U511",
+                      "title": "Patrones de bits no decimales",
+                      "description": "Interpretar el signo de un literal no decimal según el ancho de su tipo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U509"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M05T2S2",
+                  "title": "Literales flotantes",
+                  "microtopics": [
+                    {
+                      "id": "U512",
+                      "title": "Punto y exponente decimal",
+                      "description": "Reconocer literales flotantes decimales con punto, exponente o sufijo y determinar su tipo con F o D.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U505"
+                      ]
+                    },
+                    {
+                      "id": "U513",
+                      "title": "Notación hexadecimal flotante",
+                      "description": "Interpretar el exponente binario obligatorio p o P y distinguirlo de los dígitos hexadecimales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U512",
+                        "U508"
+                      ]
+                    },
+                    {
+                      "id": "U514",
+                      "title": "Magnitudes no representables",
+                      "description": "Identificar el error al redondearse un literal no nulo a cero o infinito.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U512",
+                        "U506"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M05T2S3",
+                  "title": "Legibilidad numérica",
+                  "microtopics": [
+                    {
+                      "id": "U515",
+                      "title": "Guiones bajos numéricos",
+                      "description": "Validar grupos de guiones bajos entre dígitos en cada parte del literal según su base.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U512",
+                        "U509"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M05T2S4",
+                  "title": "Literales de carácter",
+                  "microtopics": [
+                    {
+                      "id": "U516",
+                      "title": "Comillas simples",
+                      "description": "Validar que el literal codifique una sola unidad UTF-16 después de la traducción Unicode.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U504",
+                        "U301"
+                      ]
+                    },
+                    {
+                      "id": "U517",
+                      "title": "Secuencias de escape",
+                      "description": "Interpretar escapes de control, espacio, comillas y barra inversa y distinguirlos de escapes Unicode tempranos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U516"
+                      ]
+                    },
+                    {
+                      "id": "U518",
+                      "title": "Escape octal",
+                      "description": "Determinar cuántos dígitos consume un escape octal según su primer dígito y el límite de 377 octal.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U517"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Ocho tipos primitivos, rangos, representación de enteros y punto flotante, boolean y char como unidad de código UTF-16; literales numéricos, bases, sufijos, separadores y escapes de caracteres. Operaciones y conversiones en M07; particularidades numéricas de Math en M10."
         },
         {
           "id": "M06",
           "title": "Variables, constantes, inicialización, alcance e inferencia local de tipos",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M06T1",
+              "title": "Variables y disponibilidad de valores",
+              "subtopics": [
+                {
+                  "id": "M06T1S1",
+                  "title": "Declaraciones",
+                  "microtopics": [
+                    {
+                      "id": "U601",
+                      "title": "Variable local tipada",
+                      "description": "Distinguir tipo, identificador e inicializador opcional en una declaración local de primitivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U314",
+                        "U501"
+                      ]
+                    },
+                    {
+                      "id": "U602",
+                      "title": "Declaradores múltiples",
+                      "description": "Determinar qué variables reciben inicializador en una declaración con comas y en qué orden.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U601"
+                      ]
+                    },
+                    {
+                      "id": "U603",
+                      "title": "Asignación simple",
+                      "description": "Seguir el reemplazo del valor de una variable por otro del mismo tipo mediante =.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U601"
+                      ]
+                    },
+                    {
+                      "id": "U614",
+                      "title": "Copia de valores primitivos",
+                      "description": "Distinguir el efecto de copiar el valor actual de una local primitiva de las reasignaciones posteriores de la original.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U603"
+                      ]
+                    },
+                    {
+                      "id": "U604",
+                      "title": "Categorías de variables",
+                      "description": "Clasificar un nombre como campo, parámetro o variable local según su declaración.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U601"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M06T1S2",
+                  "title": "Inicialización",
+                  "microtopics": [
+                    {
+                      "id": "U605",
+                      "title": "Valores predeterminados primitivos",
+                      "description": "Determinar el cero tipado, carácter nulo o false inicial de un campo primitivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U604"
+                      ]
+                    },
+                    {
+                      "id": "U606",
+                      "title": "Asignación definida local",
+                      "description": "Detectar una lectura local sin asignación previa garantizada y distinguir el valor recibido por un parámetro.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U604",
+                        "U603"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M06T2",
+              "title": "Visibilidad de los nombres",
+              "subtopics": [
+                {
+                  "id": "M06T2S1",
+                  "title": "Ámbito léxico",
+                  "microtopics": [
+                    {
+                      "id": "U607",
+                      "title": "Inicio y fin del alcance local",
+                      "description": "Delimitar la visibilidad desde el propio inicializador hasta el fin del bloque incluso si aún falta asignar un valor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U606"
+                      ]
+                    },
+                    {
+                      "id": "U608",
+                      "title": "Redeclaración local",
+                      "description": "Distinguir la reutilización permitida en bloques disjuntos del solapamiento ilegal con otra local o parámetro del método.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U607"
+                      ]
+                    },
+                    {
+                      "id": "U609",
+                      "title": "Sombreado de campos",
+                      "description": "Resolver el nombre simple cuando una variable local o un parámetro oculta un campo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U607"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M06T3",
+              "title": "Restricciones e inferencia",
+              "subtopics": [
+                {
+                  "id": "M06T3S1",
+                  "title": "Variables finales",
+                  "microtopics": [
+                    {
+                      "id": "U610",
+                      "title": "Asignación única con final",
+                      "description": "Determinar cuándo una local final sin inicializador está definitivamente sin asignar antes de escribirla.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U606"
+                      ]
+                    },
+                    {
+                      "id": "U611",
+                      "title": "Variable constante primitiva",
+                      "description": "Distinguir una final primitiva inicializada con expresión constante de una final asignada después o mediante invocación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U610",
+                        "U316"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M06T3S2",
+                  "title": "Inferencia de tipo local",
+                  "microtopics": [
+                    {
+                      "id": "U612",
+                      "title": "Tipo inferido por var",
+                      "description": "Deducir el tipo estático de una local a partir del literal inicial sin cambiarlo en reasignaciones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U601",
+                        "U509",
+                        "U512"
+                      ]
+                    },
+                    {
+                      "id": "U613",
+                      "title": "Restricciones de var",
+                      "description": "Detectar usos inválidos en campos, parámetros de métodos, declaraciones múltiples o locales sin inicializador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U612",
+                        "U604"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Declaración y asignación, variables locales y panorama de campos y parámetros, asignación definida y valores por defecto según categoría, final y constantes de compilación, alcance léxico, sombreado local y var con inicializadores simples; inferencia con referencias y arreglos se completa en M09 y M12, respectivamente. Campos e inicializadores de objetos en M13 y M15; alcance de patrones en M28."
         },
         {
           "id": "M09",
           "title": "Tipos de referencia, null y clases envolventes (wrappers)",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M09T1",
+              "title": "Referencias a objetos",
+              "subtopics": [
+                {
+                  "id": "M09T1S1",
+                  "title": "Valores y creación",
+                  "microtopics": [
+                    {
+                      "id": "U901",
+                      "title": "Valor de referencia",
+                      "description": "Distinguir el valor almacenado en una variable de referencia del objeto al que permite acceder.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U604"
+                      ]
+                    },
+                    {
+                      "id": "U902",
+                      "title": "Instanciación con new",
+                      "description": "Reconocer la creación de una instancia distinta en cada evaluación exitosa de new con un constructor disponible.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U901"
+                      ]
+                    },
+                    {
+                      "id": "U903",
+                      "title": "Alias y reasignación",
+                      "description": "Seguir la copia de una referencia y determinar qué variables siguen designando el mismo objeto tras reasignar una de ellas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U902",
+                        "U603"
+                      ]
+                    },
+                    {
+                      "id": "U904",
+                      "title": "Mutación compartida",
+                      "description": "Identificar el efecto visible desde un alias cuando una llamada modifica el objeto compartido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U903",
+                        "U316"
+                      ]
+                    },
+                    {
+                      "id": "U905",
+                      "title": "Referencia final",
+                      "description": "Distinguir la prohibición de reasignar una referencia final de la posibilidad de modificar su objeto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U904",
+                        "U610"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M09T1S2",
+                  "title": "Ausencia de objeto",
+                  "microtopics": [
+                    {
+                      "id": "U906",
+                      "title": "Referencia nula",
+                      "description": "Distinguir null explícito o predeterminado en campos de una referencia local aún sin inicializar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U901",
+                        "U606"
+                      ]
+                    },
+                    {
+                      "id": "U907",
+                      "title": "Desreferencia de null",
+                      "description": "Localizar la invocación de instancia o acceso a campo de instancia que provoca NullPointerException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U906",
+                        "U316"
+                      ]
+                    },
+                    {
+                      "id": "U908",
+                      "title": "Inferencia con objetos",
+                      "description": "Deducir el tipo de var con new y explicar por qué null solo no aporta un tipo inferible.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U906",
+                        "U902",
+                        "U612"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M09T2",
+              "title": "Envolventes de primitivos",
+              "subtopics": [
+                {
+                  "id": "M09T2S1",
+                  "title": "Correspondencia y conversiones automáticas",
+                  "microtopics": [
+                    {
+                      "id": "U909",
+                      "title": "Clases envolventes",
+                      "description": "Asociar cada primitivo con su wrapper inmutable de java.lang.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U901"
+                      ]
+                    },
+                    {
+                      "id": "U910",
+                      "title": "Boxing",
+                      "description": "Determinar cuándo la asignación de un primitivo produce una referencia a su envolvente correspondiente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U909",
+                        "U603"
+                      ]
+                    },
+                    {
+                      "id": "U911",
+                      "title": "Unboxing",
+                      "description": "Identificar la extracción automática del primitivo correspondiente en una asignación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U910"
+                      ]
+                    },
+                    {
+                      "id": "U912",
+                      "title": "Desempaquetado de null",
+                      "description": "Localizar el unboxing que lanza NullPointerException incluso sin invocación explícita.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U911",
+                        "U906"
+                      ]
+                    },
+                    {
+                      "id": "U913",
+                      "title": "Identidad garantizada por boxing",
+                      "description": "Delimitar la identidad exigida para expresiones constantes booleanas, char de 0 a 127 y enteras con signo de −128 a 127.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U910",
+                        "U611",
+                        "U903",
+                        "U504"
+                      ]
+                    },
+                    {
+                      "id": "U914",
+                      "title": "Caché de Integer.valueOf",
+                      "description": "Distinguir el intervalo de reutilización garantizada para int incluso no constante de la reutilización opcional fuera de él.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U913"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M09T2S2",
+                  "title": "Conversiones explícitas",
+                  "microtopics": [
+                    {
+                      "id": "U915",
+                      "title": "Parsing frente a valueOf",
+                      "description": "Distinguir el tipo de resultado de Integer.parseInt e Integer.valueOf con el mismo texto decimal.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U909",
+                        "U316"
+                      ]
+                    },
+                    {
+                      "id": "U916",
+                      "title": "Base de parseInt",
+                      "description": "Determinar si los dígitos y el signo de un texto son válidos para la base indicada sin asumir prefijos de literales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U915",
+                        "U508"
+                      ]
+                    },
+                    {
+                      "id": "U917",
+                      "title": "Errores de parsing entero",
+                      "description": "Identificar NumberFormatException por formato inválido o valor fuera del intervalo del tipo solicitado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U915",
+                        "U503"
+                      ]
+                    },
+                    {
+                      "id": "U918",
+                      "title": "Parsing flotante",
+                      "description": "Reconocer los resultados especiales admitidos por Double.parseDouble y distinguirlos de texto inválido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U915",
+                        "U507"
+                      ]
+                    },
+                    {
+                      "id": "U919",
+                      "title": "Texto booleano",
+                      "description": "Predecir Boolean.parseBoolean para true sin distinción de mayúsculas y cualquier otra entrada, incluido null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U909",
+                        "U906"
+                      ]
+                    },
+                    {
+                      "id": "U920",
+                      "title": "Extracción explícita",
+                      "description": "Deducir el tipo de retorno de los métodos numéricos como intValue y doubleValue sin confundir extracción con parsing.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U909"
+                      ]
+                    },
+                    {
+                      "id": "U922",
+                      "title": "Extracción de char y boolean",
+                      "description": "Identificar cuándo charValue o booleanValue permiten obtener el primitivo sin una conversión numérica.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U909"
+                      ]
+                    },
+                    {
+                      "id": "U921",
+                      "title": "Representación textual de enteros",
+                      "description": "Determinar los dígitos y el signo producidos por Integer.toString con una base válida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U916"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Distinguir valor primitivo y referencia, declaración, asignación, alias, null y uso básico de objetos; wrappers, boxing/unboxing, caché, parsing y conversiones de sus API; presentar identidad de referencias y unboxing de null, dejando las reglas de == y promoción mixta para M07. Casting entre tipos de referencia y polimorfismo en M19; contratos de igualdad en M24."
         },
         {
           "id": "M07",
           "title": "Operadores, expresiones, evaluación y conversiones de tipos",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M07T1",
+              "title": "Tipo de las expresiones",
+              "subtopics": [
+                {
+                  "id": "M07T1S1",
+                  "title": "Conversiones primitivas",
+                  "microtopics": [
+                    {
+                      "id": "U701",
+                      "title": "Ampliación numérica",
+                      "description": "Determinar qué conversiones primitivas son implícitas por ampliación y por qué algunas pierden precisión.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U503",
+                        "U504",
+                        "U505"
+                      ]
+                    },
+                    {
+                      "id": "U702",
+                      "title": "Cast integral restrictivo",
+                      "description": "Calcular el resultado de conservar los bits bajos e interpretarlos según el signo del tipo destino.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U701"
+                      ]
+                    },
+                    {
+                      "id": "U703",
+                      "title": "De flotante a entero",
+                      "description": "Predecir el truncamiento hacia cero, la saturación y el caso NaN al convertir a int o long.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U701",
+                        "U507"
+                      ]
+                    },
+                    {
+                      "id": "U704",
+                      "title": "De flotante a entero pequeño",
+                      "description": "Aplicar la conversión intermedia a int antes de restringir a byte, short o char.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U703",
+                        "U702"
+                      ]
+                    },
+                    {
+                      "id": "U705",
+                      "title": "De double a float",
+                      "description": "Reconocer redondeo, desbordamiento a infinito y pérdida de magnitudes diminutas al reducir precisión.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U507"
+                      ]
+                    },
+                    {
+                      "id": "U706",
+                      "title": "Estrechamiento de constantes",
+                      "description": "Decidir si una constante byte, short, char o int cabe implícitamente en byte, short o char en una asignación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U611",
+                        "U503",
+                        "U504"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M07T1S2",
+                  "title": "Contextos de conversión",
+                  "microtopics": [
+                    {
+                      "id": "U707",
+                      "title": "Conversión en llamadas",
+                      "description": "Distinguir una asignación válida por constante de una llamada a un parámetro primitivo que exige cast.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U706"
+                      ]
+                    },
+                    {
+                      "id": "U708",
+                      "title": "Unboxing seguido de ampliación",
+                      "description": "Decidir qué asignaciones permiten desempaquetar y ampliar y por qué ampliar y luego empaquetar no es simétrico.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U701",
+                        "U911"
+                      ]
+                    },
+                    {
+                      "id": "U709",
+                      "title": "Constante seguida de boxing",
+                      "description": "Reconocer la conversión especial a Byte, Short o Character en asignación y su ausencia en llamadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U706",
+                        "U910"
+                      ]
+                    },
+                    {
+                      "id": "U742",
+                      "title": "Conversión numérica por método",
+                      "description": "Aplicar a los métodos numéricos de los wrappers la conversión restrictiva al tipo de retorno, como en Integer.byteValue().",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U920",
+                        "U702"
+                      ]
+                    },
+                    {
+                      "id": "U710",
+                      "title": "Promoción unaria",
+                      "description": "Deducir el tipo tras desempaquetar y promover byte, short o char a int en operaciones unarias numéricas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U701",
+                        "U911"
+                      ]
+                    },
+                    {
+                      "id": "U711",
+                      "title": "Promoción binaria",
+                      "description": "Seleccionar double, float, long o int para una operación aritmética mixta antes de considerar el destino.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U710"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M07T2",
+              "title": "Operaciones y composición",
+              "subtopics": [
+                {
+                  "id": "M07T2S1",
+                  "title": "Aritmética",
+                  "microtopics": [
+                    {
+                      "id": "U712",
+                      "title": "Signos unarios",
+                      "description": "Predecir el tipo y valor de los operadores unarios + y - sobre operandos numéricos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U710"
+                      ]
+                    },
+                    {
+                      "id": "U713",
+                      "title": "Suma, resta y producto",
+                      "description": "Calcular operaciones aditivas y multiplicativas dentro del rango con el tipo promovido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U711"
+                      ]
+                    },
+                    {
+                      "id": "U714",
+                      "title": "Tipo de división",
+                      "description": "Distinguir división entera truncada de división flotante según los operandos y la posición del cast.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U711"
+                      ]
+                    },
+                    {
+                      "id": "U715",
+                      "title": "Resto numérico",
+                      "description": "Determinar el signo y valor del resto % para operandos finitos ordinarios con divisor distinto de cero.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U714"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M07T2S2",
+                  "title": "Comparación",
+                  "microtopics": [
+                    {
+                      "id": "U716",
+                      "title": "Orden numérico",
+                      "description": "Determinar la validez y el resultado booleano de <, <=, > y >= tras la promoción.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U711"
+                      ]
+                    },
+                    {
+                      "id": "U717",
+                      "title": "Igualdad primitiva",
+                      "description": "Resolver == y != entre números o entre booleanos y detectar combinaciones incompatibles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U711",
+                        "U502"
+                      ]
+                    },
+                    {
+                      "id": "U718",
+                      "title": "Identidad con ==",
+                      "description": "Decidir si dos referencias del mismo tipo designan el mismo objeto o son ambas nulas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U903",
+                        "U906"
+                      ]
+                    },
+                    {
+                      "id": "U719",
+                      "title": "Igualdad entre wrappers",
+                      "description": "Aplicar identidad a dos envolventes y detectar comparaciones entre clases envolventes incompatibles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U718",
+                        "U913"
+                      ]
+                    },
+                    {
+                      "id": "U720",
+                      "title": "Igualdad mixta",
+                      "description": "Localizar el unboxing al comparar un wrapper con un primitivo compatible y predecir el fallo por null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U717",
+                        "U912"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M07T2S3",
+                  "title": "Lógica booleana",
+                  "microtopics": [
+                    {
+                      "id": "U721",
+                      "title": "Negación lógica",
+                      "description": "Determinar el resultado de ! y cuándo exige desempaquetar Boolean.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U502",
+                        "U911"
+                      ]
+                    },
+                    {
+                      "id": "U722",
+                      "title": "Operadores booleanos no condicionales",
+                      "description": "Aplicar las tablas de verdad de &, ^ y | con evaluación de ambos operandos si el primero termina normalmente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U721"
+                      ]
+                    },
+                    {
+                      "id": "U723",
+                      "title": "Cortocircuito",
+                      "description": "Determinar si se omite el operando derecho de && o de || y si se evita una desreferencia nula.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U722",
+                        "U907"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M07T2S4",
+                  "title": "Bits",
+                  "microtopics": [
+                    {
+                      "id": "U724",
+                      "title": "Complemento binario",
+                      "description": "Invertir los bits con ~ sobre el ancho promovido del operando.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U710"
+                      ]
+                    },
+                    {
+                      "id": "U725",
+                      "title": "Máscaras integrales",
+                      "description": "Calcular AND, OR y XOR bit a bit sobre enteros promovidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U711"
+                      ]
+                    },
+                    {
+                      "id": "U726",
+                      "title": "Distancia de desplazamiento",
+                      "description": "Aplicar la promoción independiente y la máscara de cinco o seis bits según el operando izquierdo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U710"
+                      ]
+                    },
+                    {
+                      "id": "U727",
+                      "title": "Desplazamiento izquierdo",
+                      "description": "Determinar los bits descartados y los ceros introducidos por <<.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U726"
+                      ]
+                    },
+                    {
+                      "id": "U728",
+                      "title": "Desplazamientos derechos",
+                      "description": "Contrastar la extensión de signo de >> con el relleno de ceros de >>>.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U726"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M07T3",
+              "title": "Agrupación y efectos",
+              "subtopics": [
+                {
+                  "id": "M07T3S1",
+                  "title": "Asignaciones y actualización",
+                  "microtopics": [
+                    {
+                      "id": "U729",
+                      "title": "Valor de una asignación",
+                      "description": "Determinar el tipo y valor de una asignación encadenada agrupada desde la derecha.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U603",
+                        "U701"
+                      ]
+                    },
+                    {
+                      "id": "U730",
+                      "title": "Asignación compuesta",
+                      "description": "Reconocer la conversión implícita al tipo izquierdo y la evaluación única del destino en operadores como +=.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U713",
+                        "U702",
+                        "U729"
+                      ]
+                    },
+                    {
+                      "id": "U743",
+                      "title": "Asignación lógica compuesta",
+                      "description": "Determinar el valor almacenado por &=, |= y ^= sobre booleanos y cuándo se evalúa el lado derecho.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U722",
+                        "U730"
+                      ]
+                    },
+                    {
+                      "id": "U731",
+                      "title": "Incremento y decremento",
+                      "description": "Determinar la actualización almacenada por ++ o --, incluido el reempaquetado de un wrapper.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U730"
+                      ]
+                    },
+                    {
+                      "id": "U732",
+                      "title": "Prefijo y sufijo",
+                      "description": "Distinguir el valor producido antes o después de actualizar la variable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U731"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M07T3S2",
+                  "title": "Evaluación",
+                  "microtopics": [
+                    {
+                      "id": "U733",
+                      "title": "Precedencia",
+                      "description": "Reconstruir el agrupamiento entre familias de operadores y el efecto de paréntesis explícitos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U713",
+                        "U716",
+                        "U723",
+                        "U725",
+                        "U727"
+                      ]
+                    },
+                    {
+                      "id": "U734",
+                      "title": "Asociatividad",
+                      "description": "Determinar el agrupamiento de operadores de igual prioridad sin confundirlo con el orden de ejecución.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U733",
+                        "U729"
+                      ]
+                    },
+                    {
+                      "id": "U735",
+                      "title": "Orden de los operandos",
+                      "description": "Seguir efectos laterales de izquierda a derecha en operandos y argumentos y localizar la interrupción por fallo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U734",
+                        "U732"
+                      ]
+                    },
+                    {
+                      "id": "U736",
+                      "title": "Concatenación con +",
+                      "description": "Identificar dónde comienza la concatenación con String y qué sumas numéricas ocurren antes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U734"
+                      ]
+                    },
+                    {
+                      "id": "U744",
+                      "title": "Concatenación compuesta",
+                      "description": "Deducir el valor que se añade con += a String agrupando primero la expresión derecha.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U736",
+                        "U730"
+                      ]
+                    },
+                    {
+                      "id": "U737",
+                      "title": "Expresión constante",
+                      "description": "Distinguir expresiones primitivas o String evaluables como constantes de las que usan llamadas, mutación o variables no constantes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U611",
+                        "U736"
+                      ]
+                    },
+                    {
+                      "id": "U745",
+                      "title": "Expresiones permitidas como sentencias",
+                      "description": "Identificar asignaciones, incrementos, decrementos, invocaciones y creación de instancias válidas como sentencias frente a cálculos aislados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U315",
+                        "U902",
+                        "U732"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M07T3S3",
+                  "title": "Operador condicional",
+                  "microtopics": [
+                    {
+                      "id": "U738",
+                      "title": "Selección con ?:",
+                      "description": "Determinar qué rama se evalúa y agrupar condicionales anidados desde la derecha.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U735"
+                      ]
+                    },
+                    {
+                      "id": "U739",
+                      "title": "Tipo de un condicional numérico",
+                      "description": "Aplicar las excepciones de tipos pequeños y constantes representables antes de la promoción general.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U738",
+                        "U706"
+                      ]
+                    },
+                    {
+                      "id": "U740",
+                      "title": "Ramas primitivas y envolventes",
+                      "description": "Identificar el unboxing al combinar un primitivo con su wrapper en un condicional numérico o booleano.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U738",
+                        "U912"
+                      ]
+                    },
+                    {
+                      "id": "U741",
+                      "title": "Condicional de referencia",
+                      "description": "Comparar la asignación a un tipo explícito con la inferencia mediante var cuando una rama es null y la otra una referencia de tipo conocido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U738"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Operadores aritméticos, unarios, relacionales, lógicos, bit a bit, desplazamiento, asignación y ternario; precedencia, asociatividad, orden de evaluación, cortocircuito, promoción numérica, widening/narrowing y casting primitivo; interacción con boxing/unboxing, igualdad primitiva y de referencias (incluidas comparaciones mixtas), concatenación básica y efectos secundarios. Casting de referencias en M19 y patrones en M28."
         },
         {
           "id": "M10",
           "title": "API Math y comportamiento de las operaciones numéricas",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M10T1",
+              "title": "Resultados en los límites",
+              "subtopics": [
+                {
+                  "id": "M10T1S1",
+                  "title": "Enteros",
+                  "microtopics": [
+                    {
+                      "id": "U1001",
+                      "title": "Desbordamiento entero",
+                      "description": "Calcular el resultado modular cuando una operación supera el rango y detectar una ampliación demasiado tardía.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U713"
+                      ]
+                    },
+                    {
+                      "id": "U1002",
+                      "title": "Aritmética exacta",
+                      "description": "Distinguir el resultado válido de ArithmeticException en addExact, subtractExact y multiplyExact.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1001"
+                      ]
+                    },
+                    {
+                      "id": "U1003",
+                      "title": "Reducción exacta",
+                      "description": "Contrastar Math.toIntExact con el cast de long a int fuera de rango.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1001",
+                        "U702"
+                      ]
+                    },
+                    {
+                      "id": "U1004",
+                      "title": "Divisor entero cero",
+                      "description": "Identificar ArithmeticException al evaluar / o % con divisor entero cero y explicar por qué la operación no es una expresión constante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U715",
+                        "U737"
+                      ]
+                    },
+                    {
+                      "id": "U1005",
+                      "title": "Cociente entero extremo",
+                      "description": "Resolver MIN_VALUE dividido entre −1 y distinguir el contrato de divideExact.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1001",
+                        "U714"
+                      ]
+                    },
+                    {
+                      "id": "U1028",
+                      "title": "Actualizaciones exactas",
+                      "description": "Localizar el límite que provoca ArithmeticException en incrementExact, decrementExact y negateExact.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1001"
+                      ]
+                    },
+                    {
+                      "id": "U1006",
+                      "title": "División hacia abajo",
+                      "description": "Relacionar floorDiv con floorMod para signos opuestos y contrastar con / y %.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U715"
+                      ]
+                    },
+                    {
+                      "id": "U1007",
+                      "title": "División hacia arriba",
+                      "description": "Deducir el cociente y resto de ceilDiv y ceilMod con operandos de distinto signo o igual signo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1006"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M10T1S2",
+                  "title": "Punto flotante",
+                  "microtopics": [
+                    {
+                      "id": "U1008",
+                      "title": "Precisión finita",
+                      "description": "Explicar cuándo el redondeo binario altera una suma decimal o absorbe un sumando pequeño.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U713"
+                      ]
+                    },
+                    {
+                      "id": "U1009",
+                      "title": "Desbordamiento y subdesbordamiento flotantes",
+                      "description": "Reconocer cuándo un producto produce infinito, un subnormal o cero con signo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U506",
+                        "U713"
+                      ]
+                    },
+                    {
+                      "id": "U1010",
+                      "title": "Divisor flotante cero",
+                      "description": "Predecir NaN o el signo del infinito al dividir valores finitos entre +0.0 o −0.0.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U507",
+                        "U714"
+                      ]
+                    },
+                    {
+                      "id": "U1011",
+                      "title": "Resto flotante especial",
+                      "description": "Determinar el resultado de % ante divisor cero, dividendo infinito o divisor infinito.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U507",
+                        "U715"
+                      ]
+                    },
+                    {
+                      "id": "U1012",
+                      "title": "Operaciones indeterminadas",
+                      "description": "Detectar la generación y propagación de NaN en sumas y productos con infinitos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U507",
+                        "U713"
+                      ]
+                    },
+                    {
+                      "id": "U1013",
+                      "title": "Comparaciones con NaN",
+                      "description": "Predecir igualdad, desigualdad y orden con NaN y reconocerlo mediante isNaN.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U716",
+                        "U717",
+                        "U507"
+                      ]
+                    },
+                    {
+                      "id": "U1029",
+                      "title": "Clasificación de un valor flotante",
+                      "description": "Distinguir valores finitos, infinitos y NaN mediante isFinite, isInfinite e isNaN.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U507"
+                      ]
+                    },
+                    {
+                      "id": "U1014",
+                      "title": "Ceros con signo",
+                      "description": "Distinguir la igualdad numérica de ambos ceros del efecto de su signo en el recíproco.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1010",
+                        "U717"
+                      ]
+                    },
+                    {
+                      "id": "U1015",
+                      "title": "Orden de Double.compare",
+                      "description": "Situar NaN y los ceros con signo en el orden total de los métodos compare de Double y Float.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1013",
+                        "U1014"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M10T2",
+              "title": "Selección de métodos de Math",
+              "subtopics": [
+                {
+                  "id": "M10T2S1",
+                  "title": "Magnitudes y límites",
+                  "microtopics": [
+                    {
+                      "id": "U1016",
+                      "title": "Valor absoluto entero",
+                      "description": "Determinar por qué abs del mínimo sigue siendo negativo y cuándo absExact falla.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1001",
+                        "U712"
+                      ]
+                    },
+                    {
+                      "id": "U1017",
+                      "title": "Valor absoluto flotante",
+                      "description": "Predecir abs para ceros, infinitos y NaN.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1014",
+                        "U1013"
+                      ]
+                    },
+                    {
+                      "id": "U1018",
+                      "title": "Extremos con min y max",
+                      "description": "Seleccionar el resultado y su tipo, incluidas las reglas especiales de NaN y ceros con signo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1015",
+                        "U707"
+                      ]
+                    },
+                    {
+                      "id": "U1019",
+                      "title": "Acotación con clamp",
+                      "description": "Identificar el intervalo válido y el valor devuelto por Math.clamp en Java 21 para límites enteros.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1018"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M10T2S2",
+                  "title": "Redondeo",
+                  "microtopics": [
+                    {
+                      "id": "U1020",
+                      "title": "Piso y techo",
+                      "description": "Predecir el double devuelto por floor y ceil para fracciones positivas y negativas próximas a cero.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U505"
+                      ]
+                    },
+                    {
+                      "id": "U1021",
+                      "title": "Redondeo al par",
+                      "description": "Determinar el entero representado como double que selecciona rint en un empate.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1020"
+                      ]
+                    },
+                    {
+                      "id": "U1022",
+                      "title": "Redondeo con round",
+                      "description": "Determinar int o long según el argumento y resolver empates hacia infinito positivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U505"
+                      ]
+                    },
+                    {
+                      "id": "U1023",
+                      "title": "Límites de round",
+                      "description": "Identificar la saturación de round y el resultado para NaN.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1022",
+                        "U507"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M10T2S3",
+                  "title": "Potencias y otras funciones",
+                  "microtopics": [
+                    {
+                      "id": "U1024",
+                      "title": "Constantes de Math",
+                      "description": "Identificar el tipo y carácter aproximado de E, PI y TAU.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U701"
+                      ]
+                    },
+                    {
+                      "id": "U1025",
+                      "title": "Potenciación",
+                      "description": "Predecir el double de pow con exponente cero, negativo o fraccionario sobre bases finitas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U701",
+                        "U507"
+                      ]
+                    },
+                    {
+                      "id": "U1026",
+                      "title": "Raíces reales",
+                      "description": "Contrastar sqrt y cbrt para radicandos negativos y ceros con signo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U507"
+                      ]
+                    },
+                    {
+                      "id": "U1027",
+                      "title": "Intervalo de random",
+                      "description": "Deducir los límites de Math.random y el efecto de escalar por un entero pequeño antes del cast.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U703",
+                        "U713"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Math: métodos y constantes pertinentes, redondeo, valores absolutos, mínimos y máximos, potencias y raíces; desbordamiento, división y resto, precisión, NaN, infinitos y cero con signo. M05 cubre representación y M07 reglas de operadores; aquí se profundiza en resultados numéricos y contratos de Math."
         },
         {
           "id": "M11",
           "title": "Texto: String, StringBuilder y bloques de texto",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M11T1",
+              "title": "Valores de texto",
+              "subtopics": [
+                {
+                  "id": "M11T1S1",
+                  "title": "Creación e identidad",
+                  "microtopics": [
+                    {
+                      "id": "U1101",
+                      "title": "Literal y objeto String",
+                      "description": "Distinguir la creación explícita con new String de la referencia que aporta un literal entre comillas dobles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U517",
+                        "U902"
+                      ]
+                    },
+                    {
+                      "id": "U1102",
+                      "title": "Inmutabilidad de String",
+                      "description": "Determinar qué valor conserva una referencia al ignorar el resultado de una transformación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1101",
+                        "U904"
+                      ]
+                    },
+                    {
+                      "id": "U1103",
+                      "title": "Pool de cadenas",
+                      "description": "Predecir identidad entre literales y concatenaciones constantes frente al resultado de una concatenación no constante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1101",
+                        "U718",
+                        "U737"
+                      ]
+                    },
+                    {
+                      "id": "U1104",
+                      "title": "Canonicalización con intern",
+                      "description": "Determinar qué referencia devuelve intern para cadenas de contenido idéntico.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1103"
+                      ]
+                    },
+                    {
+                      "id": "U1105",
+                      "title": "Igualdad de texto",
+                      "description": "Distinguir equals de == con cadenas distintas de igual contenido y con argumento null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1101",
+                        "U718"
+                      ]
+                    },
+                    {
+                      "id": "U1106",
+                      "title": "Comparación sin distinguir mayúsculas",
+                      "description": "Aplicar equalsIgnoreCase a texto simple sin inferir reglas locales de ordenación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1105"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M11T1S2",
+                  "title": "Posiciones UTF-16",
+                  "microtopics": [
+                    {
+                      "id": "U1107",
+                      "title": "Longitud de una cadena",
+                      "description": "Contar unidades UTF-16 con length() incluso en presencia de pares sustitutos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1101"
+                      ]
+                    },
+                    {
+                      "id": "U1108",
+                      "title": "Acceso mediante charAt",
+                      "description": "Validar un índice basado en cero y determinar la unidad devuelta o el error de límites.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1107"
+                      ]
+                    },
+                    {
+                      "id": "U1109",
+                      "title": "Puntos de código",
+                      "description": "Distinguir codePointAt y codePointCount de las operaciones sobre unidades UTF-16 en pares sustitutos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1108"
+                      ]
+                    },
+                    {
+                      "id": "U1110",
+                      "title": "Extracción con substring",
+                      "description": "Resolver las dos formas de substring con extremo final exclusivo, intervalos vacíos e índices inválidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1108"
+                      ]
+                    },
+                    {
+                      "id": "U1111",
+                      "title": "Orden lexicográfico de String",
+                      "description": "Deducir el signo de compareTo por la primera unidad distinta o la longitud de un prefijo común.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1108"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M11T2",
+              "title": "Operaciones con String",
+              "subtopics": [
+                {
+                  "id": "M11T2S1",
+                  "title": "Inspección y búsqueda",
+                  "microtopics": [
+                    {
+                      "id": "U1112",
+                      "title": "Texto vacío y en blanco",
+                      "description": "Distinguir isEmpty de isBlank según la presencia de espacios reconocidos por Character.isWhitespace.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1107"
+                      ]
+                    },
+                    {
+                      "id": "U1113",
+                      "title": "Pruebas de pertenencia",
+                      "description": "Determinar qué parte de la cadena comprueban contains, startsWith y endsWith, incluido un prefijo con desplazamiento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1108"
+                      ]
+                    },
+                    {
+                      "id": "U1114",
+                      "title": "Búsqueda hacia delante",
+                      "description": "Predecir el índice absoluto o −1 devuelto por indexOf con posición inicial.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1108"
+                      ]
+                    },
+                    {
+                      "id": "U1115",
+                      "title": "Búsqueda acotada",
+                      "description": "Aplicar los límites de indexOf con inicio y fin exclusivo de Java 21 y detectar rangos inválidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1114",
+                        "U1110"
+                      ]
+                    },
+                    {
+                      "id": "U1116",
+                      "title": "Búsqueda hacia atrás",
+                      "description": "Interpretar el índice inicial inclusivo de lastIndexOf como límite de la posición de inicio buscada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1114"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M11T2S2",
+                  "title": "Transformaciones",
+                  "microtopics": [
+                    {
+                      "id": "U1117",
+                      "title": "Unión con concat",
+                      "description": "Contrastar concat con + ante argumento vacío, no textual o null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1102",
+                        "U736"
+                      ]
+                    },
+                    {
+                      "id": "U1118",
+                      "title": "Conversión con String.valueOf",
+                      "description": "Determinar la representación de un primitivo o de una referencia Object nula.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1102",
+                        "U906"
+                      ]
+                    },
+                    {
+                      "id": "U1119",
+                      "title": "Cambio de caja",
+                      "description": "Seguir toUpperCase y toLowerCase en texto simple y reconocer la dependencia de la configuración regional.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1102"
+                      ]
+                    },
+                    {
+                      "id": "U1120",
+                      "title": "Recorte de extremos",
+                      "description": "Distinguir el umbral de trim de la regla de espacios de strip, stripLeading y stripTrailing.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1112"
+                      ]
+                    },
+                    {
+                      "id": "U1121",
+                      "title": "Sustitución literal",
+                      "description": "Determinar las coincidencias no solapadas sustituidas por replace con caracteres o secuencias.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1102"
+                      ]
+                    },
+                    {
+                      "id": "U1122",
+                      "title": "Sustitución por patrón",
+                      "description": "Contrastar replaceFirst y replaceAll con un patrón sencillo y reemplazo literal sin metacaracteres.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1121"
+                      ]
+                    },
+                    {
+                      "id": "U1123",
+                      "title": "Repetición de cadenas",
+                      "description": "Determinar el resultado de repeat para cantidades positivas, cero y negativas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1102"
+                      ]
+                    },
+                    {
+                      "id": "U1124",
+                      "title": "Unión con delimitador",
+                      "description": "Predecir la posición de los separadores y el tratamiento de elementos nulos en String.join con argumentos individuales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1102"
+                      ]
+                    },
+                    {
+                      "id": "U1125",
+                      "title": "Formato básico de texto",
+                      "description": "Relacionar %s, %d y %% con los argumentos de formatted y String.format sin personalización regional.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1102"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M11T3",
+              "title": "Construcción mutable",
+              "subtopics": [
+                {
+                  "id": "M11T3S1",
+                  "title": "Estado del constructor de texto",
+                  "microtopics": [
+                    {
+                      "id": "U1126",
+                      "title": "Longitud y capacidad iniciales",
+                      "description": "Deducir length y capacity de StringBuilder vacío, con capacidad explícita o con texto inicial.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U904",
+                        "U1107"
+                      ]
+                    },
+                    {
+                      "id": "U1127",
+                      "title": "Reserva de espacio",
+                      "description": "Distinguir el cambio de capacidad de ensureCapacity del cambio de longitud del contenido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1126"
+                      ]
+                    },
+                    {
+                      "id": "U1128",
+                      "title": "Cambio de longitud",
+                      "description": "Predecir truncamiento o relleno con unidades nulas tras setLength y el fallo con longitud negativa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1126",
+                        "U1108"
+                      ]
+                    },
+                    {
+                      "id": "U1129",
+                      "title": "Identidad de StringBuilder",
+                      "description": "Determinar por qué equals entre constructores distintos no compara su contenido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1126",
+                        "U1105"
+                      ]
+                    },
+                    {
+                      "id": "U1150",
+                      "title": "Orden de StringBuilder",
+                      "description": "Distinguir la comparación lexicográfica mediante compareTo de la identidad que comprueba equals.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1129",
+                        "U1111"
+                      ]
+                    },
+                    {
+                      "id": "U1130",
+                      "title": "Instantánea con toString",
+                      "description": "Distinguir el texto inmutable obtenido del estado posterior del constructor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1126",
+                        "U1102"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M11T3S2",
+                  "title": "Edición por posiciones",
+                  "microtopics": [
+                    {
+                      "id": "U1131",
+                      "title": "Acumulación con append",
+                      "description": "Seguir el contenido y la identidad del receptor al encadenar append con texto y primitivos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1126"
+                      ]
+                    },
+                    {
+                      "id": "U1132",
+                      "title": "Inserción",
+                      "description": "Validar posiciones de insert, incluido el extremo igual a la longitud, y calcular el desplazamiento del sufijo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1131"
+                      ]
+                    },
+                    {
+                      "id": "U1133",
+                      "title": "Escritura de una unidad",
+                      "description": "Determinar el efecto y el retorno void de setCharAt para un índice válido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1126",
+                        "U1108"
+                      ]
+                    },
+                    {
+                      "id": "U1134",
+                      "title": "Eliminación",
+                      "description": "Contrastar deleteCharAt y delete, incluido el ajuste del límite final excesivo de delete.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1126",
+                        "U1110"
+                      ]
+                    },
+                    {
+                      "id": "U1135",
+                      "title": "Reemplazo de un intervalo",
+                      "description": "Determinar el nuevo contenido y longitud tras replace de StringBuilder con un intervalo y una cadena.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1134"
+                      ]
+                    },
+                    {
+                      "id": "U1136",
+                      "title": "Inversión",
+                      "description": "Predecir reverse conservando los pares sustitutos válidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1126",
+                        "U1109"
+                      ]
+                    },
+                    {
+                      "id": "U1137",
+                      "title": "Repetición mutable",
+                      "description": "Distinguir las formas de StringBuilder.repeat de Java 21 que agregan un punto de código o una secuencia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1131",
+                        "U1109"
+                      ]
+                    },
+                    {
+                      "id": "U1138",
+                      "title": "Extracción desde StringBuilder",
+                      "description": "Identificar el tipo y contenido de substring y comprobar que el constructor conserva su estado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1126",
+                        "U1110"
+                      ]
+                    },
+                    {
+                      "id": "U1149",
+                      "title": "Búsqueda en texto mutable",
+                      "description": "Determinar los índices de indexOf y lastIndexOf sobre el contenido actual después de una edición.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1132",
+                        "U1116"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M11T4",
+              "title": "Texto multilínea",
+              "subtopics": [
+                {
+                  "id": "M11T4S1",
+                  "title": "Delimitación",
+                  "microtopics": [
+                    {
+                      "id": "U1139",
+                      "title": "Apertura de un bloque de texto",
+                      "description": "Validar las tres comillas iniciales y el terminador de línea obligatorio tras los espacios permitidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1101"
+                      ]
+                    },
+                    {
+                      "id": "U1140",
+                      "title": "Delimitador de cierre",
+                      "description": "Determinar la inclusión del último salto según la posición de las comillas finales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1139"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M11T4S2",
+                  "title": "Procesamiento del contenido",
+                  "microtopics": [
+                    {
+                      "id": "U1141",
+                      "title": "Normalización de líneas",
+                      "description": "Predecir la sustitución de CR y CRLF por LF antes de ajustar la sangría.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1140"
+                      ]
+                    },
+                    {
+                      "id": "U1142",
+                      "title": "Sangría incidental",
+                      "description": "Calcular la sangría común considerando líneas no vacías y la posición del cierre en línea propia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1141"
+                      ]
+                    },
+                    {
+                      "id": "U1143",
+                      "title": "Espacios finales",
+                      "description": "Determinar qué espacios se eliminan y cómo el escape de espacio conserva un blanco al interpretarse después.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1142"
+                      ]
+                    },
+                    {
+                      "id": "U1144",
+                      "title": "Continuación de línea",
+                      "description": "Predecir qué salto desaparece con una barra inversa al final de una línea del bloque.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1141"
+                      ]
+                    },
+                    {
+                      "id": "U1145",
+                      "title": "Comillas dentro de un bloque",
+                      "description": "Distinguir comillas literales de una secuencia que cerraría el bloque y requiere escape.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1139"
+                      ]
+                    },
+                    {
+                      "id": "U1146",
+                      "title": "Ajuste con stripIndent",
+                      "description": "Determinar el margen eliminado en tiempo de ejecución y el efecto de un terminador final.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1142"
+                      ]
+                    },
+                    {
+                      "id": "U1147",
+                      "title": "Sangría con indent",
+                      "description": "Predecir el desplazamiento por línea y los terminadores normalizados del resultado de indent.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1141"
+                      ]
+                    },
+                    {
+                      "id": "U1148",
+                      "title": "Interpretación con translateEscapes",
+                      "description": "Distinguir los escapes admitidos en tiempo de ejecución de la traducción Unicode del fuente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT2"
+                      ],
+                      "prerequisites": [
+                        "U1101"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Creación y manipulación de cadenas, inmutabilidad, pool, igualdad de contenido frente a identidad, concatenación, métodos de String y StringBuilder, índices UTF-16 y bloques de texto. Contratos generales de igualdad en M24 y formateo localizado en M35."
         },
         {
           "id": "M12",
           "title": "Arreglos y API java.util.Arrays",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M12T1",
+              "title": "Arreglos unidimensionales",
+              "subtopics": [
+                {
+                  "id": "M12T1S1",
+                  "title": "Tipo e instancia",
+                  "microtopics": [
+                    {
+                      "id": "U1201",
+                      "title": "Declaración de arreglos",
+                      "description": "Deducir el tipo de cada variable cuando los corchetes aparecen junto al tipo o al declarador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U901"
+                      ]
+                    },
+                    {
+                      "id": "U1202",
+                      "title": "Creación con tamaño",
+                      "description": "Validar el tipo de la dimensión de new y distinguir longitud cero de NegativeArraySizeException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1201",
+                        "U710"
+                      ]
+                    },
+                    {
+                      "id": "U1203",
+                      "title": "Elementos predeterminados",
+                      "description": "Determinar el valor inicial de cada componente primitivo o de referencia y distinguirlo de una variable de arreglo nula.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1202",
+                        "U605",
+                        "U906"
+                      ]
+                    },
+                    {
+                      "id": "U1204",
+                      "title": "Inicializador abreviado",
+                      "description": "Inferir la longitud y validar la compatibilidad de cada elemento entre llaves al declarar el arreglo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1201",
+                        "U706"
+                      ]
+                    },
+                    {
+                      "id": "U1205",
+                      "title": "Creación con inicializador explícito",
+                      "description": "Determinar cuándo se requiere new T[] seguido de llaves y por qué no admite simultáneamente tamaño explícito.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1204",
+                        "U1202"
+                      ]
+                    },
+                    {
+                      "id": "U1206",
+                      "title": "Inferencia con arreglos",
+                      "description": "Deducir el tipo de var con una expresión de creación y rechazar llaves aisladas o dimensiones en el declarador de var.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U1205",
+                        "U612"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M12T1S2",
+                  "title": "Lectura y escritura",
+                  "microtopics": [
+                    {
+                      "id": "U1207",
+                      "title": "Longitud fija",
+                      "description": "Distinguir el campo final length de un método y explicar el efecto de reasignar la variable a otro arreglo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1202"
+                      ]
+                    },
+                    {
+                      "id": "U1208",
+                      "title": "Índices válidos",
+                      "description": "Distinguir un índice de tipo incompatible de un acceso que lanza ArrayIndexOutOfBoundsException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1207"
+                      ]
+                    },
+                    {
+                      "id": "U1209",
+                      "title": "Acceso a referencias almacenadas",
+                      "description": "Distinguir una referencia de arreglo nula de un elemento nulo y localizar la desreferencia que falla.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1208",
+                        "U1203",
+                        "U907"
+                      ]
+                    },
+                    {
+                      "id": "U1210",
+                      "title": "Actualización por alias",
+                      "description": "Identificar qué elemento cambia al escribir mediante una referencia compartida o final.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1208",
+                        "U905"
+                      ]
+                    },
+                    {
+                      "id": "U1211",
+                      "title": "Evaluación del índice",
+                      "description": "Predecir el efecto de un índice con incremento en una asignación compuesta sin evaluarlo dos veces.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1210",
+                        "U735"
+                      ]
+                    },
+                    {
+                      "id": "U1212",
+                      "title": "Acceso a los argumentos de main",
+                      "description": "Determinar si args permite leer una posición concreta a partir de la línea de lanzamiento.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U1208",
+                        "U313"
+                      ]
+                    },
+                    {
+                      "id": "U1213",
+                      "title": "Arreglo producido por split",
+                      "description": "Determinar los elementos devueltos por String.split con un separador simple y el efecto del límite sobre elementos vacíos finales.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U1208",
+                        "U1122"
+                      ]
+                    },
+                    {
+                      "id": "U1234",
+                      "title": "Separadores conservados",
+                      "description": "Predecir las posiciones de las coincidencias no vacías en el arreglo de splitWithDelimiters de Java 21 con límite negativo.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U1213"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M12T2",
+              "title": "Arreglos de arreglos",
+              "subtopics": [
+                {
+                  "id": "M12T2S1",
+                  "title": "Dimensiones y filas",
+                  "microtopics": [
+                    {
+                      "id": "U1214",
+                      "title": "Inicialización anidada",
+                      "description": "Deducir el tipo de una fila y las longitudes independientes a partir de llaves anidadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1204"
+                      ]
+                    },
+                    {
+                      "id": "U1215",
+                      "title": "Dimensiones parciales",
+                      "description": "Identificar qué subarreglos se crean y qué filas quedan nulas cuando se omiten dimensiones finales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1203",
+                        "U1214"
+                      ]
+                    },
+                    {
+                      "id": "U1216",
+                      "title": "Estructura irregular",
+                      "description": "Seguir la sustitución de filas por arreglos de distinta longitud o por una fila compartida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1215",
+                        "U1210"
+                      ]
+                    },
+                    {
+                      "id": "U1217",
+                      "title": "Acceso encadenado",
+                      "description": "Localizar la dimensión exacta que falla por índice inválido o referencia nula al acceder a una celda.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1216",
+                        "U1209"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M12T3",
+              "title": "Operaciones sobre arreglos",
+              "subtopics": [
+                {
+                  "id": "M12T3S1",
+                  "title": "Copia y relleno",
+                  "microtopics": [
+                    {
+                      "id": "U1218",
+                      "title": "Clonación superficial",
+                      "description": "Distinguir el nuevo contenedor de las referencias compartidas tras clone, incluidas las filas de una matriz.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1210",
+                        "U1214"
+                      ]
+                    },
+                    {
+                      "id": "U1219",
+                      "title": "Copia con cambio de longitud",
+                      "description": "Predecir truncamiento o relleno con valores predeterminados en Arrays.copyOf.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1218",
+                        "U1203"
+                      ]
+                    },
+                    {
+                      "id": "U1220",
+                      "title": "Copia de un intervalo",
+                      "description": "Determinar la longitud y el relleno de Arrays.copyOfRange y validar sus límites asimétricos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1219"
+                      ]
+                    },
+                    {
+                      "id": "U1221",
+                      "title": "Copia sobre un destino",
+                      "description": "Seguir System.arraycopy con posiciones y cantidad explícitas incluso si origen y destino se superponen.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1210"
+                      ]
+                    },
+                    {
+                      "id": "U1222",
+                      "title": "Relleno uniforme",
+                      "description": "Delimitar los elementos modificados por Arrays.fill y reconocer cuándo reciben la misma referencia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1210"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M12T3S2",
+                  "title": "Inspección y comparación",
+                  "microtopics": [
+                    {
+                      "id": "U1223",
+                      "title": "Texto de un arreglo",
+                      "description": "Determinar cuándo Arrays.toString muestra referencias de filas y cuándo deepToString expande el contenido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1214"
+                      ]
+                    },
+                    {
+                      "id": "U1224",
+                      "title": "Igualdad de elementos",
+                      "description": "Contrastar identidad de arreglos con Arrays.equals en secuencias de primitivos o cadenas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1210",
+                        "U1105"
+                      ]
+                    },
+                    {
+                      "id": "U1225",
+                      "title": "Igualdad profunda",
+                      "description": "Predecir cuándo Arrays.deepEquals distingue el contenido de filas independientes frente a equals superficial.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1224",
+                        "U1218"
+                      ]
+                    },
+                    {
+                      "id": "U1226",
+                      "title": "Primera diferencia",
+                      "description": "Interpretar Arrays.mismatch para arreglos iguales, con diferencia interna o con un prefijo común completo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1224"
+                      ]
+                    },
+                    {
+                      "id": "U1227",
+                      "title": "Comparación lexicográfica",
+                      "description": "Determinar el signo de Arrays.compare por la primera diferencia o por la longitud si un arreglo es prefijo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1226",
+                        "U1111"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M12T3S3",
+                  "title": "Ordenación y búsqueda",
+                  "microtopics": [
+                    {
+                      "id": "U1228",
+                      "title": "Ordenación de primitivos",
+                      "description": "Predecir el cambio in situ de Arrays.sort sobre tipos primitivos admitidos, incluido el orden flotante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1208",
+                        "U1015"
+                      ]
+                    },
+                    {
+                      "id": "U1229",
+                      "title": "Orden natural de cadenas",
+                      "description": "Determinar el orden de String no nulas tras Arrays.sort sin comparador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1111",
+                        "U1210"
+                      ]
+                    },
+                    {
+                      "id": "U1230",
+                      "title": "Ordenación parcial",
+                      "description": "Delimitar el intervalo semiabierto que modifica Arrays.sort y detectar límites inválidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1228"
+                      ]
+                    },
+                    {
+                      "id": "U1231",
+                      "title": "Precondición de binarySearch",
+                      "description": "Determinar si el intervalo buscado está ordenado con el criterio requerido y reconocer un resultado indefinido si no lo está.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1228",
+                        "U1229"
+                      ]
+                    },
+                    {
+                      "id": "U1232",
+                      "title": "Clave encontrada",
+                      "description": "Interpretar el índice absoluto devuelto por Arrays.binarySearch sin suponer la primera coincidencia entre duplicados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1231"
+                      ]
+                    },
+                    {
+                      "id": "U1233",
+                      "title": "Clave ausente",
+                      "description": "Recuperar el punto de inserción desde el resultado negativo de Arrays.binarySearch incluso en un intervalo vacío.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "AC1"
+                      ],
+                      "prerequisites": [
+                        "U1231"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Declaración, creación, inicialización, acceso y modificación de elementos, longitud, valores por defecto, arreglos de primitivos y referencias, multidimensionales e irregulares; copia, comparación, búsqueda binaria con precondición de ordenación y ordenación básica de primitivos y cadenas con Arrays; no exigir ciclos para los primeros ejemplos. Recorrido con ciclos en M08; comparadores avanzados en M37 y covarianza en M19."
         },
         {
           "id": "M08",
           "title": "Control de flujo: decisiones, switch, ciclos y transferencias",
           "scope": "if/else, switch tradicional y expresiones switch con tipos básicos compatibles, case, default, flechas, fall-through y yield; for, while, do-while, for-each sobre arreglos, ciclos anidados, break y continue con y sin etiquetas, return básico y alcanzabilidad elemental. Switch con enums se retoma en M23 y con patrones en M28; for-each con colecciones en M36.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M08T1",
+              "title": "Decisiones",
+              "subtopics": [
+                {
+                  "id": "M08T1S1",
+                  "title": "Condiciones y ramas",
+                  "microtopics": [
+                    {
+                      "id": "U801",
+                      "title": "Condición de if",
+                      "description": "Validar boolean o Boolean como condición y predecir el fallo al desempaquetar null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U502",
+                        "U912"
+                      ]
+                    },
+                    {
+                      "id": "U802",
+                      "title": "Cuerpo de una rama",
+                      "description": "Identificar la sentencia controlada por if ante llaves omitidas o un punto y coma aislado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U801",
+                        "U315"
+                      ]
+                    },
+                    {
+                      "id": "U803",
+                      "title": "Asociación de else",
+                      "description": "Vincular cada else con el if disponible más cercano y reconocer el efecto de las llaves.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U802"
+                      ]
+                    },
+                    {
+                      "id": "U804",
+                      "title": "Cadena de decisiones",
+                      "description": "Determinar qué condiciones se evalúan hasta la primera rama aplicable en una cadena if/else if/else.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U803",
+                        "U723"
+                      ]
+                    },
+                    {
+                      "id": "U805",
+                      "title": "Asignación tras una decisión",
+                      "description": "Comprobar si todos los caminos que alcanzan una lectura asignaron previamente la variable local.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U803"
+                      ]
+                    },
+                    {
+                      "id": "U806",
+                      "title": "Asignación final por ramas",
+                      "description": "Verificar que cada escritura de una local final ocurra en un camino donde aún no se haya asignado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U805",
+                        "U610"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M08T2",
+              "title": "Selección múltiple sin patrones",
+              "subtopics": [
+                {
+                  "id": "M08T2S1",
+                  "title": "Selector y etiquetas",
+                  "microtopics": [
+                    {
+                      "id": "U807",
+                      "title": "Tipos del selector clásico",
+                      "description": "Identificar byte, short, char, int, sus envolventes y String como selectores clásicos dentro del alcance sin enums ni patrones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U909",
+                        "U1101"
+                      ]
+                    },
+                    {
+                      "id": "U808",
+                      "title": "Coincidencia del selector",
+                      "description": "Determinar la etiqueta elegida tras evaluar el selector una vez, incluida la igualdad por contenido de String.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U807",
+                        "U1105"
+                      ]
+                    },
+                    {
+                      "id": "U809",
+                      "title": "Selector nulo sin case null",
+                      "description": "Reconocer NullPointerException incluso con default en una selección clásica sin tratamiento explícito de null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U807",
+                        "U906"
+                      ]
+                    },
+                    {
+                      "id": "U810",
+                      "title": "Constantes de case",
+                      "description": "Validar que una etiqueta constante sea compatible con el selector y representable en su dominio.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U807",
+                        "U737",
+                        "U706"
+                      ]
+                    },
+                    {
+                      "id": "U811",
+                      "title": "Etiquetas repetidas",
+                      "description": "Detectar valores duplicados tras evaluar constantes y la presencia de más de un default.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U810"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M08T2S2",
+                  "title": "Sentencia switch",
+                  "microtopics": [
+                    {
+                      "id": "U812",
+                      "title": "Entrada por default",
+                      "description": "Determinar el punto de entrada cuando no coincide ninguna constante, incluso sin default o con default intermedio.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U808"
+                      ]
+                    },
+                    {
+                      "id": "U813",
+                      "title": "Caída entre grupos",
+                      "description": "Seguir la ejecución secuencial entre etiquetas con dos puntos sin volver a comparar el selector.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U812"
+                      ]
+                    },
+                    {
+                      "id": "U814",
+                      "title": "Salida de switch con break",
+                      "description": "Determinar dónde continúa la ejecución al interrumpir una sentencia switch.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U813"
+                      ]
+                    },
+                    {
+                      "id": "U815",
+                      "title": "Alcance entre etiquetas",
+                      "description": "Detectar declaraciones que comparten bloque entre grupos y lecturas que omiten la inicialización al saltar de etiqueta.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U813",
+                        "U607"
+                      ]
+                    },
+                    {
+                      "id": "U816",
+                      "title": "Reglas con flecha",
+                      "description": "Determinar el alcance de una regla sin caída y detectar la mezcla ilegal de flechas y grupos con dos puntos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U808"
+                      ]
+                    },
+                    {
+                      "id": "U817",
+                      "title": "Varias constantes por etiqueta",
+                      "description": "Reconocer la selección de una misma rama por una lista de constantes separadas por comas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U816",
+                        "U810"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M08T2S3",
+                  "title": "Expresión switch",
+                  "microtopics": [
+                    {
+                      "id": "U818",
+                      "title": "Producción de un valor",
+                      "description": "Distinguir una expresión resultado tras la flecha de las expresiones permitidas como sentencia en un switch.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U816",
+                        "U745"
+                      ]
+                    },
+                    {
+                      "id": "U819",
+                      "title": "Exhaustividad con tipos básicos",
+                      "description": "Detectar la falta de default en expresiones sobre enteros clásicos o String y distinguir el caso de una sentencia clásica.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U818",
+                        "U812"
+                      ]
+                    },
+                    {
+                      "id": "U820",
+                      "title": "Salida con yield",
+                      "description": "Identificar la expresión switch que recibe el valor de yield desde un bloque y distinguirla de la salida con break.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U818"
+                      ]
+                    },
+                    {
+                      "id": "U821",
+                      "title": "Rutas sin resultado",
+                      "description": "Detectar bloques o grupos con dos puntos que pueden terminar la expresión normalmente sin entregar valor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U820",
+                        "U813"
+                      ]
+                    },
+                    {
+                      "id": "U822",
+                      "title": "Tipo impuesto por el destino",
+                      "description": "Comprobar la compatibilidad de cada resultado con el tipo esperado en una asignación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U818",
+                        "U706"
+                      ]
+                    },
+                    {
+                      "id": "U823",
+                      "title": "Tipo autónomo de switch",
+                      "description": "Determinar el tipo inferido con var a partir de resultados numéricos y las reglas de promoción en selección.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U818",
+                        "U612",
+                        "U739"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M08T3",
+              "title": "Repetición",
+              "subtopics": [
+                {
+                  "id": "M08T3S1",
+                  "title": "Condiciones de entrada y salida",
+                  "microtopics": [
+                    {
+                      "id": "U824",
+                      "title": "Ciclo while",
+                      "description": "Seguir el orden de prueba y cuerpo con posibles efectos en la condición y cero iteraciones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U801",
+                        "U732"
+                      ]
+                    },
+                    {
+                      "id": "U825",
+                      "title": "Ciclo do-while",
+                      "description": "Determinar la primera ejecución obligatoria del cuerpo y la posición del punto y coma final.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U824"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M08T3S2",
+                  "title": "Iteración controlada",
+                  "microtopics": [
+                    {
+                      "id": "U826",
+                      "title": "Secuencia del for básico",
+                      "description": "Trazar inicialización única, prueba, cuerpo y actualización e interpretar la omisión de la condición.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U824"
+                      ]
+                    },
+                    {
+                      "id": "U827",
+                      "title": "Listas en la cabecera del for",
+                      "description": "Validar una declaración o lista de expresiones de sentencia en la inicialización y las actualizaciones separadas por comas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U826",
+                        "U602",
+                        "U745"
+                      ]
+                    },
+                    {
+                      "id": "U828",
+                      "title": "Alcance del índice",
+                      "description": "Delimitar la visibilidad de una variable declarada en la inicialización de for.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U826",
+                        "U607"
+                      ]
+                    },
+                    {
+                      "id": "U829",
+                      "title": "Recorrido por índice",
+                      "description": "Determinar qué posiciones visita un for y detectar desfases respecto a length.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U826",
+                        "U1208"
+                      ]
+                    },
+                    {
+                      "id": "U830",
+                      "title": "For-each sobre arreglos",
+                      "description": "Determinar el orden de visita y la compatibilidad de la variable de iteración con el tipo de componente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U1208",
+                        "U708"
+                      ]
+                    },
+                    {
+                      "id": "U831",
+                      "title": "Copia del elemento",
+                      "description": "Distinguir reasignar la variable de iteración de modificar el objeto compartido con el arreglo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U830",
+                        "U1210"
+                      ]
+                    },
+                    {
+                      "id": "U832",
+                      "title": "Inferencia en for-each",
+                      "description": "Deducir el tipo de la variable declarada con var a partir del componente del arreglo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U830",
+                        "U1206"
+                      ]
+                    },
+                    {
+                      "id": "U833",
+                      "title": "Ciclos anidados",
+                      "description": "Trazar el reinicio del ciclo interior y contar visitas para filas de longitud variable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U829",
+                        "U1216"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M08T4",
+              "title": "Transferencias y continuidad",
+              "subtopics": [
+                {
+                  "id": "M08T4S1",
+                  "title": "Destinos de los saltos",
+                  "microtopics": [
+                    {
+                      "id": "U834",
+                      "title": "Break sin etiqueta",
+                      "description": "Localizar el ciclo o sentencia switch envolvente más cercano que termina el salto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U814",
+                        "U833"
+                      ]
+                    },
+                    {
+                      "id": "U835",
+                      "title": "Continue sin etiqueta",
+                      "description": "Determinar si el siguiente paso es una actualización o una prueba en el ciclo envolvente más próximo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U826",
+                        "U825"
+                      ]
+                    },
+                    {
+                      "id": "U843",
+                      "title": "Continue dentro de switch",
+                      "description": "Determinar a qué ciclo se transfiere el control desde una sentencia switch anidada y detectar la ausencia de ciclo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U835",
+                        "U814"
+                      ]
+                    },
+                    {
+                      "id": "U836",
+                      "title": "Break etiquetado",
+                      "description": "Resolver la salida de una sentencia etiquetada envolvente incluso si se trata de un bloque.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U834"
+                      ]
+                    },
+                    {
+                      "id": "U837",
+                      "title": "Continue etiquetado",
+                      "description": "Validar que la etiqueta designe directamente un ciclo envolvente y determinar dónde se reanuda.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U835",
+                        "U836"
+                      ]
+                    },
+                    {
+                      "id": "U838",
+                      "title": "Retorno básico",
+                      "description": "Distinguir el efecto de return sin valor en main de abandonar una sola estructura de control.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U814"
+                      ]
+                    },
+                    {
+                      "id": "U839",
+                      "title": "Límites de salto en expresiones switch",
+                      "description": "Detectar transferencias que intentarían salir de una expresión switch mediante break, continue o return.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U820",
+                        "U838",
+                        "U837"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M08T4S2",
+                  "title": "Alcanzabilidad",
+                  "microtopics": [
+                    {
+                      "id": "U840",
+                      "title": "Sentencias tras un salto",
+                      "description": "Detectar código inalcanzable tras una transferencia incondicional dentro de un bloque.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U838",
+                        "U835",
+                        "U834"
+                      ]
+                    },
+                    {
+                      "id": "U841",
+                      "title": "Condiciones constantes en ciclos",
+                      "description": "Determinar la alcanzabilidad del cuerpo de while o for con condición falsa y del código posterior a un ciclo constante sin salida alcanzable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U737",
+                        "U834"
+                      ]
+                    },
+                    {
+                      "id": "U844",
+                      "title": "Salida de do-while",
+                      "description": "Comprobar si se alcanza la condición o una salida mediante break cuando el cuerpo del do-while transfiere el control.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U835",
+                        "U834"
+                      ]
+                    },
+                    {
+                      "id": "U842",
+                      "title": "Alcanzabilidad de ramas constantes",
+                      "description": "Distinguir el tratamiento de if con condición constante falsa del de while al verificar alcanzabilidad.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U841",
+                        "U802"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
