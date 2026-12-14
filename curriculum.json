@@ -1,5 +1,5 @@
 {
-  "version": "3.13",
+  "version": "3.14",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -4437,98 +4437,4410 @@
         {
           "id": "M13",
           "title": "Clases, objetos, campos y miembros estáticos",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M13T1",
+              "title": "Definición de una clase ordinaria",
+              "subtopics": [
+                {
+                  "id": "M13T1S1",
+                  "title": "Miembros y estado",
+                  "microtopics": [
+                    {
+                      "id": "U1301",
+                      "title": "Cuerpo de clase",
+                      "description": "Distinguir declaraciones de campos y métodos de instrucciones que requieren un bloque ejecutable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U604"
+                      ]
+                    },
+                    {
+                      "id": "U1302",
+                      "title": "Estado independiente de las instancias",
+                      "description": "Determinar cuántas copias de un campo de instancia existen tras varias creaciones y copias de referencias.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U1301",
+                        "U902"
+                      ]
+                    },
+                    {
+                      "id": "U1303",
+                      "title": "Acceso al estado mediante una referencia",
+                      "description": "Identificar el objeto que recibe una escritura de campo cuando cambia el valor de la referencia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U1302",
+                        "U903"
+                      ]
+                    },
+                    {
+                      "id": "U1304",
+                      "title": "Comportamiento de instancia",
+                      "description": "Relacionar la ejecución de un método de instancia con el estado de su receptor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1301",
+                        "U316"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M13T1S2",
+                  "title": "Receptor actual",
+                  "microtopics": [
+                    {
+                      "id": "U1305",
+                      "title": "Desambiguación mediante this",
+                      "description": "Resolver un campo sombreado por un parámetro mediante this y distinguir los destinos de escritura.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1304",
+                        "U609"
+                      ]
+                    },
+                    {
+                      "id": "U1306",
+                      "title": "Receptor implícito",
+                      "description": "Determinar qué instancia recibe una llamada de instancia sin calificador dentro de la misma clase.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1304"
+                      ]
+                    },
+                    {
+                      "id": "U1307",
+                      "title": "Identidad de this",
+                      "description": "Reconocer la referencia al objeto actual al pasar this como argumento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1304",
+                        "U718"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M13T2",
+              "title": "Miembros de clase",
+              "subtopics": [
+                {
+                  "id": "M13T2S1",
+                  "title": "Estado compartido",
+                  "microtopics": [
+                    {
+                      "id": "U1308",
+                      "title": "Campo static",
+                      "description": "Deducir el valor compartido por las instancias de una misma clase tras escrituras sucesivas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1302"
+                      ]
+                    },
+                    {
+                      "id": "U1309",
+                      "title": "Acceso estático mediante expresión",
+                      "description": "Determinar por qué se evalúa el calificador pero una referencia nula por sí sola no impide acceder al campo estático.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1308",
+                        "U907"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M13T2S2",
+                  "title": "Contexto de ejecución",
+                  "microtopics": [
+                    {
+                      "id": "U1310",
+                      "title": "Ausencia de receptor en static",
+                      "description": "Detectar usos ilegales de this y de miembros de instancia sin receptor desde código estático.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1306",
+                        "U1308"
+                      ]
+                    },
+                    {
+                      "id": "U1311",
+                      "title": "Instancias desde un método de clase",
+                      "description": "Distinguir los accesos válidos con una referencia explícita dentro de main de los que exigirían una instancia implícita.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1310",
+                        "U1303"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Declaración de clases, instanciación con new, estado y comportamiento, campos de instancia y de clase, acceso a miembros, this y contexto estático; distinguir referencia y objeto. Métodos en M14, inicialización en M15."
         },
         {
           "id": "M14",
           "title": "Métodos, parámetros, paso por valor, sobrecarga y varargs",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M14T1",
+              "title": "Declaración e invocación",
+              "subtopics": [
+                {
+                  "id": "M14T1S1",
+                  "title": "Cabecera y cuerpo",
+                  "microtopics": [
+                    {
+                      "id": "U1401",
+                      "title": "Declaración de método ordinario",
+                      "description": "Identificar modificadores, resultado, nombre, parámetros formales y bloque en una declaración concreta.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1301",
+                        "U316"
+                      ]
+                    },
+                    {
+                      "id": "U1402",
+                      "title": "Parámetros formales",
+                      "description": "Validar los tipos y nombres de los parámetros y su ámbito en el cuerpo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1401",
+                        "U608"
+                      ]
+                    },
+                    {
+                      "id": "U1403",
+                      "title": "Firma de método sin genéricos",
+                      "description": "Determinar la firma por nombre y tipos ordenados sin contar nombres de parámetros, retorno ni static.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1402"
+                      ]
+                    },
+                    {
+                      "id": "U1404",
+                      "title": "Compatibilidad de return",
+                      "description": "Comprobar la presencia y compatibilidad por asignación del valor devuelto según el tipo de resultado o void.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1401",
+                        "U838",
+                        "U701"
+                      ]
+                    },
+                    {
+                      "id": "U1423",
+                      "title": "Uso del resultado de una llamada",
+                      "description": "Decidir si el tipo declarado del resultado permite encadenar otra invocación o si void impide utilizarlo como valor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1404",
+                        "U318"
+                      ]
+                    },
+                    {
+                      "id": "U1405",
+                      "title": "Terminación de métodos con resultado",
+                      "description": "Detectar si un método con resultado puede completar normalmente sin devolver un valor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1404",
+                        "U840"
+                      ]
+                    },
+                    {
+                      "id": "U1406",
+                      "title": "Invocación estática y de instancia",
+                      "description": "Decidir si el calificador permite la llamada y si hace falta un receptor no nulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1401",
+                        "U1310",
+                        "U1309"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M14T1S2",
+                  "title": "Transferencia de argumentos",
+                  "microtopics": [
+                    {
+                      "id": "U1407",
+                      "title": "Correspondencia de argumentos",
+                      "description": "Vincular argumentos evaluados de izquierda a derecha con parámetros por posición.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1402",
+                        "U735"
+                      ]
+                    },
+                    {
+                      "id": "U1408",
+                      "title": "Copia de un argumento primitivo",
+                      "description": "Determinar el efecto externo de reasignar un parámetro primitivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1407",
+                        "U614"
+                      ]
+                    },
+                    {
+                      "id": "U1409",
+                      "title": "Copia de una referencia al llamar",
+                      "description": "Distinguir la reasignación del parámetro de la mutación del objeto recibido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1407",
+                        "U903"
+                      ]
+                    },
+                    {
+                      "id": "U1410",
+                      "title": "Parámetro final",
+                      "description": "Precisar qué escrituras impide final sobre un parámetro de referencia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1409",
+                        "U905"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M14T2",
+              "title": "Aridad y sobrecarga",
+              "subtopics": [
+                {
+                  "id": "M14T2S1",
+                  "title": "Parámetros variables",
+                  "microtopics": [
+                    {
+                      "id": "U1411",
+                      "title": "Declaración de varargs",
+                      "description": "Validar la posición única y final de T... y su equivalencia en la firma con T[].",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1403",
+                        "U1201"
+                      ]
+                    },
+                    {
+                      "id": "U1412",
+                      "title": "Empaquetado de argumentos",
+                      "description": "Deducir el contenido del arreglo creado al aportar cero o más argumentos individuales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1411",
+                        "U1205"
+                      ]
+                    },
+                    {
+                      "id": "U1413",
+                      "title": "Arreglo explícito en varargs",
+                      "description": "Determinar si el método puede modificar el arreglo original al recibirlo directamente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1411",
+                        "U1409"
+                      ]
+                    },
+                    {
+                      "id": "U1414",
+                      "title": "Null en varargs de referencias",
+                      "description": "Distinguir un arreglo nulo de un arreglo con un elemento nulo mediante el tipo del argumento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1413",
+                        "U1412"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M14T2S2",
+                  "title": "Selección en compilación",
+                  "microtopics": [
+                    {
+                      "id": "U1415",
+                      "title": "Candidatos sobrecargados",
+                      "description": "Filtrar declaraciones por nombre y aridad potencial sin usar el tipo de retorno como desempate.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1403",
+                        "U1407"
+                      ]
+                    },
+                    {
+                      "id": "U1416",
+                      "title": "Primera fase de aplicabilidad",
+                      "description": "Identificar candidatos de aridad fija por identidad o ampliación sin boxing, incluido un varargs tratado como arreglo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1415",
+                        "U707",
+                        "U1413"
+                      ]
+                    },
+                    {
+                      "id": "U1417",
+                      "title": "Invocación flexible",
+                      "description": "Decidir cuándo considerar boxing o unboxing al faltar candidatos estrictos y descartar conversiones encadenadas ilegales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1416",
+                        "U708"
+                      ]
+                    },
+                    {
+                      "id": "U1418",
+                      "title": "Fase de aridad variable",
+                      "description": "Determinar cuándo se permite empaquetar argumentos y por qué una fase previa aplicable excluye esta búsqueda.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1417",
+                        "U1412"
+                      ]
+                    },
+                    {
+                      "id": "U1419",
+                      "title": "Especificidad entre primitivos",
+                      "description": "Elegir entre parámetros numéricos aplicables en la misma fase según las ampliaciones entre sus tipos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1416"
+                      ]
+                    },
+                    {
+                      "id": "U1420",
+                      "title": "Ambigüedad cruzada",
+                      "description": "Detectar sobrecargas con varios parámetros cuando ninguna es más específica en todas las posiciones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1419"
+                      ]
+                    },
+                    {
+                      "id": "U1421",
+                      "title": "Null y tipos no relacionados",
+                      "description": "Detectar la ambigüedad de null entre parámetros como String e Integer y resolverla con una variable tipada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1415"
+                      ]
+                    },
+                    {
+                      "id": "U1422",
+                      "title": "Competencia entre varargs",
+                      "description": "Comparar tipos de componente de dos sobrecargas variables incluso cuando la llamada no aporta argumentos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1418",
+                        "U1419"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Declaraciones, firmas, retornos, invocación, métodos estáticos y de instancia, parámetros y argumentos, paso por valor de primitivos y referencias, sobrecarga y resolución por fases (invocación estricta, invocación flexible y aridad variable; selección del método más específico), ambigüedad y argumentos null. Sobrescritura en M19; genéricos en M31."
         },
         {
           "id": "M15",
           "title": "Constructores y orden de inicialización",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M15T1",
+              "title": "Construcción de instancias",
+              "subtopics": [
+                {
+                  "id": "M15T1S1",
+                  "title": "Declaración y selección",
+                  "microtopics": [
+                    {
+                      "id": "U1501",
+                      "title": "Constructor declarado",
+                      "description": "Distinguir un constructor de un método homónimo con retorno y validar el nombre de la clase.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1401",
+                        "U902"
+                      ]
+                    },
+                    {
+                      "id": "U1502",
+                      "title": "Constructor por defecto",
+                      "description": "Determinar cuándo el compilador aporta un constructor sin parámetros en una clase ordinaria de nivel superior.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U1501"
+                      ]
+                    },
+                    {
+                      "id": "U1503",
+                      "title": "Selección al crear un objeto",
+                      "description": "Aplicar las fases de sobrecarga a los argumentos de new y detectar la ausencia de constructor aplicable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U1501",
+                        "U1418",
+                        "U1419"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M15T1S2",
+                  "title": "Delegación inicial",
+                  "microtopics": [
+                    {
+                      "id": "U1504",
+                      "title": "Delegación con this()",
+                      "description": "Seguir una llamada a otro constructor de la misma clase sin crear una segunda instancia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1503"
+                      ]
+                    },
+                    {
+                      "id": "U1505",
+                      "title": "Invocación de super()",
+                      "description": "Identificar la llamada al constructor de la superclase que se inserta si no hay delegación explícita en una clase ordinaria distinta de Object.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1501"
+                      ]
+                    },
+                    {
+                      "id": "U1506",
+                      "title": "Posición de la invocación de constructor",
+                      "description": "Rechazar en Java 21 instrucciones previas a this() o super() y la combinación de ambas en el mismo cuerpo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1504",
+                        "U1505"
+                      ]
+                    },
+                    {
+                      "id": "U1507",
+                      "title": "Argumentos de la delegación",
+                      "description": "Detectar referencias prohibidas al objeto actual al calcular argumentos de this() o super().",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1506",
+                        "U1310"
+                      ]
+                    },
+                    {
+                      "id": "U1508",
+                      "title": "Recursión entre constructores",
+                      "description": "Detectar ciclos de delegación directa o indirecta mediante this().",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1504"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M15T2",
+              "title": "Inicialización dentro de una clase",
+              "subtopics": [
+                {
+                  "id": "M15T2S1",
+                  "title": "Estado de clase",
+                  "microtopics": [
+                    {
+                      "id": "U1509",
+                      "title": "Primer uso activo",
+                      "description": "Determinar si crear una instancia, invocar un método estático o usar un campo estático desencadena inicialización y distinguir la lectura de constantes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1308",
+                        "U737"
+                      ]
+                    },
+                    {
+                      "id": "U1510",
+                      "title": "Secuencia estática",
+                      "description": "Ordenar valores predeterminados, constantes e inicializadores estáticos textuales y distinguir usos posteriores que no repiten la inicialización.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1509",
+                        "U605"
+                      ]
+                    },
+                    {
+                      "id": "U1511",
+                      "title": "Referencias adelantadas estáticas",
+                      "description": "Distinguir una lectura adelantada ilegal por nombre simple de una lectura cualificada que puede observar el valor predeterminado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1510"
+                      ]
+                    },
+                    {
+                      "id": "U1518",
+                      "title": "Lectura de campos durante una llamada estática",
+                      "description": "Deducir el valor observado cuando un inicializador invoca un método que lee un campo aún pendiente de inicialización explícita.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1510",
+                        "U1406"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M15T2S2",
+                  "title": "Estado de instancia",
+                  "microtopics": [
+                    {
+                      "id": "U1512",
+                      "title": "Inicializadores de instancia",
+                      "description": "Ordenar asignaciones de campos y bloques de instancia por posición textual después del retorno del constructor superior.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1505",
+                        "U605",
+                        "U906"
+                      ]
+                    },
+                    {
+                      "id": "U1513",
+                      "title": "Inicialización al delegar",
+                      "description": "Trazar la ejecución única de inicializadores por objeto y el retorno por los cuerpos de la cadena this().",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1512",
+                        "U1504"
+                      ]
+                    },
+                    {
+                      "id": "U1514",
+                      "title": "Lectura adelantada de instancia",
+                      "description": "Distinguir una referencia simple ilegal a un campo posterior del acceso permitido mediante this en un inicializador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1512",
+                        "U1305"
+                      ]
+                    },
+                    {
+                      "id": "U1515",
+                      "title": "Terminación de bloques inicializadores",
+                      "description": "Detectar bloques de inicialización que no pueden completar normalmente o contienen un return prohibido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1512",
+                        "U840"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M15T2S3",
+                  "title": "Campos final sin inicializador",
+                  "microtopics": [
+                    {
+                      "id": "U1516",
+                      "title": "Asignación de un final estático",
+                      "description": "Comprobar que el campo static final sin inicializador se asigne exactamente una vez al completar la inicialización de clase.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1510"
+                      ]
+                    },
+                    {
+                      "id": "U1517",
+                      "title": "Asignación de un final de instancia",
+                      "description": "Verificar que cada ruta normal de construcción inicialice el campo final sin repetir una escritura al volver de this().",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1513",
+                        "U806"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Constructores declarados explícitamente y constructor por defecto implícito, sobrecarga, this(), super() y reglas de Java 21; inicializadores de campos, bloques estáticos y de instancia, orden textual y campos final sin inicializar. Cadenas de inicialización entre superclases se completan en M18."
         },
         {
           "id": "M16",
           "title": "Modificadores, control de acceso y encapsulamiento",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M16T1",
+              "title": "Acceso en el classpath",
+              "subtopics": [
+                {
+                  "id": "M16T1S1",
+                  "title": "Tipos y miembros",
+                  "microtopics": [
+                    {
+                      "id": "U1601",
+                      "title": "Visibilidad de clases superiores",
+                      "description": "Determinar la accesibilidad de una clase superior pública o de paquete y rechazar private y protected en esa posición.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U401",
+                        "U310"
+                      ]
+                    },
+                    {
+                      "id": "U1602",
+                      "title": "Tipo accesible y miembro público",
+                      "description": "Comprobar por separado el acceso al tipo nombrado y a su miembro public sin atribuir permisos al import.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U1601",
+                        "U407"
+                      ]
+                    },
+                    {
+                      "id": "U1603",
+                      "title": "Acceso de paquete",
+                      "description": "Determinar el acceso a un miembro sin modificador desde el mismo paquete, un subpaquete o un paquete distinto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U1601"
+                      ]
+                    },
+                    {
+                      "id": "U1604",
+                      "title": "Acceso privado entre objetos",
+                      "description": "Decidir si el código de una clase puede consultar un miembro private de otra instancia de esa clase.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U1303"
+                      ]
+                    },
+                    {
+                      "id": "U1605",
+                      "title": "Protected dentro del paquete",
+                      "description": "Identificar accesos protected permitidos por compartir paquete sin requerir parentesco entre clases.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U1603"
+                      ]
+                    },
+                    {
+                      "id": "U1606",
+                      "title": "Acceso a constructores",
+                      "description": "Determinar si new está permitido según la visibilidad del constructor explícito o la del constructor por defecto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U1502",
+                        "U1603",
+                        "U1604"
+                      ]
+                    },
+                    {
+                      "id": "U1607",
+                      "title": "Sobrecargas accesibles",
+                      "description": "Excluir candidatos inaccesibles antes de elegir una sobrecarga desde otra clase.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U1606",
+                        "U1415"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M16T1S2",
+                  "title": "Modificadores por declaración",
+                  "microtopics": [
+                    {
+                      "id": "U1608",
+                      "title": "Combinaciones de acceso",
+                      "description": "Detectar modificadores repetidos o visibilidades incompatibles en clases, campos, métodos y constructores.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U1601",
+                        "U1401"
+                      ]
+                    },
+                    {
+                      "id": "U1614",
+                      "title": "Modificadores de campos y métodos",
+                      "description": "Detectar el uso de transient o volatile fuera de campos y de native o synchronized como modificadores de campo sin estudiar su ejecución.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U1608"
+                      ]
+                    },
+                    {
+                      "id": "U1609",
+                      "title": "Límites de static",
+                      "description": "Distinguir miembros que pueden ser static de constructores, variables locales y clases superiores.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U1501",
+                        "U1310"
+                      ]
+                    },
+                    {
+                      "id": "U1610",
+                      "title": "Alcance de final según declaración",
+                      "description": "Distinguir la restricción sobre clases y métodos de la asignación única de variables y rechazar constructores final.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U1517",
+                        "U1410"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M16T2",
+              "title": "Encapsulamiento",
+              "subtopics": [
+                {
+                  "id": "M16T2S1",
+                  "title": "Control del estado",
+                  "microtopics": [
+                    {
+                      "id": "U1611",
+                      "title": "Lectura mediante un getter",
+                      "description": "Determinar qué información de un campo privado expone un método de consulta y cuándo basta una propiedad de solo lectura.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U1604",
+                        "U1404"
+                      ]
+                    },
+                    {
+                      "id": "U1612",
+                      "title": "Validación en un setter",
+                      "description": "Evaluar si la condición previa a la escritura conserva el intervalo permitido del campo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U1611",
+                        "U1305",
+                        "U803"
+                      ]
+                    },
+                    {
+                      "id": "U1613",
+                      "title": "Invariante desde la construcción",
+                      "description": "Detectar rutas de construcción o modificación pública que permitan eludir la misma restricción de estado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U1612",
+                        "U1501"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Visibilidad public, protected, acceso de paquete y private; reglas de acceso a tipos y miembros, encapsulación, getters/setters, final y modificadores pertinentes según declaración. Acceso protected entre paquetes se completa en M18; abstract, sealed y sincronización en sus módulos propios."
         },
         {
           "id": "M17",
           "title": "Ciclo de vida de objetos, referencias, memoria y Garbage Collection",
           "scope": "Creación, alias, reasignación y pérdida de referencias, alcance frente a alcanzabilidad, elegibilidad para GC, ciclos de referencias y ausencia de garantía de recolección; stack y heap como modelo conceptual, sin asumir ubicación física de variables. No profundizar en algoritmos de GC fuera del objetivo.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M17T1",
+              "title": "Referencias durante la ejecución",
+              "subtopics": [
+                {
+                  "id": "M17T1S1",
+                  "title": "Modelo de memoria de la JVM",
+                  "microtopics": [
+                    {
+                      "id": "U1701",
+                      "title": "Marcos de invocación",
+                      "description": "Relacionar cada llamada con sus variables locales y pila de operandos en la pila lógica del hilo sin inferir ubicaciones físicas.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U1407"
+                      ]
+                    },
+                    {
+                      "id": "U1702",
+                      "title": "Heap y referencias",
+                      "description": "Distinguir objetos y arreglos del heap lógico de las referencias que pueden sobrevivir al retorno de una llamada.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U1701",
+                        "U1202"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M17T1S2",
+                  "title": "Alcanzabilidad",
+                  "microtopics": [
+                    {
+                      "id": "U1703",
+                      "title": "Caminos desde referencias vivas",
+                      "description": "Trazar rutas fuertes desde referencias activas o campos estáticos de clases vivas hasta objetos enlazados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U1702",
+                        "U1308",
+                        "U903"
+                      ]
+                    },
+                    {
+                      "id": "U1704",
+                      "title": "Alcance léxico y vida del objeto",
+                      "description": "Explicar por qué el fin de un bloque no determina el último uso efectivo ni la supervivencia del objeto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U1703"
+                      ]
+                    },
+                    {
+                      "id": "U1705",
+                      "title": "Referencias que escapan de una llamada",
+                      "description": "Determinar qué instancia sigue accesible mediante un retorno o una referencia almacenada fuera del método.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U1703",
+                        "U1409"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M17T2",
+              "title": "Elegibilidad para recolección",
+              "subtopics": [
+                {
+                  "id": "M17T2S1",
+                  "title": "Pérdida de caminos",
+                  "microtopics": [
+                    {
+                      "id": "U1706",
+                      "title": "Última referencia fuerte",
+                      "description": "Localizar la operación que elimina el último camino fuerte al reasignar variables o escribir null en un modelo sin referencias especiales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U1703"
+                      ]
+                    },
+                    {
+                      "id": "U1707",
+                      "title": "Retención indirecta",
+                      "description": "Recalcular los objetos alcanzables después de sustituir un enlace en un campo o elemento de arreglo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U1706",
+                        "U1210"
+                      ]
+                    },
+                    {
+                      "id": "U1708",
+                      "title": "Ciclos aislados",
+                      "description": "Determinar si un grupo que conserva referencias internas sigue conectado a algún origen vivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U1707"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M17T2S2",
+                  "title": "Garantías de la plataforma",
+                  "microtopics": [
+                    {
+                      "id": "U1709",
+                      "title": "Solicitud de recolección",
+                      "description": "Distinguir elegibilidad de recuperación efectiva y reconocer que System.gc() no garantiza momento ni cantidad de memoria liberada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U1706"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "M18",
           "title": "Herencia, composición y reutilización",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M18T1",
+              "title": "Relaciones entre clases",
+              "subtopics": [
+                {
+                  "id": "M18T1S1",
+                  "title": "Jerarquía",
+                  "microtopics": [
+                    {
+                      "id": "U1801",
+                      "title": "Superclase directa",
+                      "description": "Reconstruir una cadena extends con Object como raíz implícita de las clases ordinarias sin cláusula extends.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1301"
+                      ]
+                    },
+                    {
+                      "id": "U1802",
+                      "title": "Herencia legal",
+                      "description": "Detectar intentos de extender varias clases, introducir ciclos o derivar de una clase final.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1801",
+                        "U1610"
+                      ]
+                    },
+                    {
+                      "id": "U1803",
+                      "title": "Herencia y composición",
+                      "description": "Elegir entre una relación de subtipo y un campo colaborador según se requiera sustitución o pertenencia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1801",
+                        "U1303"
+                      ]
+                    },
+                    {
+                      "id": "U1804",
+                      "title": "Delegación a un colaborador",
+                      "description": "Determinar el receptor que presta el comportamiento reutilizado mediante composición.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1803",
+                        "U1406"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M18T1S2",
+                  "title": "Miembros heredados",
+                  "microtopics": [
+                    {
+                      "id": "U1805",
+                      "title": "Elementos no heredados",
+                      "description": "Distinguir miembros privados, constructores y bloques de inicialización del conjunto de miembros heredables.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1801",
+                        "U1604",
+                        "U1501"
+                      ]
+                    },
+                    {
+                      "id": "U1806",
+                      "title": "Herencia a través de paquetes",
+                      "description": "Determinar dónde deja de heredarse un miembro de paquete aunque una descendiente vuelva al paquete original.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1805",
+                        "U1603"
+                      ]
+                    },
+                    {
+                      "id": "U1807",
+                      "title": "Selección con super",
+                      "description": "Identificar el miembro accesible que se busca desde la superclase directa y rechazar super en contexto estático.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1805",
+                        "U1306"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M18T2",
+              "title": "Acceso protegido entre paquetes",
+              "subtopics": [
+                {
+                  "id": "M18T2S1",
+                  "title": "Contexto y calificador",
+                  "microtopics": [
+                    {
+                      "id": "U1808",
+                      "title": "Condición de subclase",
+                      "description": "Identificar qué código de otro paquete tiene acceso protected por estar dentro del cuerpo de una subclase.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1801",
+                        "U1605"
+                      ]
+                    },
+                    {
+                      "id": "U1809",
+                      "title": "Receptor de un miembro protegido",
+                      "description": "Validar el acceso de instancia externo según el tipo declarado del receptor respecto de la subclase que accede.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1808",
+                        "U1303"
+                      ]
+                    },
+                    {
+                      "id": "U1810",
+                      "title": "Miembros protegidos estáticos",
+                      "description": "Resolver accesos de clase sin aplicar la restricción del receptor propia de los miembros de instancia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1808",
+                        "U1308"
+                      ]
+                    },
+                    {
+                      "id": "U1811",
+                      "title": "Construcción protegida entre paquetes",
+                      "description": "Contrastar la delegación permitida a super con new directo de la superclase desde otro paquete.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1808",
+                        "U1505"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M18T3",
+              "title": "Construcción de la jerarquía",
+              "subtopics": [
+                {
+                  "id": "M18T3S1",
+                  "title": "Cadena de constructores",
+                  "microtopics": [
+                    {
+                      "id": "U1812",
+                      "title": "Constructor superior aplicable",
+                      "description": "Detectar cuándo falla super() implícito por faltar un constructor accesible invocable sin argumentos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1805",
+                        "U1505",
+                        "U1503",
+                        "U1606"
+                      ]
+                    },
+                    {
+                      "id": "U1813",
+                      "title": "Paso de argumentos a super",
+                      "description": "Seguir la cadena de this y super explícitos hasta identificar el constructor elegido en cada clase.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1812",
+                        "U1504"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M18T3S2",
+                  "title": "Orden entre clases",
+                  "microtopics": [
+                    {
+                      "id": "U1814",
+                      "title": "Inicialización estática heredada",
+                      "description": "Determinar qué clase se inicializa al leer un campo estático heredado según la clase que lo declara.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1801",
+                        "U1510"
+                      ]
+                    },
+                    {
+                      "id": "U1817",
+                      "title": "Herencia de miembros de clase",
+                      "description": "Distinguir el único campo estático heredado que comparten varias subclases de los campos propios de cada instancia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1814"
+                      ]
+                    },
+                    {
+                      "id": "U1815",
+                      "title": "Primera utilización de la subclase",
+                      "description": "Ordenar inicialización estática de ancestros y descendientes al utilizar activamente la subclase.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1814"
+                      ]
+                    },
+                    {
+                      "id": "U1816",
+                      "title": "Construcción de la instancia derivada",
+                      "description": "Intercalar el estado predeterminado del objeto completo con inicializadores y cuerpos de constructor desde Object hasta la clase concreta.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1813",
+                        "U1513",
+                        "U1815"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "extends, jerarquía de clases, relación es-un y tiene-un, Object como raíz, miembros heredados y no heredados, super, acceso protected entre paquetes, clases final, encadenamiento de constructores y orden de inicialización entre clases. Despacho y ocultamiento en M19."
         },
         {
           "id": "M19",
           "title": "Polimorfismo, sobrescritura, ocultamiento y conversión de referencias",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M19T1",
+              "title": "Tipos de una referencia",
+              "subtopics": [
+                {
+                  "id": "M19T1S1",
+                  "title": "Asignación y selección",
+                  "microtopics": [
+                    {
+                      "id": "U1901",
+                      "title": "Ampliación de referencia",
+                      "description": "Determinar si una referencia puede asignarse implícitamente a un supertipo conservando el mismo objeto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1801",
+                        "U901"
+                      ]
+                    },
+                    {
+                      "id": "U1902",
+                      "title": "Tipo declarado y clase real",
+                      "description": "Decidir qué miembros son visibles en compilación aunque la instancia pertenezca a un subtipo más específico.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1901",
+                        "U1406"
+                      ]
+                    },
+                    {
+                      "id": "U1903",
+                      "title": "Tipo inferido de una referencia",
+                      "description": "Determinar el tipo de var cuando una llamada devuelve un supertipo y produce un objeto derivado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1901",
+                        "U908"
+                      ]
+                    },
+                    {
+                      "id": "U1904",
+                      "title": "Sobrecarga entre subtipos",
+                      "description": "Elegir el parámetro de referencia más específico según los tipos estáticos de los argumentos o el literal null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1902",
+                        "U1419",
+                        "U1421"
+                      ]
+                    },
+                    {
+                      "id": "U1905",
+                      "title": "Boxing y ampliación de referencia",
+                      "description": "Resolver la competencia entre ampliación primitiva y boxing seguido de ampliación a Number u Object.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT1"
+                      ],
+                      "prerequisites": [
+                        "U1904",
+                        "U1417"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M19T2",
+              "title": "Redefinición de miembros",
+              "subtopics": [
+                {
+                  "id": "M19T2S1",
+                  "title": "Métodos de instancia",
+                  "microtopics": [
+                    {
+                      "id": "U1906",
+                      "title": "Firma de sobrescritura",
+                      "description": "Distinguir sobrescritura de sobrecarga y de una nueva declaración cuando el método superior es privado o inaccesible.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1806",
+                        "U1403"
+                      ]
+                    },
+                    {
+                      "id": "U1907",
+                      "title": "Retorno covariante",
+                      "description": "Validar un resultado de referencia más específico y exigir coincidencia para resultados primitivos o void.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1906",
+                        "U1901"
+                      ]
+                    },
+                    {
+                      "id": "U1908",
+                      "title": "Acceso al sobrescribir",
+                      "description": "Determinar si el modificador conserva o amplía la visibilidad heredada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1906",
+                        "U1605"
+                      ]
+                    },
+                    {
+                      "id": "U1909",
+                      "title": "Método final heredado",
+                      "description": "Distinguir la redefinición prohibida de una sobrecarga válida con otro parámetro.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1906",
+                        "U1610"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M19T2S2",
+                  "title": "Excepciones declaradas",
+                  "microtopics": [
+                    {
+                      "id": "U1910",
+                      "title": "Excepciones comprobadas y no comprobadas",
+                      "description": "Clasificar descendientes de Throwable según pertenezcan a RuntimeException o Error para interpretar una cláusula throws.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U1801"
+                      ]
+                    },
+                    {
+                      "id": "U1911",
+                      "title": "Restricción de throws al sobrescribir",
+                      "description": "Determinar si cada excepción comprobada declarada está cubierta por el método superior y reconocer la libertad para las no comprobadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1910",
+                        "U1906",
+                        "U1901"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M19T2S3",
+                  "title": "Despacho y ocultamiento",
+                  "microtopics": [
+                    {
+                      "id": "U1912",
+                      "title": "Despacho dinámico",
+                      "description": "Identificar la implementación de instancia ejecutada para la firma seleccionada según la clase real del receptor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1906",
+                        "U1902"
+                      ]
+                    },
+                    {
+                      "id": "U1913",
+                      "title": "Sobrecarga antes del despacho",
+                      "description": "Separar la firma seleccionada en compilación de la implementación que finalmente se invoca.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1912",
+                        "U1904"
+                      ]
+                    },
+                    {
+                      "id": "U1914",
+                      "title": "Invocación de la versión superior",
+                      "description": "Determinar qué implementación ejecuta super.m() al omitir la redefinición actual.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1912",
+                        "U1807"
+                      ]
+                    },
+                    {
+                      "id": "U1915",
+                      "title": "Despacho durante la construcción",
+                      "description": "Detectar una llamada sobrescribible desde el constructor superior que observe campos derivados aún sin inicializar explícitamente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1912",
+                        "U1816"
+                      ]
+                    },
+                    {
+                      "id": "U1916",
+                      "title": "Ocultamiento de campos",
+                      "description": "Seleccionar el campo según el tipo del calificador o super aunque el receptor sea el mismo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1902",
+                        "U1807"
+                      ]
+                    },
+                    {
+                      "id": "U1917",
+                      "title": "Ocultamiento estático",
+                      "description": "Resolver métodos static por tipo y rechazar el intercambio entre static e instancia para una firma heredada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1902",
+                        "U1906"
+                      ]
+                    },
+                    {
+                      "id": "U1926",
+                      "title": "Ocultamiento de métodos final",
+                      "description": "Detectar cuándo una declaración estática intenta ocultar un método static final heredado en lugar de introducir otra firma.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1917",
+                        "U1909"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M19T3",
+              "title": "Conversiones y comprobaciones",
+              "subtopics": [
+                {
+                  "id": "M19T3S1",
+                  "title": "Cast de referencias",
+                  "microtopics": [
+                    {
+                      "id": "U1918",
+                      "title": "Estrechamiento entre clases",
+                      "description": "Determinar cuándo una conversión explícita a una clase más específica es admisible y rechazar clases sin parentesco.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1901"
+                      ]
+                    },
+                    {
+                      "id": "U1919",
+                      "title": "Comprobación en ejecución",
+                      "description": "Predecir éxito, null o ClassCastException según la instancia real y el destino de un cast permitido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1918",
+                        "U906"
+                      ]
+                    },
+                    {
+                      "id": "U1920",
+                      "title": "Efecto de un cast en el acceso",
+                      "description": "Identificar qué cambia en la selección de miembros al convertir la referencia sin alterar el despacho dinámico.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1919",
+                        "U1912"
+                      ]
+                    },
+                    {
+                      "id": "U1921",
+                      "title": "Instanceof clásico",
+                      "description": "Validar la compatibilidad estática y determinar el resultado para un subtipo, una instancia incompatible o null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1918"
+                      ]
+                    },
+                    {
+                      "id": "U1922",
+                      "title": "Conversión protegida por instanceof",
+                      "description": "Determinar cuándo el cortocircuito garantiza la seguridad de un cast de la misma referencia estable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1921",
+                        "U1919",
+                        "U723"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M19T3S2",
+                  "title": "Arreglos covariantes",
+                  "microtopics": [
+                    {
+                      "id": "U1923",
+                      "title": "Subtipado de arreglos",
+                      "description": "Determinar si una ampliación entre arreglos es válida y distinguir int[] como Object de int[] como Object[].",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1901",
+                        "U1201"
+                      ]
+                    },
+                    {
+                      "id": "U1924",
+                      "title": "Comprobación de escritura",
+                      "description": "Distinguir una asignación rechazada al compilar de ArrayStoreException por el componente real del arreglo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1923",
+                        "U1210"
+                      ]
+                    },
+                    {
+                      "id": "U1925",
+                      "title": "Conversión de un arreglo completo",
+                      "description": "Determinar el éxito del cast por la clase real del arreglo aunque todos sus elementos parezcan compatibles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1923",
+                        "U1919"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Tipo declarado frente a tipo real, despacho dinámico, sobrescritura y restricciones de firma, retorno covariante, acceso y excepciones declaradas (introducción a checked y unchecked; reglas completas en M29); ocultamiento de métodos estáticos y campos, widening/narrowing de referencias, casting, instanceof clásico, covarianza de arreglos y errores de casting. Patrones en M28."
         },
         {
           "id": "M20",
           "title": "Clases y métodos abstractos",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M20T1",
+              "title": "Abstracción de clases",
+              "subtopics": [
+                {
+                  "id": "M20T1S1",
+                  "title": "Declaración y construcción",
+                  "microtopics": [
+                    {
+                      "id": "U2001",
+                      "title": "Clase abstracta",
+                      "description": "Validar abstract incluso sin métodos abstractos y detectar la incompatibilidad con final.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1802"
+                      ]
+                    },
+                    {
+                      "id": "U2002",
+                      "title": "Referencia a un tipo abstracto",
+                      "description": "Distinguir la creación directa prohibida de una clase abstracta del uso de una instancia concreta a través de ese tipo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2001",
+                        "U1901"
+                      ]
+                    },
+                    {
+                      "id": "U2003",
+                      "title": "Constructor de clase abstracta",
+                      "description": "Determinar cuándo se ejecuta el constructor superior y qué estado inicializa en una instancia concreta.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2001",
+                        "U1816"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M20T1S2",
+                  "title": "Métodos incompletos",
+                  "microtopics": [
+                    {
+                      "id": "U2004",
+                      "title": "Declaración abstracta de método",
+                      "description": "Reconocer la cabecera terminada en punto y coma y la obligación de declarar abstracta la clase que la contiene.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2001"
+                      ]
+                    },
+                    {
+                      "id": "U2005",
+                      "title": "Modificadores de un método abstracto",
+                      "description": "Detectar combinaciones ilegales con private, static, final, native, synchronized o strictfp.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2004",
+                        "U1909"
+                      ]
+                    },
+                    {
+                      "id": "U2006",
+                      "title": "Llamada desde un método concreto",
+                      "description": "Resolver una invocación abstracta realizada por código concreto heredado según el receptor real.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2004",
+                        "U1912"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M20T2",
+              "title": "Obligaciones de las subclases",
+              "subtopics": [
+                {
+                  "id": "M20T2S1",
+                  "title": "Implementación pendiente",
+                  "microtopics": [
+                    {
+                      "id": "U2007",
+                      "title": "Implementación válida",
+                      "description": "Determinar si una declaración concreta satisface el método abstracto heredado o solo introduce una sobrecarga.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2004",
+                        "U1907",
+                        "U1908",
+                        "U1911"
+                      ]
+                    },
+                    {
+                      "id": "U2008",
+                      "title": "Implementación parcial",
+                      "description": "Localizar la primera subclase concreta obligada a completar todos los métodos abstractos pendientes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2007"
+                      ]
+                    },
+                    {
+                      "id": "U2009",
+                      "title": "Método abstracto de paquete",
+                      "description": "Detectar por qué una subclase externa no puede satisfacer directamente un método abstracto inaccesible de paquete.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2007"
+                      ]
+                    },
+                    {
+                      "id": "U2010",
+                      "title": "Redefinición abstracta",
+                      "description": "Identificar cuándo una subclase abstracta vuelve a exigir implementación de un método concreto y deja de poder invocarlo con super.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2007",
+                        "U1914"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Declaración, restricciones de instanciación, constructores, métodos concretos y abstractos, obligaciones de implementación, combinaciones válidas de modificadores y herencia de clases abstractas."
         },
         {
           "id": "M21",
           "title": "Interfaces y contratos de comportamiento",
           "scope": "Declaración, implementación, herencia múltiple de interfaces, campos constantes, métodos abstractos, default, static y private, conflictos de métodos y reglas de resolución, Interface.super y criterios básicos de interfaz funcional. Lambdas y referencias a métodos en M43.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M21T1",
+              "title": "Contratos de tipo",
+              "subtopics": [
+                {
+                  "id": "M21T1S1",
+                  "title": "Declaración y relaciones",
+                  "microtopics": [
+                    {
+                      "id": "U2101",
+                      "title": "Declaración de interfaz",
+                      "description": "Distinguir una interfaz de una clase abstracta por la ausencia de constructores y de instanciación directa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2001"
+                      ]
+                    },
+                    {
+                      "id": "U2102",
+                      "title": "Implementación de interfaces",
+                      "description": "Determinar qué obligaciones asume una clase que combina extends con uno o varios tipos en implements.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2101",
+                        "U2008"
+                      ]
+                    },
+                    {
+                      "id": "U2103",
+                      "title": "Herencia de interfaces",
+                      "description": "Validar extends múltiple entre interfaces sin clases ni ciclos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2101"
+                      ]
+                    },
+                    {
+                      "id": "U2104",
+                      "title": "Referencia de interfaz",
+                      "description": "Determinar la asignación y el despacho de una implementación a través del contrato de interfaz.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2102"
+                      ]
+                    },
+                    {
+                      "id": "U2105",
+                      "title": "Cast entre clase e interfaz",
+                      "description": "Distinguir una conversión posible desde una clase extensible de otra imposible desde una clase final ajena al contrato.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2104",
+                        "U1918"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M21T1S2",
+                  "title": "Campos",
+                  "microtopics": [
+                    {
+                      "id": "U2106",
+                      "title": "Campos de interfaz",
+                      "description": "Aplicar public static final implícitos y exigir un inicializador sin presumir que todo campo sea constante de compilación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2101",
+                        "U1516"
+                      ]
+                    },
+                    {
+                      "id": "U2107",
+                      "title": "Inicialización de interfaces",
+                      "description": "Identificar qué interfaz declara el campo no constante utilizado y por qué no se inicializan automáticamente todas sus superinterfaces.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2106"
+                      ]
+                    },
+                    {
+                      "id": "U2108",
+                      "title": "Campos heredados homónimos",
+                      "description": "Distinguir una misma declaración recibida por dos rutas de dos campos ambiguos que exigen cualificación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2106",
+                        "U2103"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M21T2",
+              "title": "Modalidades de método",
+              "subtopics": [
+                {
+                  "id": "M21T2S1",
+                  "title": "Visibilidad y cuerpo",
+                  "microtopics": [
+                    {
+                      "id": "U2109",
+                      "title": "Método abstracto de interfaz",
+                      "description": "Inferir public abstract en una declaración ordinaria sin cuerpo y exigir implementación pública.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2102"
+                      ]
+                    },
+                    {
+                      "id": "U2110",
+                      "title": "Comportamiento default",
+                      "description": "Determinar qué implementación de instancia con cuerpo hereda una clase que no redefine el método.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2109",
+                        "U1912"
+                      ]
+                    },
+                    {
+                      "id": "U2111",
+                      "title": "Inicialización por métodos default",
+                      "description": "Identificar las superinterfaces que se inicializan antes de una clase por declarar métodos default.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2110",
+                        "U1815"
+                      ]
+                    },
+                    {
+                      "id": "U2112",
+                      "title": "Método static de interfaz",
+                      "description": "Exigir el tipo declarante para una llamada externa cualificada y descartar herencia por subinterfaces o clases.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2101",
+                        "U1406"
+                      ]
+                    },
+                    {
+                      "id": "U2113",
+                      "title": "Auxiliares private",
+                      "description": "Validar llamadas internas a métodos privados de instancia o static sin heredarlos ni exponerlos al implementador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2110",
+                        "U2112"
+                      ]
+                    },
+                    {
+                      "id": "U2114",
+                      "title": "Métodos públicos de Object",
+                      "description": "Distinguir una redeclaración abstracta válida de un default prohibido por equivalencia con un método no privado de Object.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2110"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M21T2S2",
+                  "title": "Resolución de conflictos",
+                  "microtopics": [
+                    {
+                      "id": "U2115",
+                      "title": "Prioridad de la superclase",
+                      "description": "Determinar cuándo un método concreto heredado prevalece sobre default o una declaración abstracta superior exige implementación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2110"
+                      ]
+                    },
+                    {
+                      "id": "U2116",
+                      "title": "Interfaz más específica",
+                      "description": "Resolver la prioridad de una redefinición en una subinterfaz y reconocer cuándo vuelve abstracto un default.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2110",
+                        "U2103"
+                      ]
+                    },
+                    {
+                      "id": "U2117",
+                      "title": "Contratos independientes",
+                      "description": "Detectar conflictos entre dos default o entre default y abstract heredados de interfaces no relacionadas y exigir resolución explícita.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2116"
+                      ]
+                    },
+                    {
+                      "id": "U2118",
+                      "title": "Llamada Interface.super",
+                      "description": "Seleccionar un default accesible de una superinterfaz directa válida y rechazar calificadores redundantes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2117",
+                        "U1914"
+                      ]
+                    },
+                    {
+                      "id": "U2119",
+                      "title": "Métodos abstractos coincidentes",
+                      "description": "Determinar si una sola implementación puede cumplir dos contratos según retornos y la intersección de excepciones permitidas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2109"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M21T3",
+              "title": "Interfaz funcional",
+              "subtopics": [
+                {
+                  "id": "M21T3S1",
+                  "title": "Contrato abstracto único",
+                  "microtopics": [
+                    {
+                      "id": "U2120",
+                      "title": "Identificación del método funcional",
+                      "description": "Contar contratos abstractos compatibles excluyendo los equivalentes a métodos públicos de Object y los métodos con cuerpo en interfaces no selladas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2114",
+                        "U2119"
+                      ]
+                    },
+                    {
+                      "id": "U2121",
+                      "title": "Contrato funcional heredado",
+                      "description": "Determinar si una subinterfaz sin métodos propios conserva un único contrato funcional al combinar declaraciones heredadas con retornos covariantes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2120"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "M22",
           "title": "Clases anidadas, internas, locales y anónimas",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M22T1",
+              "title": "Clases miembro",
+              "subtopics": [
+                {
+                  "id": "M22T1S1",
+                  "title": "Tipo y creación",
+                  "microtopics": [
+                    {
+                      "id": "U2201",
+                      "title": "Declaración de clase miembro",
+                      "description": "Distinguir una clase miembro static de una interna no estática y validar su visibilidad.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U1608"
+                      ]
+                    },
+                    {
+                      "id": "U2202",
+                      "title": "Creación de una anidada estática",
+                      "description": "Interpretar new Exterior.Anidada() sin requerir una instancia exterior.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U2201",
+                        "U1503"
+                      ]
+                    },
+                    {
+                      "id": "U2203",
+                      "title": "Creación interna implícita",
+                      "description": "Identificar la instancia exterior asociada al crear una interna desde un método de instancia envolvente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U2201",
+                        "U1304"
+                      ]
+                    },
+                    {
+                      "id": "U2204",
+                      "title": "Creación interna cualificada",
+                      "description": "Validar exterior.new Interna() desde otro contexto y localizar el fallo si el calificador es nulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U2203",
+                        "U907"
+                      ]
+                    },
+                    {
+                      "id": "U2205",
+                      "title": "Miembros estáticos en clases internas",
+                      "description": "Reconocer la legalidad de campos, métodos y bloques static en internas de Java 21 sin otorgarles receptor implícito.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U2201",
+                        "U1310"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M22T1S2",
+                  "title": "Acceso léxico",
+                  "microtopics": [
+                    {
+                      "id": "U2206",
+                      "title": "Acceso privado entre clases anidadas",
+                      "description": "Resolver accesos privados dentro de la misma clase superior distinguiendo permiso de acceso y existencia de receptor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2203",
+                        "U1604"
+                      ]
+                    },
+                    {
+                      "id": "U2207",
+                      "title": "This cualificado",
+                      "description": "Seleccionar entre parámetro, campo interno y campo exterior homónimos mediante this y Exterior.this.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2206",
+                        "U1305"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M22T2",
+              "title": "Tipos definidos en una expresión o bloque",
+              "subtopics": [
+                {
+                  "id": "M22T2S1",
+                  "title": "Clases locales y captura",
+                  "microtopics": [
+                    {
+                      "id": "U2208",
+                      "title": "Alcance del tipo local",
+                      "description": "Delimitar dónde puede usarse el nombre de una clase local ordinaria y rechazar modificadores de acceso o static en su declaración.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U607",
+                        "U2201"
+                      ]
+                    },
+                    {
+                      "id": "U2209",
+                      "title": "Clase local en código estático",
+                      "description": "Determinar si existe instancia envolvente según el contexto de declaración de la clase local.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U2208",
+                        "U1310"
+                      ]
+                    },
+                    {
+                      "id": "U2210",
+                      "title": "Variable efectivamente final",
+                      "description": "Distinguir inicialización única en caminos alternativos de reasignaciones o incrementos que impiden la captura.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U806"
+                      ]
+                    },
+                    {
+                      "id": "U2211",
+                      "title": "Captura de locales y parámetros",
+                      "description": "Verificar asignación definida antes del cuerpo local y condición final o efectivamente final aun después de la declaración.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2210",
+                        "U2208"
+                      ]
+                    },
+                    {
+                      "id": "U2212",
+                      "title": "Mutación de un objeto capturado",
+                      "description": "Distinguir la modificación permitida del objeto de la reasignación prohibida de la variable capturada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2211",
+                        "U905"
+                      ]
+                    },
+                    {
+                      "id": "U2213",
+                      "title": "Captura en ciclos",
+                      "description": "Contrastar la variable nueva de cada iteración de for-each con un índice de for actualizado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2211",
+                        "U830",
+                        "U828"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M22T2S2",
+                  "title": "Clases anónimas",
+                  "microtopics": [
+                    {
+                      "id": "U2214",
+                      "title": "Base de una clase anónima",
+                      "description": "Identificar la superclase o interfaz del cuerpo adjunto a new y comprobar las obligaciones de implementación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U2102"
+                      ]
+                    },
+                    {
+                      "id": "U2215",
+                      "title": "Inicialización anónima",
+                      "description": "Distinguir los argumentos del constructor superior y los bloques de instancia de una declaración de constructor prohibida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U2214"
+                      ]
+                    },
+                    {
+                      "id": "U2219",
+                      "title": "Contexto de creación anónima",
+                      "description": "Determinar si una expresión de creación anónima dispone de instancia envolvente incluso cuando el tipo base es una interfaz.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U2214",
+                        "U2209"
+                      ]
+                    },
+                    {
+                      "id": "U2216",
+                      "title": "Constructor protegido en creación anónima",
+                      "description": "Reconocer el permiso especial para crear una subclase anónima de otro paquete mediante un constructor protegido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U2214",
+                        "U1811"
+                      ]
+                    },
+                    {
+                      "id": "U2217",
+                      "title": "Receptor y captura anónimos",
+                      "description": "Resolver this en un cuerpo anónimo y distinguir miembros del receptor, instancia exterior y locales capturadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2214",
+                        "U2211",
+                        "U2207"
+                      ]
+                    },
+                    {
+                      "id": "U2218",
+                      "title": "Tipo anónimo inferido",
+                      "description": "Determinar cuándo var permite llamar un método adicional que no está declarado por el supertipo explícito.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO1"
+                      ],
+                      "prerequisites": [
+                        "U2214",
+                        "U1903"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Clases miembro estáticas y no estáticas, clases locales y anónimas, instanciación, referencia a instancia envolvente, acceso y sombreado, captura de variables final o efectivamente final, restricciones de declaraciones y miembros en Java 21."
         },
         {
           "id": "M23",
           "title": "Enumeraciones (Enums)",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M23T1",
+              "title": "Conjunto de instancias",
+              "subtopics": [
+                {
+                  "id": "M23T1S1",
+                  "title": "Declaración y creación",
+                  "microtopics": [
+                    {
+                      "id": "U2301",
+                      "title": "Naturaleza de enum",
+                      "description": "Identificar la superclase Enum implícita y las restricciones sobre extends, new y subclases externas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U1801",
+                        "U1501"
+                      ]
+                    },
+                    {
+                      "id": "U2302",
+                      "title": "Lista de constantes",
+                      "description": "Validar la lista inicial de instancias, la coma final opcional y el punto y coma exigido antes de los miembros.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2301"
+                      ]
+                    },
+                    {
+                      "id": "U2303",
+                      "title": "Constructor de enumeración",
+                      "description": "Resolver los argumentos de cada constante y rechazar constructores public o protected y llamadas explícitas a super.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2302",
+                        "U1503"
+                      ]
+                    },
+                    {
+                      "id": "U2304",
+                      "title": "Estado por constante",
+                      "description": "Relacionar argumentos de construcción con campos y métodos de instancia diferenciándolos del estado estático común.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2303",
+                        "U1308"
+                      ]
+                    },
+                    {
+                      "id": "U2305",
+                      "title": "Inicialización de constantes enum",
+                      "description": "Detectar referencias prohibidas a campos static no constantes del propio enum desde su constructor o inicializadores de instancia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2304",
+                        "U1511"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M23T1S2",
+                  "title": "Comportamiento especializado",
+                  "microtopics": [
+                    {
+                      "id": "U2306",
+                      "title": "Contrato implementado por un enum",
+                      "description": "Validar una implementación de interfaz común a todas las constantes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2304",
+                        "U2102"
+                      ]
+                    },
+                    {
+                      "id": "U2307",
+                      "title": "Cuerpo específico de constante",
+                      "description": "Identificar la subclase anónima implícita y resolver una sobrescritura por constante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2304",
+                        "U1912"
+                      ]
+                    },
+                    {
+                      "id": "U2308",
+                      "title": "Métodos abstractos en enum",
+                      "description": "Verificar que cada constante proporcione el cuerpo requerido cuando el enum declara un método abstracto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2307",
+                        "U2007"
+                      ]
+                    },
+                    {
+                      "id": "U2316",
+                      "title": "Métodos exclusivos de una constante",
+                      "description": "Determinar si un método añadido únicamente en el cuerpo de una constante es accesible mediante el tipo declarado del enum.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2307"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M23T2",
+              "title": "API y selección",
+              "subtopics": [
+                {
+                  "id": "M23T2S1",
+                  "title": "Acceso a constantes",
+                  "microtopics": [
+                    {
+                      "id": "U2309",
+                      "title": "Arreglo de values()",
+                      "description": "Deducir orden y contenido de las constantes y el efecto de modificar el arreglo devuelto sobre llamadas posteriores.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2302",
+                        "U1208"
+                      ]
+                    },
+                    {
+                      "id": "U2310",
+                      "title": "Posición ordinal",
+                      "description": "Calcular ordinal() desde cero y detectar el efecto de reordenar declaraciones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2302"
+                      ]
+                    },
+                    {
+                      "id": "U2311",
+                      "title": "Nombre declarado y representación",
+                      "description": "Distinguir name() de toString() cuando se personaliza la representación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2307"
+                      ]
+                    },
+                    {
+                      "id": "U2312",
+                      "title": "Búsqueda con valueOf",
+                      "description": "Determinar el resultado de la búsqueda exacta por nombre y distinguir argumento nulo de nombre inexistente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2311"
+                      ]
+                    },
+                    {
+                      "id": "U2313",
+                      "title": "Identidad de constantes",
+                      "description": "Aplicar == entre constantes compatibles y distinguir la comparación con null de una llamada sobre receptor nulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2302",
+                        "U718"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M23T2S2",
+                  "title": "Switch de enumeración",
+                  "microtopics": [
+                    {
+                      "id": "U2314",
+                      "title": "Etiquetas enum",
+                      "description": "Validar constantes simples y cualificadas compatibles en un switch de Java 21 sobre su propio enum.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2302",
+                        "U810"
+                      ]
+                    },
+                    {
+                      "id": "U2315",
+                      "title": "Cobertura de constantes enum",
+                      "description": "Determinar cuándo una expresión switch puede omitir default al cubrir todas las constantes declaradas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO7"
+                      ],
+                      "prerequisites": [
+                        "U2314",
+                        "U819"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Constantes enum, campos, constructores, métodos, cuerpos específicos por constante, values(), valueOf(), name(), ordinal(), interfaces y switch con enums; restricciones de instanciación y herencia."
         },
         {
           "id": "M24",
           "title": "Identidad, igualdad y contratos de Object",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M24T1",
+              "title": "Servicios comunes de Object",
+              "subtopics": [
+                {
+                  "id": "M24T1S1",
+                  "title": "Clase e identidad",
+                  "microtopics": [
+                    {
+                      "id": "U2401",
+                      "title": "Igualdad heredada de Object",
+                      "description": "Predecir cuándo equals conserva la semántica de identidad y por qué una referencia Object puede ejecutar otra implementación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1902",
+                        "U718"
+                      ]
+                    },
+                    {
+                      "id": "U2402",
+                      "title": "getClass y clase en ejecución",
+                      "description": "Distinguir la clase exacta que devuelve getClass del tipo estático y de la compatibilidad por instanceof.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1921",
+                        "U1902"
+                      ]
+                    },
+                    {
+                      "id": "U2403",
+                      "title": "Firma de equals",
+                      "description": "Detectar la sobrecarga accidental de equals al sustituir el parámetro Object por el tipo propio.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2401",
+                        "U1906"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M24T1S2",
+                  "title": "Representación y otros servicios",
+                  "microtopics": [
+                    {
+                      "id": "U2404",
+                      "title": "Representación con toString",
+                      "description": "Reconocer la forma predeterminada con nombre de clase y hash hexadecimal y validar una sobrescritura pública de resultado String.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1912",
+                        "U1404"
+                      ]
+                    },
+                    {
+                      "id": "U2405",
+                      "title": "Conversión implícita de objetos a texto",
+                      "description": "Determinar cuándo una concatenación usa la representación sobrescrita y cómo trata null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2404",
+                        "U736"
+                      ]
+                    },
+                    {
+                      "id": "U2406",
+                      "title": "Alcance de Object.clone",
+                      "description": "Distinguir la copia superficial de campos de la construcción normal y reconocer el papel de Cloneable.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U1218",
+                        "U1807"
+                      ]
+                    },
+                    {
+                      "id": "U2407",
+                      "title": "Monitor asociado a una instancia",
+                      "description": "Relacionar wait, notify y notifyAll con la identidad del monitor sin deducir coordinación a partir de equals.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U2401"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M24T2",
+              "title": "Igualdad de valor",
+              "subtopics": [
+                {
+                  "id": "M24T2S1",
+                  "title": "Relación de equivalencia",
+                  "microtopics": [
+                    {
+                      "id": "U2408",
+                      "title": "Reflexividad y argumento nulo",
+                      "description": "Verificar que una referencia no nula sea igual a sí misma y que equals(null) devuelva false.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2403"
+                      ]
+                    },
+                    {
+                      "id": "U2409",
+                      "title": "Simetría entre tipos",
+                      "description": "Detectar desacuerdos entre las dos direcciones de equals al mezclar clases base y derivadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2403",
+                        "U2402"
+                      ]
+                    },
+                    {
+                      "id": "U2410",
+                      "title": "Transitividad",
+                      "description": "Identificar una terna que incumpla la igualdad exigida entre los extremos de dos comparaciones verdaderas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2403"
+                      ]
+                    },
+                    {
+                      "id": "U2411",
+                      "title": "Consistencia de equals",
+                      "description": "Determinar qué cambios en el estado comparado permiten que cambie el resultado entre llamadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2403",
+                        "U904"
+                      ]
+                    },
+                    {
+                      "id": "U2412",
+                      "title": "Igualdad de campos",
+                      "description": "Determinar cuándo comparar el contenido de campos anulables mediante comprobaciones de null y equals o de arreglos mediante Arrays.equals.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2403",
+                        "U1224"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M24T2S2",
+                  "title": "Dispersión",
+                  "microtopics": [
+                    {
+                      "id": "U2413",
+                      "title": "Implicación entre igualdad y hash",
+                      "description": "Exigir el mismo hashCode a objetos iguales sin deducir igualdad de una colisión.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2411"
+                      ]
+                    },
+                    {
+                      "id": "U2414",
+                      "title": "Sobrescritura coordinada de hashCode",
+                      "description": "Detectar campos incompatibles con el criterio de equals al calcular un hash entero.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2413"
+                      ]
+                    },
+                    {
+                      "id": "U2415",
+                      "title": "Estabilidad del hash",
+                      "description": "Determinar cuándo puede cambiar hashCode durante una ejecución y por qué no se exige el mismo valor entre ejecuciones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2413"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Identidad y == frente a equals, contrato de equals y hashCode, consistencia y efectos de mutabilidad, sobrescritura de toString, getClass y papel de Object. Clone y mecanismos de monitor solo como referencias complementarias; concurrencia en M51."
         },
         {
           "id": "M25",
           "title": "Mutabilidad, inmutabilidad y diseño de objetos",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M25T1",
+              "title": "Estado observable",
+              "subtopics": [
+                {
+                  "id": "M25T1S1",
+                  "title": "Control de cambios",
+                  "microtopics": [
+                    {
+                      "id": "U2501",
+                      "title": "Mutabilidad observable",
+                      "description": "Determinar si una operación altera el valor observable del objeto original o produce otro independiente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U1611",
+                        "U904"
+                      ]
+                    },
+                    {
+                      "id": "U2502",
+                      "title": "Campos finales y estado mutable",
+                      "description": "Localizar cambios posibles a través de los campos de referencia de una clase con todos los campos final.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2501",
+                        "U905"
+                      ]
+                    },
+                    {
+                      "id": "U2503",
+                      "title": "Alias de entrada",
+                      "description": "Detectar cómo conservar directamente un argumento mutable permite cambios externos tras la construcción.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2502",
+                        "U1409"
+                      ]
+                    },
+                    {
+                      "id": "U2504",
+                      "title": "Exposición por retorno",
+                      "description": "Identificar la fuga de estado cuando un getter devuelve una referencia interna modificable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2502"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M25T2",
+              "title": "Protección del valor",
+              "subtopics": [
+                {
+                  "id": "M25T2S1",
+                  "title": "Copias defensivas",
+                  "microtopics": [
+                    {
+                      "id": "U2505",
+                      "title": "Copia al recibir datos",
+                      "description": "Identificar qué copia rompe el alias de entrada y por qué se valida la copia que se conservará.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2503",
+                        "U1218"
+                      ]
+                    },
+                    {
+                      "id": "U2506",
+                      "title": "Copia al devolver datos",
+                      "description": "Determinar si el consumidor puede alterar el estado mediante el resultado de un accesor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2504",
+                        "U1219"
+                      ]
+                    },
+                    {
+                      "id": "U2507",
+                      "title": "Profundidad de la copia",
+                      "description": "Distinguir copiar el contenedor de copiar las filas o elementos mutables alcanzables.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2505",
+                        "U2506",
+                        "U1216"
+                      ]
+                    },
+                    {
+                      "id": "U2508",
+                      "title": "Referencias compartibles",
+                      "description": "Justificar cuándo un componente inmutable puede compartirse sin copia adicional.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2507",
+                        "U1102"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M25T2S2",
+                  "title": "Clase inmutable",
+                  "microtopics": [
+                    {
+                      "id": "U2509",
+                      "title": "Protección frente a subclases",
+                      "description": "Detectar cómo una sobrescritura puede debilitar la garantía de inmutabilidad y cuándo cerrar la clase.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2507",
+                        "U1909"
+                      ]
+                    },
+                    {
+                      "id": "U2510",
+                      "title": "Invariantes de un valor inmutable",
+                      "description": "Comprobar si toda ruta pública mantiene el estado validado sin exponer vías posteriores de cambio.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2509",
+                        "U1613"
+                      ]
+                    },
+                    {
+                      "id": "U2511",
+                      "title": "Transformación sin mutación",
+                      "description": "Distinguir una operación que devuelve un valor actualizado de otra que altera el estado del receptor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U2510"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Estado mutable e inmutable, final frente a inmutabilidad real, alias y exposición de referencias, copias defensivas, inmutabilidad superficial y profunda, diseño de clases inmutables. Records en M26; colecciones no modificables y mutabilidad de sus elementos en M36–M42."
         },
         {
           "id": "M26",
           "title": "Records y sus reglas de declaración",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M26T1",
+              "title": "Forma de un record",
+              "subtopics": [
+                {
+                  "id": "M26T1S1",
+                  "title": "Estado derivado de la cabecera",
+                  "microtopics": [
+                    {
+                      "id": "U2601",
+                      "title": "Componentes del record",
+                      "description": "Validar nombres únicos y tipos explícitos de la cabecera y reconocer nombres reservados por métodos de Object.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U1402"
+                      ]
+                    },
+                    {
+                      "id": "U2602",
+                      "title": "Componente de aridad variable",
+                      "description": "Determinar la posición admisible de un componente varargs y el tipo de arreglo resultante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2601",
+                        "U1411"
+                      ]
+                    },
+                    {
+                      "id": "U2603",
+                      "title": "Campos implícitos de componentes",
+                      "description": "Deducir los campos private final no estáticos generados para cada componente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2601",
+                        "U1517"
+                      ]
+                    },
+                    {
+                      "id": "U2604",
+                      "title": "Accesores de componentes",
+                      "description": "Identificar nombre, retorno exacto y visibilidad pública del accesor y restricciones al declararlo explícitamente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2603",
+                        "U1611"
+                      ]
+                    },
+                    {
+                      "id": "U2623",
+                      "title": "Personalización de accesores",
+                      "description": "Determinar si un método declarado sin parámetros reemplaza el accesor o si una sobrecarga con argumentos deja disponible el método implícito.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2604"
+                      ]
+                    },
+                    {
+                      "id": "U2605",
+                      "title": "Miembros adicionales",
+                      "description": "Distinguir métodos, campos y bloques estáticos permitidos de campos extra de instancia y bloques de instancia prohibidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2603"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M26T1S2",
+                  "title": "Relaciones de tipo",
+                  "microtopics": [
+                    {
+                      "id": "U2606",
+                      "title": "Superclase de un record",
+                      "description": "Reconocer java.lang.Record como superclase directa y las restricciones de extends, abstract y final implícito.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2601",
+                        "U1802"
+                      ]
+                    },
+                    {
+                      "id": "U2607",
+                      "title": "Record como implementación",
+                      "description": "Determinar si un accesor generado satisface una interfaz o hace falta implementar otro método.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2606",
+                        "U2109",
+                        "U2604"
+                      ]
+                    },
+                    {
+                      "id": "U2608",
+                      "title": "Records locales y miembro",
+                      "description": "Determinar el efecto de static implícito sobre la instancia envolvente y la captura local.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2601",
+                        "U2202",
+                        "U2211"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M26T2",
+              "title": "Construcción del valor",
+              "subtopics": [
+                {
+                  "id": "M26T2S1",
+                  "title": "Constructor canónico",
+                  "microtopics": [
+                    {
+                      "id": "U2609",
+                      "title": "Canónico implícito",
+                      "description": "Deducir los parámetros en orden, su asignación a campos y el acceso cuando no se declara constructor canónico.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2603",
+                        "U1502"
+                      ]
+                    },
+                    {
+                      "id": "U2610",
+                      "title": "Cabecera canónica explícita",
+                      "description": "Validar nombres, tipos, orden y aridad variable frente a los componentes declarados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2609",
+                        "U2602"
+                      ]
+                    },
+                    {
+                      "id": "U2611",
+                      "title": "Restricciones del canónico",
+                      "description": "Detectar menor visibilidad que el record, cláusula throws o delegación explícita prohibida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2610",
+                        "U1606"
+                      ]
+                    },
+                    {
+                      "id": "U2612",
+                      "title": "Asignación canónica explícita",
+                      "description": "Verificar la inicialización de todos los campos de componente al terminar normalmente el constructor canónico ordinario.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2610"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M26T2S2",
+                  "title": "Formas alternativas",
+                  "microtopics": [
+                    {
+                      "id": "U2613",
+                      "title": "Constructor compacto",
+                      "description": "Reconocer los parámetros implícitos y la asignación automática posterior al cuerpo sin declarar a la vez otra forma canónica.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2609"
+                      ]
+                    },
+                    {
+                      "id": "U2614",
+                      "title": "Validación compacta",
+                      "description": "Identificar el rechazo de argumentos inválidos mediante terminación excepcional y la prohibición de return dentro del constructor compacto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2613",
+                        "U1613",
+                        "U1910"
+                      ]
+                    },
+                    {
+                      "id": "U2615",
+                      "title": "Normalización de parámetros",
+                      "description": "Distinguir la normalización de un parámetro implícito de la escritura prohibida de su campo en el cuerpo compacto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2613",
+                        "U1305"
+                      ]
+                    },
+                    {
+                      "id": "U2616",
+                      "title": "Constructor adicional de record",
+                      "description": "Seguir la delegación obligatoria mediante this hasta la construcción canónica.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2609"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M26T3",
+              "title": "Semántica de valor",
+              "subtopics": [
+                {
+                  "id": "M26T3S1",
+                  "title": "Métodos derivados",
+                  "microtopics": [
+                    {
+                      "id": "U2617",
+                      "title": "Igualdad generada del record",
+                      "description": "Determinar la igualdad generada por clase y componentes, incluida la comparación por identidad de los arreglos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2606",
+                        "U2412"
+                      ]
+                    },
+                    {
+                      "id": "U2618",
+                      "title": "Componentes flotantes",
+                      "description": "Resolver igualdad generada para NaN y ceros con signo según la comparación de los wrappers.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2617",
+                        "U1015"
+                      ]
+                    },
+                    {
+                      "id": "U2619",
+                      "title": "Hash generado del record",
+                      "description": "Deducir qué componentes intervienen sin suponer una fórmula numérica de combinación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2617",
+                        "U2413"
+                      ]
+                    },
+                    {
+                      "id": "U2620",
+                      "title": "Texto generado del record",
+                      "description": "Identificar qué nombres y valores proceden de los campos sin depender de un formato exacto ni de accesores redefinidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2603",
+                        "U2404"
+                      ]
+                    },
+                    {
+                      "id": "U2621",
+                      "title": "Invariante de reconstrucción",
+                      "description": "Evaluar si al reconstruir desde los accesores se obtiene un valor igual tras personalizar métodos o normalizar componentes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2617",
+                        "U2604"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M26T3S2",
+                  "title": "Estado referenciado",
+                  "microtopics": [
+                    {
+                      "id": "U2622",
+                      "title": "Inmutabilidad superficial del record",
+                      "description": "Determinar qué cambios siguen siendo visibles con componentes mutables y cómo una copia defensiva de arreglo afecta a la igualdad generada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO2"
+                      ],
+                      "prerequisites": [
+                        "U2615",
+                        "U2507",
+                        "U2617"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Componentes, accesores, campos implícitos, constructor canónico y compacto, validación y normalización, constructores alternativos, métodos generados y sobrescritos, restricciones de miembros y herencia, implementación de interfaces e inmutabilidad superficial. Record patterns en M28."
         },
         {
           "id": "M27",
           "title": "Clases e interfaces selladas (Sealed Types)",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M27T1",
+              "title": "Control de subtipos",
+              "subtopics": [
+                {
+                  "id": "M27T1S1",
+                  "title": "Declaración del límite",
+                  "microtopics": [
+                    {
+                      "id": "U2701",
+                      "title": "Clase sellada",
+                      "description": "Distinguir la restricción de derivación de sealed de la prohibición de instanciar una clase abstracta y detectar modificadores incompatibles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2001"
+                      ]
+                    },
+                    {
+                      "id": "U2702",
+                      "title": "Interfaz sellada",
+                      "description": "Identificar clases implementadoras y subinterfaces directas sometidas a la autorización de la interfaz.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2701",
+                        "U2103"
+                      ]
+                    },
+                    {
+                      "id": "U2703",
+                      "title": "Sellado y contrato funcional",
+                      "description": "Determinar por qué una interfaz sealed no es funcional aunque solo tenga un contrato abstracto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2702",
+                        "U2120"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M27T1S2",
+                  "title": "Conjunto permitido",
+                  "microtopics": [
+                    {
+                      "id": "U2704",
+                      "title": "Correspondencia de permits",
+                      "description": "Comprobar en ambas direcciones que la lista autorice precisamente los subtipos directos y que estos declaren la relación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2702"
+                      ]
+                    },
+                    {
+                      "id": "U2705",
+                      "title": "Nombres de tipos permitidos",
+                      "description": "Rechazar entradas duplicadas, inaccesibles o sin nombre canónico como clases locales y anónimas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2704",
+                        "U2208"
+                      ]
+                    },
+                    {
+                      "id": "U2706",
+                      "title": "Inferencia de permits",
+                      "description": "Identificar los subtipos directos con nombre canónico en la misma unidad de compilación y detectar una lista inferida vacía.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2704"
+                      ]
+                    },
+                    {
+                      "id": "U2707",
+                      "title": "Proximidad de los subtipos",
+                      "description": "Aplicar la exigencia de mismo módulo nombrado o mismo paquete en el módulo sin nombre.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2704",
+                        "U401"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M27T2",
+              "title": "Continuidad de una jerarquía",
+              "subtopics": [
+                {
+                  "id": "M27T2S1",
+                  "title": "Decisión por rama",
+                  "microtopics": [
+                    {
+                      "id": "U2708",
+                      "title": "Estado de una clase permitida",
+                      "description": "Verificar que una clase ordinaria directa indique final, sealed o non-sealed incluso si es abstracta.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2704"
+                      ]
+                    },
+                    {
+                      "id": "U2709",
+                      "title": "Estado de una subinterfaz",
+                      "description": "Distinguir sealed y non-sealed como opciones de una subinterfaz permitida y descartar final.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2708"
+                      ]
+                    },
+                    {
+                      "id": "U2710",
+                      "title": "Reapertura de una rama",
+                      "description": "Determinar dónde es legal non-sealed y qué descendientes ya no requieren autorización del ancestro sellado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2709"
+                      ]
+                    },
+                    {
+                      "id": "U2711",
+                      "title": "Varios contratos sellados",
+                      "description": "Comprobar la autorización de cada supertipo directo sellado de una misma clase.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2709",
+                        "U2102"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M27T2S2",
+                  "title": "Formas especiales",
+                  "microtopics": [
+                    {
+                      "id": "U2712",
+                      "title": "Record como hoja permitida",
+                      "description": "Aplicar el carácter final implícito del record al implementar una interfaz sellada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2708",
+                        "U2607"
+                      ]
+                    },
+                    {
+                      "id": "U2713",
+                      "title": "Sellado implícito de enum",
+                      "description": "Distinguir un enum final de uno implícitamente sellado por los cuerpos específicos de constantes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2708",
+                        "U2307"
+                      ]
+                    },
+                    {
+                      "id": "U2714",
+                      "title": "Tipos disjuntos por sellado",
+                      "description": "Decidir si un cast es imposible al descartar recursivamente todas las ramas permitidas sin asumir cerrada una rama non-sealed.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2710",
+                        "U2105"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "sealed, permits, final y non-sealed, subtipos directos permitidos, inferencia de permits y restricciones de paquetes y módulos (JPMS en M58); jerarquías cerradas, abstractas y records como implementaciones. Exhaustividad de patrones en M28."
         },
         {
           "id": "M28",
           "title": "Pattern Matching con instanceof, switch y Record Patterns",
           "scope": "Patrones de tipo y de record, variables de patrón y alcance dependiente del flujo, desestructuración anidada, guardas when, case null, dominancia, exhaustividad, MatchException y diferencia entre switch tradicional y switch mejorado y reglas de compatibilidad en Java 21; integración con jerarquías selladas, sin características preview. Limitar los ejemplos iniciales a tipos no genéricos; los patrones parametrizados que requieran genéricos se completan en M31, con referencia cruzada a este módulo.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M28T1",
+              "title": "Patrones de tipo con instanceof",
+              "subtopics": [
+                {
+                  "id": "M28T1S1",
+                  "title": "Vinculación",
+                  "microtopics": [
+                    {
+                      "id": "U2801",
+                      "title": "Variable de patrón de tipo",
+                      "description": "Determinar cuándo la prueba crea una variable con el tipo del patrón y la referencia comprobada sin repetir la evaluación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U1921",
+                        "U1919"
+                      ]
+                    },
+                    {
+                      "id": "U2802",
+                      "title": "Aplicabilidad del patrón",
+                      "description": "Rechazar tipos disjuntos y distinguir un patrón de referencia permitido de una prueba primitiva no admitida en Java 21.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2801",
+                        "U2714"
+                      ]
+                    },
+                    {
+                      "id": "U2803",
+                      "title": "Reasignación de una variable de patrón",
+                      "description": "Distinguir la variable ordinaria introducida por el patrón de una declarada explícitamente final.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2801",
+                        "U610"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M28T1S2",
+                  "title": "Alcance por flujo",
+                  "microtopics": [
+                    {
+                      "id": "U2804",
+                      "title": "Alcance en if y else",
+                      "description": "Localizar la rama que garantiza la coincidencia al aplicar o negar instanceof.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2801",
+                        "U803"
+                      ]
+                    },
+                    {
+                      "id": "U2805",
+                      "title": "Patrones y cortocircuito",
+                      "description": "Determinar si el operando derecho de && o de la disyunción condicional recibe una variable definitivamente vinculada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2804",
+                        "U723"
+                      ]
+                    },
+                    {
+                      "id": "U2806",
+                      "title": "Patrón en la condición ternaria",
+                      "description": "Determinar en qué alternativa de ?: se permite utilizar la variable introducida en la condición.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2804",
+                        "U738"
+                      ]
+                    },
+                    {
+                      "id": "U2807",
+                      "title": "Alcance tras una salida anticipada",
+                      "description": "Decidir si la terminación abrupta de la rama sin coincidencia permite usar la variable después del if.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2804",
+                        "U840"
+                      ]
+                    },
+                    {
+                      "id": "U2808",
+                      "title": "Alcance alrededor de while",
+                      "description": "Verificar la vinculación en el cuerpo y a la salida de un ciclo con prueba negada considerando posibles break.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2804",
+                        "U841"
+                      ]
+                    },
+                    {
+                      "id": "U2809",
+                      "title": "Conflictos entre nombres de patrones",
+                      "description": "Distinguir ámbitos disjuntos reutilizables de redeclaraciones que se solapan con locales o parámetros.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2804",
+                        "U608"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M28T2",
+              "title": "Desestructuración de records",
+              "subtopics": [
+                {
+                  "id": "M28T2S1",
+                  "title": "Componentes y tipos",
+                  "microtopics": [
+                    {
+                      "id": "U2810",
+                      "title": "Forma de un patrón de record",
+                      "description": "Comprobar tipo de record, número y orden de los patrones de componente sin declarar una variable para el record completo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2801",
+                        "U2604"
+                      ]
+                    },
+                    {
+                      "id": "U2811",
+                      "title": "Inferencia de componentes con var",
+                      "description": "Deducir el tipo de cada variable por el componente declarado y no por la clase dinámica del valor extraído.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2810",
+                        "U612"
+                      ]
+                    },
+                    {
+                      "id": "U2812",
+                      "title": "Compatibilidad de componentes",
+                      "description": "Validar patrones de referencia más específicos y exigir coincidencia exacta para componentes primitivos con tipo explícito.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2810",
+                        "U2802"
+                      ]
+                    },
+                    {
+                      "id": "U2813",
+                      "title": "Patrones anidados de record",
+                      "description": "Seguir la coincidencia recursiva y determinar cuándo un fallo interno impide vincular el conjunto de variables.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2812"
+                      ]
+                    },
+                    {
+                      "id": "U2814",
+                      "title": "Componentes nulos",
+                      "description": "Distinguir el rechazo de un record nulo de la aceptación de null por un patrón de tipo incondicional de componente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2813",
+                        "U2811"
+                      ]
+                    },
+                    {
+                      "id": "U2815",
+                      "title": "Fallo de un accesor",
+                      "description": "Reconocer cuándo un accesor que lanza una excepción al extraer un componente provoca MatchException y conserva la excepción original como causa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2810",
+                        "U1910"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M28T3",
+              "title": "Selección con patrones",
+              "subtopics": [
+                {
+                  "id": "M28T3S1",
+                  "title": "Formas de switch",
+                  "microtopics": [
+                    {
+                      "id": "U2816",
+                      "title": "Selector ampliado",
+                      "description": "Validar selectores de cualquier tipo de referencia sin extender la lista de primitivos permitidos en Java 21.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U2314"
+                      ]
+                    },
+                    {
+                      "id": "U2817",
+                      "title": "Sentencia switch mejorada",
+                      "description": "Clasificar la sentencia por el tipo de selector y la presencia de patrones o case null independientemente del uso de flechas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U2816",
+                        "U816"
+                      ]
+                    },
+                    {
+                      "id": "U2818",
+                      "title": "Compatibilidad de case",
+                      "description": "Decidir si un patrón es aplicable al selector y distinguirlo de las restricciones para constantes numéricas o String.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2816",
+                        "U2802"
+                      ]
+                    },
+                    {
+                      "id": "U2819",
+                      "title": "Constantes enum con selector de interfaz",
+                      "description": "Validar etiquetas cualificadas de distintas enumeraciones compatibles con el supertipo del selector.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2816",
+                        "U2306"
+                      ]
+                    },
+                    {
+                      "id": "U2820",
+                      "title": "Selección de case null",
+                      "description": "Determinar cuándo una etiqueta null evita NullPointerException y por qué default solo no captura el selector nulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U2816",
+                        "U809"
+                      ]
+                    },
+                    {
+                      "id": "U2821",
+                      "title": "Etiqueta combinada de respaldo",
+                      "description": "Interpretar case null, default como respaldo final y rechazar su uso antes de otra etiqueta o la mezcla de null con constantes o patrones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U2820"
+                      ]
+                    },
+                    {
+                      "id": "U2822",
+                      "title": "Ámbito en una regla con patrón",
+                      "description": "Delimitar el uso de variables dentro de la guarda y el resultado de la regla frente a otras etiquetas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2818",
+                        "U2809"
+                      ]
+                    },
+                    {
+                      "id": "U2823",
+                      "title": "Caída y vinculación",
+                      "description": "Detectar entradas por caída o etiquetas agrupadas que permitan alcanzar un cuerpo sin haber vinculado las variables requeridas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U2822",
+                        "U813"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M28T3S2",
+                  "title": "Guardas",
+                  "microtopics": [
+                    {
+                      "id": "U2824",
+                      "title": "Evaluación de when",
+                      "description": "Determinar cuándo se ejecuta la guarda y qué etiqueta se prueba a continuación cuando el resultado es false.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2822"
+                      ]
+                    },
+                    {
+                      "id": "U2825",
+                      "title": "Variables externas de una guarda",
+                      "description": "Detectar el uso de variables locales o parámetros externos que no son final ni efectivamente final.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2824",
+                        "U2210"
+                      ]
+                    },
+                    {
+                      "id": "U2826",
+                      "title": "Guardas constantes",
+                      "description": "Distinguir una guarda constante false ilegal de una constante true equivalente a una etiqueta sin guarda.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2824"
+                      ]
+                    },
+                    {
+                      "id": "U2837",
+                      "title": "Forma legal de una guarda",
+                      "description": "Rechazar when tras una constante o default y comprobar que la condición de una etiqueta de patrón sea boolean o Boolean.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2824"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M28T3S3",
+                  "title": "Orden y dominancia",
+                  "microtopics": [
+                    {
+                      "id": "U2827",
+                      "title": "Dominancia entre patrones de tipo",
+                      "description": "Detectar un patrón específico inalcanzable tras otro más general y aplicar la excepción de las guardas no constantes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2826"
+                      ]
+                    },
+                    {
+                      "id": "U2828",
+                      "title": "Dominancia sobre constantes",
+                      "description": "Determinar cuándo un patrón anterior impide una constante posterior y cómo afecta una guarda no constante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2827",
+                        "U2819"
+                      ]
+                    },
+                    {
+                      "id": "U2838",
+                      "title": "Posición de default ante patrones",
+                      "description": "Distinguir el default intermedio de un switch clásico de la colocación ilegal de un patrón o de case null después de default.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U812",
+                        "U2820",
+                        "U2827"
+                      ]
+                    },
+                    {
+                      "id": "U2829",
+                      "title": "Dominancia estructural",
+                      "description": "Comparar patrones del mismo record componente a componente y detectar cuándo un patrón de tipo cubre al de record.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2827",
+                        "U2813"
+                      ]
+                    },
+                    {
+                      "id": "U2830",
+                      "title": "Patrón incondicional y respaldo",
+                      "description": "Detectar la combinación ilegal de un patrón incondicional no guardado para el selector con default en cualquier orden.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2827",
+                        "U2821"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M28T4",
+              "title": "Cobertura y ejecución",
+              "subtopics": [
+                {
+                  "id": "M28T4S1",
+                  "title": "Exhaustividad",
+                  "microtopics": [
+                    {
+                      "id": "U2831",
+                      "title": "Obligación de exhaustividad",
+                      "description": "Distinguir la exigencia para expresiones y sentencias mejoradas de la posibilidad de omitir casos en sentencias clásicas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CF1"
+                      ],
+                      "prerequisites": [
+                        "U2817",
+                        "U819"
+                      ]
+                    },
+                    {
+                      "id": "U2832",
+                      "title": "Cobertura de una rama guardada",
+                      "description": "Determinar qué patrones contribuyen a la cobertura estática sin deducir exhaustividad de condiciones arbitrarias complementarias.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2831",
+                        "U2826"
+                      ]
+                    },
+                    {
+                      "id": "U2833",
+                      "title": "Cobertura de tipos sellados",
+                      "description": "Recorrer ramas permitidas y decidir si quedan valores posibles de una clase concreta o rama abierta sin cubrir.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2832",
+                        "U2712"
+                      ]
+                    },
+                    {
+                      "id": "U2834",
+                      "title": "Cobertura de componentes de record",
+                      "description": "Comprobar si varias alternativas cubren las combinaciones de componentes de un record simple con tipos sellados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2833",
+                        "U2813"
+                      ]
+                    },
+                    {
+                      "id": "U2835",
+                      "title": "Evolución binaria y MatchException",
+                      "description": "Identificar el fallo de una selección compilada como exhaustiva ante una nueva constante o subtipo sin recompilar el consumidor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2833",
+                        "U2315"
+                      ]
+                    },
+                    {
+                      "id": "U2836",
+                      "title": "Desestructuración exhaustiva sin coincidencia",
+                      "description": "Distinguir cobertura en compilación de MatchException por un componente anidado nulo sin otra regla aplicable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U2834",
+                        "U2814"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
