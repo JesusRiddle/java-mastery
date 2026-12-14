@@ -1,5 +1,5 @@
 {
-  "version": "3.17",
+  "version": "3.18",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -18007,37 +18007,2904 @@
         {
           "id": "M48",
           "title": "Hilos de plataforma y ciclo de vida de los hilos",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M48T1",
+              "title": "Tareas e hilos de plataforma",
+              "subtopics": [
+                {
+                  "id": "M48T1S1",
+                  "title": "Modelo de ejecución",
+                  "microtopics": [
+                    {
+                      "id": "U4801",
+                      "title": "Concurrencia y paralelismo",
+                      "description": "Distinguir progreso intercalado de ejecución simultánea sin deducir el número de procesadores a partir de la salida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U1701"
+                      ]
+                    },
+                    {
+                      "id": "U4802",
+                      "title": "Contrato de Runnable",
+                      "description": "Determinar si una tarea sin argumentos ni resultado puede implementar run considerando las excepciones comprobadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4801",
+                        "U4312"
+                      ]
+                    },
+                    {
+                      "id": "U4803",
+                      "title": "Construcción con Thread",
+                      "description": "Identificar la tarea asociada por el constructor y distinguir la instancia Thread del Runnable reutilizable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4802"
+                      ]
+                    },
+                    {
+                      "id": "U4804",
+                      "title": "Redefinición de run",
+                      "description": "Determinar qué código ejecuta una subclase de Thread que redefine run y cuándo se alcanza el Runnable entregado al constructor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4803"
+                      ]
+                    },
+                    {
+                      "id": "U4805",
+                      "title": "Constructor fluido de plataforma",
+                      "description": "Comparar Thread.ofPlatform().unstarted y start según el estado inicial del hilo devuelto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4803"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M48T1S2",
+                  "title": "Inicio e identidad",
+                  "microtopics": [
+                    {
+                      "id": "U4806",
+                      "title": "Llamada directa y arranque",
+                      "description": "Identificar con Thread.currentThread qué hilo ejecuta run al invocarlo directamente o mediante start en un hilo de plataforma.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4803"
+                      ]
+                    },
+                    {
+                      "id": "U4807",
+                      "title": "Arranque único",
+                      "description": "Detectar IllegalThreadStateException al volver a iniciar la misma instancia incluso después de terminar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4806"
+                      ]
+                    },
+                    {
+                      "id": "U4808",
+                      "title": "Intercalaciones posibles",
+                      "description": "Separar el orden interno de las acciones de cada hilo del orden no garantizado entre tareas iniciadas consecutivamente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4806"
+                      ]
+                    },
+                    {
+                      "id": "U4809",
+                      "title": "Nombres de hilos",
+                      "description": "Interpretar getName y la numeración de name con un mismo constructor fluido sin presuponer nombres únicos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4805",
+                        "U4806"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M48T2",
+              "title": "Ciclo de vida y planificación",
+              "subtopics": [
+                {
+                  "id": "M48T2S1",
+                  "title": "Configuración",
+                  "microtopics": [
+                    {
+                      "id": "U4810",
+                      "title": "Condición daemon",
+                      "description": "Determinar el carácter daemon heredado de quien crea el hilo de plataforma y cuándo puede modificarse antes del arranque.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4803"
+                      ]
+                    },
+                    {
+                      "id": "U4811",
+                      "title": "Terminación normal de la JVM",
+                      "description": "Decidir si quedan hilos no daemon iniciados y vivos tras retornar main y reconocer que el trabajo daemon puede quedar incompleto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4810"
+                      ]
+                    },
+                    {
+                      "id": "U4812",
+                      "title": "Prioridad de plataforma",
+                      "description": "Validar el rango de setPriority y distinguir una preferencia de planificación de una garantía de ejecución.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4808"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M48T2S2",
+                  "title": "Estados observables",
+                  "microtopics": [
+                    {
+                      "id": "U4813",
+                      "title": "Inicio y fin observables",
+                      "description": "Relacionar NEW y TERMINATED con isAlive y distinguirlos de una tarea aún activa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4807"
+                      ]
+                    },
+                    {
+                      "id": "U4814",
+                      "title": "Estado RUNNABLE",
+                      "description": "Reconocer que un hilo listo para usar procesador y uno en ejecución pueden compartir el estado RUNNABLE.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4813"
+                      ]
+                    },
+                    {
+                      "id": "U4815",
+                      "title": "Estado BLOCKED",
+                      "description": "Relacionar BLOCKED con la espera para entrar en una región synchronized protegida por un monitor ocupado y distinguirla de una espera genérica.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4813"
+                      ]
+                    },
+                    {
+                      "id": "U4816",
+                      "title": "Espera indefinida y acotada",
+                      "description": "Distinguir WAITING de TIMED_WAITING y tratar getState como una observación transitoria.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4813"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M48T2S3",
+                  "title": "Espera y cesión",
+                  "microtopics": [
+                    {
+                      "id": "U4817",
+                      "title": "Suspensión con sleep",
+                      "description": "Determinar qué hilo se suspende, por qué la duración no fija el instante de reanudación y qué excepción debe tratar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4816"
+                      ]
+                    },
+                    {
+                      "id": "U4818",
+                      "title": "Espera con join",
+                      "description": "Identificar al hilo que espera y el efecto de join sin límite sobre un hilo vivo, terminado o aún sin iniciar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4816"
+                      ]
+                    },
+                    {
+                      "id": "U4827",
+                      "title": "Dependencia entre arranques y esperas",
+                      "description": "Determinar qué secuencias de salida siguen siendo posibles al iniciar dos hilos antes de esperar o al esperar al primero antes de iniciar el segundo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4818",
+                        "U4808"
+                      ]
+                    },
+                    {
+                      "id": "U4819",
+                      "title": "Espera limitada con join",
+                      "description": "Distinguir el retorno void de join(long), el significado de cero y el booleano o fallo de join(Duration) según inicio y duración.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4818",
+                        "U3422"
+                      ]
+                    },
+                    {
+                      "id": "U4820",
+                      "title": "Sugerencia con yield",
+                      "description": "Reconocer que Thread.yield puede ignorarse y no obliga a ejecutar otra tarea.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4814"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M48T3",
+              "title": "Interrupción y fin excepcional",
+              "subtopics": [
+                {
+                  "id": "M48T3S1",
+                  "title": "Cancelación cooperativa",
+                  "microtopics": [
+                    {
+                      "id": "U4821",
+                      "title": "Solicitud de interrupción",
+                      "description": "Distinguir establecer el indicador mediante interrupt de terminar forzosamente el código que se ejecuta.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4806"
+                      ]
+                    },
+                    {
+                      "id": "U4822",
+                      "title": "Lectura del indicador",
+                      "description": "Contrastar isInterrupted sobre un hilo concreto con Thread.interrupted sobre el actual y localizar cuándo se borra el indicador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4821"
+                      ]
+                    },
+                    {
+                      "id": "U4823",
+                      "title": "Interrupción de una espera",
+                      "description": "Determinar quién recibe InterruptedException durante sleep o join y qué ocurre con su estado de interrupción.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4822",
+                        "U4817",
+                        "U4818"
+                      ]
+                    },
+                    {
+                      "id": "U4824",
+                      "title": "Conservación de la interrupción",
+                      "description": "Distinguir propagación de InterruptedException de restauración del indicador y salida cooperativa cuando run no permite propagarla.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4823"
+                      ]
+                    },
+                    {
+                      "id": "U4828",
+                      "title": "Interrupción pendiente antes de dormir",
+                      "description": "Predecir el efecto de entrar en sleep con el indicador ya activo y distinguirlo de comprobar y borrar antes el estado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4823"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M48T3S2",
+                  "title": "Terminación de la tarea",
+                  "microtopics": [
+                    {
+                      "id": "U4825",
+                      "title": "Fallo sin captura",
+                      "description": "Determinar qué hilo termina por una excepción no capturada y por qué un catch alrededor de start no la recibe.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4806",
+                        "U2904"
+                      ]
+                    },
+                    {
+                      "id": "U4826",
+                      "title": "Manejador de terminación excepcional",
+                      "description": "Identificar el hilo y la excepción que recibe un UncaughtExceptionHandler y distinguirlo de una recuperación dentro de run.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4825"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Concurrencia frente a paralelismo, Thread y Runnable, creación mediante constructores y Thread.ofPlatform, start frente a run, currentThread, nombres, daemon, prioridades, estados NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING y TERMINATED, isAlive, join, sleep, yield, interrupción cooperativa, InterruptedException y estado de interrupción; excepciones no capturadas y terminación de la JVM. No garantizar orden de ejecución. Coordinación de memoria en M51."
         },
         {
           "id": "M49",
           "title": "Tareas concurrentes, Executor Framework y Future",
           "scope": "Executor, ExecutorService, ScheduledExecutorService, Runnable y Callable; execute frente a submit, Future, get con y sin timeout, cancel, isDone, isCancelled y estados de Future y métodos state, resultNow y exceptionNow en Java 21; ExecutionException, InterruptedException y TimeoutException; invokeAll e invokeAny. Fábricas de executors de un hilo, tamaño fijo, caché, programados y work-stealing; planificación única, a tasa fija y con demora fija. shutdown, shutdownNow, awaitTermination, close y try-with-resources; rechazo de tareas y límites de recursos. ThreadFactory, ThreadPoolExecutor, ForkJoinPool y CompletableFuture como profundización delimitada; executor de hilos virtuales en M50.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M49T1",
+              "title": "Envío y ejecución",
+              "subtopics": [
+                {
+                  "id": "M49T1S1",
+                  "title": "Tareas y servicios",
+                  "microtopics": [
+                    {
+                      "id": "U4901",
+                      "title": "Callable frente a Runnable",
+                      "description": "Determinar si call puede producir un resultado tipado y propagar una excepción comprobada frente al contrato de run.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4802"
+                      ]
+                    },
+                    {
+                      "id": "U4902",
+                      "title": "Delegación con Executor",
+                      "description": "Distinguir el envío mediante execute de la creación explícita de un hilo sin exigir ejecución asíncrona al contrato.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4806"
+                      ]
+                    },
+                    {
+                      "id": "U4903",
+                      "title": "Envío mediante ExecutorService",
+                      "description": "Seleccionar submit para Callable, Runnable o Runnable con resultado explícito y deducir el tipo y valor normal del Future.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4902",
+                        "U4901"
+                      ]
+                    },
+                    {
+                      "id": "U4904",
+                      "title": "Sobrecargas de submit con lambdas",
+                      "description": "Determinar cuándo un cuerpo permite seleccionar Callable o Runnable y cómo forzar el contrato deseado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4903",
+                        "U4317"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M49T1S2",
+                  "title": "Políticas de ejecución",
+                  "microtopics": [
+                    {
+                      "id": "U4905",
+                      "title": "Ejecutor de un hilo",
+                      "description": "Identificar la ejecución secuencial de tareas aceptadas por newSingleThreadExecutor sin exigir que sobreviva el mismo trabajador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4902",
+                        "U4808"
+                      ]
+                    },
+                    {
+                      "id": "U4906",
+                      "title": "Grupo de tamaño fijo",
+                      "description": "Relacionar el máximo de tareas activas de newFixedThreadPool con la acumulación de pendientes en una cola sin límite prefijado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4905"
+                      ]
+                    },
+                    {
+                      "id": "U4907",
+                      "title": "Grupo con caché",
+                      "description": "Deducir cuándo newCachedThreadPool reutiliza hilos o crea otros y reconocer el riesgo de crecimiento bajo carga.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4902"
+                      ]
+                    },
+                    {
+                      "id": "U4908",
+                      "title": "Robo de trabajo",
+                      "description": "Interpretar el paralelismo objetivo de newWorkStealingPool sin atribuirle un orden de ejecución garantizado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4902"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M49T2",
+              "title": "Resultados y cancelación",
+              "subtopics": [
+                {
+                  "id": "M49T2S1",
+                  "title": "Espera por un resultado",
+                  "microtopics": [
+                    {
+                      "id": "U4909",
+                      "title": "Espera con Future.get",
+                      "description": "Determinar cuándo se bloquea el consumidor y distinguir interrumpir al que espera de cancelar la tarea.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4903",
+                        "U4823"
+                      ]
+                    },
+                    {
+                      "id": "U4910",
+                      "title": "Fallo de una tarea enviada",
+                      "description": "Recuperar la causa de ExecutionException mediante get y distinguirla de un fallo no capturado al usar execute en un grupo de hilos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4909",
+                        "U2919",
+                        "U4825"
+                      ]
+                    },
+                    {
+                      "id": "U4911",
+                      "title": "Tiempo límite de get",
+                      "description": "Interpretar el tiempo máximo de espera con TimeUnit y distinguir TimeoutException de InterruptedException y ExecutionException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4909"
+                      ]
+                    },
+                    {
+                      "id": "U4935",
+                      "title": "Plazo del consumidor frente al de la tarea",
+                      "description": "Seguir un segundo get tras TimeoutException y determinar si la tarea puede entregar su resultado sin enviarse de nuevo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4911"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M49T2S2",
+                  "title": "Estado de Future en Java 21",
+                  "microtopics": [
+                    {
+                      "id": "U4912",
+                      "title": "Intento de cancelación",
+                      "description": "Interpretar cancel(false) y cancel(true) según si la tarea comenzó y distinguir una interrupción solicitada del cese efectivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4909"
+                      ]
+                    },
+                    {
+                      "id": "U4913",
+                      "title": "Consulta de finalización",
+                      "description": "Relacionar isDone e isCancelled con éxito, fallo y cancelación y reconocer CancellationException al recuperar un resultado cancelado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4912",
+                        "U4910"
+                      ]
+                    },
+                    {
+                      "id": "U4914",
+                      "title": "Estados de Future",
+                      "description": "Clasificar la observación de state entre RUNNING, SUCCESS, FAILED y CANCELLED sin confundir RUNNING con estar usando un procesador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4913"
+                      ]
+                    },
+                    {
+                      "id": "U4915",
+                      "title": "Resultado inmediato",
+                      "description": "Determinar cuándo resultNow devuelve el resultado incluso si es null y cuándo lanza IllegalStateException sin esperar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4914"
+                      ]
+                    },
+                    {
+                      "id": "U4916",
+                      "title": "Excepción inmediata",
+                      "description": "Distinguir el fallo original obtenido con exceptionNow de ExecutionException y detectar estados incompatibles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4914"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M49T2S3",
+                  "title": "Ejecución por lotes",
+                  "microtopics": [
+                    {
+                      "id": "U4917",
+                      "title": "Lote con invokeAll",
+                      "description": "Relacionar el orden de los Future devueltos con el de entrada aunque cambie el orden de finalización y alguna tarea falle.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4913",
+                        "U3801"
+                      ]
+                    },
+                    {
+                      "id": "U4918",
+                      "title": "Límite de invokeAll",
+                      "description": "Determinar qué tareas se cancelan al expirar el plazo o interrumpirse la espera y cuándo se devuelve la lista.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4917",
+                        "U4911"
+                      ]
+                    },
+                    {
+                      "id": "U4919",
+                      "title": "Primer éxito con invokeAny",
+                      "description": "Determinar qué resultado puede devolverse y qué ocurre con tareas pendientes, un lote vacío o un lote sin éxitos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4910",
+                        "U4912"
+                      ]
+                    },
+                    {
+                      "id": "U4920",
+                      "title": "Límite de invokeAny",
+                      "description": "Distinguir la expiración sin éxito de la finalización excepcional de todas las tareas antes del límite.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4919",
+                        "U4911"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M49T3",
+              "title": "Planificación y cierre",
+              "subtopics": [
+                {
+                  "id": "M49T3S1",
+                  "title": "ScheduledExecutorService",
+                  "microtopics": [
+                    {
+                      "id": "U4921",
+                      "title": "Programación única",
+                      "description": "Elegir un ejecutor programado y deducir el resultado de schedule con Runnable o Callable a partir de una demora relativa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4903",
+                        "U4906"
+                      ]
+                    },
+                    {
+                      "id": "U4936",
+                      "title": "Demora relativa de programación",
+                      "description": "Distinguir el momento en que una tarea pasa a ser elegible de su inicio efectivo y el tratamiento de demoras únicas iguales a cero o negativas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4921"
+                      ]
+                    },
+                    {
+                      "id": "U4922",
+                      "title": "Tasa fija",
+                      "description": "Calcular los instantes previstos de scheduleAtFixedRate y distinguir retraso de solapamiento cuando una ejecución supera el periodo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4921"
+                      ]
+                    },
+                    {
+                      "id": "U4923",
+                      "title": "Demora fija",
+                      "description": "Calcular el siguiente inicio posible de scheduleWithFixedDelay desde el fin anterior y detectar intervalos no positivos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4921"
+                      ]
+                    },
+                    {
+                      "id": "U4924",
+                      "title": "Fin de una tarea periódica",
+                      "description": "Predecir la supresión de ejecuciones posteriores por fallo o cancelación y el comportamiento del Future periódico.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4922",
+                        "U4923",
+                        "U4910"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M49T3S2",
+                  "title": "Ciclo de vida del servicio",
+                  "microtopics": [
+                    {
+                      "id": "U4925",
+                      "title": "Cierre ordenado",
+                      "description": "Distinguir shutdown de la espera por terminación y reconocer el rechazo de nuevos envíos mediante RejectedExecutionException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4903"
+                      ]
+                    },
+                    {
+                      "id": "U4937",
+                      "title": "Cierre de un ejecutor programado",
+                      "description": "Predecir el destino de tareas periódicas y de una ejecución única ya diferida bajo las políticas predeterminadas de ScheduledThreadPoolExecutor tras shutdown.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4924",
+                        "U4925"
+                      ]
+                    },
+                    {
+                      "id": "U4926",
+                      "title": "Cierre inmediato solicitado",
+                      "description": "Identificar qué tareas devuelve shutdownNow y por qué interrumpir a los trabajadores no garantiza que terminen.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4925",
+                        "U4824"
+                      ]
+                    },
+                    {
+                      "id": "U4927",
+                      "title": "Observación de la terminación",
+                      "description": "Distinguir isShutdown de isTerminated y el resultado de awaitTermination sin atribuirle el inicio del cierre.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4925",
+                        "U4911"
+                      ]
+                    },
+                    {
+                      "id": "U4928",
+                      "title": "Cierre automático del servicio",
+                      "description": "Determinar cuándo close espera a las tareas aceptadas al salir de try con recursos y cómo responde a una interrupción.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4926",
+                        "U4927",
+                        "U2921"
+                      ]
+                    },
+                    {
+                      "id": "U4929",
+                      "title": "Agotamiento de trabajadores",
+                      "description": "Detectar esperas sin progreso cuando todos los trabajadores esperan mediante get tareas pendientes del mismo grupo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4928",
+                        "U4906"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M49T4",
+              "title": "Extensiones del modelo",
+              "subtopics": [
+                {
+                  "id": "M49T4S1",
+                  "title": "Personalización y composición",
+                  "microtopics": [
+                    {
+                      "id": "U4930",
+                      "title": "Creación por ThreadFactory",
+                      "description": "Distinguir la producción de hilos sin iniciar mediante una fábrica de la política de asignación de tareas del ejecutor.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4805",
+                        "U4902"
+                      ]
+                    },
+                    {
+                      "id": "U4931",
+                      "title": "Admisión en ThreadPoolExecutor",
+                      "description": "Seguir la decisión entre crear un trabajador básico, encolar, crecer hasta el máximo o aplicar rechazo ante saturación.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4906",
+                        "U4925"
+                      ]
+                    },
+                    {
+                      "id": "U4932",
+                      "title": "Descomposición en ForkJoinPool",
+                      "description": "Relacionar fork y join de subtareas con reparto de trabajo sin confundir ForkJoinTask.join con Thread.join.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4908"
+                      ]
+                    },
+                    {
+                      "id": "U4933",
+                      "title": "Etapas de CompletableFuture",
+                      "description": "Deducir el tipo resultante de supplyAsync seguido de thenApply y distinguir una etapa dependiente de la espera con get.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4910",
+                        "U4323"
+                      ]
+                    },
+                    {
+                      "id": "U4934",
+                      "title": "Fallo de una etapa",
+                      "description": "Distinguir la propagación de un fallo a etapas dependientes y las envolturas de join y get en una finalización excepcional no cancelada.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4933"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "M50",
           "title": "Hilos virtuales (Virtual Threads) de Java 21",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M50T1",
+              "title": "Creación e identidad",
+              "subtopics": [
+                {
+                  "id": "M50T1S1",
+                  "title": "API estable de Java 21",
+                  "microtopics": [
+                    {
+                      "id": "U5001",
+                      "title": "Arranque de un hilo virtual",
+                      "description": "Distinguir los hilos iniciados por Thread.startVirtualThread o Thread.ofVirtual().start de los creados con unstarted.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U4805",
+                        "U4807"
+                      ]
+                    },
+                    {
+                      "id": "U5002",
+                      "title": "Invocación directa de run en un hilo virtual",
+                      "description": "Reconocer que llamar directamente a run sobre un hilo virtual no ejecuta su tarea ni lo inicia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U5001"
+                      ]
+                    },
+                    {
+                      "id": "U5003",
+                      "title": "Identificación de hilos virtuales",
+                      "description": "Determinar el resultado de currentThread().isVirtual y distinguir un nombre vacío predeterminado de una prueba de virtualidad.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U5001",
+                        "U4809"
+                      ]
+                    },
+                    {
+                      "id": "U5004",
+                      "title": "Daemon y prioridad virtual",
+                      "description": "Predecir el rechazo de setDaemon(false) antes del inicio y el efecto de solicitar una prioridad válida distinta de NORM_PRIORITY.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U5001",
+                        "U4812",
+                        "U4811"
+                      ]
+                    },
+                    {
+                      "id": "U5005",
+                      "title": "Coordinación del fin virtual",
+                      "description": "Trazar una interrupción cooperativa y la espera mediante join sin asumir que el hilo virtual mantiene viva la JVM.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U5001",
+                        "U4824"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M50T1S2",
+                  "title": "Una tarea por hilo",
+                  "microtopics": [
+                    {
+                      "id": "U5006",
+                      "title": "Fábrica de hilos virtuales",
+                      "description": "Deducir qué crea Thread.ofVirtual().factory().newThread y separar la configuración común del inicio de cada instancia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U5001"
+                      ]
+                    },
+                    {
+                      "id": "U5007",
+                      "title": "Ejecutor virtual por tarea",
+                      "description": "Determinar cuántos hilos virtuales nuevos se crean para tareas aceptadas por newVirtualThreadPerTaskExecutor y distinguirlo de un grupo fijo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U5006",
+                        "U4903"
+                      ]
+                    },
+                    {
+                      "id": "U5016",
+                      "title": "Ejecutor por tarea con fábrica explícita",
+                      "description": "Determinar qué tipo de hilo crea newThreadPerTaskExecutor según la fábrica recibida y reconocer su equivalencia con la fábrica virtual dedicada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U5007"
+                      ]
+                    },
+                    {
+                      "id": "U5008",
+                      "title": "Espera de tareas virtuales",
+                      "description": "Distinguir esperar la terminación mediante close de recuperar resultados y fallos mediante los Future devueltos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U5007",
+                        "U4928"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M50T2",
+              "title": "Planificación y recursos",
+              "subtopics": [
+                {
+                  "id": "M50T2S1",
+                  "title": "Montaje sobre hilos de plataforma",
+                  "microtopics": [
+                    {
+                      "id": "U5009",
+                      "title": "Planificación M:N",
+                      "description": "Relacionar múltiples hilos virtuales con un conjunto de hilos portadores sin exigir afinidad permanente ni confundir sus identidades.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U5003"
+                      ]
+                    },
+                    {
+                      "id": "U5010",
+                      "title": "Desmontaje al esperar",
+                      "description": "Explicar cómo una espera compatible libera al portador para otro hilo virtual y permite reanudar en un portador distinto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U5009",
+                        "U4817"
+                      ]
+                    },
+                    {
+                      "id": "U5011",
+                      "title": "Fijación al portador en Java 21",
+                      "description": "Identificar el bloqueo con un monitor synchronized adquirido o durante ejecución nativa como causas de fijación al portador en Java 21.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5010",
+                        "U4815"
+                      ]
+                    },
+                    {
+                      "id": "U5012",
+                      "title": "Impacto de la fijación prolongada",
+                      "description": "Distinguir una sección breve en memoria de una espera frecuente y prolongada que reduce la disponibilidad de portadores.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5011"
+                      ]
+                    },
+                    {
+                      "id": "U5017",
+                      "title": "Bloqueo y fijación en el JDK 21",
+                      "description": "Distinguir una espera que desmonta el hilo virtual de una operación que retiene al portador sin implicar necesariamente fijación por monitor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5011"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M50T2S2",
+                  "title": "Selección de estrategia",
+                  "microtopics": [
+                    {
+                      "id": "U5013",
+                      "title": "Cargas de espera y de cálculo",
+                      "description": "Distinguir mejora de capacidad para muchas tareas de E/S de la velocidad de una tarea limitada por CPU.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U5010"
+                      ]
+                    },
+                    {
+                      "id": "U5014",
+                      "title": "Límite del recurso escaso",
+                      "description": "Separar la cantidad de tareas virtuales del cupo de acceso simultáneo a un servicio sin reutilizar hilos virtuales en un pool.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5013",
+                        "U5007"
+                      ]
+                    },
+                    {
+                      "id": "U5015",
+                      "title": "Coste de ThreadLocal virtual",
+                      "description": "Identificar a qué hilo pertenece cada valor y estimar el coste de replicar objetos pesados en muchos hilos virtuales.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5009",
+                        "U5007"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Thread.ofVirtual, Thread.startVirtualThread, isVirtual, creación y ejecución con newVirtualThreadPerTaskExecutor y ThreadFactory; mismas reglas de ciclo de vida e interrupción de Thread, daemon y prioridad fija; planificación M:N, carrier threads, montaje y desmontaje, bloqueo y pinning específico de Java 21, diferencias entre tareas I/O-bound y CPU-bound, escalabilidad frente a velocidad individual. No agrupar hilos virtuales en pools; limitar acceso a recursos mediante mecanismos apropiados de M51. ThreadLocal como profundización y coste por hilo; excluir Structured Concurrency y Scoped Values preview de Java 21."
         },
         {
           "id": "M51",
           "title": "Modelo de memoria de Java, sincronización y seguridad de hilos",
           "scope": "Estado compartido, condiciones de carrera y data races, atomicidad, visibilidad, orden y happens-before (start, join, monitores, volatile envío de tareas a Executor y recuperación mediante Future.get); publicación segura, inmutabilidad y confinamiento. synchronized de instancia y estático, bloques, monitores, reentrancia, wait/notify/notifyAll y espera en bucle; volatile y límites en operaciones compuestas. Lock y ReentrantLock, lock/tryLock/lockInterruptibly/unlock con finally, Condition; tipos atómicos y operaciones CAS, diferencias frente a bloqueo. Deadlock, livelock y starvation; Semaphore, CountDownLatch y CyclicBarrier como profundización, sin confundir exclusión con coordinación. Colecciones concurrentes en M52.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M51T1",
+              "title": "Estado compartido y modelo de memoria",
+              "subtopics": [
+                {
+                  "id": "M51T1S1",
+                  "title": "Riesgos de concurrencia",
+                  "microtopics": [
+                    {
+                      "id": "U5101",
+                      "title": "Estado accesible desde varios hilos",
+                      "description": "Distinguir variables locales independientes de campos y componentes de arreglo compartidos mediante referencias copiadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U4808",
+                        "U1702"
+                      ]
+                    },
+                    {
+                      "id": "U5102",
+                      "title": "Pérdida de actualizaciones",
+                      "description": "Descomponer un incremento en lectura, cálculo y escritura y localizar una intercalación que pierda un cambio.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5101"
+                      ]
+                    },
+                    {
+                      "id": "U5103",
+                      "title": "Visibilidad entre hilos",
+                      "description": "Determinar por qué la escritura de un indicador ordinario puede no ser observada por un hilo que espera.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5101"
+                      ]
+                    },
+                    {
+                      "id": "U5104",
+                      "title": "Orden de programa y observación",
+                      "description": "Distinguir el orden exigido dentro de un hilo de lo que otro puede observar sin sincronización aunque se use sleep o yield.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5103",
+                        "U4817"
+                      ]
+                    },
+                    {
+                      "id": "U5105",
+                      "title": "Relación happens-before",
+                      "description": "Construir una cadena transitiva de orden de programa y sincronización sin inferirla del tiempo de reloj.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5104"
+                      ]
+                    },
+                    {
+                      "id": "U5106",
+                      "title": "Carrera de datos y condición de carrera",
+                      "description": "Detectar accesos conflictivos sin orden happens-before y distinguirlos de una decisión compuesta vulnerable aun con pasos individuales seguros.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5105",
+                        "U5102"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M51T1S2",
+                  "title": "Garantías de transferencia",
+                  "microtopics": [
+                    {
+                      "id": "U5107",
+                      "title": "Publicación al iniciar",
+                      "description": "Determinar qué escrituras anteriores a start quedan visibles para las acciones del nuevo hilo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5105"
+                      ]
+                    },
+                    {
+                      "id": "U5108",
+                      "title": "Visibilidad tras la terminación del hilo",
+                      "description": "Identificar los efectos visibles tras detectar la terminación mediante join y distinguir una espera que solo agotó su plazo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5105",
+                        "U4818"
+                      ]
+                    },
+                    {
+                      "id": "U5146",
+                      "title": "Detección de interrupción y visibilidad",
+                      "description": "Determinar qué acciones del hilo que llama a interrupt preceden a la detección de la interrupción por otro hilo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5105",
+                        "U4823"
+                      ]
+                    },
+                    {
+                      "id": "U5109",
+                      "title": "Envío al ejecutor",
+                      "description": "Delimitar qué escrituras anteriores al envío quedan ordenadas antes de la ejecución de la tarea sin extenderlo a cambios posteriores.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5105",
+                        "U4902"
+                      ]
+                    },
+                    {
+                      "id": "U5110",
+                      "title": "Recuperación mediante Future.get",
+                      "description": "Trazar la visibilidad de los efectos de la tarea tras obtener su resultado y distinguirla de una espera vencida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5109",
+                        "U4909"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M51T1S3",
+                  "title": "Reducción del estado compartido",
+                  "microtopics": [
+                    {
+                      "id": "U5111",
+                      "title": "Confinamiento por hilo",
+                      "description": "Detectar cuándo un objeto inicialmente local deja de estar confinado al escapar hacia otra tarea.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5101",
+                        "U4315"
+                      ]
+                    },
+                    {
+                      "id": "U5112",
+                      "title": "Construcción segura de valores inmutables",
+                      "description": "Reconocer la garantía de inicialización de campos final de un objeto correctamente construido y el riesgo de publicar this antes de terminar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5105",
+                        "U2510"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M51T2",
+              "title": "Monitores y señalización",
+              "subtopics": [
+                {
+                  "id": "M51T2S1",
+                  "title": "Exclusión intrínseca",
+                  "microtopics": [
+                    {
+                      "id": "U5113",
+                      "title": "Identidad del monitor",
+                      "description": "Determinar qué bloques synchronized se excluyen por usar el mismo objeto incluso a través de alias y detectar el intento de bloquear null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5106",
+                        "U4815"
+                      ]
+                    },
+                    {
+                      "id": "U5114",
+                      "title": "Método sincronizado de instancia",
+                      "description": "Relacionar el monitor de this con llamadas simultáneas sobre receptores iguales o distintos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5113"
+                      ]
+                    },
+                    {
+                      "id": "U5115",
+                      "title": "Método sincronizado estático",
+                      "description": "Identificar el objeto Class de la clase declarante y distinguirlo de los monitores de sus instancias.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5114"
+                      ]
+                    },
+                    {
+                      "id": "U5116",
+                      "title": "Visibilidad mediante el mismo monitor",
+                      "description": "Deducir qué escrituras preceden a una adquisición posterior tras liberar el monitor y por qué proteger solo un lado no basta.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5113"
+                      ]
+                    },
+                    {
+                      "id": "U5117",
+                      "title": "Reentrancia intrínseca",
+                      "description": "Seguir adquisiciones anidadas por el mismo hilo y la liberación automática al salir normal o excepcionalmente de cada bloque.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5113",
+                        "U2915"
+                      ]
+                    },
+                    {
+                      "id": "U5118",
+                      "title": "Sección crítica compuesta",
+                      "description": "Delimitar una única exclusión para comprobar y actualizar un invariante sin dejar ventanas entre pasos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5116"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M51T2S2",
+                  "title": "Espera condicional",
+                  "microtopics": [
+                    {
+                      "id": "U5119",
+                      "title": "Espera con Object.wait",
+                      "description": "Verificar la posesión del monitor y determinar cuál libera wait y cuál debe recuperar antes de regresar o lanzar InterruptedException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5117",
+                        "U4823"
+                      ]
+                    },
+                    {
+                      "id": "U5147",
+                      "title": "Posesión del monitor al señalizar",
+                      "description": "Identificar IllegalMonitorStateException al invocar wait, notify o notifyAll sin poseer el monitor del receptor aunque se posea otro.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5119"
+                      ]
+                    },
+                    {
+                      "id": "U5120",
+                      "title": "Sleep frente a wait",
+                      "description": "Identificar qué monitor conserva el hilo durante sleep y cuáles permanecen adquiridos al esperar sobre otro objeto con wait.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5119"
+                      ]
+                    },
+                    {
+                      "id": "U5121",
+                      "title": "Notificación individual",
+                      "description": "Determinar qué hilo puede seleccionar notify y por qué el notificador conserva el monitor hasta liberarlo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5119"
+                      ]
+                    },
+                    {
+                      "id": "U5122",
+                      "title": "Notificación colectiva",
+                      "description": "Distinguir despertar a todos con notifyAll de garantizar el orden de readquisición o el cumplimiento de cada condición.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5121"
+                      ]
+                    },
+                    {
+                      "id": "U5123",
+                      "title": "Espera protegida por un bucle",
+                      "description": "Determinar por qué se vuelve a comprobar la condición bajo el monitor tras despertares espurios o cambios realizados por otros hilos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5122"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M51T3",
+              "title": "Visibilidad y bloqueo explícito",
+              "subtopics": [
+                {
+                  "id": "M51T3S1",
+                  "title": "Variables volatile",
+                  "microtopics": [
+                    {
+                      "id": "U5124",
+                      "title": "Publicación con volatile",
+                      "description": "Trazar la relación entre escritura y lectura posterior del mismo campo volatile y las escrituras ordinarias que quedan visibles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5105"
+                      ]
+                    },
+                    {
+                      "id": "U5125",
+                      "title": "Límites de volatile",
+                      "description": "Demostrar por intercalación por qué volatile no hace atómicos el incremento ni una secuencia de comprobar y actuar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5124",
+                        "U5102"
+                      ]
+                    },
+                    {
+                      "id": "U5126",
+                      "title": "Referencia volatile",
+                      "description": "Distinguir la publicación de una referencia de la sincronización de cambios posteriores en sus campos o elementos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5124"
+                      ]
+                    },
+                    {
+                      "id": "U5127",
+                      "title": "Publicación segura de objetos",
+                      "description": "Evaluar la transferencia de un objeto completamente inicializado mediante referencia volatile o acceso protegido por el mismo monitor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5124",
+                        "U5112",
+                        "U5116"
+                      ]
+                    },
+                    {
+                      "id": "U5128",
+                      "title": "Atomicidad de valores de 64 bits",
+                      "description": "Distinguir las garantías de lectura y escritura de long y double ordinarios de las exigidas para volatile por el modelo de memoria.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5124"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M51T3S2",
+                  "title": "Lock y ReentrantLock",
+                  "microtopics": [
+                    {
+                      "id": "U5129",
+                      "title": "Liberación explícita del bloqueo",
+                      "description": "Situar lock antes de try y unlock en finally para liberar solo una adquisición efectiva con garantías de memoria equivalentes al monitor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5116",
+                        "U2915"
+                      ]
+                    },
+                    {
+                      "id": "U5130",
+                      "title": "Propiedad de ReentrantLock",
+                      "description": "Determinar cuántas liberaciones necesita el propietario tras reentrar y reconocer un unlock sin posesión.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5129",
+                        "U5117"
+                      ]
+                    },
+                    {
+                      "id": "U5131",
+                      "title": "Adquisición inmediata",
+                      "description": "Seguir las ramas de tryLock sin espera y detectar una liberación indebida si devuelve false.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5129"
+                      ]
+                    },
+                    {
+                      "id": "U5132",
+                      "title": "Adquisición con plazo",
+                      "description": "Distinguir éxito, expiración e interrupción de tryLock con tiempo máximo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5131",
+                        "U4823"
+                      ]
+                    },
+                    {
+                      "id": "U5133",
+                      "title": "Espera interrumpible de un bloqueo",
+                      "description": "Comparar la respuesta a interrupt de lockInterruptibly y lock durante la contención.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5129",
+                        "U4823"
+                      ]
+                    },
+                    {
+                      "id": "U5134",
+                      "title": "Condiciones explícitas",
+                      "description": "Relacionar newCondition con su ReentrantLock y seguir la liberación y readquisición de await en un bucle.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5129",
+                        "U5123"
+                      ]
+                    },
+                    {
+                      "id": "U5135",
+                      "title": "Señalización selectiva",
+                      "description": "Determinar qué conjunto de espera recibe signal o signalAll cuando varias condiciones comparten un bloqueo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5134"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M51T4",
+              "title": "Actualización atómica y progreso",
+              "subtopics": [
+                {
+                  "id": "M51T4S1",
+                  "title": "Operaciones indivisibles",
+                  "microtopics": [
+                    {
+                      "id": "U5136",
+                      "title": "Contador atómico",
+                      "description": "Distinguir el resultado anterior o posterior de getAndIncrement, incrementAndGet y sus variantes de suma en AtomicInteger y AtomicLong.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5125"
+                      ]
+                    },
+                    {
+                      "id": "U5137",
+                      "title": "Comparación e intercambio",
+                      "description": "Predecir el cambio y el booleano de compareAndSet en AtomicBoolean, AtomicInteger y AtomicReference usando identidad para referencias.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5136"
+                      ]
+                    },
+                    {
+                      "id": "U5148",
+                      "title": "Transición condicional con CAS",
+                      "description": "Trazar el reintento tras compareAndSet fallido recalculando el valor propuesto desde una lectura actualizada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5137"
+                      ]
+                    },
+                    {
+                      "id": "U5138",
+                      "title": "Reintento de una actualización",
+                      "description": "Identificar por qué updateAndGet o getAndUpdate pueden evaluar varias veces una función y exigir que no produzca efectos laterales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5137",
+                        "U4325"
+                      ]
+                    },
+                    {
+                      "id": "U5139",
+                      "title": "Elección entre CAS y bloqueo",
+                      "description": "Determinar cuándo una transición atómica de una variable basta y cuándo varias actualizaciones independientes dejan un invariante expuesto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5137",
+                        "U5118"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M51T4S2",
+                  "title": "Problemas de progreso",
+                  "microtopics": [
+                    {
+                      "id": "U5140",
+                      "title": "Interbloqueo",
+                      "description": "Reconstruir un ciclo de espera por dos recursos y comprobar si un orden global de adquisición rompe el ciclo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5130"
+                      ]
+                    },
+                    {
+                      "id": "U5141",
+                      "title": "Livelock",
+                      "description": "Detectar reintentos activos en los que los participantes ceden repetidamente sin completar la operación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5131"
+                      ]
+                    },
+                    {
+                      "id": "U5142",
+                      "title": "Inanición",
+                      "description": "Reconocer la falta prolongada de acceso de un participante y los límites de la equidad de ReentrantLock ante tryLock sin plazo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5130"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M51T4S3",
+                  "title": "Coordinadores",
+                  "microtopics": [
+                    {
+                      "id": "U5143",
+                      "title": "Permisos de Semaphore",
+                      "description": "Limitar operaciones simultáneas con acquire y release y evitar liberar permisos no adquiridos tras una interrupción.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5014",
+                        "U4823"
+                      ]
+                    },
+                    {
+                      "id": "U5144",
+                      "title": "Cuenta regresiva con CountDownLatch",
+                      "description": "Identificar qué acciones desbloquea alcanzar cero con countDown y por qué el contador no se reinicia.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5105",
+                        "U4823"
+                      ]
+                    },
+                    {
+                      "id": "U5145",
+                      "title": "Rondas de CyclicBarrier",
+                      "description": "Determinar cuándo se completa una generación de await y cómo afecta una interrupción a los otros participantes de la barrera.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5144"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "M52",
           "title": "Colecciones concurrentes y operaciones thread-safe",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M52T1",
+              "title": "Garantías de las colecciones compartidas",
+              "subtopics": [
+                {
+                  "id": "M52T1S1",
+                  "title": "Acceso y publicación",
+                  "microtopics": [
+                    {
+                      "id": "U5201",
+                      "title": "Seguridad de métodos y secuencias",
+                      "description": "Detectar una carrera entre consultar y modificar una colección aunque cada llamada sea segura por separado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5106",
+                        "U3619"
+                      ]
+                    },
+                    {
+                      "id": "U5202",
+                      "title": "Transferencia mediante una colección concurrente",
+                      "description": "Determinar qué acciones anteriores a insertar un objeto preceden a su acceso o retirada posterior desde otro hilo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5201"
+                      ]
+                    },
+                    {
+                      "id": "U5203",
+                      "title": "Recorrido débilmente consistente",
+                      "description": "Distinguir la tolerancia a cambios durante el recorrido de una instantánea fija y de un iterador fail-fast.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5201"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M52T1S2",
+                  "title": "Envoltorios sincronizados",
+                  "microtopics": [
+                    {
+                      "id": "U5204",
+                      "title": "Envoltorios sincronizados de Collections",
+                      "description": "Identificar el monitor y la vía de acceso que deben compartir los usuarios de synchronizedList, synchronizedSet y synchronizedMap.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5201",
+                        "U5113"
+                      ]
+                    },
+                    {
+                      "id": "U5205",
+                      "title": "Iteración con bloqueo externo",
+                      "description": "Delimitar el bloqueo que cubre la creación y el consumo del iterador de una colección envuelta incluso en for-each.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5204",
+                        "U3616"
+                      ]
+                    },
+                    {
+                      "id": "U5206",
+                      "title": "Vistas de mapas sincronizados",
+                      "description": "Elegir el envoltorio del mapa como monitor al recorrer keySet, values o entrySet en lugar de bloquear la vista.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5205",
+                        "U4118"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M52T2",
+              "title": "Mapas y conjuntos concurrentes",
+              "subtopics": [
+                {
+                  "id": "M52T2S1",
+                  "title": "Actualizaciones por clave",
+                  "microtopics": [
+                    {
+                      "id": "U5207",
+                      "title": "Contrato de ConcurrentHashMap",
+                      "description": "Relacionar la prohibición de claves y valores null con la detección de ausencia sin asumir orden de recorrido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5201",
+                        "U4103"
+                      ]
+                    },
+                    {
+                      "id": "U5208",
+                      "title": "Inserción atómica por clave",
+                      "description": "Deducir qué hilo instala el valor con putIfAbsent y qué reciben los demás al competir por la misma clave inicialmente ausente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5207",
+                        "U4106"
+                      ]
+                    },
+                    {
+                      "id": "U5209",
+                      "title": "Cambios condicionales de ConcurrentMap",
+                      "description": "Validar la asociación esperada y el resultado de remove o replace condicional sin separar la comprobación de la escritura.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5207",
+                        "U4108",
+                        "U4109"
+                      ]
+                    },
+                    {
+                      "id": "U5210",
+                      "title": "Inicialización en ConcurrentHashMap",
+                      "description": "Determinar cuándo se ejecuta la función de computeIfAbsent y por qué un resultado null o un fallo permite otro intento posterior.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5207",
+                        "U4133"
+                      ]
+                    },
+                    {
+                      "id": "U5211",
+                      "title": "Recomputación atómica por clave",
+                      "description": "Determinar cuándo compute y computeIfPresent de ConcurrentHashMap invocan la función exactamente una vez por llamada según la presencia de la clave.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5207",
+                        "U4135"
+                      ]
+                    },
+                    {
+                      "id": "U5233",
+                      "title": "Actualización recursiva de ConcurrentHashMap",
+                      "description": "Reconocer la prohibición de modificar el mismo mapa desde la función de cálculo y cuándo una recursión detectable provoca IllegalStateException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5211"
+                      ]
+                    },
+                    {
+                      "id": "U5212",
+                      "title": "Fusión concurrente",
+                      "description": "Seguir merge como actualización atómica de una asociación y determinar el efecto de un resultado de fusión nulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5207",
+                        "U4136"
+                      ]
+                    },
+                    {
+                      "id": "U5213",
+                      "title": "Estado global de ConcurrentHashMap",
+                      "description": "Distinguir la garantía por clave de size, isEmpty, putAll o una iteración sin instantánea global durante actualizaciones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5203",
+                        "U5207"
+                      ]
+                    },
+                    {
+                      "id": "U5234",
+                      "title": "Lectura de una clave publicada",
+                      "description": "Relacionar un resultado no nulo de get en ConcurrentHashMap con la actualización de esa clave que produjo el valor sin extender la garantía a otras entradas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5213",
+                        "U5202"
+                      ]
+                    },
+                    {
+                      "id": "U5214",
+                      "title": "Valores mutables compartidos",
+                      "description": "Separar la publicación segura del valor en un mapa concurrente de las mutaciones posteriores que requieren coordinación propia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5202",
+                        "U5207"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M52T2S2",
+                  "title": "Orden por comparación",
+                  "microtopics": [
+                    {
+                      "id": "U5215",
+                      "title": "ConcurrentSkipListMap",
+                      "description": "Resolver consultas por orden natural o comparador con claves y valores no nulos y reconocer el carácter débilmente consistente de sus recorridos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5203",
+                        "U4129"
+                      ]
+                    },
+                    {
+                      "id": "U5216",
+                      "title": "Reintentos en mapas ordenados concurrentes",
+                      "description": "Distinguir la aplicación atómica de funciones de compute y merge en ConcurrentHashMap de la posible reevaluación en ConcurrentSkipListMap.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5215",
+                        "U5211",
+                        "U5212"
+                      ]
+                    },
+                    {
+                      "id": "U5217",
+                      "title": "ConcurrentSkipListSet",
+                      "description": "Determinar unicidad por comparación, navegación y rechazo de null aun con un comparador tolerante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5215"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M52T3",
+              "title": "Lecturas frecuentes y colas sin bloqueo",
+              "subtopics": [
+                {
+                  "id": "M52T3S1",
+                  "title": "Copia en escritura",
+                  "microtopics": [
+                    {
+                      "id": "U5218",
+                      "title": "Instantánea de CopyOnWriteArrayList",
+                      "description": "Determinar qué referencias conserva un iterador creado antes de una escritura y por qué puede observar cambios internos en objetos mutables.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5203",
+                        "U3804"
+                      ]
+                    },
+                    {
+                      "id": "U5219",
+                      "title": "Iterador de solo lectura",
+                      "description": "Identificar remove, set y add no admitidos por los iteradores de copia en escritura aunque se pueda modificar la lista directamente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5218",
+                        "U3816"
+                      ]
+                    },
+                    {
+                      "id": "U5220",
+                      "title": "Inserción sin duplicar en una lista compartida",
+                      "description": "Contrastar addIfAbsent con la secuencia contains y add ante dos inserciones concurrentes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5218"
+                      ]
+                    },
+                    {
+                      "id": "U5221",
+                      "title": "CopyOnWriteArraySet",
+                      "description": "Relacionar unicidad, orden de adición, admisión de null y recorrido por instantánea con el coste de copiar en cada cambio efectivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5218",
+                        "U3906"
+                      ]
+                    },
+                    {
+                      "id": "U5222",
+                      "title": "Selección por frecuencia de escritura",
+                      "description": "Elegir entre iteración por instantánea y recorrido débilmente consistente según la frecuencia de escritura y el coste de conservar referencias antiguas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5218"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M52T3S2",
+                  "title": "Colas concurrentes no acotadas",
+                  "microtopics": [
+                    {
+                      "id": "U5223",
+                      "title": "ConcurrentLinkedQueue",
+                      "description": "Seguir la extracción FIFO con poll y distinguir su null de un elemento almacenado sin usar size para reservar una retirada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5203",
+                        "U4004"
+                      ]
+                    },
+                    {
+                      "id": "U5224",
+                      "title": "ConcurrentLinkedDeque",
+                      "description": "Resolver operaciones concurrentes en ambos extremos sin suponer capacidad fija, elementos nulos ni espera por disponibilidad.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5223",
+                        "U4008"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M52T4",
+              "title": "Intercambio bloqueante",
+              "subtopics": [
+                {
+                  "id": "M52T4S1",
+                  "title": "Capacidad y espera",
+                  "microtopics": [
+                    {
+                      "id": "U5225",
+                      "title": "Inserción con BlockingQueue",
+                      "description": "Distinguir excepción, false y espera de add, offer y put cuando se agota la capacidad y reconocer el rechazo de null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5202",
+                        "U4002"
+                      ]
+                    },
+                    {
+                      "id": "U5226",
+                      "title": "Consumo con take",
+                      "description": "Determinar cuándo take espera por un elemento o responde a interrupción frente a remove y poll inmediatos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5225",
+                        "U4823"
+                      ]
+                    },
+                    {
+                      "id": "U5227",
+                      "title": "Operaciones con tiempo máximo",
+                      "description": "Interpretar false de offer y null de poll con plazo sin confundir expiración con InterruptedException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5226",
+                        "U4911"
+                      ]
+                    },
+                    {
+                      "id": "U5228",
+                      "title": "Capacidad de implementaciones FIFO",
+                      "description": "Comparar la capacidad obligatoria de ArrayBlockingQueue con la explícita o predeterminada de LinkedBlockingQueue sin tratar remainingCapacity como reserva.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5225"
+                      ]
+                    },
+                    {
+                      "id": "U5235",
+                      "title": "Prioridad en una cola bloqueante",
+                      "description": "Distinguir la espera de consumidores en PriorityBlockingQueue de la presión por capacidad de una cola acotada y separar prioridad de orden de iteración.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5226",
+                        "U4018"
+                      ]
+                    },
+                    {
+                      "id": "U5229",
+                      "title": "Entrega directa en SynchronousQueue",
+                      "description": "Determinar cuándo pueden completarse put y take sin espacio interno para almacenar elementos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5226"
+                      ]
+                    },
+                    {
+                      "id": "U5230",
+                      "title": "Operaciones de BlockingDeque",
+                      "description": "Traducir put, take, offer y poll a extremos de LinkedBlockingDeque y elegir las variantes First o Last adecuadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5227",
+                        "U4008"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M52T4S2",
+                  "title": "Productor y consumidor",
+                  "microtopics": [
+                    {
+                      "id": "U5231",
+                      "title": "Presión por capacidad limitada",
+                      "description": "Trazar cuándo progresa o espera cada participante al intercambiar elementos mediante una cola acotada sin mantener un bloqueo externo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5228",
+                        "U5226"
+                      ]
+                    },
+                    {
+                      "id": "U5232",
+                      "title": "Terminación de consumidores",
+                      "description": "Verificar si una política de interrupción o de marcadores no nulos permite terminar a todos los consumidores sin abandonar tareas previstas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC2"
+                      ],
+                      "prerequisites": [
+                        "U5231",
+                        "U4824"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "ConcurrentHashMap, ConcurrentSkipListMap/Set, CopyOnWriteArrayList/Set, ConcurrentLinkedQueue/Deque y BlockingQueue/BlockingDeque con implementaciones representativas; contratos de null, orden, iteración débilmente consistente o instantánea, operaciones atómicas por clave, putIfAbsent, compute y merge según implementación. put/take, offer/poll con timeout, productor-consumidor; Collections.synchronized* y sincronización externa al iterar según contrato. Diferenciar seguridad individual de operaciones compuestas y garantías de consistencia de memoria; elegir implementación según patrón de acceso. Contratos generales en M36–M42."
         },
         {
           "id": "M53",
           "title": "Streams paralelos y procesamiento paralelo",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M53T1",
+              "title": "Modo de procesamiento",
+              "subtopics": [
+                {
+                  "id": "M53T1S1",
+                  "title": "Selección de ejecución",
+                  "microtopics": [
+                    {
+                      "id": "U5301",
+                      "title": "Fuente potencialmente paralela",
+                      "description": "Distinguir Collection.parallelStream de stream y comprobar el modo con isParallel sin inferir cuántos hilos intervendrán.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4501",
+                        "U4801"
+                      ]
+                    },
+                    {
+                      "id": "U5302",
+                      "title": "Modo efectivo del pipeline",
+                      "description": "Determinar qué modo rige la evaluación completa tras encadenar parallel y sequential antes de la terminal.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U5301",
+                        "U4507"
+                      ]
+                    },
+                    {
+                      "id": "U5303",
+                      "title": "Relajación del orden con unordered",
+                      "description": "Distinguir quitar una restricción de encuentro de mezclar elementos o cambiar el modo de procesamiento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U5302",
+                        "U4510"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M53T1S2",
+                  "title": "Partición del trabajo",
+                  "microtopics": [
+                    {
+                      "id": "U5304",
+                      "title": "División con Spliterator",
+                      "description": "Interpretar trySplit, estimateSize y el reparto de prefijos de una fuente ORDERED sin asumir divisiones iguales.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5302"
+                      ]
+                    },
+                    {
+                      "id": "U5305",
+                      "title": "Características de la fuente",
+                      "description": "Distinguir SIZED de SUBSIZED al evaluar qué tamaños de las particiones se conocen exactamente.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5304"
+                      ]
+                    },
+                    {
+                      "id": "U5306",
+                      "title": "Relación con ForkJoinPool",
+                      "description": "Separar el mecanismo habitual de reparto del JDK de una garantía contractual de grupo, hilo o grado de paralelismo.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5302",
+                        "U4908"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M53T2",
+              "title": "Orden y efectos observables",
+              "subtopics": [
+                {
+                  "id": "M53T2S1",
+                  "title": "Terminales paralelas",
+                  "microtopics": [
+                    {
+                      "id": "U5307",
+                      "title": "Orden de las acciones terminales",
+                      "description": "Determinar la precedencia entre acciones de forEachOrdered sin exigir que compartan hilo ni que las etapas previas se ejecuten en orden.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5303",
+                        "U4536",
+                        "U5105"
+                      ]
+                    },
+                    {
+                      "id": "U5308",
+                      "title": "Selección paralela de un elemento",
+                      "description": "Delimitar los resultados permitidos de findFirst y findAny según se conserve o relaje el orden de encuentro.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U5303",
+                        "U4539"
+                      ]
+                    },
+                    {
+                      "id": "U5309",
+                      "title": "Trabajo en curso al cortocircuitar",
+                      "description": "Distinguir el resultado lógico de anyMatch o allMatch del número no garantizado de evaluaciones ya iniciadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U5302",
+                        "U4541"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M53T2S2",
+                  "title": "Etapas con estado",
+                  "microtopics": [
+                    {
+                      "id": "U5310",
+                      "title": "Estabilidad de distinct paralelo",
+                      "description": "Determinar qué representante debe sobrevivir a un empate por igualdad y el coste de conservar el primero al particionar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U5303",
+                        "U4524"
+                      ]
+                    },
+                    {
+                      "id": "U5311",
+                      "title": "Recorte de particiones",
+                      "description": "Identificar cuándo skip y limit deben respetar posiciones globales y qué elementos pueden elegirse sin orden de encuentro.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U5303",
+                        "U4527",
+                        "U4528"
+                      ]
+                    },
+                    {
+                      "id": "U5312",
+                      "title": "Prefijos y coordinación",
+                      "description": "Explicar por qué takeWhile y dropWhile sobre una fuente ordenada no pueden decidir un prefijo independiente por partición.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U5303",
+                        "U4531"
+                      ]
+                    },
+                    {
+                      "id": "U5313",
+                      "title": "Restablecimiento de orden por sorted",
+                      "description": "Determinar qué orden introduce sorted tras unordered y qué se garantiza entre elementos empatados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U5303",
+                        "U4526"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M53T2S3",
+                  "title": "Estado externo",
+                  "microtopics": [
+                    {
+                      "id": "U5314",
+                      "title": "Interferencia con la fuente paralela",
+                      "description": "Distinguir una fuente diseñada para modificación concurrente de una fuente ordinaria modificada desde el pipeline.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5302",
+                        "U4511",
+                        "U5203"
+                      ]
+                    },
+                    {
+                      "id": "U5315",
+                      "title": "Estado seguro y resultado variable",
+                      "description": "Detectar asignaciones no deterministas de índices mediante un contador atómico aunque no se pierdan incrementos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5302",
+                        "U4512",
+                        "U5136"
+                      ]
+                    },
+                    {
+                      "id": "U5331",
+                      "title": "Estado seguro frente a orden de encuentro",
+                      "description": "Distinguir la integridad de una colección concurrente de la preservación del orden al insertar desde forEach paralelo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5307",
+                        "U5223"
+                      ]
+                    },
+                    {
+                      "id": "U5316",
+                      "title": "Acumulación externa insegura",
+                      "description": "Localizar una carrera al escribir desde forEach en un ArrayList compartido y distinguirla del orden final deseado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5307",
+                        "U5102",
+                        "U3603"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M53T3",
+              "title": "Reducciones por particiones",
+              "subtopics": [
+                {
+                  "id": "M53T3S1",
+                  "title": "Equivalencia de resultados",
+                  "microtopics": [
+                    {
+                      "id": "U5317",
+                      "title": "Identidad repetida por partición",
+                      "description": "Calcular la desviación al aplicar una semilla no neutra en varios resultados parciales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U5302",
+                        "U4704"
+                      ]
+                    },
+                    {
+                      "id": "U5318",
+                      "title": "Reagrupación en reduce paralelo",
+                      "description": "Comparar árboles de combinación y detectar cuándo una operación no asociativa permite resultados distintos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U5317",
+                        "U4705"
+                      ]
+                    },
+                    {
+                      "id": "U5319",
+                      "title": "Concatenación ordenada de parciales",
+                      "description": "Reconstruir el orden de segmentos al combinar una reducción asociativa no conmutativa sobre entradas concatenadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U5318",
+                        "U4706"
+                      ]
+                    },
+                    {
+                      "id": "U5320",
+                      "title": "Compatibilidad al combinar parciales",
+                      "description": "Comparar una acumulación directa con la unión de resultados de otro tipo y revelar un combinador incorrecto que una ejecución secuencial podría no usar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U5317",
+                        "U4708"
+                      ]
+                    },
+                    {
+                      "id": "U5321",
+                      "title": "Alias de la identidad en paralelo",
+                      "description": "Detectar por qué compartir una identidad mutable entre particiones de reduce puede duplicar resultados aun con operaciones sincronizadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U5317",
+                        "U4709"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M53T3S2",
+                  "title": "Contenedores y colectores",
+                  "microtopics": [
+                    {
+                      "id": "U5322",
+                      "title": "Acumulación local con collect",
+                      "description": "Seguir la creación de contenedores independientes y la unión de parciales sin compartir una lista externa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U5316",
+                        "U4713"
+                      ]
+                    },
+                    {
+                      "id": "U5323",
+                      "title": "Confinamiento del colector ordinario",
+                      "description": "Justificar la seguridad de contenedores mutables no sincronizados cuando cada parcial queda confinado hasta combinarse.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U5322",
+                        "U4718"
+                      ]
+                    },
+                    {
+                      "id": "U5324",
+                      "title": "Condiciones de reducción concurrente",
+                      "description": "Determinar cuándo CONCURRENT permite acumular sobre un contenedor compartido según UNORDERED o la ausencia de orden de encuentro.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5323",
+                        "U4719"
+                      ]
+                    },
+                    {
+                      "id": "U5325",
+                      "title": "Finalización de parciales combinados",
+                      "description": "Determinar cuándo IDENTITY_FINISH permite omitir el finalizador sin otorgar seguridad concurrente ni alterar la exigencia de orden.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U5324"
+                      ]
+                    },
+                    {
+                      "id": "U5326",
+                      "title": "Agrupación concurrente",
+                      "description": "Contrastar groupingByConcurrent y groupingBy en tipo de mapa, orden de valores y coste de combinar mapas parciales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5324",
+                        "U4737"
+                      ]
+                    },
+                    {
+                      "id": "U5332",
+                      "title": "Agrupación concurrente con reducción posterior",
+                      "description": "Determinar cuándo se puede usar groupingByConcurrent con un colector posterior no concurrente y deducir el tipo de los valores agregados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5326"
+                      ]
+                    },
+                    {
+                      "id": "U5327",
+                      "title": "Seguridad del valor agrupado",
+                      "description": "Distinguir la seguridad de la recolección con un colector posterior ordinario de la seguridad de modificar las listas resultantes desde varios hilos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5326",
+                        "U5214"
+                      ]
+                    },
+                    {
+                      "id": "U5328",
+                      "title": "Mapa concurrente de resultados",
+                      "description": "Determinar el efecto de claves repetidas en toConcurrentMap y reconocer cuándo una fusión dependiente del orden produce resultados variables.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5324",
+                        "U4726",
+                        "U5207"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M53T4",
+              "title": "Criterios de ejecución",
+              "subtopics": [
+                {
+                  "id": "M53T4S1",
+                  "title": "Coste y adecuación",
+                  "microtopics": [
+                    {
+                      "id": "U5329",
+                      "title": "Paralelismo de datos frente a espera",
+                      "description": "Distinguir el reparto de cálculo entre particiones del uso de hilos virtuales para muchas tareas bloqueantes independientes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5302",
+                        "U5013"
+                      ]
+                    },
+                    {
+                      "id": "U5330",
+                      "title": "Coste del procesamiento paralelo",
+                      "description": "Evaluar tamaño, facilidad de partición, reparto desigual del trabajo y coste de combinación sin garantizar aceleración.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC3"
+                      ],
+                      "prerequisites": [
+                        "U5322"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "parallelStream, parallel, sequential, isParallel, orden de encuentro y unordered, forEach frente a forEachOrdered, findAny frente a findFirst, operaciones con estado y cortocircuito, partición del trabajo y Spliterator como profundización. Reutilizar contratos de reduce y collect de M47: identidad, asociatividad, compatibilidad, acumulación mutable y combinación. Colectores CONCURRENT, UNORDERED e IDENTITY_FINISH, groupingByConcurrent y toConcurrentMap; distinguir colectores concurrentes de reducción paralela no concurrente. No interferencia, funciones sin estado, efectos secundarios, seguridad de hilos, resultados no deterministas y límites de rendimiento; relación con ForkJoinPool sin asumir garantías de selección de pool por la API Stream. No confundir hilos virtuales con paralelismo de streams."
         }
       ]
