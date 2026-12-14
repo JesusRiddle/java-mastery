@@ -1,5 +1,5 @@
 {
-  "version": "3.19",
+  "version": "3.20",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -23274,26 +23274,1794 @@
         {
           "id": "M57",
           "title": "Compilación avanzada, classpath y empaquetado JAR",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M57T1",
+              "title": "Compilación sin módulos explícitos",
+              "subtopics": [
+                {
+                  "id": "M57T1S1",
+                  "title": "Fuentes y salida",
+                  "microtopics": [
+                    {
+                      "id": "U5701",
+                      "title": "Compilación conjunta de paquetes",
+                      "description": "Determinar qué fuentes pasar a javac en una invocación sin imponer un orden por las referencias entre clases.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U204",
+                        "U401"
+                      ]
+                    },
+                    {
+                      "id": "U5702",
+                      "title": "Árbol de clases generado",
+                      "description": "Reconstruir la salida de javac -d para varios paquetes y clases miembro a partir de sus nombres binarios.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5701",
+                        "U205",
+                        "U2201"
+                      ]
+                    },
+                    {
+                      "id": "U5703",
+                      "title": "Búsqueda de fuentes",
+                      "description": "Deducir qué archivo puede localizar javac con --source-path desde el nombre cualificado de un tipo no incluido explícitamente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5701"
+                      ]
+                    },
+                    {
+                      "id": "U5704",
+                      "title": "Compilación por etapas",
+                      "description": "Identificar cuándo la salida previa debe figurar en --class-path al compilar dependientes sin módulos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5702"
+                      ]
+                    },
+                    {
+                      "id": "U5726",
+                      "title": "Dependencias de compilación y ejecución",
+                      "description": "Detectar cuándo una biblioteca indicada a javac debe volver a indicarse al lanzador aunque las fuentes ya hayan compilado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5704",
+                        "U404"
+                      ]
+                    },
+                    {
+                      "id": "U5705",
+                      "title": "Resolución implícita en javac",
+                      "description": "Distinguir la búsqueda de clases y fuentes cuando se omite --source-path y reconocer la selección predeterminada por fecha entre ambas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5703",
+                        "U5704"
+                      ]
+                    },
+                    {
+                      "id": "U5706",
+                      "title": "Recursos ajenos a javac",
+                      "description": "Localizar los recursos que deben copiarse al árbol de salida para conservar su ruta sin esperar que javac los empaquete.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5702",
+                        "U3508"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M57T1S2",
+                  "title": "Compatibilidad de versión",
+                  "microtopics": [
+                    {
+                      "id": "U5707",
+                      "title": "Destino de --release",
+                      "description": "Determinar cómo --release restringe sintaxis, API documentada y versión del archivo de clase para una versión admitida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U203",
+                        "U106"
+                      ]
+                    },
+                    {
+                      "id": "U5708",
+                      "title": "Opciones de versión incompatibles",
+                      "description": "Detectar la combinación ilegal de --release con --source o --target y el límite de usar solo --target frente a API posteriores.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5707"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M57T2",
+              "title": "Carga de clases",
+              "subtopics": [
+                {
+                  "id": "M57T2S1",
+                  "title": "Ruta de búsqueda",
+                  "microtopics": [
+                    {
+                      "id": "U5709",
+                      "title": "Raíces del classpath",
+                      "description": "Seleccionar la raíz de paquetes o el JAR que debe recibir java -cp al lanzar una clase por nombre cualificado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5704",
+                        "U404"
+                      ]
+                    },
+                    {
+                      "id": "U5710",
+                      "title": "Entradas del classpath",
+                      "description": "Interpretar -cp, -classpath y --class-path con varias entradas usando punto y coma en Windows y dos puntos en sistemas Unix.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5709"
+                      ]
+                    },
+                    {
+                      "id": "U5711",
+                      "title": "Ruta predeterminada de clases",
+                      "description": "Resolver la prioridad de la opción explícita frente a CLASSPATH y al directorio actual y decidir cuándo añadir el punto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5710"
+                      ]
+                    },
+                    {
+                      "id": "U5712",
+                      "title": "Orden y comodines de búsqueda",
+                      "description": "Distinguir el orden de entradas explícitas del orden no garantizado de los JAR incluidos al lanzar java con un comodín de directorio no recursivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5710"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M57T2S2",
+                  "title": "Diagnóstico por fase",
+                  "microtopics": [
+                    {
+                      "id": "U5713",
+                      "title": "Dependencia ausente",
+                      "description": "Distinguir el símbolo no resuelto por javac del fallo al cargar una dependencia ausente al ejecutar código ya compilado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5709",
+                        "U208"
+                      ]
+                    },
+                    {
+                      "id": "U5714",
+                      "title": "Carga explícita y resolución implícita",
+                      "description": "Contrastar ClassNotFoundException en una búsqueda por nombre con NoClassDefFoundError al resolver una referencia binaria ausente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5713",
+                        "U2901"
+                      ]
+                    },
+                    {
+                      "id": "U5715",
+                      "title": "Incompatibilidad binaria",
+                      "description": "Reconocer NoSuchMethodError al enlazar con una versión de biblioteca que ya no proporciona el método compilado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5712",
+                        "U5713",
+                        "U1403"
+                      ]
+                    },
+                    {
+                      "id": "U5716",
+                      "title": "Versión de clase no admitida",
+                      "description": "Identificar UnsupportedClassVersionError al cargar bytecode posterior al admitido por la JVM elegida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5707",
+                        "U5713"
+                      ]
+                    },
+                    {
+                      "id": "U5717",
+                      "title": "Inspección con javap",
+                      "description": "Usar el classpath de javap para comprobar firmas y la versión mayor con -verbose en el artefacto realmente seleccionado.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5715",
+                        "U5716"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M57T3",
+              "title": "Archivos JAR no modulares",
+              "subtopics": [
+                {
+                  "id": "M57T3S1",
+                  "title": "Operaciones con jar",
+                  "microtopics": [
+                    {
+                      "id": "U5718",
+                      "title": "Creación de un JAR",
+                      "description": "Deducir las rutas internas producidas por jar --create --file y el cambio de directorio -C para conservar las raíces de paquetes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5706"
+                      ]
+                    },
+                    {
+                      "id": "U5727",
+                      "title": "Nombres de entrada y recursos",
+                      "description": "Relacionar la ruta de un recurso dentro del JAR con la búsqueda relativa al paquete de una clase o a la raíz mediante Class.getResource en el classpath.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5718"
+                      ]
+                    },
+                    {
+                      "id": "U5719",
+                      "title": "Listado del contenido",
+                      "description": "Verificar con jar --list o -tf la ubicación de clases, recursos y META-INF/MANIFEST.MF sin extraerlos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5718"
+                      ]
+                    },
+                    {
+                      "id": "U5720",
+                      "title": "Extracción selectiva",
+                      "description": "Determinar qué entradas recupera jar --extract o -xf según sus nombres internos y el directorio de trabajo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5719"
+                      ]
+                    },
+                    {
+                      "id": "U5721",
+                      "title": "Actualización de entradas",
+                      "description": "Identificar qué recurso se añade o reemplaza con jar --update o -uf sin confundir rutas distintas del mismo nombre simple.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5718"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M57T3S2",
+                  "title": "Manifiesto y lanzamiento",
+                  "microtopics": [
+                    {
+                      "id": "U5722",
+                      "title": "Clase principal de un JAR",
+                      "description": "Relacionar jar --main-class con el atributo Main-Class del manifiesto y validar el nombre binario sin extensión.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5718"
+                      ]
+                    },
+                    {
+                      "id": "U5728",
+                      "title": "Manifiesto externo",
+                      "description": "Determinar cuándo jar --manifest incorpora un manifiesto suministrado y detectar una definición conflictiva de Main-Class con --main-class.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5722"
+                      ]
+                    },
+                    {
+                      "id": "U5723",
+                      "title": "Dependencias del manifiesto",
+                      "description": "Resolver las referencias relativas separadas por espacios de Class-Path respecto al JAR contenedor y no al directorio de trabajo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5722",
+                        "U5710"
+                      ]
+                    },
+                    {
+                      "id": "U5724",
+                      "title": "Ejecución con java -jar",
+                      "description": "Determinar el punto de entrada y los argumentos al lanzar el archivo y por qué -cp externo no aporta dependencias en este modo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5723",
+                        "U313"
+                      ]
+                    },
+                    {
+                      "id": "U5725",
+                      "title": "JAR como entrada de -cp",
+                      "description": "Seleccionar una clase diferente de Main-Class o ejecutar desde un JAR sin clase principal mediante el nombre cualificado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5724"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Compilar múltiples archivos y paquetes con javac, opciones -d, -classpath/--class-path, --source-path y --release; distinguir rutas de fuentes, clases y recursos, resolución de dependencias y errores de compilación frente a carga y enlace. Ejecutar clases por nombre cualificado con java y classpath, directorios y JAR, separadores según plataforma. Crear, listar, extraer y actualizar JAR no modulares con jar, manifiesto Main-Class y Class-Path, ejecución mediante java -jar y sus diferencias con -cp. javap como complemento de diagnóstico. Compilación y empaquetado modular en M58; migración e imágenes en M60."
         },
         {
           "id": "M58",
           "title": "Sistema de módulos de Java (JPMS), dependencias y acceso reflexivo",
           "scope": "Módulos explícitos, module-info.java, nombres, paquetes, grafo de dependencias, resolución, legibilidad y accesibilidad; java.base implícito y módulos de plataforma como java.logging. Directivas requires, requires transitive, requires static y combinaciones válidas, restricciones de módulos y paquetes aplicables a tipos sellados de M27, exports y exports to, opens y opens to, open module; distinguir acceso ordinario y reflexión profunda, Class y miembros reflectivos como fundamento, restricciones de setAccessible/trySetAccessible. Compilar módulos con --module-path, --module-source-path y -d; crear JAR modular con jar, module-info.class y clase principal modular; ejecutar mediante java --module-path y --module; describir módulos con jar --describe-module y java --describe-module. Detectar dependencias ausentes, ciclos y conflictos de paquetes. Servicios en M59; módulos automáticos y sin nombre en M60.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M58T1",
+              "title": "Declaración y resolución de módulos",
+              "subtopics": [
+                {
+                  "id": "M58T1S1",
+                  "title": "Unidad modular",
+                  "microtopics": [
+                    {
+                      "id": "U5801",
+                      "title": "Descriptor de módulo explícito",
+                      "description": "Identificar module-info.java como unidad modular separada de las declaraciones de paquetes y clases.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U401"
+                      ]
+                    },
+                    {
+                      "id": "U5802",
+                      "title": "Nombres de módulos",
+                      "description": "Validar nombres separados por puntos sin inferir relaciones jerárquicas ni exigir coincidencia con el paquete principal.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5801"
+                      ]
+                    },
+                    {
+                      "id": "U5803",
+                      "title": "Pertenencia de paquetes",
+                      "description": "Determinar qué paquetes pertenecen a un módulo nombrado y detectar declaraciones de tipos en el paquete sin nombre que no pueden pertenecer a él.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5801",
+                        "U402"
+                      ]
+                    },
+                    {
+                      "id": "U5804",
+                      "title": "Subtipos sellados entre paquetes",
+                      "description": "Determinar si una implementación permitida puede residir en otro paquete del mismo módulo nombrado o en otro módulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5803",
+                        "U2707"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M58T1S2",
+                  "title": "Dependencias directas",
+                  "microtopics": [
+                    {
+                      "id": "U5805",
+                      "title": "Lectura con requires",
+                      "description": "Trazar la dependencia dirigida desde el módulo consumidor al requerido sin confundir requires con import.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5801"
+                      ]
+                    },
+                    {
+                      "id": "U5806",
+                      "title": "Dependencias de plataforma",
+                      "description": "Distinguir la lectura implícita de java.base de la declaración necesaria para usar java.util.logging desde un módulo sin otra vía de lectura.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5805",
+                        "U3301"
+                      ]
+                    },
+                    {
+                      "id": "U5807",
+                      "title": "Resolución desde módulos raíz",
+                      "description": "Deducir qué módulos observables entran al grafo siguiendo dependencias obligatorias y cuáles quedan fuera.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5805"
+                      ]
+                    },
+                    {
+                      "id": "U5808",
+                      "title": "Ausencia y ciclos en requires",
+                      "description": "Detectar dependencias obligatorias no observables y ciclos directos o indirectos en las declaraciones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5807"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M58T1S3",
+                  "title": "Legibilidad inducida",
+                  "microtopics": [
+                    {
+                      "id": "U5809",
+                      "title": "Propagación con requires transitive",
+                      "description": "Calcular el conjunto de módulos leídos al atravesar varias aristas requires transitive desde una dependencia directa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5807"
+                      ]
+                    },
+                    {
+                      "id": "U5834",
+                      "title": "Dependencia redundante y lectura directa",
+                      "description": "Distinguir declarar una lectura directa además de recibirla transitivamente de repetir ilegalmente requires para el mismo módulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5809"
+                      ]
+                    },
+                    {
+                      "id": "U5810",
+                      "title": "Dependencia con requires static",
+                      "description": "Distinguir la exigencia al compilar de la ausencia permitida al resolver en ejecución y el riesgo de utilizar el tipo ausente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5807",
+                        "U5713"
+                      ]
+                    },
+                    {
+                      "id": "U5811",
+                      "title": "Dependencia estática transitiva",
+                      "description": "Determinar qué consumidores leen la dependencia static transitive si el módulo opcional también se resuelve por otra vía.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5810",
+                        "U5809"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M58T2",
+              "title": "Exposición y reflexión",
+              "subtopics": [
+                {
+                  "id": "M58T2S1",
+                  "title": "Acceso ordinario",
+                  "microtopics": [
+                    {
+                      "id": "U5812",
+                      "title": "Exportación de paquetes",
+                      "description": "Determinar si un tipo público es accesible comprobando legibilidad, exports y visibilidad sin extender la exportación a subpaquetes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5805",
+                        "U1602"
+                      ]
+                    },
+                    {
+                      "id": "U5813",
+                      "title": "Exportación cualificada",
+                      "description": "Delimitar los módulos autorizados mediante exports to sin generar una dependencia inversa ni permitir el acceso a miembros privados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5812"
+                      ]
+                    },
+                    {
+                      "id": "U5835",
+                      "title": "Destinatario no observable",
+                      "description": "Distinguir el aviso de javac por un destinatario ausente en exports to del error por un módulo requerido no encontrado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5813",
+                        "U5808"
+                      ]
+                    },
+                    {
+                      "id": "U5814",
+                      "title": "Tipos de una API transitiva",
+                      "description": "Determinar si un consumidor puede nombrar un tipo de otro módulo que aparece en una firma pública exportada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5812",
+                        "U5809"
+                      ]
+                    },
+                    {
+                      "id": "U5815",
+                      "title": "Conflictos de paquetes visibles",
+                      "description": "Detectar un módulo que lee dos exportaciones del mismo paquete o que declara localmente un paquete también visible desde otro módulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5812",
+                        "U5807"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M58T2S2",
+                  "title": "Introspección básica",
+                  "microtopics": [
+                    {
+                      "id": "U5816",
+                      "title": "Obtención de Class",
+                      "description": "Distinguir el tipo representado por un literal de clase, getClass y Class.forName a partir de un nombre binario.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U2402",
+                        "U5714"
+                      ]
+                    },
+                    {
+                      "id": "U5817",
+                      "title": "Descubrimiento de miembros",
+                      "description": "Contrastar getMethod y getField con sus variantes declaradas según herencia y visibilidad sin presuponer permiso de uso.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5816",
+                        "U1805"
+                      ]
+                    },
+                    {
+                      "id": "U5818",
+                      "title": "Selección reflectiva por firma",
+                      "description": "Identificar el método por nombre y tipos formales exactos sin aplicar automáticamente las conversiones de una llamada ordinaria.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5817",
+                        "U1403"
+                      ]
+                    },
+                    {
+                      "id": "U5836",
+                      "title": "Receptor de una invocación reflectiva",
+                      "description": "Determinar qué instancia requiere Method.invoke para un método público de instancia frente a un método estático y dónde se entrega el resultado.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5818"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M58T2S3",
+                  "title": "Reflexión profunda",
+                  "microtopics": [
+                    {
+                      "id": "U5819",
+                      "title": "Apertura de un paquete",
+                      "description": "Distinguir el acceso reflexivo profundo permitido por opens del acceso ordinario permitido por exports.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5817",
+                        "U5812"
+                      ]
+                    },
+                    {
+                      "id": "U5820",
+                      "title": "Apertura cualificada",
+                      "description": "Determinar si opens to habilita la reflexión privada desde el módulo solicitante sin conceder el mismo permiso a terceros.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5819",
+                        "U5813"
+                      ]
+                    },
+                    {
+                      "id": "U5821",
+                      "title": "Módulo abierto",
+                      "description": "Deducir qué paquetes quedan abiertos con open module y detectar directivas opens explícitas incompatibles con esa forma.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5819"
+                      ]
+                    },
+                    {
+                      "id": "U5822",
+                      "title": "Supresión de controles de acceso",
+                      "description": "Predecir si trySetAccessible devuelve false o setAccessible(true) lanza InaccessibleObjectException para un miembro privado de otro módulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5820"
+                      ]
+                    },
+                    {
+                      "id": "U5823",
+                      "title": "Acceso público mediante reflexión",
+                      "description": "Reconocer cuándo basta una exportación para acceder a un miembro público de una clase pública y la lectura asumida por las comprobaciones reflectivas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5822"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M58T3",
+              "title": "Construcción y ejecución modular",
+              "subtopics": [
+                {
+                  "id": "M58T3S1",
+                  "title": "Compilación",
+                  "microtopics": [
+                    {
+                      "id": "U5824",
+                      "title": "Ruta de módulos compilados",
+                      "description": "Distinguir --module-path o -p de --class-path e identificar módulos expandidos, JAR modulares y directorios de módulos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5807",
+                        "U5704"
+                      ]
+                    },
+                    {
+                      "id": "U5825",
+                      "title": "Compilación de un módulo",
+                      "description": "Determinar dónde quedan module-info.class y las clases de paquetes al compilar un módulo explícito con javac -d.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5824"
+                      ]
+                    },
+                    {
+                      "id": "U5826",
+                      "title": "Compilación de varios módulos",
+                      "description": "Relacionar --module-source-path con las raíces de fuentes por módulo y la estructura generada por -d al seleccionar módulos con --module.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5825",
+                        "U5703"
+                      ]
+                    },
+                    {
+                      "id": "U5827",
+                      "title": "Módulos homónimos",
+                      "description": "Distinguir el primer módulo encontrado en entradas sucesivas del error por dos módulos del mismo nombre en un único directorio de módulos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5824"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M58T3S2",
+                  "title": "Empaquetado y arranque",
+                  "microtopics": [
+                    {
+                      "id": "U5828",
+                      "title": "Creación de un JAR modular",
+                      "description": "Elegir el directorio de -C para colocar module-info.class en la raíz de un JAR ordinario de una sola versión.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5825",
+                        "U5718"
+                      ]
+                    },
+                    {
+                      "id": "U5829",
+                      "title": "Clase principal modular",
+                      "description": "Distinguir el punto de entrada registrado en el descriptor con jar --main-class del atributo del manifiesto utilizado por java -jar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5828",
+                        "U5722"
+                      ]
+                    },
+                    {
+                      "id": "U5830",
+                      "title": "Lanzamiento de un módulo",
+                      "description": "Resolver java -p con -m o --module según se indique módulo/clase o se use la clase principal registrada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5829"
+                      ]
+                    },
+                    {
+                      "id": "U5831",
+                      "title": "Descripción desde el archivo",
+                      "description": "Interpretar jar --describe-module --file para reconocer nombre, dependencias, paquetes exportados y clase principal si existe.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5828"
+                      ]
+                    },
+                    {
+                      "id": "U5832",
+                      "title": "Descripción desde el entorno",
+                      "description": "Comparar la selección por nombre de java --describe-module en la ruta observable con la inspección directa de un archivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5830",
+                        "U5831"
+                      ]
+                    },
+                    {
+                      "id": "U5833",
+                      "title": "Diagnóstico del arranque modular",
+                      "description": "Distinguir un módulo raíz no encontrado de una dependencia ausente o de una clase inicial inválida dentro del módulo resuelto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5830",
+                        "U5808"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "M59",
           "title": "Servicios, proveedores y consumidores de módulos",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M59T1",
+              "title": "Contrato y participantes",
+              "subtopics": [
+                {
+                  "id": "M59T1S1",
+                  "title": "Separación modular",
+                  "microtopics": [
+                    {
+                      "id": "U5901",
+                      "title": "Tipo de servicio",
+                      "description": "Identificar la interfaz o clase que define el contrato y distinguirla de los tipos concretos que lo implementan.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5812",
+                        "U2101"
+                      ]
+                    },
+                    {
+                      "id": "U5902",
+                      "title": "Acceso compartido a la API",
+                      "description": "Determinar qué requires y exports hacen visible el paquete del servicio para un consumidor y un proveedor en módulos distintos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5901"
+                      ]
+                    },
+                    {
+                      "id": "U5903",
+                      "title": "Consumo declarado con uses",
+                      "description": "Identificar el módulo que debe declarar uses para llamar a ServiceLoader.load y detectar el fallo si un módulo explícito omite la directiva.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5902"
+                      ]
+                    },
+                    {
+                      "id": "U5904",
+                      "title": "Registro con provides with",
+                      "description": "Verificar que el tipo proveedor pertenezca al módulo que lo declara y distinguir el tipo de servicio de la lista de proveedores.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5902"
+                      ]
+                    },
+                    {
+                      "id": "U5905",
+                      "title": "Encapsulación del proveedor",
+                      "description": "Determinar por qué un proveedor puede descubrirse sin exportar ni abrir su paquete de implementación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5904",
+                        "U5819"
+                      ]
+                    },
+                    {
+                      "id": "U5906",
+                      "title": "Resolución y enlace de servicios",
+                      "description": "Distinguir la incorporación de proveedores observables durante el enlace de servicios de una arista de lectura ordinaria del consumidor al proveedor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5903",
+                        "U5905",
+                        "U5807"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M59T1S2",
+                  "title": "Formas de creación",
+                  "microtopics": [
+                    {
+                      "id": "U5907",
+                      "title": "Tipo proveedor permitido",
+                      "description": "Validar un tipo público superior o anidado estático y descartar una clase interna que requiera instancia envolvente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5904",
+                        "U2201"
+                      ]
+                    },
+                    {
+                      "id": "U5908",
+                      "title": "Instanciación mediante constructor",
+                      "description": "Verificar que un proveedor sin método de fábrica sea concreto, subtipo del servicio y tenga constructor público sin parámetros.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5907",
+                        "U1606"
+                      ]
+                    },
+                    {
+                      "id": "U5909",
+                      "title": "Fábrica provider",
+                      "description": "Validar el método público static provider sin parámetros y su retorno asignable al servicio aunque el tipo que lo declara no lo implemente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5907",
+                        "U1406"
+                      ]
+                    },
+                    {
+                      "id": "U5910",
+                      "title": "Prioridad de la fábrica",
+                      "description": "Determinar qué mecanismo se utiliza al declarar un método provider válido y detectar el error de un retorno declarado incompatible.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5909",
+                        "U5908"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M59T2",
+              "title": "Descubrimiento con ServiceLoader",
+              "subtopics": [
+                {
+                  "id": "M59T2S1",
+                  "title": "Carga diferida",
+                  "microtopics": [
+                    {
+                      "id": "U5911",
+                      "title": "Solicitud del cargador de servicios",
+                      "description": "Relacionar ServiceLoader.load con el literal del contrato y el tipo de instancia que podrá obtener el consumidor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5906"
+                      ]
+                    },
+                    {
+                      "id": "U5912",
+                      "title": "Iteración diferida",
+                      "description": "Distinguir la creación del cargador de la localización e instanciación durante el avance del iterador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5911",
+                        "U3615"
+                      ]
+                    },
+                    {
+                      "id": "U5913",
+                      "title": "Caché de proveedores",
+                      "description": "Determinar qué instancias reutiliza una nueva iteración del mismo cargador y qué invalida reload.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5912"
+                      ]
+                    },
+                    {
+                      "id": "U5914",
+                      "title": "Ausencia de implementaciones",
+                      "description": "Interpretar findFirst sin proveedores y distinguir un Optional vacío de una configuración defectuosa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5912",
+                        "U4404"
+                      ]
+                    },
+                    {
+                      "id": "U5923",
+                      "title": "Elección entre varios proveedores",
+                      "description": "Distinguir el primer proveedor descubierto de una prioridad contractual y evitar depender del orden entre módulos independientes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5914"
+                      ]
+                    },
+                    {
+                      "id": "U5915",
+                      "title": "Errores de configuración",
+                      "description": "Localizar ServiceConfigurationError ante fallos de creación o una fábrica que devuelve null y reconocer que no deriva de Exception.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5912",
+                        "U5909"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M59T2S2",
+                  "title": "Descriptores de proveedor",
+                  "microtopics": [
+                    {
+                      "id": "U5916",
+                      "title": "Stream de proveedores",
+                      "description": "Distinguir Stream<ServiceLoader.Provider<S>> del recorrido de instancias S y reconocer el descubrimiento diferido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5911",
+                        "U4507"
+                      ]
+                    },
+                    {
+                      "id": "U5917",
+                      "title": "Tipo publicado por Provider.type",
+                      "description": "Deducir si type devuelve la clase proveedora o el tipo de retorno declarado de la fábrica sin crear el servicio.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5916",
+                        "U5909"
+                      ]
+                    },
+                    {
+                      "id": "U5918",
+                      "title": "Materialización con Provider.get",
+                      "description": "Determinar qué proveedores se instancian al filtrar por tipo antes de invocar get sin presuponer identidad entre llamadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5917",
+                        "U4515",
+                        "U4338"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M59T3",
+              "title": "Proveedores sin descriptor explícito",
+              "subtopics": [
+                {
+                  "id": "M59T3S1",
+                  "title": "Registro en JAR tradicional",
+                  "microtopics": [
+                    {
+                      "id": "U5919",
+                      "title": "Archivo META-INF/services",
+                      "description": "Construir el nombre del recurso desde el nombre binario del servicio y ubicarlo en el JAR del classpath.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5908",
+                        "U5718"
+                      ]
+                    },
+                    {
+                      "id": "U5920",
+                      "title": "Contenido de la configuración",
+                      "description": "Interpretar nombres binarios de proveedores en UTF-8, comentarios, líneas vacías y registros duplicados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5919",
+                        "U5428"
+                      ]
+                    },
+                    {
+                      "id": "U5921",
+                      "title": "Proveedor en el classpath",
+                      "description": "Detectar implementaciones no visibles, no asignables o sin constructor público sin argumentos aunque declaren un método provider.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5920",
+                        "U5915"
+                      ]
+                    },
+                    {
+                      "id": "U5924",
+                      "title": "Registro doble del proveedor",
+                      "description": "Reconocer cuándo se ignora la entrada de META-INF/services que apunta a un proveedor de un módulo nombrado para evitar su registro doble.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5921"
+                      ]
+                    },
+                    {
+                      "id": "U5922",
+                      "title": "Proveedor en un módulo automático",
+                      "description": "Reconocer la configuración de servicios derivada de META-INF/services al describir un JAR sin descriptor y la restricción al mecanismo de constructor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD1"
+                      ],
+                      "prerequisites": [
+                        "U5921",
+                        "U5831"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Diseño de servicio mediante interfaz o clase, separación de API, proveedor y consumidor; directivas uses y provides ... with, dependencias requires y visibilidad de paquetes de servicio sin exportar innecesariamente implementaciones. Requisitos de proveedores explícitos (clase pública con constructor público sin argumentos y subtipo del servicio, o método provider público estático sin argumentos con retorno compatible), restricciones para proveedores automáticos y classpath. ServiceLoader.load, descubrimiento diferido, iteración, stream de Provider, type/get, errores ServiceConfigurationError; configuración META-INF/services para JAR no modulares. Distinguir legibilidad ordinaria de resolución de proveedores y enlace de servicios en imágenes (M60)."
         },
         {
           "id": "M60",
           "title": "Migración modular, imágenes de ejecución y despliegue",
           "scope": "Comparar módulos explícitos, automáticos y sin nombre; ubicación de JAR en classpath frente a module path, Automatic-Module-Name y nombre derivado del archivo cuando no existe Automatic-Module-Name, reglas de legibilidad, exportación y apertura, dependencias desde módulos explícitos hacia automáticos y limitaciones respecto al módulo sin nombre. Migración ascendente y descendente, paquetes divididos y dependencias incompatibles; analizar con jdeps, --print-module-deps y --generate-module-info, revisar resultados antes de aplicar. Opciones --add-modules, --add-reads, --add-exports y --add-opens como mecanismos delimitados de compatibilidad. Crear imágenes de ejecución con jlink, --module-path, --add-modules, --output y --bind-services, requisitos de módulos explícitos (no admite módulos automáticos), verificar y ejecutar imagen generada; JMOD como formato complementario y distinguir imagen de ejecución de JAR y empaquetadores como jpackage. No introducir herramientas externas.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M60T1",
+              "title": "Identidad durante la migración",
+              "subtopics": [
+                {
+                  "id": "M60T1S1",
+                  "title": "Ubicación y nombre",
+                  "microtopics": [
+                    {
+                      "id": "U6001",
+                      "title": "JAR en el classpath",
+                      "description": "Determinar por qué un JAR modular o tradicional aporta clases al módulo sin nombre del cargador al usarse en el classpath.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5828",
+                        "U5709"
+                      ]
+                    },
+                    {
+                      "id": "U6002",
+                      "title": "JAR en la ruta de módulos",
+                      "description": "Clasificar un JAR como explícito o automático según el descriptor aplicable al situarlo en el module path.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6001"
+                      ]
+                    },
+                    {
+                      "id": "U6003",
+                      "title": "Nombre automático declarado",
+                      "description": "Identificar la prioridad de Automatic-Module-Name del manifiesto y el rechazo de un nombre inválido sin recurrir al nombre de archivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6002",
+                        "U5802"
+                      ]
+                    },
+                    {
+                      "id": "U6004",
+                      "title": "Nombre deducido del archivo",
+                      "description": "Eliminar la extensión .jar, cortar ante el primer guion seguido de dígitos y punto o fin y normalizar separadores para deducir el nombre modular.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6003"
+                      ]
+                    },
+                    {
+                      "id": "U6005",
+                      "title": "Validación de un módulo automático",
+                      "description": "Detectar nombres derivados ilegales o clases en el paquete sin nombre y comprobar el descriptor automático con jar --describe-module.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6004",
+                        "U5831"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M60T1S2",
+                  "title": "Lectura y exposición",
+                  "microtopics": [
+                    {
+                      "id": "U6006",
+                      "title": "Alcance del módulo sin nombre",
+                      "description": "Determinar qué paquetes de módulos resueltos puede usar el código del classpath y por qué no se puede nombrar su módulo en requires.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6001",
+                        "U5812"
+                      ]
+                    },
+                    {
+                      "id": "U6007",
+                      "title": "Acceso desde un módulo automático",
+                      "description": "Identificar los módulos resueltos y sin nombre que puede leer y el efecto de exportar y abrir todos sus paquetes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6002",
+                        "U5819"
+                      ]
+                    },
+                    {
+                      "id": "U6008",
+                      "title": "Resolución de módulos automáticos",
+                      "description": "Distinguir la incorporación de otros módulos automáticos observables de la lectura de módulos explícitos que no se resuelven solo por estar disponibles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6007"
+                      ]
+                    },
+                    {
+                      "id": "U6009",
+                      "title": "Dependencia explícita hacia un automático",
+                      "description": "Deducir qué módulos automáticos adicionales lee el consumidor sin asumir que hereda el acceso al classpath de su dependencia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6008",
+                        "U6006"
+                      ]
+                    },
+                    {
+                      "id": "U6010",
+                      "title": "Conversión a módulo explícito",
+                      "description": "Identificar qué nombre, dependencias, exportaciones y declaraciones de proveedor deben conservarse al sustituir el descriptor derivado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6009",
+                        "U5922"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M60T2",
+              "title": "Estrategias de migración",
+              "subtopics": [
+                {
+                  "id": "M60T2S1",
+                  "title": "Orden de conversión",
+                  "microtopics": [
+                    {
+                      "id": "U6011",
+                      "title": "Migración ascendente",
+                      "description": "Elegir bibliotecas hoja para modularizar primero y determinar dónde situarlas mientras el consumidor sigue en el classpath.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6009"
+                      ]
+                    },
+                    {
+                      "id": "U6012",
+                      "title": "Migración descendente",
+                      "description": "Determinar qué bibliotecas tradicionales deben pasar al module path como automáticas al modularizar primero la aplicación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6009"
+                      ]
+                    },
+                    {
+                      "id": "U6013",
+                      "title": "Paquetes divididos en migración",
+                      "description": "Localizar qué dependencias exponen un paquete conflictivo y distinguir una reorganización viable de un simple cambio de nombre de módulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6012",
+                        "U5815"
+                      ]
+                    },
+                    {
+                      "id": "U6014",
+                      "title": "Conflictos de identidad modular",
+                      "description": "Detectar módulos homónimos o un requires roto al sustituir una biblioteca cuyo nombre derivado cambia entre versiones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6010",
+                        "U5827"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M60T2S2",
+                  "title": "Análisis con jdeps",
+                  "microtopics": [
+                    {
+                      "id": "U6015",
+                      "title": "Dependencias estáticas con jdeps",
+                      "description": "Interpretar las dependencias de clases compiladas y distinguir una referencia de bytecode de una carga dinámica que el análisis puede omitir.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5718"
+                      ]
+                    },
+                    {
+                      "id": "U6016",
+                      "title": "Resolución del análisis",
+                      "description": "Elegir --class-path o --module-path para analizar con jdeps y localizar referencias ausentes antes de usar el resultado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6015",
+                        "U5824"
+                      ]
+                    },
+                    {
+                      "id": "U6017",
+                      "title": "Lista de dependencias modulares",
+                      "description": "Interpretar --print-module-deps como lista reducida de módulos y distinguirla del grafo completo de dependencias transitivas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6016"
+                      ]
+                    },
+                    {
+                      "id": "U6018",
+                      "title": "Borrador de descriptor",
+                      "description": "Identificar el archivo fuente producido por jdeps --generate-module-info para un JAR tradicional y la compilación posterior necesaria.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6016"
+                      ]
+                    },
+                    {
+                      "id": "U6019",
+                      "title": "Revisión del descriptor generado",
+                      "description": "Contrastar las exportaciones y dependencias propuestas con la API pública y las necesidades dinámicas de reflexión y servicios.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6018",
+                        "U6010"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M60T2S3",
+                  "title": "Ajustes de compatibilidad",
+                  "microtopics": [
+                    {
+                      "id": "U6020",
+                      "title": "Raíces adicionales",
+                      "description": "Determinar cuándo --add-modules incorpora un módulo observable al grafo sin conceder por sí mismo acceso a un paquete encapsulado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U5830"
+                      ]
+                    },
+                    {
+                      "id": "U6021",
+                      "title": "Lecturas adicionales",
+                      "description": "Aplicar --add-reads origen=destino y reconocer ALL-UNNAMED como destino para una dependencia temporal del classpath.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6020",
+                        "U6006"
+                      ]
+                    },
+                    {
+                      "id": "U6022",
+                      "title": "Exportación adicional",
+                      "description": "Identificar el módulo propietario, paquete y destinatario en --add-exports y comprobar por separado la legibilidad.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6021",
+                        "U5813"
+                      ]
+                    },
+                    {
+                      "id": "U6023",
+                      "title": "Apertura adicional",
+                      "description": "Elegir --add-opens en ejecución para reflexión profunda sobre un paquete sin habilitar su uso ordinario al compilar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6022",
+                        "U5822"
+                      ]
+                    },
+                    {
+                      "id": "U6024",
+                      "title": "Persistencia de los ajustes",
+                      "description": "Distinguir los ajustes de acceso necesarios en javac y java de las directivas persistidas en module-info.class.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6023"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M60T3",
+              "title": "Imágenes de ejecución",
+              "subtopics": [
+                {
+                  "id": "M60T3S1",
+                  "title": "Enlace con jlink",
+                  "microtopics": [
+                    {
+                      "id": "U6025",
+                      "title": "Contenido de una imagen",
+                      "description": "Determinar qué módulos raíz y dependencias transitivas selecciona jlink con --add-modules sin confundir la imagen con un JAR.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6017",
+                        "U5830"
+                      ]
+                    },
+                    {
+                      "id": "U6026",
+                      "title": "Entradas enlazables",
+                      "description": "Verificar que todos los módulos necesarios sean explícitos y detectar una dependencia automática incompatible con jlink.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6025",
+                        "U6002"
+                      ]
+                    },
+                    {
+                      "id": "U6027",
+                      "title": "Ruta de enlace",
+                      "description": "Seleccionar --module-path para localizar módulos de la aplicación y del JDK y reconocer el tratamiento de java.base ausente de la ruta indicada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6026"
+                      ]
+                    },
+                    {
+                      "id": "U6028",
+                      "title": "Directorio de salida",
+                      "description": "Identificar qué crea jlink --output y distinguir la imagen resultante del directorio de módulos usado como entrada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6027"
+                      ]
+                    },
+                    {
+                      "id": "U6035",
+                      "title": "Lanzador de la aplicación",
+                      "description": "Interpretar --launcher nombre=módulo/clase de jlink y determinar cuándo la clase puede omitirse por existir una principal modular.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6028"
+                      ]
+                    },
+                    {
+                      "id": "U6029",
+                      "title": "Enlace de proveedores",
+                      "description": "Deducir qué proveedores observables y dependencias adicionales incorpora --bind-services frente a seleccionar solo las raíces de la aplicación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6027",
+                        "U5906"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M60T3S2",
+                  "title": "Verificación y distribución",
+                  "microtopics": [
+                    {
+                      "id": "U6030",
+                      "title": "Inventario de la imagen",
+                      "description": "Comprobar los módulos incluidos mediante el ejecutable bin/java de la imagen con --list-modules sin consultar por error el JDK anfitrión.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6028"
+                      ]
+                    },
+                    {
+                      "id": "U6031",
+                      "title": "Arranque desde la imagen",
+                      "description": "Seleccionar el módulo y la clase principal con el lanzador generado y detectar una aplicación ausente de la imagen.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6030"
+                      ]
+                    },
+                    {
+                      "id": "U6032",
+                      "title": "Diagnóstico de un servicio ausente",
+                      "description": "Distinguir una imagen sin proveedores incluidos de un proveedor presente que falla durante su creación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "PD2"
+                      ],
+                      "prerequisites": [
+                        "U6031",
+                        "U6029",
+                        "U5914"
+                      ]
+                    },
+                    {
+                      "id": "U6033",
+                      "title": "Función de JMOD",
+                      "description": "Distinguir el contenedor de enlace que admite bibliotecas nativas de un JAR modular utilizable directamente en ejecución.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U6027"
+                      ]
+                    },
+                    {
+                      "id": "U6034",
+                      "title": "Imagen frente a paquete instalable",
+                      "description": "Delimitar el papel de jlink y jpackage al distinguir una imagen específica de plataforma de un paquete de distribución.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U6028"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
