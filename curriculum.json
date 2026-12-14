@@ -1,5 +1,5 @@
 {
-  "version": "3.18",
+  "version": "3.19",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -20916,19 +20916,2353 @@
         {
           "id": "M54",
           "title": "Java I/O: flujos de bytes, caracteres, archivos y consola",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M54T1",
+              "title": "Modelo de entrada y salida",
+              "subtopics": [
+                {
+                  "id": "M54T1S1",
+                  "title": "Familias y composición",
+                  "microtopics": [
+                    {
+                      "id": "U5401",
+                      "title": "Flujo de E/S frente a Stream",
+                      "description": "Distinguir la transferencia de datos mediante java.io del procesamiento de elementos con java.util.stream.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U4501"
+                      ]
+                    },
+                    {
+                      "id": "U5402",
+                      "title": "Dirección y unidad del flujo",
+                      "description": "Elegir InputStream, OutputStream, Reader o Writer según la dirección y si se transfieren bytes o unidades UTF-16.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U504",
+                        "U1902"
+                      ]
+                    },
+                    {
+                      "id": "U5403",
+                      "title": "Capas de un flujo",
+                      "description": "Validar la composición de una fuente o destino con envoltorios por los tipos que aceptan sus constructores.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5402",
+                        "U1803"
+                      ]
+                    },
+                    {
+                      "id": "U5404",
+                      "title": "Propiedad y cierre de las capas",
+                      "description": "Determinar cuándo cerrar la capa externa cierra el archivo subyacente y proteger la apertura parcial con try con recursos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5403",
+                        "U2924"
+                      ]
+                    },
+                    {
+                      "id": "U5453",
+                      "title": "Cierre repetido con Closeable",
+                      "description": "Distinguir la idempotencia exigida por Closeable de la garantía general de AutoCloseable cuando varias capas cierran el mismo recurso.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5404"
+                      ]
+                    },
+                    {
+                      "id": "U5405",
+                      "title": "Errores de E/S al cerrar",
+                      "description": "Localizar la IOException primaria y las suprimidas cuando fallan la transferencia y el cierre de un flujo de archivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5404",
+                        "U2926"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M54T1S2",
+                  "title": "Archivos clásicos",
+                  "microtopics": [
+                    {
+                      "id": "U5406",
+                      "title": "Representación mediante File",
+                      "description": "Construir un nombre abstracto desde padre e hijo y distinguirlo de la creación física del archivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U1503"
+                      ]
+                    },
+                    {
+                      "id": "U5407",
+                      "title": "Consultas básicas de File",
+                      "description": "Distinguir exists, isFile e isDirectory y detectar por qué length igual a cero no demuestra que el archivo esté vacío.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5406"
+                      ]
+                    },
+                    {
+                      "id": "U5408",
+                      "title": "Creación mediante File",
+                      "description": "Interpretar el booleano de createNewFile ante una ruta existente y distinguirlo de una IOException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5406",
+                        "U2905"
+                      ]
+                    },
+                    {
+                      "id": "U5409",
+                      "title": "Directorios con File",
+                      "description": "Predecir el efecto de mkdir y mkdirs al faltar directorios intermedios y reconocer la posibilidad de creación parcial.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5406"
+                      ]
+                    },
+                    {
+                      "id": "U5410",
+                      "title": "Listado mediante File",
+                      "description": "Distinguir los nombres de list de los objetos de listFiles y un arreglo vacío de un resultado null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5407"
+                      ]
+                    },
+                    {
+                      "id": "U5411",
+                      "title": "Borrado mediante File",
+                      "description": "Interpretar el resultado de delete ante un archivo ausente o directorio no vacío sin asumir borrado recursivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5407"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M54T2",
+              "title": "Flujos binarios",
+              "subtopics": [
+                {
+                  "id": "M54T2S1",
+                  "title": "Apertura y transferencia elemental",
+                  "microtopics": [
+                    {
+                      "id": "U5412",
+                      "title": "Entrada con FileInputStream",
+                      "description": "Determinar cuándo se abre un archivo existente y qué fallos de apertura pueden producir FileNotFoundException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5406",
+                        "U5402",
+                        "U2905"
+                      ]
+                    },
+                    {
+                      "id": "U5413",
+                      "title": "Salida con FileOutputStream",
+                      "description": "Predecir creación, truncamiento o escritura al final según el constructor y la existencia del archivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5406",
+                        "U5402",
+                        "U2905"
+                      ]
+                    },
+                    {
+                      "id": "U5414",
+                      "title": "Lectura de un byte",
+                      "description": "Distinguir los valores de 0 a 255 del indicador de fin −1 antes de convertir el resultado de read a byte.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5412"
+                      ]
+                    },
+                    {
+                      "id": "U5415",
+                      "title": "Escritura de un byte",
+                      "description": "Deducir qué ocho bits utiliza OutputStream.write(int) incluso con un argumento negativo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5413"
+                      ]
+                    },
+                    {
+                      "id": "U5416",
+                      "title": "Lectura parcial en un arreglo",
+                      "description": "Determinar qué posiciones del arreglo se actualizan al leer menos bytes que la longitud positiva solicitada con read y desplazamiento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5414",
+                        "U1208"
+                      ]
+                    },
+                    {
+                      "id": "U5454",
+                      "title": "Lectura sin espacio disponible",
+                      "description": "Distinguir el retorno cero de read con longitud cero del fin de flujo y detectar el riesgo de un ciclo que nunca avanza.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5416",
+                        "U824"
+                      ]
+                    },
+                    {
+                      "id": "U5417",
+                      "title": "Copia de bloques válidos",
+                      "description": "Seleccionar el intervalo de write que evita copiar residuos de una lectura anterior en el último bloque.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5416",
+                        "U5413",
+                        "U824"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M54T2S2",
+                  "title": "Lecturas de mayor tamaño",
+                  "microtopics": [
+                    {
+                      "id": "U5418",
+                      "title": "Lectura acotada con readNBytes",
+                      "description": "Contrastar el arreglo devuelto por readNBytes(int) con la cantidad de la variante sobre arreglo al alcanzar el fin antes del límite.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5416"
+                      ]
+                    },
+                    {
+                      "id": "U5419",
+                      "title": "Lectura completa con readAllBytes",
+                      "description": "Identificar qué bytes restantes se materializan, el resultado al agotar la entrada y el riesgo de memoria en archivos grandes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5416"
+                      ]
+                    },
+                    {
+                      "id": "U5420",
+                      "title": "Transferencia con transferTo",
+                      "description": "Deducir el número de bytes transferidos desde la posición actual sin atribuir a transferTo el cierre de los extremos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5417",
+                        "U5404"
+                      ]
+                    },
+                    {
+                      "id": "U5421",
+                      "title": "Disponibilidad sin bloqueo",
+                      "description": "Interpretar available como estimación para lectura sin bloqueo y descartar su uso como tamaño total o prueba de fin.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5414"
+                      ]
+                    },
+                    {
+                      "id": "U5422",
+                      "title": "Salto de bytes",
+                      "description": "Distinguir la cantidad realmente omitida por skip de la exigencia de skipNBytes y su posible EOFException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5414"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M54T2S3",
+                  "title": "Almacenamiento intermedio",
+                  "microtopics": [
+                    {
+                      "id": "U5423",
+                      "title": "Entrada binaria con búfer",
+                      "description": "Explicar cómo BufferedInputStream adelanta lecturas y por qué alternarlo con la fuente directa altera la posición observada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5403",
+                        "U5416"
+                      ]
+                    },
+                    {
+                      "id": "U5424",
+                      "title": "Marca y reposición binarias",
+                      "description": "Validar markSupported y determinar cuándo reset puede fallar al faltar una marca válida o superar el límite de lectura.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5423"
+                      ]
+                    },
+                    {
+                      "id": "U5425",
+                      "title": "Salida binaria con búfer",
+                      "description": "Distinguir datos pendientes en BufferedOutputStream de los ya enviados al destino al llenar el búfer.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5413",
+                        "U5403"
+                      ]
+                    },
+                    {
+                      "id": "U5426",
+                      "title": "Vaciado frente a cierre",
+                      "description": "Determinar qué hace flush con los datos pendientes sin cerrar el flujo ni garantizar persistencia física en disco.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5425",
+                        "U5404"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M54T3",
+              "title": "Texto y codificaciones",
+              "subtopics": [
+                {
+                  "id": "M54T3S1",
+                  "title": "Conversión entre bytes y caracteres",
+                  "microtopics": [
+                    {
+                      "id": "U5427",
+                      "title": "Codificación de texto",
+                      "description": "Distinguir longitud en unidades UTF-16 de número de bytes codificados en UTF-8 para caracteres multibyte.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5402",
+                        "U1107"
+                      ]
+                    },
+                    {
+                      "id": "U5428",
+                      "title": "Charset predeterminado en Java 21",
+                      "description": "Distinguir UTF-8 como valor predeterminado salvo configuración específica de la elección explícita con StandardCharsets.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5427"
+                      ]
+                    },
+                    {
+                      "id": "U5429",
+                      "title": "Decodificación con InputStreamReader",
+                      "description": "Identificar qué charset interpreta la entrada y por qué una lectura de caracteres puede consumir varios bytes anticipadamente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5428",
+                        "U5403"
+                      ]
+                    },
+                    {
+                      "id": "U5430",
+                      "title": "Codificación con OutputStreamWriter",
+                      "description": "Determinar cómo se convierten caracteres en bytes y el efecto de elegir una codificación distinta para la lectura posterior.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5428",
+                        "U5403"
+                      ]
+                    },
+                    {
+                      "id": "U5455",
+                      "title": "Caracteres no representables",
+                      "description": "Identificar la sustitución predeterminada de secuencias mal formadas o caracteres no representables al escribir con OutputStreamWriter.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5430"
+                      ]
+                    },
+                    {
+                      "id": "U5431",
+                      "title": "Apertura con FileReader",
+                      "description": "Comparar constructores con charset predeterminado o explícito y reconocer su equivalencia como lector de archivo decodificado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5429",
+                        "U5412"
+                      ]
+                    },
+                    {
+                      "id": "U5432",
+                      "title": "Apertura con FileWriter",
+                      "description": "Seleccionar el constructor que combina una codificación concreta con anexado o sustitución del contenido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5430",
+                        "U5413"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M54T3S2",
+                  "title": "Procesamiento por caracteres y líneas",
+                  "microtopics": [
+                    {
+                      "id": "U5433",
+                      "title": "Lectura con Reader",
+                      "description": "Interpretar el int devuelto por read como unidad UTF-16 o fin y reconocer cuándo un punto suplementario requiere dos lecturas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5429",
+                        "U5414"
+                      ]
+                    },
+                    {
+                      "id": "U5434",
+                      "title": "Bloques de caracteres",
+                      "description": "Relacionar el número de unidades leídas en char[] con la porción válida que se entrega a Writer.write.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5433",
+                        "U5416"
+                      ]
+                    },
+                    {
+                      "id": "U5435",
+                      "title": "Posición en lectores de texto",
+                      "description": "Distinguir el soporte propio de mark y reset de BufferedReader del que ofrece el lector envuelto y contar el límite en caracteres.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5433",
+                        "U5422",
+                        "U5424"
+                      ]
+                    },
+                    {
+                      "id": "U5456",
+                      "title": "Desplazamiento de un Reader",
+                      "description": "Interpretar el número de caracteres realmente omitidos por skip y distinguirlo de un desplazamiento medido en bytes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5433",
+                        "U5422"
+                      ]
+                    },
+                    {
+                      "id": "U5436",
+                      "title": "Disponibilidad de Reader",
+                      "description": "Interpretar ready sin confundir una respuesta negativa con fin de entrada ni con garantía de bloqueo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5433"
+                      ]
+                    },
+                    {
+                      "id": "U5437",
+                      "title": "Líneas de BufferedReader",
+                      "description": "Predecir readLine ante LF, CR, CRLF, líneas vacías y una última línea sin terminador distinguiendo null del texto vacío.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5433"
+                      ]
+                    },
+                    {
+                      "id": "U5438",
+                      "title": "Recorrido con BufferedReader.lines",
+                      "description": "Reconocer el consumo diferido y UncheckedIOException y mantener abierto el lector hasta finalizar la terminal cerrándolo explícitamente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5437",
+                        "U4513",
+                        "U5404"
+                      ]
+                    },
+                    {
+                      "id": "U5439",
+                      "title": "Salida con BufferedWriter",
+                      "description": "Distinguir write de newLine y determinar cuándo el separador de plataforma llega al escritor subyacente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5432",
+                        "U5426"
+                      ]
+                    },
+                    {
+                      "id": "U5440",
+                      "title": "Transferencia entre Reader y Writer",
+                      "description": "Interpretar la unidad del resultado de Reader.transferTo y distinguir una copia de texto recodificada de una copia binaria.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5434",
+                        "U5420"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M54T4",
+              "title": "Consola y salida formateada",
+              "subtopics": [
+                {
+                  "id": "M54T4S1",
+                  "title": "Flujos estándar",
+                  "microtopics": [
+                    {
+                      "id": "U5441",
+                      "title": "Tipos de System.in, out y err",
+                      "description": "Diferenciar la entrada binaria estándar de las dos salidas PrintStream independientes y potencialmente redirigidas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5402",
+                        "U317"
+                      ]
+                    },
+                    {
+                      "id": "U5442",
+                      "title": "Cierre de flujos compartidos",
+                      "description": "Detectar cuándo cerrar un envoltorio de System.in o System.out impide usos posteriores del mismo flujo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5441",
+                        "U5404"
+                      ]
+                    },
+                    {
+                      "id": "U5443",
+                      "title": "PrintStream y PrintWriter",
+                      "description": "Distinguir la salida de bytes de PrintStream de la escritura de caracteres de PrintWriter y elegir una capa de impresión.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5441",
+                        "U5430"
+                      ]
+                    },
+                    {
+                      "id": "U5444",
+                      "title": "Impresión con formato",
+                      "description": "Predecir los saltos de print, println y printf con %n y detectar incompatibilidades básicas de conversión de argumentos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5443",
+                        "U1125"
+                      ]
+                    },
+                    {
+                      "id": "U5445",
+                      "title": "Vaciado automático de impresión",
+                      "description": "Comparar los desencadenantes de autoFlush en PrintStream y PrintWriter para println, printf y escritura de un salto de línea.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5444",
+                        "U5426"
+                      ]
+                    },
+                    {
+                      "id": "U5446",
+                      "title": "Estado de error de impresión",
+                      "description": "Distinguir fallos de apertura de errores de escritura registrados internamente y consultables mediante checkError.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5443",
+                        "U2905"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M54T4S2",
+                  "title": "Consola interactiva",
+                  "microtopics": [
+                    {
+                      "id": "U5447",
+                      "title": "Disponibilidad de Console",
+                      "description": "Detectar cuándo System.console puede devolver null y distinguir Console.charset del charset predeterminado para archivos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5441",
+                        "U5428"
+                      ]
+                    },
+                    {
+                      "id": "U5457",
+                      "title": "Lector y escritor de Console",
+                      "description": "Distinguir los objetos que exponen reader y writer de los flujos binarios estándar y reconocer el comportamiento especial de su cierre.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5447",
+                        "U5443",
+                        "U5442"
+                      ]
+                    },
+                    {
+                      "id": "U5448",
+                      "title": "Entrada con Console.readLine",
+                      "description": "Interpretar el mensaje de solicitud y distinguir una respuesta vacía del fin de entrada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5447",
+                        "U5437"
+                      ]
+                    },
+                    {
+                      "id": "U5449",
+                      "title": "Contraseñas en consola",
+                      "description": "Reconocer la lectura sin eco de readPassword, el posible null y la limpieza del char[] después de usarlo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO1"
+                      ],
+                      "prerequisites": [
+                        "U5448",
+                        "U1222"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M54T4S3",
+                  "title": "Análisis por tokens",
+                  "microtopics": [
+                    {
+                      "id": "U5450",
+                      "title": "Entrada con Scanner",
+                      "description": "Determinar cómo el delimitador separa tokens y distinguir la consulta hasNext del consumo de next.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5441",
+                        "U5428"
+                      ]
+                    },
+                    {
+                      "id": "U5451",
+                      "title": "Mezcla de tokens y líneas",
+                      "description": "Determinar qué resto consume nextLine después de nextInt cuando el separador de línea sigue pendiente.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5450"
+                      ]
+                    },
+                    {
+                      "id": "U5452",
+                      "title": "Lectura numérica con Scanner",
+                      "description": "Distinguir el efecto del locale y de un token incompatible en hasNextInt y nextInt sin suponer que se descarta el token.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5450",
+                        "U3505"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Jerarquías InputStream/OutputStream y Reader/Writer, flujos de bajo y alto nivel, File y operaciones básicas de archivos como puente a NIO.2; FileInputStream/FileOutputStream, FileReader/FileWriter, BufferedInputStream/BufferedOutputStream, BufferedReader/BufferedWriter, InputStreamReader/OutputStreamWriter y codificaciones (UTF-8 como charset predeterminado en Java 21 salvo configuración específica; distinguir codificación de consola y charset explícito). Lectura y escritura, fin de flujo, lecturas parciales, readNBytes, readAllBytes, transferTo, skip, mark/reset según soporte, buffering, flush y close; PrintStream, PrintWriter, System.in/out/err, Console (incluida ausencia de consola), lectura de líneas y contraseñas, Scanner como complemento. Composición de flujos, excepciones y cierre con M29, sin confundir flujos I/O con Stream API de M45. Operaciones de rutas y archivos mediante Files en M55; ObjectInputStream/ObjectOutputStream en M56."
         },
         {
           "id": "M55",
           "title": "Sistema de archivos, Path y API NIO.2",
           "scope": "Path.of y Paths.get, rutas absolutas y relativas, componentes, getRoot/getParent/getFileName/getName/subpath, resolve/resolveSibling, relativize, normalize, toAbsolutePath y toRealPath; igualdad léxica frente a identidad de archivo, proveedor, separadores y enlaces simbólicos. Files: exists/notExists, isSameFile, isRegularFile/isDirectory/isSymbolicLink, permisos básicos, creación de archivos y directorios, copy, move, delete/deleteIfExists, opciones de reemplazo, seguimiento de enlaces y movimiento atómico según soporte. Lectura y escritura mediante readString/writeString, readAllLines, readAllBytes, write, newBufferedReader/newBufferedWriter y flujos de bytes; opciones de apertura, charset y excepciones. Atributos básicos, tamaño, tiempos, BasicFileAttributes y vistas de atributos según plataforma. list, walk, find y lines con Stream API (M45), profundidad, recorrido, filtros, cierre explícito y errores diferidos; diferencias entre comprobaciones de existencia y operaciones reales. FileVisitor y sistemas de archivos alternativos como profundización; canales, buffers y networking NIO fuera del núcleo del examen. Java I/O en M54.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M55T1",
+              "title": "Rutas y proveedores",
+              "subtopics": [
+                {
+                  "id": "M55T1S1",
+                  "title": "Construcción y componentes",
+                  "microtopics": [
+                    {
+                      "id": "U5501",
+                      "title": "Creación de Path",
+                      "description": "Construir rutas con Path.of y Paths.get a partir de cadenas sin exigir existencia ni confundir InvalidPathException con un fallo de acceso.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5406"
+                      ]
+                    },
+                    {
+                      "id": "U5558",
+                      "title": "Ruta a partir de una URI",
+                      "description": "Distinguir la interpretación de una cadena literal de la selección de proveedor por esquema con Path.of(URI) y Paths.get(URI).",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5501"
+                      ]
+                    },
+                    {
+                      "id": "U5502",
+                      "title": "Proveedor y separadores",
+                      "description": "Determinar qué sistema de archivos interpreta los componentes y por qué una forma absoluta o un separador no es universal.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5501"
+                      ]
+                    },
+                    {
+                      "id": "U5503",
+                      "title": "Puente entre File y Path",
+                      "description": "Relacionar File.toPath y Path.toFile e identificar la restricción del sistema de archivos predeterminado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5502"
+                      ]
+                    },
+                    {
+                      "id": "U5504",
+                      "title": "Raíz y ruta absoluta",
+                      "description": "Distinguir isAbsolute y getRoot según el proveedor y reconocer una ruta relativa sin raíz.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5502"
+                      ]
+                    },
+                    {
+                      "id": "U5505",
+                      "title": "Componentes terminales",
+                      "description": "Calcular getFileName y getParent para una raíz, una ruta de un nombre y una ruta de varios niveles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5504"
+                      ]
+                    },
+                    {
+                      "id": "U5506",
+                      "title": "Índices de nombres",
+                      "description": "Relacionar getNameCount, getName y el recorrido de Path sin contar la raíz y reconocer la particularidad de la ruta vacía.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5504",
+                        "U3616"
+                      ]
+                    },
+                    {
+                      "id": "U5507",
+                      "title": "Extracción con subpath",
+                      "description": "Validar los extremos del intervalo no vacío y deducir la ruta relativa obtenida sin raíz.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5506"
+                      ]
+                    },
+                    {
+                      "id": "U5508",
+                      "title": "Prefijos y sufijos de ruta",
+                      "description": "Resolver startsWith y endsWith por componentes completos teniendo en cuenta la presencia de raíz.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5506"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M55T1S2",
+                  "title": "Composición léxica",
+                  "microtopics": [
+                    {
+                      "id": "U5509",
+                      "title": "Resolución con resolve",
+                      "description": "Determinar el resultado al resolver una ruta relativa, absoluta o vacía contra otra del mismo proveedor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5504"
+                      ]
+                    },
+                    {
+                      "id": "U5510",
+                      "title": "Resolución de hermanos",
+                      "description": "Predecir resolveSibling cuando la base tiene padre y cuando carece de él.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5509",
+                        "U5505"
+                      ]
+                    },
+                    {
+                      "id": "U5511",
+                      "title": "Ruta relativa entre ubicaciones",
+                      "description": "Deducir los pasos de relativize desde la base hasta el destino e identificar raíces incompatibles y el caso de rutas iguales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5509"
+                      ]
+                    },
+                    {
+                      "id": "U5512",
+                      "title": "Normalización léxica",
+                      "description": "Simplificar puntos y pares de nombre con doble punto mediante normalize sin consultar archivos ni borrar ascensos relativos necesarios.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5506"
+                      ]
+                    },
+                    {
+                      "id": "U5513",
+                      "title": "Composición y normalización",
+                      "description": "Determinar cuándo resolve y relativize se comportan como inversas sobre rutas normalizadas compatibles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5512",
+                        "U5511"
+                      ]
+                    },
+                    {
+                      "id": "U5514",
+                      "title": "Conversión a ruta absoluta",
+                      "description": "Deducir el efecto del directorio predeterminado sobre toAbsolutePath sin exigir existencia ni normalización.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5504"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M55T2",
+              "title": "Identidad y metadatos",
+              "subtopics": [
+                {
+                  "id": "M55T2S1",
+                  "title": "Archivos y enlaces",
+                  "microtopics": [
+                    {
+                      "id": "U5515",
+                      "title": "Destino de un enlace simbólico",
+                      "description": "Interpretar el destino de readSymbolicLink respecto al padre del enlace cuando es relativo y reconocer un enlace roto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5509",
+                        "U2905"
+                      ]
+                    },
+                    {
+                      "id": "U5516",
+                      "title": "Ruta real",
+                      "description": "Contrastar toRealPath con normalize y toAbsolutePath considerando existencia, enlaces y NOFOLLOW_LINKS.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5515",
+                        "U5514",
+                        "U5512"
+                      ]
+                    },
+                    {
+                      "id": "U5559",
+                      "title": "Normalización en presencia de enlaces",
+                      "description": "Determinar cuándo eliminar léxicamente un nombre seguido de doble punto puede cambiar el destino real si el nombre es un enlace simbólico.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5516"
+                      ]
+                    },
+                    {
+                      "id": "U5517",
+                      "title": "Identidad de archivo",
+                      "description": "Distinguir Path.equals de Files.isSameFile, incluido el atajo para rutas iguales y las consultas que pueden fallar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5516",
+                        "U2403"
+                      ]
+                    },
+                    {
+                      "id": "U5518",
+                      "title": "Existencia indeterminada",
+                      "description": "Distinguir exists y notExists cuando no se puede verificar la existencia y aplicar NOFOLLOW_LINKS a enlaces rotos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5515"
+                      ]
+                    },
+                    {
+                      "id": "U5519",
+                      "title": "Clasificación de una ruta",
+                      "description": "Interpretar isRegularFile, isDirectory e isSymbolicLink según se examine el enlace o su destino.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5518"
+                      ]
+                    },
+                    {
+                      "id": "U5520",
+                      "title": "Permisos efectivos",
+                      "description": "Interpretar isReadable, isWritable e isExecutable como comprobaciones puntuales sin garantizar el éxito posterior.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5518"
+                      ]
+                    },
+                    {
+                      "id": "U5521",
+                      "title": "Comprobación y uso posterior",
+                      "description": "Detectar el intervalo de carrera entre comprobar una ruta y utilizarla y tratar la IOException de la operación real.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5520",
+                        "U2909",
+                        "U5106"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M55T2S2",
+                  "title": "Atributos y vistas",
+                  "microtopics": [
+                    {
+                      "id": "U5522",
+                      "title": "Tamaño en bytes",
+                      "description": "Interpretar Files.size en archivos regulares sin deducir caracteres, ocupación física ni tamaño recursivo de directorios.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5519"
+                      ]
+                    },
+                    {
+                      "id": "U5523",
+                      "title": "Lectura conjunta de atributos",
+                      "description": "Usar Files.readAttributes con BasicFileAttributes para distinguir tipos y reconocer que fileKey puede faltar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5519"
+                      ]
+                    },
+                    {
+                      "id": "U5524",
+                      "title": "Tiempos del archivo",
+                      "description": "Distinguir creationTime, lastAccessTime y lastModifiedTime como FileTime con soporte y precisión dependientes del proveedor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5523",
+                        "U3428"
+                      ]
+                    },
+                    {
+                      "id": "U5525",
+                      "title": "Modificación de tiempo",
+                      "description": "Relacionar getLastModifiedTime y setLastModifiedTime y reconocer pérdidas de precisión al convertir desde Instant.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5524"
+                      ]
+                    },
+                    {
+                      "id": "U5526",
+                      "title": "Acceso por nombre de atributo",
+                      "description": "Distinguir el resultado de getAttribute de la selección por nombres de readAttributes y detectar atributos o vistas no admitidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5523"
+                      ]
+                    },
+                    {
+                      "id": "U5527",
+                      "title": "Vistas de atributos por plataforma",
+                      "description": "Comprobar soporte de vistas básica, POSIX o DOS y reconocer cuándo getFileAttributeView devuelve null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5526",
+                        "U5520"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M55T3",
+              "title": "Cambios en el sistema de archivos",
+              "subtopics": [
+                {
+                  "id": "M55T3S1",
+                  "title": "Creación y eliminación",
+                  "microtopics": [
+                    {
+                      "id": "U5528",
+                      "title": "Creación exclusiva de archivo",
+                      "description": "Identificar la comprobación y creación atómicas de createFile y distinguir destino ocupado de padre inexistente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5521"
+                      ]
+                    },
+                    {
+                      "id": "U5529",
+                      "title": "Creación de directorios",
+                      "description": "Contrastar createDirectory y createDirectories ante ancestros ausentes, directorios existentes y creación parcial.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5528"
+                      ]
+                    },
+                    {
+                      "id": "U5530",
+                      "title": "Archivos y directorios temporales",
+                      "description": "Determinar dónde crean recursos createTempFile y createTempDirectory y por qué la creación no garantiza eliminación automática.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5529"
+                      ]
+                    },
+                    {
+                      "id": "U5531",
+                      "title": "Creación de enlaces",
+                      "description": "Distinguir createSymbolicLink de createLink por el requisito de destino existente y las limitaciones del proveedor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5529"
+                      ]
+                    },
+                    {
+                      "id": "U5532",
+                      "title": "Eliminación por ruta",
+                      "description": "Contrastar delete y deleteIfExists ante ausencia, directorio no vacío o enlace cuyo destino debe conservarse.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5529"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M55T3S2",
+                  "title": "Copia y movimiento",
+                  "microtopics": [
+                    {
+                      "id": "U5533",
+                      "title": "Destino de Files.copy",
+                      "description": "Deducir la ruta exacta creada por copy y el efecto de REPLACE_EXISTING sin asumir creación de padres ni copia atómica.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5528"
+                      ]
+                    },
+                    {
+                      "id": "U5534",
+                      "title": "Copia de un directorio",
+                      "description": "Determinar qué se crea al copiar el directorio mismo sin recorrer sus descendientes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5533",
+                        "U5529"
+                      ]
+                    },
+                    {
+                      "id": "U5535",
+                      "title": "Copia de enlaces",
+                      "description": "Distinguir la copia del destino de la del enlace con NOFOLLOW_LINKS y el efecto de reemplazar un enlace de destino.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5533"
+                      ]
+                    },
+                    {
+                      "id": "U5536",
+                      "title": "Conservación de atributos",
+                      "description": "Delimitar qué intenta transferir COPY_ATTRIBUTES y qué puede variar por sistema de archivos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5533",
+                        "U5524"
+                      ]
+                    },
+                    {
+                      "id": "U5537",
+                      "title": "Copia entre rutas y flujos",
+                      "description": "Identificar el extremo que aporta el llamador, la cuenta de bytes y la responsabilidad de cierre en las dos sobrecargas con flujos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5533",
+                        "U5420"
+                      ]
+                    },
+                    {
+                      "id": "U5538",
+                      "title": "Traslado con move",
+                      "description": "Determinar qué ocurre con el origen al mover un archivo o enlace y cuándo puede fallar trasladar un directorio no vacío entre sistemas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5533",
+                        "U5532"
+                      ]
+                    },
+                    {
+                      "id": "U5539",
+                      "title": "Movimiento atómico",
+                      "description": "Interpretar ATOMIC_MOVE, las opciones ignoradas y el posible AtomicMoveNotSupportedException sin asumir reemplazo portable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5538"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M55T4",
+              "title": "Contenido de archivos",
+              "subtopics": [
+                {
+                  "id": "M55T4S1",
+                  "title": "Apertura",
+                  "microtopics": [
+                    {
+                      "id": "U5540",
+                      "title": "Opciones de apertura",
+                      "description": "Distinguir CREATE de CREATE_NEW y TRUNCATE_EXISTING de APPEND con acceso de escritura y detectar combinaciones incompatibles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5528",
+                        "U5413"
+                      ]
+                    },
+                    {
+                      "id": "U5560",
+                      "title": "Apertura con opciones explícitas",
+                      "description": "Calcular qué parte de un archivo existente permanece al escribir desde el inicio sin TRUNCATE_EXISTING y distinguirlo del modo predeterminado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5540"
+                      ]
+                    },
+                    {
+                      "id": "U5541",
+                      "title": "Flujos binarios de Files",
+                      "description": "Determinar las opciones predeterminadas de newInputStream y newOutputStream y cerrar el flujo obtenido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5540",
+                        "U5404"
+                      ]
+                    },
+                    {
+                      "id": "U5542",
+                      "title": "Lectores y escritores de Files",
+                      "description": "Elegir charset y opciones para newBufferedReader y newBufferedWriter y reconocer UTF-8 al omitir charset.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5540",
+                        "U5437",
+                        "U5439"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M55T4S2",
+                  "title": "Operaciones de archivo completo",
+                  "microtopics": [
+                    {
+                      "id": "U5543",
+                      "title": "Contenido binario completo",
+                      "description": "Predecir el resultado de Files.readAllBytes y distinguir sus requisitos de memoria de una copia incremental.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5522",
+                        "U5419"
+                      ]
+                    },
+                    {
+                      "id": "U5544",
+                      "title": "Texto completo con readString",
+                      "description": "Determinar si se conservan terminadores y cuándo una secuencia de bytes inválida para el charset provoca IOException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5519",
+                        "U5437"
+                      ]
+                    },
+                    {
+                      "id": "U5545",
+                      "title": "Lista con readAllLines",
+                      "description": "Deducir el contenido de las líneas sin terminadores y reconocer que no se garantiza una lista modificable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5544",
+                        "U3801"
+                      ]
+                    },
+                    {
+                      "id": "U5546",
+                      "title": "Escritura con writeString",
+                      "description": "Predecir truncamiento o anexado y conservación del texto sin insertar un salto final automático.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5540",
+                        "U5428"
+                      ]
+                    },
+                    {
+                      "id": "U5547",
+                      "title": "Sobrecargas de Files.write",
+                      "description": "Distinguir la escritura exacta de bytes de la escritura de líneas con terminador de plataforma para cada elemento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5546",
+                        "U5543"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M55T5",
+              "title": "Recorrido y consumo diferido",
+              "subtopics": [
+                {
+                  "id": "M55T5S1",
+                  "title": "Fuentes de Stream respaldadas por archivos",
+                  "microtopics": [
+                    {
+                      "id": "U5548",
+                      "title": "Listado con Files.list",
+                      "description": "Delimitar los hijos inmediatos sin incluir el directorio inicial ni exigir un orden de enumeración y cerrar el stream.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U4513",
+                        "U5519"
+                      ]
+                    },
+                    {
+                      "id": "U5549",
+                      "title": "Profundidad de Files.walk",
+                      "description": "Determinar qué rutas se visitan en profundidad desde la raíz de nivel cero, incluido un inicio que sea archivo y el límite negativo inválido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5548"
+                      ]
+                    },
+                    {
+                      "id": "U5550",
+                      "title": "Seguimiento de enlaces al recorrer",
+                      "description": "Distinguir FOLLOW_LINKS de la política predeterminada de walk y reconocer la detección de ciclos mediante FileSystemLoopException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5549"
+                      ]
+                    },
+                    {
+                      "id": "U5561",
+                      "title": "Filtro de rutas y enlaces",
+                      "description": "Distinguir el seguimiento de enlaces durante walk de la política independiente de Files.isRegularFile usada como predicado del recorrido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5550",
+                        "U4515"
+                      ]
+                    },
+                    {
+                      "id": "U5551",
+                      "title": "Selección con Files.find",
+                      "description": "Aplicar el BiPredicate a la ruta y sus atributos en Files.find y distinguir la selección de resultados de la exclusión de subárboles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5549",
+                        "U5523",
+                        "U4515"
+                      ]
+                    },
+                    {
+                      "id": "U5552",
+                      "title": "Líneas diferidas de Files.lines",
+                      "description": "Distinguir la lectura materializada de la fuente de líneas que exige cierre incluso tras una terminal corta.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5545",
+                        "U4513"
+                      ]
+                    },
+                    {
+                      "id": "U5553",
+                      "title": "Fallos diferidos de E/S",
+                      "description": "Separar IOException al abrir de UncheckedIOException durante el consumo posterior e identificar la causa original.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5552",
+                        "U5549"
+                      ]
+                    },
+                    {
+                      "id": "U5554",
+                      "title": "Ciclo de vida del recorrido",
+                      "description": "Detectar la devolución de un stream cerrado por try con recursos y delimitar el consumo dentro del alcance propietario.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO3"
+                      ],
+                      "prerequisites": [
+                        "U5548"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M55T5S2",
+                  "title": "Extensiones",
+                  "microtopics": [
+                    {
+                      "id": "U5555",
+                      "title": "Eventos de FileVisitor",
+                      "description": "Relacionar walkFileTree con preVisitDirectory, visitFile, visitFileFailed y postVisitDirectory según el evento observado.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5551"
+                      ]
+                    },
+                    {
+                      "id": "U5556",
+                      "title": "Control de la visita",
+                      "description": "Determinar cuándo FileVisitResult permite omitir un subárbol, saltar hermanos o terminar el recorrido.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5555"
+                      ]
+                    },
+                    {
+                      "id": "U5557",
+                      "title": "Sistemas de archivos alternativos",
+                      "description": "Vincular una ruta al FileSystem obtenido con FileSystems.newFileSystem y detectar uso tras cierre o mezcla de proveedores incompatibles.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5502",
+                        "U2921"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "M56",
           "title": "Serialización y deserialización de objetos",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M56T1",
+              "title": "Protocolo de objetos",
+              "subtopics": [
+                {
+                  "id": "M56T1S1",
+                  "title": "Contrato y apertura",
+                  "microtopics": [
+                    {
+                      "id": "U5601",
+                      "title": "Interfaz marcadora Serializable",
+                      "description": "Determinar si una clase ordinaria participa en la serialización por declaración o herencia sin implementar métodos adicionales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U2102"
+                      ]
+                    },
+                    {
+                      "id": "U5602",
+                      "title": "Capas de entrada y salida de objetos",
+                      "description": "Validar los flujos binarios que reciben ObjectOutputStream y ObjectInputStream y delimitar el cierre del conjunto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5404"
+                      ]
+                    },
+                    {
+                      "id": "U5603",
+                      "title": "Cabecera de serialización",
+                      "description": "Relacionar la escritura de la cabecera al construir la salida con la lectura al abrir la entrada y detectar cabeceras repetidas al anexar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5602",
+                        "U5426"
+                      ]
+                    },
+                    {
+                      "id": "U5604",
+                      "title": "Contrato de writeObject",
+                      "description": "Distinguir la aceptación estática de Object del requisito en ejecución sobre la instancia real y reconocer la representación de null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5601",
+                        "U5602"
+                      ]
+                    },
+                    {
+                      "id": "U5605",
+                      "title": "Recuperación con readObject",
+                      "description": "Determinar el tipo de retorno Object y las obligaciones ante IOException y ClassNotFoundException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5602"
+                      ]
+                    },
+                    {
+                      "id": "U5606",
+                      "title": "Conversión del objeto recuperado",
+                      "description": "Distinguir una clase no localizable de un cast incompatible después de una lectura válida y del retorno null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5605",
+                        "U1919"
+                      ]
+                    },
+                    {
+                      "id": "U5607",
+                      "title": "Secuencia de escritura y lectura",
+                      "description": "Emparejar objetos y primitivos con los métodos de lectura correspondientes y detectar EOFException al pedir otro objeto tras agotar un flujo válido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5605",
+                        "U5604"
+                      ]
+                    },
+                    {
+                      "id": "U5646",
+                      "title": "Datos primitivos pendientes",
+                      "description": "Distinguir OptionalDataException al solicitar un objeto frente a datos primitivos pendientes de EOFException al agotar el flujo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5607"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M56T1S2",
+                  "title": "Precauciones de lectura",
+                  "microtopics": [
+                    {
+                      "id": "U5608",
+                      "title": "Confianza en el origen",
+                      "description": "Reconocer que comprobar el tipo después de readObject no impide la ejecución de código durante la reconstrucción y limitar la lectura a fuentes confiables.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5605"
+                      ]
+                    },
+                    {
+                      "id": "U5609",
+                      "title": "Alcance de ObjectInputFilter",
+                      "description": "Distinguir decisiones ALLOWED, REJECTED y UNDECIDED al filtrar clases o límites de profundidad sin asumir validación integral del contenido.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5608"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M56T2",
+              "title": "Estado serializado por defecto",
+              "subtopics": [
+                {
+                  "id": "M56T2S1",
+                  "title": "Campos y referencias",
+                  "microtopics": [
+                    {
+                      "id": "U5610",
+                      "title": "Campos de instancia persistentes",
+                      "description": "Identificar los campos de instancia no transient incluidos por defecto sin excluirlos por ser private o final y separar el estado static.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5604",
+                        "U1614"
+                      ]
+                    },
+                    {
+                      "id": "U5611",
+                      "title": "Campos transient",
+                      "description": "Deducir el valor predeterminado de un campo excluido al restaurar una clase ordinaria sin personalización.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5610"
+                      ]
+                    },
+                    {
+                      "id": "U5612",
+                      "title": "Grafo alcanzable",
+                      "description": "Seguir las referencias persistentes desde la raíz y detectar objetos todavía alcanzables por otra ruta aunque una referencia sea transient.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5610",
+                        "U1703"
+                      ]
+                    },
+                    {
+                      "id": "U5613",
+                      "title": "Requisito transitivo",
+                      "description": "Localizar el objeto no serializable que provoca NotSerializableException incluso dentro de un arreglo o contenedor serializable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5612"
+                      ]
+                    },
+                    {
+                      "id": "U5614",
+                      "title": "Referencia envolvente de una clase interna",
+                      "description": "Reconocer por qué una referencia sintética a la instancia exterior puede ampliar el grafo persistido de una clase interna.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5613",
+                        "U2203"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M56T2S2",
+                  "title": "Identidad dentro del flujo",
+                  "microtopics": [
+                    {
+                      "id": "U5615",
+                      "title": "Referencias compartidas",
+                      "description": "Determinar qué alias se conservan en el grafo reconstruido mediante referencias a objetos ya escritos sin confundirlos con las instancias originales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5612"
+                      ]
+                    },
+                    {
+                      "id": "U5616",
+                      "title": "Ciclos de clases ordinarias",
+                      "description": "Seguir una referencia de retorno a una instancia ya registrada y determinar cuándo se restablece un ciclo ordinario.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5615"
+                      ]
+                    },
+                    {
+                      "id": "U5617",
+                      "title": "Escritura reiterada de la misma instancia",
+                      "description": "Predecir el estado y la identidad al escribir dos veces el mismo objeto mutable después de cambiarlo sin reiniciar el flujo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5615"
+                      ]
+                    },
+                    {
+                      "id": "U5618",
+                      "title": "Reinicio de la tabla de referencias",
+                      "description": "Deducir cómo ObjectOutputStream.reset permite registrar de nuevo el estado actualizado y qué identidades deja de compartir la lectura.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5617"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M56T3",
+              "title": "Reconstrucción y evolución",
+              "subtopics": [
+                {
+                  "id": "M56T3S1",
+                  "title": "Jerarquías ordinarias",
+                  "microtopics": [
+                    {
+                      "id": "U5619",
+                      "title": "Frontera de herencia serializable",
+                      "description": "Determinar desde qué clase de la cadena dejan de guardarse los campos heredados cuando una superclase no implementa Serializable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5610",
+                        "U1816"
+                      ]
+                    },
+                    {
+                      "id": "U5620",
+                      "title": "Constructor superior requerido",
+                      "description": "Localizar el constructor sin argumentos accesible de la primera superclase no serializable y detectar InvalidClassException si falta.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5619"
+                      ]
+                    },
+                    {
+                      "id": "U5621",
+                      "title": "Inicialización al deserializar",
+                      "description": "Ordenar la construcción de la parte no serializable y la restauración de campos sin ejecutar constructores ni inicializadores de instancia de las clases serializables.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5620",
+                        "U5611"
+                      ]
+                    },
+                    {
+                      "id": "U5622",
+                      "title": "Invariantes tras la lectura",
+                      "description": "Detectar qué validaciones del constructor ordinario quedan omitidas al restaurar campos persistidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5621",
+                        "U1613"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M56T3S2",
+                  "title": "Compatibilidad",
+                  "microtopics": [
+                    {
+                      "id": "U5623",
+                      "title": "Declaración de serialVersionUID",
+                      "description": "Reconocer el campo static final long usado para identificar la versión serial de una clase ordinaria y distinguirlo de los datos de instancia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5610"
+                      ]
+                    },
+                    {
+                      "id": "U5624",
+                      "title": "Identificador calculado",
+                      "description": "Explicar por qué cambios de declaración pueden alterar el identificador predeterminado y reconocer el valor que informa serialver.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5623"
+                      ]
+                    },
+                    {
+                      "id": "U5625",
+                      "title": "Incompatibilidad de versión",
+                      "description": "Determinar cuándo identificadores distintos provocan InvalidClassException y por qué igualarlos no garantiza una evolución válida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5623",
+                        "U5605"
+                      ]
+                    },
+                    {
+                      "id": "U5626",
+                      "title": "Evolución del conjunto de campos",
+                      "description": "Identificar por nombre qué campos de una versión anterior se restauran o se descartan al leer una clase local compatible.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5625",
+                        "U5621"
+                      ]
+                    },
+                    {
+                      "id": "U5647",
+                      "title": "Campo ausente frente a inicializador",
+                      "description": "Determinar por qué el inicializador de un campo de instancia nuevo no reemplaza el valor predeterminado al leer una versión anterior compatible.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5626"
+                      ]
+                    },
+                    {
+                      "id": "U5627",
+                      "title": "Cambio incompatible de tipo",
+                      "description": "Identificar la incompatibilidad de cambiar el tipo primitivo de un campo persistido aunque se mantenga el identificador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5625"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M56T4",
+              "title": "Tratamientos especiales",
+              "subtopics": [
+                {
+                  "id": "M56T4S1",
+                  "title": "Enumeraciones",
+                  "microtopics": [
+                    {
+                      "id": "U5628",
+                      "title": "Forma serial de una constante",
+                      "description": "Identificar el nombre declarado como dato de la constante sin usar ordinal, toString ni estado mutable de sus campos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5604",
+                        "U2311"
+                      ]
+                    },
+                    {
+                      "id": "U5629",
+                      "title": "Resolución de una constante",
+                      "description": "Determinar la identidad obtenida mediante Enum.valueOf y el fallo de lectura si desaparece el nombre persistido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5628",
+                        "U2312",
+                        "U5605"
+                      ]
+                    },
+                    {
+                      "id": "U5630",
+                      "title": "Reglas fijas de enum",
+                      "description": "Reconocer el identificador fijo cero y la imposibilidad de personalizar el protocolo por constante o mediante métodos de la enumeración.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5628",
+                        "U5623"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M56T4S2",
+                  "title": "Records",
+                  "microtopics": [
+                    {
+                      "id": "U5631",
+                      "title": "Componentes persistentes de un record",
+                      "description": "Verificar la declaración de Serializable y el requisito transitivo para los valores de los componentes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5613",
+                        "U2603"
+                      ]
+                    },
+                    {
+                      "id": "U5632",
+                      "title": "Reconstrucción canónica",
+                      "description": "Relacionar campos del flujo con componentes por nombre y aplicar el constructor canónico con valores predeterminados para componentes ausentes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5631",
+                        "U2609",
+                        "U5621"
+                      ]
+                    },
+                    {
+                      "id": "U5633",
+                      "title": "Validación canónica al leer",
+                      "description": "Distinguir un rechazo del constructor canónico envuelto en InvalidObjectException del fallo de conversión posterior a readObject.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5632",
+                        "U2614"
+                      ]
+                    },
+                    {
+                      "id": "U5634",
+                      "title": "Versión serial de un record",
+                      "description": "Reconocer el valor cero predeterminado y la exención de coincidencia de serialVersionUID aunque se haya declarado explícitamente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5632",
+                        "U5625"
+                      ]
+                    },
+                    {
+                      "id": "U5635",
+                      "title": "Ciclo dirigido a un record",
+                      "description": "Determinar por qué una referencia al record desde sus componentes todavía puede resolverse a null antes de completar su construcción.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5632",
+                        "U5616"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M56T5",
+              "title": "Personalización del protocolo",
+              "subtopics": [
+                {
+                  "id": "M56T5S1",
+                  "title": "Métodos privados de clase",
+                  "microtopics": [
+                    {
+                      "id": "U5636",
+                      "title": "Firma de escritura personalizada",
+                      "description": "Identificar el método privado de instancia void writeObject(ObjectOutputStream) invocado por el protocolo y distinguirlo de una sobrecarga ordinaria.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5610"
+                      ]
+                    },
+                    {
+                      "id": "U5637",
+                      "title": "Escritura predeterminada dentro del método",
+                      "description": "Determinar qué estado guarda defaultWriteObject para la clase actual antes de escribir datos complementarios.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5636"
+                      ]
+                    },
+                    {
+                      "id": "U5638",
+                      "title": "Firma de lectura personalizada",
+                      "description": "Reconocer el método privado de instancia void readObject(ObjectInputStream) y las excepciones comprobadas propias de la lectura.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5605"
+                      ]
+                    },
+                    {
+                      "id": "U5639",
+                      "title": "Restauración personalizada",
+                      "description": "Emparejar defaultReadObject y lecturas adicionales con el orden escrito para reconstruir estado transient.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5638",
+                        "U5637",
+                        "U5607"
+                      ]
+                    },
+                    {
+                      "id": "U5648",
+                      "title": "Anotación @Serial",
+                      "description": "Reconocer qué declaraciones del protocolo puede comprobar el compilador mediante @Serial y distinguir la anotación de la interfaz marcadora.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5639",
+                        "U3201",
+                        "U5623"
+                      ]
+                    },
+                    {
+                      "id": "U5640",
+                      "title": "Validación del estado restaurado",
+                      "description": "Identificar cuándo rechazar datos incoherentes con InvalidObjectException después de recuperar los campos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5639",
+                        "U5622"
+                      ]
+                    },
+                    {
+                      "id": "U5641",
+                      "title": "Límites de personalización en records",
+                      "description": "Distinguir los métodos privados writeObject y readObject ignorados en un record de la restauración por su constructor canónico.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "IO2"
+                      ],
+                      "prerequisites": [
+                        "U5639",
+                        "U5632"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M56T5S2",
+                  "title": "Sustitución y control explícito",
+                  "microtopics": [
+                    {
+                      "id": "U5642",
+                      "title": "Sustitución con writeReplace",
+                      "description": "Identificar el objeto sustituto que entra al protocolo antes de escribir la representación de la instancia original.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5636"
+                      ]
+                    },
+                    {
+                      "id": "U5643",
+                      "title": "Sustitución con readResolve",
+                      "description": "Distinguir la instancia reconstruida de la referencia finalmente entregada al llamador tras aplicar la sustitución.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5638",
+                        "U5615"
+                      ]
+                    },
+                    {
+                      "id": "U5644",
+                      "title": "Construcción con Externalizable",
+                      "description": "Contrastar el constructor público sin argumentos de la clase externalizable con el requisito de la superclase en Serializable.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5621"
+                      ]
+                    },
+                    {
+                      "id": "U5645",
+                      "title": "Estado bajo control de Externalizable",
+                      "description": "Determinar qué datos propios y heredados deben coordinar writeExternal y readExternal sin restauración automática de campos.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U5644",
+                        "U5607"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Serializable como interfaz marcadora, ObjectOutputStream.writeObject y ObjectInputStream.readObject, conversión de tipos y excepciones; grafo de objetos, referencias compartidas y ciclos, requisitos de serialización transitiva, campos de instancia frente a static y transient, serialVersionUID y compatibilidad de clases, NotSerializableException e InvalidClassException. Reconstrucción de objetos, constructor sin argumentos accesible a la subclase serializable en la primera superclase no serializable, campos restaurados y valores por defecto; distinguir serialización de clases ordinarias, enums y records (constructor canónico). Personalización básica con writeObject/readObject y defaultWriteObject/defaultReadObject, readResolve/writeReplace y Externalizable como profundización; riesgos de deserializar datos no confiables y filtros ObjectInputFilter como complemento. Composición y cierre de flujos en M54/M29; evitar formatos externos y no usar datos reales no confiables en ejemplos."
         }
       ]
