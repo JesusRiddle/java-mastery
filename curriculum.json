@@ -1,5 +1,5 @@
 {
-  "version": "3.23",
+  "version": "3.24",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -5099,13 +5099,41 @@
                         "U1419",
                         "U1420"
                       ]
+                    },
+                    {
+                      "id": "U1424",
+                      "title": "Selección de String.valueOf con null",
+                      "description": "Aplicar la especificidad de sobrecarga a String.valueOf(null): distinguir el literal null que selecciona char[] de una referencia Object nula que produce el texto null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1422",
+                        "U1019",
+                        "U1101"
+                      ]
+                    },
+                    {
+                      "id": "U1425",
+                      "title": "Sobrecargas de append con null",
+                      "description": "Distinguir la ambigüedad de append(null) sin tipo de las llamadas con null tipado como String u Object y como char[], según la sobrecarga elegida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO3"
+                      ],
+                      "prerequisites": [
+                        "U1422",
+                        "U1034",
+                        "U1101"
+                      ]
                     }
                   ]
                 }
               ]
             }
           ],
-          "scope": "Declaraciones, firmas, retornos, invocación, métodos estáticos y de instancia, parámetros y argumentos, paso por valor de primitivos y referencias, sobrecarga y resolución por fases (invocación estricta, invocación flexible y aridad variable; selección del método más específico), ambigüedad y argumentos null. Sobrescritura en M19; genéricos en M31."
+          "scope": "Declaraciones, firmas, retornos, invocación, métodos estáticos y de instancia, parámetros y argumentos, paso por valor de primitivos y referencias, sobrecarga y resolución por fases (invocación estricta, invocación flexible y aridad variable; selección del método más específico), ambigüedad y argumentos null. Sobrescritura en M19; genéricos en M31. Aplicar la resolución de sobrecargas a los casos límite de String.valueOf y StringBuilder.append con null una vez estudiados los arreglos; M10 conserva el contrato básico de texto."
         },
         {
           "id": "M15",
@@ -6194,7 +6222,7 @@
                     {
                       "id": "U1910",
                       "title": "Excepciones comprobadas y no comprobadas",
-                      "description": "Clasificar descendientes de Throwable según pertenezcan a RuntimeException o Error para interpretar una cláusula throws.",
+                      "description": "Reconocer la jerarquía Throwable, Exception, RuntimeException y Error; clasificar como no comprobados RuntimeException, Error y sus subtipos, y como comprobados los demás tipos de excepción, incluido Throwable.",
                       "kind": "E",
                       "objectiveIds": [
                         "EX1"
@@ -6206,7 +6234,7 @@
                     {
                       "id": "U1911",
                       "title": "Restricción de throws al sobrescribir",
-                      "description": "Determinar si cada excepción comprobada declarada está cubierta por el método superior y reconocer la libertad para las no comprobadas.",
+                      "description": "Determinar si cada excepción comprobada declarada en throws está cubierta por el método superior y reconocer que los tipos no comprobados no están sujetos a esa restricción.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6214,7 +6242,8 @@
                       "prerequisites": [
                         "U1910",
                         "U1906",
-                        "U1901"
+                        "U1901",
+                        "U1401"
                       ]
                     }
                   ]
@@ -7583,7 +7612,7 @@
                     {
                       "id": "U2407",
                       "title": "Monitor asociado a una instancia",
-                      "description": "Relacionar wait, notify y notifyAll con la identidad del monitor sin deducir coordinación a partir de equals.",
+                      "description": "Reconocer que cada objeto tiene un monitor asociado a su identidad y que dos referencias iguales según equals no implican el mismo monitor; reservar las operaciones de espera y señalización para M51.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -9422,14 +9451,15 @@
                     {
                       "id": "U2925",
                       "title": "AutoCloseable.close",
-                      "description": "Determinar qué fallos de cierre se deben manejar según el tipo estático del recurso y la firma de close.",
+                      "description": "Interpretar AutoCloseable como interfaz con close() y determinar qué excepciones comprobadas de cierre debe manejar el llamador según la firma visible del tipo estático.",
                       "kind": "E",
                       "objectiveIds": [
                         "EX1"
                       ],
                       "prerequisites": [
                         "U2109",
-                        "U2905"
+                        "U2905",
+                        "U1910"
                       ]
                     },
                     {
@@ -14894,6 +14924,28 @@
                   "title": "Contratos con clases anónimas",
                   "microtopics": [
                     {
+                      "id": "U4146",
+                      "title": "Contrato de cálculo de una entrada",
+                      "description": "Implementar Function<K,V> mediante una clase anónima y rastrear su método apply(K) hasta un resultado V, sin introducir todavía expresiones lambda.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U2214",
+                        "U3104",
+                        "U4101"
+                      ]
+                    },
+                    {
+                      "id": "U4147",
+                      "title": "Contrato de cálculo de dos entradas",
+                      "description": "Implementar BiFunction<K,V,V> mediante una clase anónima y asociar cada argumento de apply con su tipo y el resultado, sin usar lambdas.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4146"
+                      ]
+                    },
+                    {
                       "id": "U4139",
                       "title": "Cálculo con computeIfAbsent",
                       "description": "Seguir una Function anónima ante clave ausente o valor nulo y determinar el efecto de un resultado null.",
@@ -14903,7 +14955,8 @@
                       ],
                       "prerequisites": [
                         "U2214",
-                        "U4107"
+                        "U4107",
+                        "U4146"
                       ]
                     },
                     {
@@ -14916,7 +14969,8 @@
                       ],
                       "prerequisites": [
                         "U4139",
-                        "U4108"
+                        "U4108",
+                        "U4147"
                       ]
                     },
                     {
@@ -14934,13 +14988,14 @@
                     {
                       "id": "U4142",
                       "title": "Combinación con merge",
-                      "description": "Distinguir inserción directa del valor no nulo suministrado de combinación de dos valores y eliminación por resultado null.",
+                      "description": "Distinguir la inserción directa del valor no nulo suministrado en merge de la llamada a BiFunction con el valor anterior y el suministrado; determinar cuándo el resultado null elimina la clave.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
                       ],
                       "prerequisites": [
-                        "U4140"
+                        "U4140",
+                        "U4147"
                       ]
                     },
                     {
@@ -14971,6 +15026,17 @@
                       ]
                     },
                     {
+                      "id": "U4148",
+                      "title": "Contrato de acción de dos entradas",
+                      "description": "Implementar BiConsumer<K,V> con accept(K,V) sin valor de retorno y distinguir una acción observable de un cálculo que reemplaza un valor.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4147",
+                        "U1404"
+                      ]
+                    },
+                    {
                       "id": "U4145",
                       "title": "Recorrido con Map.forEach",
                       "description": "Seguir las llamadas a un BiConsumer anónimo según el orden de entradas disponible y determinar dónde se interrumpe el recorrido ante una excepción.",
@@ -14981,7 +15047,8 @@
                       "prerequisites": [
                         "U4121",
                         "U2214",
-                        "U2903"
+                        "U2903",
+                        "U4148"
                       ]
                     }
                   ]
@@ -14989,7 +15056,7 @@
               ]
             }
           ],
-          "scope": "HashMap, LinkedHashMap y TreeMap; claves únicas, valores repetidos, put/get/remove/replace, containsKey/containsValue, getOrDefault, putIfAbsent, valores null frente a ausencia; keySet, values, entrySet y Map.Entry como vistas o entradas según contrato, iteración y eliminación; Map.of, ofEntries, entry y copyOf, igualdad y claves mutables; SortedMap y NavigableMap, rangos y navegación, orden de inserción frente a acceso. compute, merge, replaceAll y forEach: contratos y uso con clases anónimas o tras M43 para lambdas; concurrencia en M52."
+          "scope": "HashMap, LinkedHashMap y TreeMap; claves únicas, valores repetidos, put/get/remove/replace, containsKey/containsValue, getOrDefault, putIfAbsent, valores null frente a ausencia; keySet, values, entrySet y Map.Entry como vistas o entradas según contrato, iteración y eliminación; Map.of, ofEntries, entry y copyOf, igualdad y claves mutables; SortedMap y NavigableMap, rangos y navegación, orden de inserción frente a acceso. compute, merge, replaceAll y forEach: contratos y uso con clases anónimas o tras M43 para lambdas; concurrencia en M52. Introducir localmente las firmas de Function, BiFunction y BiConsumer mediante clases anónimas antes de aplicar los contratos de Map; la formulación con lambdas y composición se trabaja en M43."
         },
         {
           "id": "M42",
@@ -15851,13 +15918,26 @@
                     {
                       "id": "U4326",
                       "title": "Consumer y BiConsumer",
-                      "description": "Vincular accept con acciones de una o dos entradas sin resultado aprovechable.",
+                      "description": "Construir lambdas para accept en Consumer y BiConsumer y distinguir acciones de una o dos entradas sin resultado aprovechable.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
                       ],
                       "prerequisites": [
-                        "U4310"
+                        "U4310",
+                        "U4148"
+                      ]
+                    },
+                    {
+                      "id": "U4361",
+                      "title": "Acción sin argumentos con Runnable",
+                      "description": "Usar una lambda para implementar java.lang.Runnable.run(): descriptor sin parámetros ni resultado y sin excepciones comprobadas declaradas; todavía sin iniciar hilos.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4307",
+                        "U4310",
+                        "U4315"
                       ]
                     },
                     {
@@ -15875,13 +15955,15 @@
                     {
                       "id": "U4328",
                       "title": "Function y BiFunction",
-                      "description": "Deducir entradas y resultado de apply respetando el orden de los argumentos de tipo.",
+                      "description": "Construir lambdas para apply en Function y BiFunction respetando el orden de tipos de entrada y resultado, y generalizar los contratos de cálculo introducidos en M41.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
                       ],
                       "prerequisites": [
-                        "U4311"
+                        "U4311",
+                        "U4146",
+                        "U4147"
                       ]
                     },
                     {
@@ -16337,7 +16419,7 @@
               ]
             }
           ],
-          "scope": "Tipo objetivo, contrato de interfaz funcional y método abstracto único, exclusión de métodos abstractos que coinciden con métodos públicos de Object al determinar el método funcional, sintaxis de lambdas con parámetros implícitos, explícitos y var, cuerpos de expresión y bloque, retorno, captura de variables final o efectivamente final, this y alcance, inferencia y ambigüedad de sobrecarga, compatibilidad de excepciones. Predicate, Consumer, Supplier, Function, UnaryOperator, BinaryOperator y variantes Bi y primitivas de java.util.function; composición, negación, identidad y evaluación. Referencias a métodos estáticos, de instancia ligada y no ligada, constructores y arreglos. Aplicar a Comparator y operaciones funcionales de Collection, List y Map introducidas en M36–M41; contratos de interfaces en M21."
+          "scope": "Tipo objetivo, contrato de interfaz funcional y método abstracto único, exclusión de métodos abstractos que coinciden con métodos públicos de Object al determinar el método funcional, sintaxis de lambdas con parámetros implícitos, explícitos y var, cuerpos de expresión y bloque, retorno, captura de variables final o efectivamente final, this y alcance, inferencia y ambigüedad de sobrecarga, compatibilidad de excepciones. Predicate, Consumer, Supplier, Function, UnaryOperator, BinaryOperator y variantes Bi y primitivas de java.util.function; composición, negación, identidad y evaluación. Referencias a métodos estáticos, de instancia ligada y no ligada, constructores y arreglos. Aplicar a Comparator y operaciones funcionales de Collection, List y Map introducidas en M36–M41; contratos de interfaces en M21. Introducir Runnable como contrato funcional de aridad cero antes de Optional.ifPresentOrElse; su ejecución concurrente se desarrolla en M48."
         },
         {
           "id": "M44",
@@ -16495,7 +16577,8 @@
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
-                        "U4411"
+                        "U4411",
+                        "U4361"
                       ]
                     }
                   ]
@@ -17613,6 +17696,34 @@
                       ]
                     },
                     {
+                      "id": "U4633",
+                      "title": "Presencia en opcionales primitivos",
+                      "description": "Distinguir isPresent e isEmpty y determinar cuándo se invoca el consumidor primitivo con ifPresent sin convertir el resultado a Optional de objetos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4620",
+                        "U4411",
+                        "U4331"
+                      ]
+                    },
+                    {
+                      "id": "U4634",
+                      "title": "Rama vacía en opcionales primitivos",
+                      "description": "Predecir qué acción ejecuta ifPresentOrElse en OptionalInt, OptionalLong u OptionalDouble y cuándo una acción nula de la rama seleccionada provoca NullPointerException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4633",
+                        "U4412",
+                        "U4361"
+                      ]
+                    },
+                    {
                       "id": "U4622",
                       "title": "Retorno al stream especializado",
                       "description": "Determinar la familia y cantidad de elementos de stream sobre un opcional primitivo y detectar la ausencia de map directo.",
@@ -17771,7 +17882,7 @@
               ]
             }
           ],
-          "scope": "IntStream, LongStream y DoubleStream, fábricas y rangos inclusivos/exclusivos cuando corresponda, conversiones mapToInt/mapToLong/mapToDouble, mapToObj, boxed, asLongStream/asDoubleStream, flatMap y mapMulti especializados, concatenación y operaciones intermedias y terminales equivalentes; sum, average, min, max, count, summaryStatistics y resultados para streams vacíos, desbordamiento y precisión. OptionalInt, OptionalLong y OptionalDouble, extracción y valores alternativos. Reducción y collect especializados se completan en M47; evitar repetir contratos comunes de M45."
+          "scope": "IntStream, LongStream y DoubleStream, fábricas y rangos inclusivos/exclusivos cuando corresponda, conversiones mapToInt/mapToLong/mapToDouble, mapToObj, boxed, asLongStream/asDoubleStream, flatMap y mapMulti especializados, concatenación y operaciones intermedias y terminales equivalentes; sum, average, min, max, count, summaryStatistics y resultados para streams vacíos, desbordamiento y precisión. OptionalInt, OptionalLong y OptionalDouble, extracción y valores alternativos. Reducción y collect especializados se completan en M47; evitar repetir contratos comunes de M45. Incluir consultas de presencia y acciones especializadas con ifPresent e ifPresentOrElse sin duplicar las reglas de Optional de objetos."
         },
         {
           "id": "M47",
@@ -18564,14 +18675,15 @@
                     {
                       "id": "U4802",
                       "title": "Contrato de Runnable",
-                      "description": "Determinar si una tarea sin argumentos ni resultado puede implementar run considerando las excepciones comprobadas.",
+                      "description": "Distinguir una instancia Runnable de un Thread: reutilizar el contrato run ya estudiado para representar una tarea que puede ejecutarse en el hilo actual o ser entregada a un hilo nuevo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
                       ],
                       "prerequisites": [
                         "U4801",
-                        "U4315"
+                        "U4315",
+                        "U4361"
                       ]
                     },
                     {
@@ -18664,6 +18776,17 @@
                         "U4805",
                         "U4806"
                       ]
+                    },
+                    {
+                      "id": "U4829",
+                      "title": "Valor asociado al hilo con ThreadLocal",
+                      "description": "Determinar qué valor obtiene cada hilo con ThreadLocal.get después de set y reconocer el efecto de remove; una copia por hilo no implica una copia profunda de un objeto compartido.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4806",
+                        "U3102"
+                      ]
                     }
                   ]
                 }
@@ -18744,6 +18867,20 @@
                       ]
                     },
                     {
+                      "id": "U4830",
+                      "title": "Entrada a una región synchronized",
+                      "description": "Reconocer la sintaxis básica synchronized(objeto) y distinguir adquirir, esperar por y liberar el monitor al salir del bloque; reservar las garantías de memoria para M51.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "CC1"
+                      ],
+                      "prerequisites": [
+                        "U2407",
+                        "U1609",
+                        "U4808"
+                      ]
+                    },
+                    {
                       "id": "U4815",
                       "title": "Estado BLOCKED",
                       "description": "Relacionar BLOCKED con la espera para entrar en una región synchronized protegida por un monitor ocupado y distinguirla de una espera genérica.",
@@ -18752,7 +18889,8 @@
                         "CC1"
                       ],
                       "prerequisites": [
-                        "U4813"
+                        "U4813",
+                        "U4830"
                       ]
                     },
                     {
@@ -18945,7 +19083,7 @@
               ]
             }
           ],
-          "scope": "Concurrencia frente a paralelismo, Thread y Runnable, creación mediante constructores y Thread.ofPlatform, start frente a run, currentThread, nombres, daemon, prioridades, estados NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING y TERMINATED, isAlive, join, sleep, yield, interrupción cooperativa, InterruptedException y estado de interrupción; excepciones no capturadas y terminación de la JVM. No garantizar orden de ejecución. Coordinación de memoria en M51."
+          "scope": "Concurrencia frente a paralelismo, Thread y Runnable, creación mediante constructores y Thread.ofPlatform, start frente a run, currentThread, nombres, daemon, prioridades, estados NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING y TERMINATED, isAlive, join, sleep, yield, interrupción cooperativa, InterruptedException y estado de interrupción; excepciones no capturadas y terminación de la JVM. No garantizar orden de ejecución. Coordinación de memoria en M51. Introducir el monitor y la entrada a synchronized antes de BLOCKED, sin adelantar happens-before; presentar el contrato básico de ThreadLocal antes de sus costes en hilos virtuales."
         },
         {
           "id": "M49",
@@ -19668,14 +19806,15 @@
                     {
                       "id": "U5012",
                       "title": "Fijación al portador en Java 21",
-                      "description": "Identificar el bloqueo con un monitor synchronized adquirido o durante ejecución nativa como causas de fijación al portador en Java 21.",
+                      "description": "Identificar las condiciones de fijación de un hilo virtual en Java 21 (ejecución dentro de synchronized o de código nativo) y distinguir estar fijado de bloquear al portador cuando sobreviene una espera.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
                       ],
                       "prerequisites": [
                         "U5011",
-                        "U4815"
+                        "U4815",
+                        "U4830"
                       ]
                     },
                     {
@@ -19736,12 +19875,13 @@
                     {
                       "id": "U5017",
                       "title": "Coste de ThreadLocal virtual",
-                      "description": "Identificar a qué hilo pertenece cada valor y estimar el coste de replicar objetos pesados en muchos hilos virtuales.",
+                      "description": "Estimar el coste de multiplicar valores costosos de ThreadLocal por cada hilo virtual; evitar usarlos como caché de recursos compartidos para un gran número de tareas.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
                         "U5010",
-                        "U5007"
+                        "U5007",
+                        "U4829"
                       ]
                     }
                   ]
@@ -19956,14 +20096,15 @@
                     {
                       "id": "U5114",
                       "title": "Identidad del monitor",
-                      "description": "Determinar qué bloques synchronized se excluyen por usar el mismo objeto incluso a través de alias y detectar el intento de bloquear null.",
+                      "description": "Aplicar la exclusión por identidad del monitor a dos bloques synchronized con referencias alias o distintas y detectar el intento de bloquear null.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
                       ],
                       "prerequisites": [
                         "U5106",
-                        "U4815"
+                        "U4815",
+                        "U4830"
                       ]
                     },
                     {
@@ -21960,7 +22101,7 @@
                     {
                       "id": "U5430",
                       "title": "Charset predeterminado en Java 21",
-                      "description": "Distinguir UTF-8 como valor predeterminado salvo configuración específica de la elección explícita con StandardCharsets.",
+                      "description": "Distinguir UTF-8 como charset predeterminado de las API que lo emplean en Java 21, salvo configuración específica, de un charset explícito y de la codificación propia de la consola.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22405,7 +22546,7 @@
                     {
                       "id": "U5502",
                       "title": "Ruta a partir de una URI",
-                      "description": "Distinguir la interpretación de una cadena literal de la selección de proveedor por esquema con Path.of(URI) y Paths.get(URI).",
+                      "description": "Distinguir una cadena literal de una URI ya proporcionada por el enunciado al elegir Path.of(URI) o Paths.get(URI), y reconocer que el esquema determina el proveedor.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22533,7 +22674,7 @@
                     {
                       "id": "U5512",
                       "title": "Ruta relativa entre ubicaciones",
-                      "description": "Deducir los pasos de relativize desde la base hasta el destino e identificar raíces incompatibles y el caso de rutas iguales.",
+                      "description": "Deducir los pasos de relativize desde la base hasta el destino, distinguir rutas absolutas y relativas incompatibles, raíces incompatibles y el caso de rutas iguales.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -26042,7 +26183,7 @@
                     {
                       "id": "U6117",
                       "title": "Punto de interacción entre reglas",
-                      "description": "Localizar dónde el resultado de una decisión estática condiciona el comportamiento dinámico y justificar cada fase con la regla que le corresponde.",
+                      "description": "Localizar en un caso integrado dónde una decisión estática condiciona el comportamiento dinámico y justificar las fases con reglas de los módulos ya estudiados, sin añadir conceptos técnicos nuevos.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
