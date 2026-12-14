@@ -1,5 +1,5 @@
 {
-  "version": "3.16",
+  "version": "3.17",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -15034,32 +15034,2969 @@
         {
           "id": "M43",
           "title": "Interfaces funcionales, expresiones lambda y referencias a métodos",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M43T1",
+              "title": "Tipo objetivo de una lambda",
+              "subtopics": [
+                {
+                  "id": "M43T1S1",
+                  "title": "Contrato funcional",
+                  "microtopics": [
+                    {
+                      "id": "U4301",
+                      "title": "Descriptor funcional concreto",
+                      "description": "Deducir parámetros y resultado tras sustituir argumentos de tipo en el único contrato abstracto, excluidos los métodos públicos de Object.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U2120",
+                        "U3102"
+                      ]
+                    },
+                    {
+                      "id": "U4302",
+                      "title": "Excepciones del descriptor",
+                      "description": "Determinar las excepciones comprobadas admitidas al combinar declaraciones abstractas compatibles heredadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO6"
+                      ],
+                      "prerequisites": [
+                        "U4301"
+                      ]
+                    },
+                    {
+                      "id": "U4303",
+                      "title": "Contexto de conversión de una lambda",
+                      "description": "Identificar qué interfaz aporta el tipo objetivo en asignación, argumento, retorno o cast y detectar su ausencia con var u Object.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4301",
+                        "U3125"
+                      ]
+                    },
+                    {
+                      "id": "U4304",
+                      "title": "Creación frente a invocación",
+                      "description": "Distinguir evaluar la expresión lambda de ejecutar su cuerpo al invocar el método funcional.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4303"
+                      ]
+                    },
+                    {
+                      "id": "U4351",
+                      "title": "Retorno de una lambda como valor",
+                      "description": "Determinar cómo el tipo de retorno de un método proporciona el descriptor a una lambda devuelta y cuándo se ejecuta su cuerpo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4304"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M43T1S2",
+                  "title": "Parámetros",
+                  "microtopics": [
+                    {
+                      "id": "U4305",
+                      "title": "Parámetros implícitos",
+                      "description": "Deducir tipos y aridad a partir del descriptor y reconocer cuándo se pueden omitir los paréntesis.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4303"
+                      ]
+                    },
+                    {
+                      "id": "U4306",
+                      "title": "Parámetros explícitos",
+                      "description": "Verificar correspondencia exacta con el descriptor sin sustituir el tipo declarado por un supertipo o un wrapper.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4305"
+                      ]
+                    },
+                    {
+                      "id": "U4307",
+                      "title": "Var en parámetros de lambda",
+                      "description": "Validar el uso uniforme de var con paréntesis y modificadores sin mezclar estilos de declaración.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U4306",
+                        "U3201"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M43T1S3",
+                  "title": "Compatibilidad del cuerpo",
+                  "microtopics": [
+                    {
+                      "id": "U4308",
+                      "title": "Expresión para resultado void",
+                      "description": "Reconocer qué expresiones pueden actuar como sentencias descartando un resultado y cuáles exigen un descriptor con valor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4305",
+                        "U745"
+                      ]
+                    },
+                    {
+                      "id": "U4309",
+                      "title": "Conversión del resultado de expresión",
+                      "description": "Comprobar la conversión por asignación al retorno del descriptor, incluido boxing o unboxing.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4305"
+                      ]
+                    },
+                    {
+                      "id": "U4310",
+                      "title": "Retornos en un bloque lambda",
+                      "description": "Clasificar bloques compatibles con void o con valor según sus return y la posibilidad de terminar normalmente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4308",
+                        "U4309",
+                        "U1405"
+                      ]
+                    },
+                    {
+                      "id": "U4352",
+                      "title": "Salida local del cuerpo lambda",
+                      "description": "Identificar a qué invocación devuelve el control return y rechazar saltos a ciclos externos desde la lambda.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4310",
+                        "U837"
+                      ]
+                    },
+                    {
+                      "id": "U4311",
+                      "title": "Cuerpo que siempre lanza",
+                      "description": "Determinar por qué un bloque que solo lanza una excepción puede satisfacer descriptores con y sin resultado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4310",
+                        "U2902"
+                      ]
+                    },
+                    {
+                      "id": "U4312",
+                      "title": "Excepciones del cuerpo lambda",
+                      "description": "Localizar qué fallos comprobados debe capturar el cuerpo cuando el descriptor no permite propagarlos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4302",
+                        "U4310",
+                        "U2905"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M43T2",
+              "title": "Ámbito y selección de sobrecargas",
+              "subtopics": [
+                {
+                  "id": "M43T2S1",
+                  "title": "Entorno léxico",
+                  "microtopics": [
+                    {
+                      "id": "U4313",
+                      "title": "Nombres locales en lambdas",
+                      "description": "Detectar conflictos entre parámetros, declaraciones del bloque y nombres locales del contexto envolvente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U4305"
+                      ]
+                    },
+                    {
+                      "id": "U4314",
+                      "title": "Captura desde una lambda",
+                      "description": "Verificar asignación definida antes de la lambda y carácter final o efectivamente final de locales y parámetros capturados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U4313",
+                        "U2210"
+                      ]
+                    },
+                    {
+                      "id": "U4353",
+                      "title": "Captura de la variable de iteración",
+                      "description": "Determinar qué valor observa cada lambda creada en un for-each y por qué no se puede capturar directamente un índice que se incrementa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U4314",
+                        "U2213"
+                      ]
+                    },
+                    {
+                      "id": "U4315",
+                      "title": "Estado mutable capturado",
+                      "description": "Distinguir reasignar una local capturada de modificar el objeto alcanzable a través de ella al evaluar la lambda.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U4314"
+                      ]
+                    },
+                    {
+                      "id": "U4316",
+                      "title": "This y super léxicos",
+                      "description": "Resolver el receptor y los miembros del entorno envolvente sin introducir el this propio de una clase anónima.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO4"
+                      ],
+                      "prerequisites": [
+                        "U4313",
+                        "U2217"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M43T2S2",
+                  "title": "Inferencia",
+                  "microtopics": [
+                    {
+                      "id": "U4317",
+                      "title": "Filtrado de sobrecargas funcionales",
+                      "description": "Descartar candidatos por aridad y forma del cuerpo antes de inferir tipos de parámetros implícitos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4310"
+                      ]
+                    },
+                    {
+                      "id": "U4318",
+                      "title": "Ambigüedad entre interfaces funcionales",
+                      "description": "Determinar cuándo las firmas siguen siendo indistinguibles y cómo un cast al contrato deseado selecciona la sobrecarga.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4317",
+                        "U4306"
+                      ]
+                    },
+                    {
+                      "id": "U4319",
+                      "title": "Preferencia por retorno primitivo o de referencia",
+                      "description": "Analizar la selección entre descriptores de parámetros idénticos según la forma del resultado de una lambda explícitamente tipada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4317",
+                        "U4306"
+                      ]
+                    },
+                    {
+                      "id": "U4320",
+                      "title": "Inferencia de una invocación funcional genérica",
+                      "description": "Relacionar argumentos ordinarios y destino de la llamada con los tipos inferidos para una lambda recibida por un método genérico.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4305"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M43T3",
+              "title": "Familias de java.util.function",
+              "subtopics": [
+                {
+                  "id": "M43T3S1",
+                  "title": "Contratos de referencia",
+                  "microtopics": [
+                    {
+                      "id": "U4321",
+                      "title": "Predicate y BiPredicate",
+                      "description": "Elegir test de una o dos entradas para un resultado booleano y detectar el desempaquetado de Boolean nulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4309"
+                      ]
+                    },
+                    {
+                      "id": "U4322",
+                      "title": "Consumer y BiConsumer",
+                      "description": "Vincular accept con acciones de una o dos entradas sin resultado aprovechable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4308"
+                      ]
+                    },
+                    {
+                      "id": "U4323",
+                      "title": "Producción con Supplier",
+                      "description": "Identificar el resultado de get sin argumentos y distinguir invocaciones repetidas de una garantía de instancia nueva.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4309"
+                      ]
+                    },
+                    {
+                      "id": "U4324",
+                      "title": "Function y BiFunction",
+                      "description": "Deducir entradas y resultado de apply respetando el orden de los argumentos de tipo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4309"
+                      ]
+                    },
+                    {
+                      "id": "U4325",
+                      "title": "Operadores unarios y binarios",
+                      "description": "Reconocer UnaryOperator y BinaryOperator como especializaciones con el mismo tipo de entrada y salida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4324"
+                      ]
+                    },
+                    {
+                      "id": "U4354",
+                      "title": "Selección binaria por comparador",
+                      "description": "Deducir el operando seleccionado por BinaryOperator.minBy o maxBy cuando el comparador establece un orden estricto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4325",
+                        "U3702"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M43T3S2",
+                  "title": "Especializaciones primitivas",
+                  "microtopics": [
+                    {
+                      "id": "U4326",
+                      "title": "Contratos con primitivos",
+                      "description": "Seleccionar predicados, consumidores y proveedores para int, long o double y distinguir BooleanSupplier por su método de extracción.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4321",
+                        "U4322",
+                        "U4323"
+                      ]
+                    },
+                    {
+                      "id": "U4327",
+                      "title": "Funciones entre objetos y primitivos",
+                      "description": "Interpretar la dirección de IntFunction, ToIntFunction y ToIntBiFunction y trasladarla a long y double.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4324"
+                      ]
+                    },
+                    {
+                      "id": "U4328",
+                      "title": "Operadores y conversiones primitivas",
+                      "description": "Distinguir IntUnaryOperator e IntBinaryOperator de una conversión entre primitivos distintos como IntToLongFunction.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4325",
+                        "U4327"
+                      ]
+                    },
+                    {
+                      "id": "U4329",
+                      "title": "Consumidores mixtos",
+                      "description": "Identificar el orden de parámetros de ObjIntConsumer, ObjLongConsumer y ObjDoubleConsumer sin empaquetar el segundo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4322"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M43T3S3",
+                  "title": "Composición",
+                  "microtopics": [
+                    {
+                      "id": "U4330",
+                      "title": "Combinación de predicados",
+                      "description": "Determinar qué pruebas se omiten al componer and y or y cómo cambia la condición con negate.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4321"
+                      ]
+                    },
+                    {
+                      "id": "U4355",
+                      "title": "Composición de predicados binarios",
+                      "description": "Seguir las dos entradas en BiPredicate.and, or y negate sin confundir composición de pruebas con transformación de parámetros.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4330"
+                      ]
+                    },
+                    {
+                      "id": "U4331",
+                      "title": "Fábricas de Predicate",
+                      "description": "Distinguir la comparación tolerante a null de isEqual de la inversión de un predicado con Predicate.not.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4321",
+                        "U2403"
+                      ]
+                    },
+                    {
+                      "id": "U4332",
+                      "title": "Orden de composición de Function",
+                      "description": "Seguir tipos y valores intermedios de compose y andThen y detectar conexiones incompatibles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4324"
+                      ]
+                    },
+                    {
+                      "id": "U4333",
+                      "title": "Función identidad",
+                      "description": "Determinar el tipo inferido por Function.identity y reconocer que devuelve el mismo argumento sin copiarlo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4324"
+                      ]
+                    },
+                    {
+                      "id": "U4356",
+                      "title": "Resultado de componer operadores unarios",
+                      "description": "Distinguir UnaryOperator.identity de Function.identity y determinar el tipo estático devuelto por andThen heredado de Function.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4333",
+                        "U4332",
+                        "U4325"
+                      ]
+                    },
+                    {
+                      "id": "U4334",
+                      "title": "Secuencia de consumidores",
+                      "description": "Determinar el orden de accept al usar andThen y qué sucede si la primera acción falla.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4322",
+                        "U2903"
+                      ]
+                    },
+                    {
+                      "id": "U4335",
+                      "title": "Composición de BiFunction",
+                      "description": "Determinar el tipo de la función posterior que recibe el único resultado de la aplicación binaria.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4332"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M43T4",
+              "title": "Referencias a métodos y constructores",
+              "subtopics": [
+                {
+                  "id": "M43T4S1",
+                  "title": "Formas de enlace",
+                  "microtopics": [
+                    {
+                      "id": "U4336",
+                      "title": "Referencia a método estático",
+                      "description": "Relacionar Tipo::metodo con los argumentos del descriptor sin ejecutar la llamada al crear la referencia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4303"
+                      ]
+                    },
+                    {
+                      "id": "U4337",
+                      "title": "Referencia ligada a una instancia",
+                      "description": "Determinar cuándo se evalúa el receptor de objeto::metodo y cuándo falla si es null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4336"
+                      ]
+                    },
+                    {
+                      "id": "U4357",
+                      "title": "Vinculación frente a lectura diferida",
+                      "description": "Predecir qué objeto recibe la llamada al reasignar un campo después de crear una referencia ligada o una lambda que consulta ese campo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4337",
+                        "U4316"
+                      ]
+                    },
+                    {
+                      "id": "U4338",
+                      "title": "Referencia de instancia no ligada",
+                      "description": "Identificar el primer parámetro del descriptor como receptor en Tipo::metodo de instancia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4336"
+                      ]
+                    },
+                    {
+                      "id": "U4339",
+                      "title": "Resolución de referencias sobrecargadas",
+                      "description": "Distinguir las búsquedas estática y de instancia por aridad y detectar ambigüedad cuando ambas son aplicables.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4338",
+                        "U1904"
+                      ]
+                    },
+                    {
+                      "id": "U4340",
+                      "title": "Referencia a constructor",
+                      "description": "Elegir el constructor de Tipo::new según los parámetros del descriptor y validar su resultado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4303"
+                      ]
+                    },
+                    {
+                      "id": "U4341",
+                      "title": "Referencia a constructor de arreglo",
+                      "description": "Relacionar T[]::new con una longitud int y el tipo de arreglo resultante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4340"
+                      ]
+                    },
+                    {
+                      "id": "U4342",
+                      "title": "Excepciones de una referencia a método",
+                      "description": "Contrastar la cláusula throws del método seleccionado con las excepciones permitidas por el descriptor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4336",
+                        "U4312"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M43T5",
+              "title": "Aplicaciones sobre colecciones",
+              "subtopics": [
+                {
+                  "id": "M43T5S1",
+                  "title": "Comparación funcional",
+                  "microtopics": [
+                    {
+                      "id": "U4343",
+                      "title": "Extracción de claves de orden",
+                      "description": "Construir el criterio de Comparator.comparing con una clave comparable o un comparador explícito.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U3702",
+                        "U4324"
+                      ]
+                    },
+                    {
+                      "id": "U4344",
+                      "title": "Comparación por clave primitiva",
+                      "description": "Seleccionar comparingInt, comparingLong o comparingDouble según el resultado del extractor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4343",
+                        "U4327"
+                      ]
+                    },
+                    {
+                      "id": "U4345",
+                      "title": "Desempate e inversión",
+                      "description": "Determinar cuándo se consulta thenComparing y qué parte del criterio invierte reversed según su posición.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4343",
+                        "U3710"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M43T5S2",
+                  "title": "Acciones y actualizaciones",
+                  "microtopics": [
+                    {
+                      "id": "U4346",
+                      "title": "Filtrado destructivo con removeIf",
+                      "description": "Identificar elementos eliminados y resultado booleano según el predicado y la capacidad de modificación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4321",
+                        "U3617"
+                      ]
+                    },
+                    {
+                      "id": "U4347",
+                      "title": "Recorrido con Iterable.forEach",
+                      "description": "Determinar la acción ejecutada por elemento y el orden exigible cuando existe orden de iteración definido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4322",
+                        "U3616"
+                      ]
+                    },
+                    {
+                      "id": "U4348",
+                      "title": "Transformación con List.replaceAll",
+                      "description": "Verificar el operador unario y determinar si la lista admite reemplazos aunque tenga tamaño fijo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4325",
+                        "U3804"
+                      ]
+                    },
+                    {
+                      "id": "U4349",
+                      "title": "Parámetros funcionales de Map",
+                      "description": "Deducir cuándo una lambda recibe solo la clave en computeIfAbsent o la clave y el valor anterior en compute, incluida la ausencia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4324",
+                        "U4135"
+                      ]
+                    },
+                    {
+                      "id": "U4358",
+                      "title": "Combinación de valores con lambdas",
+                      "description": "Distinguir los argumentos de computeIfPresent de los de merge y predecir el efecto de retornar null desde la función de combinación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4349"
+                      ]
+                    },
+                    {
+                      "id": "U4350",
+                      "title": "Acción frente a reemplazo en Map",
+                      "description": "Elegir BiConsumer o BiFunction según se observe cada par o se produzca un nuevo valor para la clave.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4322",
+                        "U4324",
+                        "U4138",
+                        "U4139"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Tipo objetivo, contrato de interfaz funcional y método abstracto único, exclusión de métodos abstractos que coinciden con métodos públicos de Object al determinar el método funcional, sintaxis de lambdas con parámetros implícitos, explícitos y var, cuerpos de expresión y bloque, retorno, captura de variables final o efectivamente final, this y alcance, inferencia y ambigüedad de sobrecarga, compatibilidad de excepciones. Predicate, Consumer, Supplier, Function, UnaryOperator, BinaryOperator y variantes Bi y primitivas de java.util.function; composición, negación, identidad y evaluación. Referencias a métodos estáticos, de instancia ligada y no ligada, constructores y arreglos. Aplicar a Comparator y operaciones funcionales de Collection, List y Map introducidas en M36–M41; contratos de interfaces en M21."
         },
         {
           "id": "M44",
           "title": "Optional y tratamiento funcional de valores ausentes",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M44T1",
+              "title": "Representación de ausencia",
+              "subtopics": [
+                {
+                  "id": "M44T1S1",
+                  "title": "Creación y consulta",
+                  "microtopics": [
+                    {
+                      "id": "U4401",
+                      "title": "Retorno con Optional",
+                      "description": "Distinguir un resultado ausente de una referencia null al contenedor y elegir un contrato de retorno sin doble ausencia.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3102"
+                      ]
+                    },
+                    {
+                      "id": "U4402",
+                      "title": "Creación de Optional vacío",
+                      "description": "Deducir el argumento de tipo de Optional.empty según el destino o su ausencia con var.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4401",
+                        "U3125"
+                      ]
+                    },
+                    {
+                      "id": "U4403",
+                      "title": "Fábricas con valor",
+                      "description": "Determinar el resultado de of y ofNullable cuando el argumento es nulo o está presente.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4401"
+                      ]
+                    },
+                    {
+                      "id": "U4404",
+                      "title": "Consulta de presencia",
+                      "description": "Predecir isPresent e isEmpty sin confundir ausencia con un valor presente vacío, cero o false.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4403"
+                      ]
+                    },
+                    {
+                      "id": "U4405",
+                      "title": "Semántica basada en valores",
+                      "description": "Comparar contenedores por presencia y contenido y descartar supuestos de identidad singleton o uso como monitor.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4404",
+                        "U2413"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M44T2",
+              "title": "Consumo del resultado",
+              "subtopics": [
+                {
+                  "id": "M44T2S1",
+                  "title": "Extracción",
+                  "microtopics": [
+                    {
+                      "id": "U4406",
+                      "title": "Extracción sin alternativa",
+                      "description": "Deducir el valor o NoSuchElementException de get y orElseThrow sin argumentos.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4404",
+                        "U2901"
+                      ]
+                    },
+                    {
+                      "id": "U4407",
+                      "title": "Excepción suministrada bajo demanda",
+                      "description": "Determinar cuándo orElseThrow invoca el proveedor y qué excepción comprobada debe tratar el llamador.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4406",
+                        "U4323",
+                        "U2905"
+                      ]
+                    },
+                    {
+                      "id": "U4408",
+                      "title": "Alternativa inmediata con orElse",
+                      "description": "Identificar los efectos de evaluar el argumento incluso cuando el contenedor ya contiene un valor.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4404",
+                        "U735"
+                      ]
+                    },
+                    {
+                      "id": "U4409",
+                      "title": "Alternativa diferida con orElseGet",
+                      "description": "Distinguir la evaluación del argumento Supplier de la ejecución de get y reconocer cuándo se admite un resultado null.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4408",
+                        "U4323"
+                      ]
+                    },
+                    {
+                      "id": "U4418",
+                      "title": "Proveedor nulo y ejecución condicional",
+                      "description": "Distinguir el fallo de orElseGet al necesitar un proveedor nulo del fallo inmediato al evaluar un argumento que crea una referencia ligada a null.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4409",
+                        "U4337"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M44T2S2",
+                  "title": "Acciones condicionales",
+                  "microtopics": [
+                    {
+                      "id": "U4410",
+                      "title": "Acción con ifPresent",
+                      "description": "Determinar si se ejecuta el consumidor y reconocer que la operación no devuelve otro Optional.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4404",
+                        "U4322"
+                      ]
+                    },
+                    {
+                      "id": "U4411",
+                      "title": "Rama vacía de ifPresentOrElse",
+                      "description": "Seleccionar entre Consumer y Runnable según presencia y localizar un posible fallo por acción nula en la rama elegida.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4410"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M44T3",
+              "title": "Transformaciones encadenadas",
+              "subtopics": [
+                {
+                  "id": "M44T3S1",
+                  "title": "Conservación y cambio de tipo",
+                  "microtopics": [
+                    {
+                      "id": "U4412",
+                      "title": "Filtro de un valor opcional",
+                      "description": "Determinar cuándo filter conserva el contenido, lo descarta u omite evaluar la prueba.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4404",
+                        "U4321"
+                      ]
+                    },
+                    {
+                      "id": "U4413",
+                      "title": "Transformación con Optional.map",
+                      "description": "Deducir el tipo de salida y convertir un resultado null de la función en ausencia.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4404",
+                        "U4324"
+                      ]
+                    },
+                    {
+                      "id": "U4414",
+                      "title": "Aplanamiento con Optional.flatMap",
+                      "description": "Resolver el tipo de una transformación que ya devuelve Optional y reconocer el rechazo de un contenedor devuelto como null.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4413"
+                      ]
+                    },
+                    {
+                      "id": "U4415",
+                      "title": "Alternativa con Optional.or",
+                      "description": "Determinar cuándo se solicita otro contenedor y distinguir su contrato no nulo del valor alternativo de orElseGet.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4414",
+                        "U4409"
+                      ]
+                    },
+                    {
+                      "id": "U4416",
+                      "title": "Validación de funciones nulas",
+                      "description": "Localizar la validación del argumento funcional de filter, map, flatMap y or aunque no se ejecute su cuerpo.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4412",
+                        "U4415"
+                      ]
+                    },
+                    {
+                      "id": "U4417",
+                      "title": "Fallos en la transformación opcional",
+                      "description": "Seguir la propagación de una excepción de la función sin interpretarla como un contenedor vacío.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U4413",
+                        "U2903"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Optional<T> como contenedor de presencia o ausencia, empty, of, ofNullable, isPresent/isEmpty, get y orElseThrow, orElse frente a orElseGet (evaluación ansiosa y diferida), ifPresent, ifPresentOrElse, filter, map, flatMap y or; comportamiento ante null, excepciones y semántica basada en valores. Uso apropiado como retorno y evitar identidad o sincronización sobre Optional. Conversión a stream se completa en M45; variantes OptionalInt, OptionalLong y OptionalDouble en M46."
         },
         {
           "id": "M45",
           "title": "Stream API de objetos: creación, transformación y procesamiento",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M45T1",
+              "title": "Origen y ciclo de vida",
+              "subtopics": [
+                {
+                  "id": "M45T1S1",
+                  "title": "Fuentes de objetos",
+                  "microtopics": [
+                    {
+                      "id": "U4501",
+                      "title": "Stream de una colección",
+                      "description": "Identificar el tipo de elemento que expone Collection.stream y distinguir el recorrido de una copia almacenada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U3601",
+                        "U3102"
+                      ]
+                    },
+                    {
+                      "id": "U4502",
+                      "title": "Valores con Stream.of",
+                      "description": "Deducir el tipo y número de elementos al pasar valores individuales o un arreglo de referencias como varargs.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4501"
+                      ]
+                    },
+                    {
+                      "id": "U4503",
+                      "title": "Secuencias vacías y nulos",
+                      "description": "Contrastar empty, ofNullable y of al pasar una referencia tipada nula y distinguir el caso de un arreglo varargs nulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4502"
+                      ]
+                    },
+                    {
+                      "id": "U4504",
+                      "title": "Intervalo de Arrays.stream",
+                      "description": "Determinar qué referencias de un arreglo se recorren y validar los límites de inicio inclusivo y fin exclusivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4501",
+                        "U1208"
+                      ]
+                    },
+                    {
+                      "id": "U4505",
+                      "title": "Conversión de Optional a stream",
+                      "description": "Deducir el tipo y la cardinalidad de Optional.stream sin extraer manualmente el valor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4503",
+                        "U4404"
+                      ]
+                    },
+                    {
+                      "id": "U4506",
+                      "title": "Construcción con Stream.Builder",
+                      "description": "Seguir accept o add hasta build y detectar reutilización ilegal del constructor una vez finalizado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4501",
+                        "U3125"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M45T1S2",
+                  "title": "Demanda y consumo",
+                  "microtopics": [
+                    {
+                      "id": "U4507",
+                      "title": "Etapas de un pipeline",
+                      "description": "Distinguir la fuente, las operaciones intermedias diferidas y la operación terminal que inicia el procesamiento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4501",
+                        "U4304"
+                      ]
+                    },
+                    {
+                      "id": "U4508",
+                      "title": "Uso único de un stream",
+                      "description": "Detectar bifurcaciones o reutilizaciones ilegales de una etapa enlazada o consumida sin depender de que siempre se detecten.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4507"
+                      ]
+                    },
+                    {
+                      "id": "U4509",
+                      "title": "Recorridos independientes",
+                      "description": "Distinguir un Supplier que crea un stream nuevo en cada llamada de uno que devuelve la misma instancia agotada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4508",
+                        "U4323"
+                      ]
+                    },
+                    {
+                      "id": "U4510",
+                      "title": "Orden de encuentro del stream",
+                      "description": "Determinar qué restricciones aporta la fuente al orden del resultado sin confundir orden definido con orden natural.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4507",
+                        "U3604"
+                      ]
+                    },
+                    {
+                      "id": "U4511",
+                      "title": "No interferencia con la fuente",
+                      "description": "Distinguir cambios previos al recorrido de una colección de enlace tardío de una modificación durante su procesamiento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4507",
+                        "U3618"
+                      ]
+                    },
+                    {
+                      "id": "U4512",
+                      "title": "Funciones sin estado",
+                      "description": "Reconocer una transformación cuyo resultado depende de estado externo mutable aunque la captura compile.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4507",
+                        "U4315"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M45T1S3",
+                  "title": "Cierre",
+                  "microtopics": [
+                    {
+                      "id": "U4513",
+                      "title": "Cierre del stream",
+                      "description": "Separar consumo terminal de close explícito y determinar cuándo se requiere gestionar la fuente mediante try con recursos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4508",
+                        "U2921"
+                      ]
+                    },
+                    {
+                      "id": "U4514",
+                      "title": "Acciones de onClose",
+                      "description": "Ordenar los manejadores por registro y distinguir el primer fallo propagado de los posteriores suprimidos salvo autosupresión.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4513",
+                        "U2926"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M45T2",
+              "title": "Procesamiento intermedio",
+              "subtopics": [
+                {
+                  "id": "M45T2S1",
+                  "title": "Selección y transformación",
+                  "microtopics": [
+                    {
+                      "id": "U4515",
+                      "title": "Selección con Stream.filter",
+                      "description": "Determinar qué elementos pasan la prueba y cómo se conserva su tipo y orden relativo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4507",
+                        "U4321"
+                      ]
+                    },
+                    {
+                      "id": "U4516",
+                      "title": "Proyección con Stream.map",
+                      "description": "Deducir el tipo y la correspondencia uno a uno incluso cuando la función produce null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4507",
+                        "U4413"
+                      ]
+                    },
+                    {
+                      "id": "U4546",
+                      "title": "Evaluación por elemento",
+                      "description": "Seguir la demanda de un elemento a través de filter y map antes de avanzar al siguiente en un recorrido secuencial sin etapas con estado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4515",
+                        "U4516"
+                      ]
+                    },
+                    {
+                      "id": "U4517",
+                      "title": "Descomposición con Stream.flatMap",
+                      "description": "Reconstruir el recorrido al sustituir cada elemento por cero o más elementos de un stream interno.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4516",
+                        "U4510"
+                      ]
+                    },
+                    {
+                      "id": "U4518",
+                      "title": "Ciclo de vida del stream interno",
+                      "description": "Identificar el cierre de cada stream mapeado por flatMap y el tratamiento de una referencia interna null como stream vacío.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4517",
+                        "U4513"
+                      ]
+                    },
+                    {
+                      "id": "U4519",
+                      "title": "Eliminación de ausencias con Optional.stream",
+                      "description": "Deducir el tipo y orden tras aplanar una secuencia de Optional con una referencia de método.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4517",
+                        "U4505",
+                        "U4338"
+                      ]
+                    },
+                    {
+                      "id": "U4520",
+                      "title": "Emisión con mapMulti",
+                      "description": "Seguir las llamadas al consumidor de salida para producir cero o varios resultados sin retenerlo fuera de la invocación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4517",
+                        "U4322"
+                      ]
+                    },
+                    {
+                      "id": "U4521",
+                      "title": "Inferencia del elemento emitido",
+                      "description": "Determinar cuándo mapMulti infiere Object y cómo fijar el resultado con un argumento de tipo explícito.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4520",
+                        "U4320"
+                      ]
+                    },
+                    {
+                      "id": "U4522",
+                      "title": "Composición con Stream.concat",
+                      "description": "Deducir el tipo común y el orden de dos secuencias concatenadas y reconocer que ambas quedan vinculadas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4510",
+                        "U4508"
+                      ]
+                    },
+                    {
+                      "id": "U4523",
+                      "title": "Cierre de una concatenación",
+                      "description": "Determinar qué manejadores se activan al cerrar el resultado aunque no se haya recorrido la segunda fuente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4522",
+                        "U4514"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M45T2S2",
+                  "title": "Operaciones con estado",
+                  "microtopics": [
+                    {
+                      "id": "U4524",
+                      "title": "Unicidad con distinct",
+                      "description": "Determinar qué representante se conserva por equals en un stream ordenado y qué garantía se pierde sin orden.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4510",
+                        "U2413"
+                      ]
+                    },
+                    {
+                      "id": "U4525",
+                      "title": "Orden natural con sorted",
+                      "description": "Predecir el orden y localizar el posible ClassCastException durante el procesamiento de elementos no comparables.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4510",
+                        "U3701"
+                      ]
+                    },
+                    {
+                      "id": "U4526",
+                      "title": "Orden personalizado con sorted",
+                      "description": "Distinguir los empates del comparador de la igualdad y determinar cuándo la ordenación es estable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4525",
+                        "U3713"
+                      ]
+                    },
+                    {
+                      "id": "U4527",
+                      "title": "Recorte con limit",
+                      "description": "Determinar el máximo de elementos emitidos y distinguir límite cero de argumento negativo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4510"
+                      ]
+                    },
+                    {
+                      "id": "U4528",
+                      "title": "Descarte con skip",
+                      "description": "Determinar el sufijo resultante y distinguir saltar más elementos de los disponibles de un argumento negativo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4510"
+                      ]
+                    },
+                    {
+                      "id": "U4547",
+                      "title": "Composición de ventanas",
+                      "description": "Deducir qué posiciones de una fuente ordenada se conservan al intercambiar skip y limit.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4527",
+                        "U4528"
+                      ]
+                    },
+                    {
+                      "id": "U4529",
+                      "title": "Prefijo con takeWhile",
+                      "description": "Localizar la primera prueba falsa en un stream ordenado y distinguir el prefijo de una selección global.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4515",
+                        "U4510"
+                      ]
+                    },
+                    {
+                      "id": "U4530",
+                      "title": "Resto con dropWhile",
+                      "description": "Determinar el primer elemento retenido y por qué se conservan coincidencias posteriores.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4529"
+                      ]
+                    },
+                    {
+                      "id": "U4531",
+                      "title": "Prefijos sin orden definido",
+                      "description": "Delimitar los resultados permitidos de takeWhile y dropWhile cuando solo parte de una fuente no ordenada satisface el predicado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4530"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M45T3",
+              "title": "Generación y terminación",
+              "subtopics": [
+                {
+                  "id": "M45T3S1",
+                  "title": "Fuentes potencialmente infinitas",
+                  "microtopics": [
+                    {
+                      "id": "U4532",
+                      "title": "Recurrencia con iterate",
+                      "description": "Calcular los primeros valores de la versión de dos argumentos desde la semilla y distinguirla de la aplicación inicial del operador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4527",
+                        "U4325"
+                      ]
+                    },
+                    {
+                      "id": "U4533",
+                      "title": "Iteración condicionada",
+                      "description": "Determinar cuándo la variante con hasNext excluye la semilla o detiene la emisión antes del primer fallo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4532",
+                        "U4321"
+                      ]
+                    },
+                    {
+                      "id": "U4534",
+                      "title": "Producción con generate",
+                      "description": "Identificar las llamadas al proveedor requeridas por una demanda acotada y la ausencia de orden de encuentro garantizado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4527",
+                        "U4323"
+                      ]
+                    },
+                    {
+                      "id": "U4535",
+                      "title": "Terminación según el orden de etapas",
+                      "description": "Detectar cuándo un límite posterior no basta para terminar ante una ordenación global o un filtro sin suficientes coincidencias.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4532",
+                        "U4515",
+                        "U4525"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M45T3S2",
+                  "title": "Terminales de inspección",
+                  "microtopics": [
+                    {
+                      "id": "U4536",
+                      "title": "Acciones terminales",
+                      "description": "Distinguir el compromiso de orden de forEachOrdered de la libertad de forEach sin atribuir orden a una fuente que carece de él.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4510",
+                        "U4322"
+                      ]
+                    },
+                    {
+                      "id": "U4537",
+                      "title": "Cardinalidad con count",
+                      "description": "Deducir el resultado long tras cambios de cardinalidad y reconocer el cero para una fuente vacía.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4507"
+                      ]
+                    },
+                    {
+                      "id": "U4538",
+                      "title": "Observación con peek",
+                      "description": "Identificar cuándo una optimización de count puede omitir peek y por qué no debe dependerse de ese efecto.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4537",
+                        "U4322"
+                      ]
+                    },
+                    {
+                      "id": "U4539",
+                      "title": "Selección con findFirst y findAny",
+                      "description": "Determinar los resultados permitidos según el orden y distinguir ausencia de selección de un elemento null que provoca excepción.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4510",
+                        "U4406"
+                      ]
+                    },
+                    {
+                      "id": "U4540",
+                      "title": "Extremos de Stream",
+                      "description": "Obtener el Optional de min o max según el comparador y detectar el fallo si el extremo seleccionado es null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4539",
+                        "U3702"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M45T3S3",
+                  "title": "Pruebas y cortocircuito",
+                  "microtopics": [
+                    {
+                      "id": "U4541",
+                      "title": "Cuantificadores sobre streams",
+                      "description": "Identificar qué resultado de la prueba permite decidir anyMatch, allMatch o noneMatch sin seguir recorriendo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4515"
+                      ]
+                    },
+                    {
+                      "id": "U4542",
+                      "title": "Verdad vacía",
+                      "description": "Deducir el resultado de las tres pruebas sin invocar el predicado sobre una fuente vacía.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4541"
+                      ]
+                    },
+                    {
+                      "id": "U4543",
+                      "title": "Cortocircuito y fuentes infinitas",
+                      "description": "Distinguir una decisión alcanzable con un testigo finito de otra que exigiría agotar la fuente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4541",
+                        "U4535"
+                      ]
+                    },
+                    {
+                      "id": "U4548",
+                      "title": "Efectos observables antes del cortocircuito",
+                      "description": "Determinar qué elementos pueden quedar sin pasar por peek cuando findFirst ya dispone de un resultado y distinguirlo de la omisión de etapas por optimización.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4538",
+                        "U4539",
+                        "U4546"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M45T3S4",
+                  "title": "Materialización",
+                  "microtopics": [
+                    {
+                      "id": "U4544",
+                      "title": "Arreglo de salida",
+                      "description": "Distinguir Object[] de toArray con generador de arreglo tipado y detectar componentes incompatibles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4510",
+                        "U4341",
+                        "U1924"
+                      ]
+                    },
+                    {
+                      "id": "U4545",
+                      "title": "Lista de salida de Stream.toList",
+                      "description": "Identificar el orden y el tipo estático de la lista no modificable sin suponer una implementación concreta ni el rechazo de elementos null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4510",
+                        "U3823"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Fuentes de streams, Collection.stream, Arrays.stream, of, ofNullable, empty, builder, iterate, generate y concat; pipeline, evaluación diferida, consumo único, orden de encuentro, streams finitos e infinitos, cierre y onClose (recursos I/O en M54–M55). Operaciones intermedias filter, map, flatMap, mapMulti, distinct, sorted, peek, limit, skip, takeWhile y dropWhile; descomposición, concatenación y Optional.stream. Operaciones terminales forEach, forEachOrdered, count, min, max, findFirst/findAny, anyMatch/allMatch/noneMatch, toArray y toList; cortocircuito, vacíos, orden, efectos secundarios, no interferencia y optimización que puede omitir operaciones. Reducción general y collect en M47, conversiones primitivas en M46 y paralelismo en M53."
         },
         {
           "id": "M46",
           "title": "Streams de tipos primitivos y estadísticas numéricas",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M46T1",
+              "title": "Flujos especializados",
+              "subtopics": [
+                {
+                  "id": "M46T1S1",
+                  "title": "Fuentes numéricas",
+                  "microtopics": [
+                    {
+                      "id": "U4601",
+                      "title": "Elección de stream primitivo",
+                      "description": "Distinguir IntStream, LongStream y DoubleStream de Stream con wrappers y seleccionar of o empty sin boxing.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4502",
+                        "U4326"
+                      ]
+                    },
+                    {
+                      "id": "U4602",
+                      "title": "Arreglos de primitivos como fuente",
+                      "description": "Contrastar Arrays.stream sobre int[], long[] o double[] con Stream.of de un arreglo primitivo y detectar tipos sin sobrecarga.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4601",
+                        "U4504"
+                      ]
+                    },
+                    {
+                      "id": "U4603",
+                      "title": "Rangos enteros",
+                      "description": "Calcular cardinalidad y extremos de range y rangeClosed en IntStream y LongStream para límites iguales, crecientes o invertidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4601"
+                      ]
+                    },
+                    {
+                      "id": "U4604",
+                      "title": "Límite superior extremo",
+                      "description": "Explicar por qué incrementar el extremo inclusivo para simular rangeClosed con range puede desbordar el tipo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4603",
+                        "U1001"
+                      ]
+                    },
+                    {
+                      "id": "U4605",
+                      "title": "Generadores especializados",
+                      "description": "Asociar iterate y generate de cada familia con el proveedor, predicado u operador primitivo correspondiente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4601",
+                        "U4533",
+                        "U4534"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M46T1S2",
+                  "title": "Conversiones",
+                  "microtopics": [
+                    {
+                      "id": "U4606",
+                      "title": "Extracción numérica",
+                      "description": "Determinar el tipo resultante de mapToInt, mapToLong o mapToDouble desde objetos y localizar un unboxing nulo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4601",
+                        "U4327",
+                        "U4516"
+                      ]
+                    },
+                    {
+                      "id": "U4607",
+                      "title": "Transformación numérica",
+                      "description": "Distinguir map que mantiene la familia de mapToInt, mapToLong o mapToDouble que cambia el primitivo según la interfaz de partida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4601",
+                        "U4328"
+                      ]
+                    },
+                    {
+                      "id": "U4608",
+                      "title": "Ampliaciones especializadas",
+                      "description": "Validar las direcciones disponibles de asLongStream y asDoubleStream y reconocer pérdida de precisión desde long.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4601"
+                      ]
+                    },
+                    {
+                      "id": "U4609",
+                      "title": "Retorno a objetos",
+                      "description": "Diferenciar boxed de mapToObj según se necesite el wrapper correspondiente u otra representación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4601",
+                        "U4327"
+                      ]
+                    },
+                    {
+                      "id": "U4610",
+                      "title": "Descomposición desde objetos a primitivos",
+                      "description": "Elegir flatMapToInt, flatMapToLong o flatMapToDouble según el stream producido por cada elemento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4606",
+                        "U4517"
+                      ]
+                    },
+                    {
+                      "id": "U4611",
+                      "title": "Aplanamiento dentro de una familia numérica",
+                      "description": "Determinar la familia obligatoria del stream devuelto por flatMap en una fuente primitiva.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4607",
+                        "U4517"
+                      ]
+                    },
+                    {
+                      "id": "U4612",
+                      "title": "Emisión múltiple primitiva",
+                      "description": "Reconocer el consumidor especializado de mapMulti y la restricción del tipo emitido a la familia de origen.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4607",
+                        "U4520"
+                      ]
+                    },
+                    {
+                      "id": "U4613",
+                      "title": "Concatenación de streams numéricos",
+                      "description": "Validar las dos entradas de concat por familia y resolver una mezcla de tipos con una conversión previa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4608",
+                        "U4522"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M46T1S3",
+                  "title": "Operaciones sin boxing",
+                  "microtopics": [
+                    {
+                      "id": "U4614",
+                      "title": "Pruebas y acciones primitivas",
+                      "description": "Identificar las interfaces especializadas de filter, takeWhile, anyMatch y forEach y detectar el uso incompatible de un contrato genérico.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4601",
+                        "U4541"
+                      ]
+                    },
+                    {
+                      "id": "U4615",
+                      "title": "Ordenación primitiva",
+                      "description": "Determinar cuándo hace falta boxed para ordenar con Comparator al no existir sorted con comparador en la familia primitiva.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4601",
+                        "U4526"
+                      ]
+                    },
+                    {
+                      "id": "U4630",
+                      "title": "Ventanas sobre rangos numéricos",
+                      "description": "Determinar el tipo del resultado y los valores emitidos al aplicar recortes de prefijo a un rango con predicados primitivos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4603",
+                        "U4614",
+                        "U4530"
+                      ]
+                    },
+                    {
+                      "id": "U4616",
+                      "title": "Unicidad y orden de double",
+                      "description": "Determinar la posición de NaN y de los ceros con signo al combinar distinct y sorted en DoubleStream.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4601",
+                        "U1015",
+                        "U4524"
+                      ]
+                    },
+                    {
+                      "id": "U4617",
+                      "title": "Materialización primitiva",
+                      "description": "Deducir el arreglo exacto de toArray y detectar el intento de invocar directamente toList en una fuente primitiva.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4601",
+                        "U4544"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M46T2",
+              "title": "Resultados numéricos",
+              "subtopics": [
+                {
+                  "id": "M46T2S1",
+                  "title": "Ausencia sin envolventes genéricos",
+                  "microtopics": [
+                    {
+                      "id": "U4618",
+                      "title": "Opcionales especializados",
+                      "description": "Relacionar findFirst y findAny con OptionalInt, OptionalLong u OptionalDouble y distinguirlos de Optional parametrizado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4601",
+                        "U4539"
+                      ]
+                    },
+                    {
+                      "id": "U4619",
+                      "title": "Extracción primitiva",
+                      "description": "Validar of, empty, getAsInt, getAsLong y getAsDouble y determinar cuándo falla orElseThrow en ausencia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4618"
+                      ]
+                    },
+                    {
+                      "id": "U4620",
+                      "title": "Alternativas numéricas",
+                      "description": "Seleccionar orElse u orElseGet según el primitivo y el proveedor requerido sin confundir cero con ausencia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4619",
+                        "U4409"
+                      ]
+                    },
+                    {
+                      "id": "U4621",
+                      "title": "Retorno al stream especializado",
+                      "description": "Determinar la familia y cantidad de elementos de stream sobre un opcional primitivo y detectar la ausencia de map directo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4619",
+                        "U4505"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M46T2S2",
+                  "title": "Reducciones predefinidas",
+                  "microtopics": [
+                    {
+                      "id": "U4622",
+                      "title": "Suma y recuento",
+                      "description": "Deducir el tipo de sum frente al long de count y los valores neutros de las tres familias en vacío.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4601",
+                        "U4537"
+                      ]
+                    },
+                    {
+                      "id": "U4623",
+                      "title": "Desbordamiento de suma integral",
+                      "description": "Detectar cuándo ampliar antes de sum evita desbordamiento de int y por qué convertir el resultado después no lo corrige.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4622",
+                        "U4608"
+                      ]
+                    },
+                    {
+                      "id": "U4624",
+                      "title": "Suma en punto flotante",
+                      "description": "Reconocer el efecto del redondeo y la ausencia de un orden de suma garantizado en DoubleStream.sum.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4622",
+                        "U1008"
+                      ]
+                    },
+                    {
+                      "id": "U4625",
+                      "title": "Media numérica",
+                      "description": "Determinar el OptionalDouble de average incluso para fuentes integrales y distinguir la media cero del caso vacío.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4618",
+                        "U4622"
+                      ]
+                    },
+                    {
+                      "id": "U4626",
+                      "title": "Extremos numéricos",
+                      "description": "Predecir el opcional de min o max sin comparador incluida la propagación de NaN y el criterio para ceros con signo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4618",
+                        "U4616"
+                      ]
+                    },
+                    {
+                      "id": "U4627",
+                      "title": "Infinitos en agregados flotantes",
+                      "description": "Identificar cuándo valores infinitos de signo opuesto producen NaN en suma o promedio sin convertir el resultado en ausencia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4624",
+                        "U4625"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M46T2S3",
+                  "title": "Estadísticas de una pasada",
+                  "microtopics": [
+                    {
+                      "id": "U4628",
+                      "title": "Resumen por familia",
+                      "description": "Relacionar summaryStatistics con el tipo de resumen y sus accesores, incluido el acumulador long de IntSummaryStatistics.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4625",
+                        "U4626"
+                      ]
+                    },
+                    {
+                      "id": "U4631",
+                      "title": "Suma directa frente al resumen de enteros",
+                      "description": "Determinar cuándo IntStream.sum y el getSum de IntSummaryStatistics de los mismos valores difieren por el ancho del acumulador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4628",
+                        "U4623"
+                      ]
+                    },
+                    {
+                      "id": "U4629",
+                      "title": "Resumen sin observaciones",
+                      "description": "Interpretar los centinelas de mínimo y máximo y el promedio cero según la familia usando getCount para detectar vacío.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4628"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "IntStream, LongStream y DoubleStream, fábricas y rangos inclusivos/exclusivos cuando corresponda, conversiones mapToInt/mapToLong/mapToDouble, mapToObj, boxed, asLongStream/asDoubleStream, flatMap y mapMulti especializados, concatenación y operaciones intermedias y terminales equivalentes; sum, average, min, max, count, summaryStatistics y resultados para streams vacíos, desbordamiento y precisión. OptionalInt, OptionalLong y OptionalDouble, extracción y valores alternativos. Reducción y collect especializados se completan en M47; evitar repetir contratos comunes de M45."
         },
         {
           "id": "M47",
           "title": "Reducción, colectores, agrupación y particionamiento",
           "scope": "Reduce con y sin identidad, sobrecarga de tres argumentos, asociatividad, identidad neutra y compatibilidad de acumulador y combinador; diferencias entre reducción de valores y acumulación mutable con collect, incluidas variantes primitivas. Collector y características básicas, supplier, accumulator, combiner y finisher; Collectors.toList, toSet, toCollection, toUnmodifiableList/Set/Map, toMap con claves duplicadas y función de fusión, joining, counting, summing, averaging, summarizing, minBy/maxBy, reducing, groupingBy, partitioningBy y colectores downstream (mapping, filtering, flatMapping, collectingAndThen, teeing). Tipos de resultado, diferencias entre Stream.toList y Collectors.toList, mutabilidad no garantizada para este último, resultados vacíos y orden; aplicar descomposición y concatenación de M45–M46 en ejercicios integradores. Fundamentos de reducción válidos para secuencial y paralelo; ejecución paralela, colectores concurrentes y restricciones de seguridad en M53.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M47T1",
+              "title": "Reducción de valores",
+              "subtopics": [
+                {
+                  "id": "M47T1S1",
+                  "title": "Operadores y leyes",
+                  "microtopics": [
+                    {
+                      "id": "U4701",
+                      "title": "Reducción sin identidad",
+                      "description": "Seguir reduce con BinaryOperator desde el primer elemento y distinguir los casos vacío y unitario mediante Optional.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4325",
+                        "U4507"
+                      ]
+                    },
+                    {
+                      "id": "U4702",
+                      "title": "Resultado nulo de reduce",
+                      "description": "Detectar NullPointerException al intentar representar como Optional el resultado final null de la reducción sin identidad.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4701",
+                        "U4403"
+                      ]
+                    },
+                    {
+                      "id": "U4703",
+                      "title": "Reducción con identidad",
+                      "description": "Deducir el tipo directo del resultado y el valor devuelto en vacío al proporcionar una identidad inicial.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4701"
+                      ]
+                    },
+                    {
+                      "id": "U4704",
+                      "title": "Neutralidad de la identidad",
+                      "description": "Verificar que combinar la identidad con cualquier elemento conserve el elemento y detectar sesgos por semillas no neutras.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4703"
+                      ]
+                    },
+                    {
+                      "id": "U4705",
+                      "title": "Asociatividad del operador",
+                      "description": "Contrastar dos agrupaciones de los mismos operandos y detectar la falta de asociatividad de la resta o de ciertas sumas flotantes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4701",
+                        "U4624"
+                      ]
+                    },
+                    {
+                      "id": "U4706",
+                      "title": "Asociatividad frente a conmutatividad",
+                      "description": "Determinar por qué concatenar en orden admite reagrupar resultados sin permitir permutar los elementos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4705",
+                        "U4522"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M47T1S2",
+                  "title": "Acumulación en otro tipo",
+                  "microtopics": [
+                    {
+                      "id": "U4707",
+                      "title": "Reducción de tres argumentos",
+                      "description": "Deducir el tipo U de la identidad, el acumulador de U y T y el combinador de dos resultados U.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4703"
+                      ]
+                    },
+                    {
+                      "id": "U4708",
+                      "title": "Compatibilidad del combinador",
+                      "description": "Comprobar que combinar un parcial con la reducción de un solo elemento desde la identidad equivale a acumular ese elemento directamente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4707",
+                        "U4704",
+                        "U4705"
+                      ]
+                    },
+                    {
+                      "id": "U4709",
+                      "title": "Identidad mutable compartida",
+                      "description": "Detectar cuándo modificar y devolver el mismo contenedor en reduce impide conservar una identidad neutra independiente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4707",
+                        "U2501"
+                      ]
+                    },
+                    {
+                      "id": "U4710",
+                      "title": "Reducción primitiva",
+                      "description": "Seleccionar el operador binario especializado y el retorno primitivo u opcional según se proporcione identidad sin asumir la sobrecarga genérica de tres argumentos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4703",
+                        "U4619",
+                        "U4328"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M47T2",
+              "title": "Reducción mutable",
+              "subtopics": [
+                {
+                  "id": "M47T2S1",
+                  "title": "Acumulación con collect",
+                  "microtopics": [
+                    {
+                      "id": "U4711",
+                      "title": "Contenedores independientes",
+                      "description": "Determinar por qué cada invocación del proveedor de collect debe producir un contenedor mutable nuevo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4709",
+                        "U4323"
+                      ]
+                    },
+                    {
+                      "id": "U4712",
+                      "title": "Acumulador de collect",
+                      "description": "Identificar qué cambia al recibir el contenedor y un elemento mediante BiConsumer y por qué se descarta el retorno de add.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4711",
+                        "U4322"
+                      ]
+                    },
+                    {
+                      "id": "U4713",
+                      "title": "Combinación mutable de parciales",
+                      "description": "Determinar cómo el tercer argumento de collect incorpora el segundo contenedor en el primero sin devolver un reemplazo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4712",
+                        "U3611"
+                      ]
+                    },
+                    {
+                      "id": "U4714",
+                      "title": "Collect en streams primitivos",
+                      "description": "Deducir la firma de ObjIntConsumer, ObjLongConsumer u ObjDoubleConsumer como acumulador y distinguirla del combinador de dos contenedores.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4713",
+                        "U4329"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M47T2S2",
+                  "title": "Protocolo Collector",
+                  "microtopics": [
+                    {
+                      "id": "U4715",
+                      "title": "Tipos de Collector",
+                      "description": "Identificar elemento T, acumulador A y resultado R en Collector<T,A,R> y distinguir la sobrecarga de Stream.collect que lo recibe.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4713"
+                      ]
+                    },
+                    {
+                      "id": "U4716",
+                      "title": "Combinador de Collector",
+                      "description": "Determinar qué contenedor devuelve BinaryOperator al fusionar parciales en contraste con el combinador de la llamada directa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4715"
+                      ]
+                    },
+                    {
+                      "id": "U4717",
+                      "title": "Finalización de la acumulación",
+                      "description": "Seguir la conversión de A a R mediante finisher y reconocer cuándo IDENTITY_FINISH permite omitirla.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4715"
+                      ]
+                    },
+                    {
+                      "id": "U4718",
+                      "title": "Equivalencia de acumulaciones",
+                      "description": "Comprobar identidad con un contenedor vacío y equivalencia después de finalizar dos agrupaciones de una secuencia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4716",
+                        "U4717",
+                        "U4705"
+                      ]
+                    },
+                    {
+                      "id": "U4719",
+                      "title": "Características del colector",
+                      "description": "Distinguir la ausencia de compromiso de orden de UNORDERED de la capacidad de acumulación compartida de CONCURRENT sin deducir el modo de ejecución.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4717",
+                        "U4510"
+                      ]
+                    },
+                    {
+                      "id": "U4720",
+                      "title": "Construcción con Collector.of",
+                      "description": "Resolver las variantes con y sin finalizador según el tipo de resultado y el contrato de identidad.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4716",
+                        "U4717"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M47T3",
+              "title": "Colectores de destino",
+              "subtopics": [
+                {
+                  "id": "M47T3S1",
+                  "title": "Listas y conjuntos",
+                  "microtopics": [
+                    {
+                      "id": "U4721",
+                      "title": "Collectors.toList frente a Stream.toList",
+                      "description": "Distinguir la mutabilidad no especificada de la lista recolectada de la prohibición de modificar el resultado terminal directo, conservando el orden de encuentro.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4715",
+                        "U4545"
+                      ]
+                    },
+                    {
+                      "id": "U4746",
+                      "title": "Inferencia al materializar una lista",
+                      "description": "Decidir si un Stream de un subtipo permite asignar el resultado a List de un supertipo con toList directo o con la inferencia de collect y Collectors.toList.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4721"
+                      ]
+                    },
+                    {
+                      "id": "U4722",
+                      "title": "Recolección con toSet",
+                      "description": "Predecir la eliminación de repetidos sin presuponer implementación, mutabilidad ni orden de iteración.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4715",
+                        "U3906"
+                      ]
+                    },
+                    {
+                      "id": "U4723",
+                      "title": "Elección mediante toCollection",
+                      "description": "Validar un proveedor de colecciones nuevas y deducir cómo el contenedor elegido afecta al orden y a los duplicados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4715",
+                        "U3604"
+                      ]
+                    },
+                    {
+                      "id": "U4724",
+                      "title": "Colectores no modificables de elementos",
+                      "description": "Comparar toUnmodifiableList y toUnmodifiableSet respecto de orden, duplicados y rechazo de null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4721",
+                        "U4722"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M47T3S2",
+                  "title": "Mapas",
+                  "microtopics": [
+                    {
+                      "id": "U4725",
+                      "title": "Proyección con toMap",
+                      "description": "Inferir tipos de clave y valor y detectar IllegalStateException ante claves duplicadas sin función de fusión.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4715",
+                        "U4102"
+                      ]
+                    },
+                    {
+                      "id": "U4747",
+                      "title": "Mapa indexado por una propiedad",
+                      "description": "Relacionar un extractor de clave y Function.identity con las referencias conservadas como valores al recolectar objetos en un mapa.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4725",
+                        "U4333"
+                      ]
+                    },
+                    {
+                      "id": "U4726",
+                      "title": "Resolución de colisiones",
+                      "description": "Aplicar un BinaryOperator a los valores asociados a una misma clave y determinar el efecto de una fusión que devuelve null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4725",
+                        "U4136"
+                      ]
+                    },
+                    {
+                      "id": "U4727",
+                      "title": "Proveedor de mapas",
+                      "description": "Determinar cuándo la variante de cuatro argumentos permite exigir un LinkedHashMap o TreeMap en vez de suponer el orden del mapa predeterminado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4726",
+                        "U4112",
+                        "U4126"
+                      ]
+                    },
+                    {
+                      "id": "U4728",
+                      "title": "Mapa no modificable recolectado",
+                      "description": "Seleccionar la variante de toUnmodifiableMap para claves repetidas y distinguir el rechazo de claves o valores nulos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4726"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M47T3S3",
+                  "title": "Texto",
+                  "microtopics": [
+                    {
+                      "id": "U4729",
+                      "title": "Unión con joining",
+                      "description": "Calcular la secuencia resultante con delimitador, prefijo y sufijo incluidos los casos vacío y unitario.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4715",
+                        "U4510"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M47T4",
+              "title": "Agregados y clasificación",
+              "subtopics": [
+                {
+                  "id": "M47T4S1",
+                  "title": "Resultados escalares",
+                  "microtopics": [
+                    {
+                      "id": "U4730",
+                      "title": "Conteo recolectado",
+                      "description": "Distinguir el Long de counting del long de count e identificar su utilidad como resultado por grupo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4715",
+                        "U4537"
+                      ]
+                    },
+                    {
+                      "id": "U4731",
+                      "title": "Sumas por extractor",
+                      "description": "Seleccionar summingInt, summingLong o summingDouble y determinar el tipo, el neutro y el riesgo de desbordamiento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4715",
+                        "U4623",
+                        "U4327"
+                      ]
+                    },
+                    {
+                      "id": "U4732",
+                      "title": "Promedios recolectados",
+                      "description": "Contrastar el Double de averagingInt, averagingLong y averagingDouble con la ausencia que expresa average sobre un stream vacío.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4715",
+                        "U4625"
+                      ]
+                    },
+                    {
+                      "id": "U4733",
+                      "title": "Estadísticas por extractor",
+                      "description": "Seleccionar summarizingInt, summarizingLong o summarizingDouble y deducir el tipo de resumen a partir del extractor.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4715",
+                        "U4628"
+                      ]
+                    },
+                    {
+                      "id": "U4734",
+                      "title": "Extremos recolectados",
+                      "description": "Deducir el Optional producido por minBy o maxBy según el comparador y la presencia de elementos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4715",
+                        "U4540"
+                      ]
+                    },
+                    {
+                      "id": "U4735",
+                      "title": "Reducción como colector",
+                      "description": "Distinguir las variantes de reducing con y sin identidad y la que transforma cada entrada antes de combinarla.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4715"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M47T4S2",
+                  "title": "Grupos y particiones",
+                  "microtopics": [
+                    {
+                      "id": "U4736",
+                      "title": "Clasificación con groupingBy",
+                      "description": "Deducir el mapa de listas para claves generadas por el clasificador y distinguir orden dentro del grupo de orden de claves.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4721",
+                        "U4101"
+                      ]
+                    },
+                    {
+                      "id": "U4737",
+                      "title": "Agregado por grupo",
+                      "description": "Determinar el tipo de valor del mapa al sustituir la lista predeterminada por un colector posterior y reconocer claves ausentes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4736",
+                        "U4730"
+                      ]
+                    },
+                    {
+                      "id": "U4748",
+                      "title": "Agrupación anidada",
+                      "description": "Deducir el mapa de mapas que resulta de aplicar un segundo groupingBy como colector de cada grupo y distinguir claves externas e internas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4737"
+                      ]
+                    },
+                    {
+                      "id": "U4738",
+                      "title": "Mapa de grupos personalizado",
+                      "description": "Aplicar la variante con fábrica de mapa y distinguir orden de claves de orden interno de los elementos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4737",
+                        "U4126"
+                      ]
+                    },
+                    {
+                      "id": "U4739",
+                      "title": "Partición binaria",
+                      "description": "Identificar las dos claves booleanas que produce partitioningBy incluso si una o ambas listas quedan vacías.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4736",
+                        "U4321"
+                      ]
+                    },
+                    {
+                      "id": "U4740",
+                      "title": "Reducción de particiones",
+                      "description": "Calcular el resultado posterior de cada partición vacía y contrastarlo con la ausencia de un grupo nunca creado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4739",
+                        "U4737"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M47T5",
+              "title": "Composición de colectores",
+              "subtopics": [
+                {
+                  "id": "M47T5S1",
+                  "title": "Transformación dentro de cada grupo",
+                  "microtopics": [
+                    {
+                      "id": "U4741",
+                      "title": "Proyección con mapping",
+                      "description": "Deducir qué tipo recibe el colector posterior tras aplicar una transformación dentro de cada grupo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4737",
+                        "U4516"
+                      ]
+                    },
+                    {
+                      "id": "U4742",
+                      "title": "Filtrado con filtering",
+                      "description": "Distinguir una clave conservada con agregado vacío del grupo que desaparece al filtrar antes de clasificar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST1"
+                      ],
+                      "prerequisites": [
+                        "U4737",
+                        "U4515"
+                      ]
+                    },
+                    {
+                      "id": "U4743",
+                      "title": "Descomposición con flatMapping",
+                      "description": "Seguir los elementos de cada stream interno hasta el resultado del grupo original incluso si el flujo interno está vacío.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4737",
+                        "U4518"
+                      ]
+                    },
+                    {
+                      "id": "U4749",
+                      "title": "Agregación de secuencias concatenadas",
+                      "description": "Determinar cómo la concatenación previa y el aplanamiento por grupo cambian los elementos que recibe un colector posterior sin crear grupos para entradas inexistentes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4743",
+                        "U4522"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M47T5S2",
+                  "title": "Resultados compuestos",
+                  "microtopics": [
+                    {
+                      "id": "U4744",
+                      "title": "Transformación con collectingAndThen",
+                      "description": "Determinar cuándo se aplica el finalizador añadido y cómo cambia el tipo final de cada valor agrupado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4717",
+                        "U4737"
+                      ]
+                    },
+                    {
+                      "id": "U4745",
+                      "title": "Resultados dobles con teeing",
+                      "description": "Deducir el resultado de fusionar con BiFunction las dos reducciones de la misma entrada, incluida la entrada vacía.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "ST2"
+                      ],
+                      "prerequisites": [
+                        "U4715"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
