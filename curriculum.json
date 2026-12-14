@@ -1,5 +1,5 @@
 {
-  "version": "3.25",
+  "version": "3.26",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -24,7 +24,7 @@
                     {
                       "id": "U101",
                       "title": "Java SE",
-                      "description": "Conoce qué define Java SE: las reglas del lenguaje y las bibliotecas estándar. Distingue esa especificación de una distribución concreta del JDK.",
+                      "description": "Conoce qué define Java SE: las reglas del lenguaje, la máquina virtual y las bibliotecas estándar. Distingue esa especificación de una distribución concreta del JDK.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": []
@@ -106,7 +106,7 @@
                     {
                       "id": "U107",
                       "title": "Inicio de la aplicación",
-                      "description": "Descubre qué ocurre antes de que comience tu programa: la JVM carga, enlaza e inicializa la clase de arranque antes de invocar el punto de entrada.",
+                      "description": "Descubre qué ocurre antes de ejecutar tu programa: la JVM carga, enlaza e inicializa la clase de arranque antes de llamar al método de entrada.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -146,7 +146,7 @@
                     {
                       "id": "U202",
                       "title": "Resolución de ejecutables",
-                      "description": "Comprende cómo `JAVA_HOME` indica la ubicación del JDK y cómo el orden de `PATH` influye en qué ejecutable utiliza la terminal.",
+                      "description": "Comprende cómo `JAVA_HOME` indica la ubicación del JDK a las herramientas que lo consultan y cómo `PATH` determina qué ejecutable encuentra la terminal.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -156,7 +156,7 @@
                     {
                       "id": "U203",
                       "title": "Versión efectiva",
-                      "description": "Comprueba con `java --version` y `javac --version` si estás ejecutando el lanzador y el compilador de la versión de Java que esperas.",
+                      "description": "Compara los resultados de `java --version` y `javac --version` para detectar si el lanzador y el compilador pertenecen a instalaciones o versiones distintas.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -191,7 +191,7 @@
                     {
                       "id": "U205",
                       "title": "Destino de la compilación",
-                      "description": "Utiliza `javac -d` para elegir el directorio de salida de la compilación y localizar una clase que no declara paquete.",
+                      "description": "Utiliza `javac -d` para elegir el directorio de salida y localizar el archivo `.class` de una clase sin paquete declarado.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -231,7 +231,7 @@
                     {
                       "id": "U208",
                       "title": "Límites del modo fuente de JDK 21",
-                      "description": "Conoce una limitación del modo de archivo fuente en Java 21: no compila automáticamente otros archivos fuente de la aplicación.",
+                      "description": "Descubre por qué, en Java 21, ejecutar un archivo con `java Programa.java` no compila automáticamente otros archivos fuente de la aplicación.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -309,7 +309,7 @@
                     {
                       "id": "U301",
                       "title": "Escapes Unicode",
-                      "description": "Descubre cómo Java interpreta escapes como `\\u0041` antes de reconocer las palabras, símbolos y demás elementos del código fuente.",
+                      "description": "Reconoce un escape Unicode, como `\\u0041`: una barra inversa habilitada para iniciar el escape, una o más letras `u` y cuatro dígitos hexadecimales. Java lo traduce antes de identificar los elementos del código.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": []
@@ -317,7 +317,7 @@
                     {
                       "id": "U302",
                       "title": "Barras consecutivas",
-                      "description": "Aprende a reconocer qué barras inversas pueden iniciar un escape Unicode, incluso cuando hay varias consecutivas o una procede de otro escape.",
+                      "description": "Aprende a decidir si una barra inversa puede iniciar un escape Unicode contando las barras consecutivas anteriores y considerando si el carácter previo proviene de otro escape.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -363,7 +363,7 @@
                     {
                       "id": "U306",
                       "title": "Identificadores Java",
-                      "description": "Aprende qué caracteres admite Java al principio y dentro de un identificador, y por qué las mayúsculas y minúsculas generan nombres distintos.",
+                      "description": "Reconoce qué caracteres Unicode pueden aparecer al inicio y en el resto de un identificador Java, y comprende por qué `nombre` y `Nombre` son identificadores distintos.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -373,7 +373,7 @@
                     {
                       "id": "U307",
                       "title": "Palabras reservadas",
-                      "description": "Reconoce las palabras que no puedes usar como identificadores, incluido `_`, y distingue los literales reservados `true`, `false` y `null`.",
+                      "description": "Distingue las palabras reservadas, incluido `_`, de los literales `true`, `false` y `null`. Ninguno de ellos puede utilizarse como identificador.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -415,7 +415,7 @@
                     {
                       "id": "U310",
                       "title": "Clase mínima",
-                      "description": "Reconoce la estructura mínima de una clase: la palabra `class`, su nombre y las llaves que contienen su cuerpo.",
+                      "description": "Reconoce la estructura mínima de una clase, como `class Programa {}`, e identifica su nombre y los límites de su cuerpo.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -442,7 +442,7 @@
                     {
                       "id": "U312",
                       "title": "Punto de entrada main",
-                      "description": "Reconoce las firmas de entrada válidas en Java 21 sin preview, como `public static void main(String[] args)` y su variante con `String...`; distingue qué elementos puedes cambiar.",
+                      "description": "Reconoce las formas válidas de declarar el punto de entrada en Java 21 sin características preliminares, como `public static void main(String[] args)` y `public static void main(String... args)`. Distingue qué partes pueden variar.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -453,7 +453,7 @@
                     {
                       "id": "U313",
                       "title": "Selección de clase en modo fuente",
-                      "description": "Descubre qué clase intenta ejecutar `java` en el modo de archivo fuente cuando el archivo contiene varias clases de nivel superior.",
+                      "description": "Descubre por qué, al ejecutar un archivo fuente con `java`, el lanzador intenta utilizar la primera clase de nivel superior del archivo, independientemente de cuál sea pública.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -503,7 +503,7 @@
                     {
                       "id": "U317",
                       "title": "Expresión y sentencia",
-                      "description": "Comprende la diferencia entre una expresión que produce un valor y una sentencia que forma parte de la ejecución, incluida la sentencia vacía `;`.",
+                      "description": "Distingue una expresión, que normalmente produce un valor, de una sentencia, que representa una acción o estructura del programa. Reconoce también la sentencia vacía `;`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -513,7 +513,7 @@
                     {
                       "id": "U318",
                       "title": "Invocación de un método",
-                      "description": "Identifica en una llamada sencilla el objeto o tipo al que se dirige, el nombre del método y los argumentos que recibe.",
+                      "description": "Identifica en una llamada sencilla, como `System.out.println(\"Hola\")`, el destinatario, el nombre del método y los argumentos que recibe.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -533,7 +533,7 @@
                     {
                       "id": "U320",
                       "title": "Salida estándar",
-                      "description": "Predice cómo se verá la salida de varias llamadas a `System.out.print()` y `System.out.println()`, especialmente sus saltos de línea.",
+                      "description": "Predice cómo se verá la salida de varias llamadas a `System.out.print` y `System.out.println`, teniendo en cuenta cuáles agregan un salto de línea.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -545,7 +545,7 @@
               ]
             }
           ],
-          "scope": "Conoce la estructura de un archivo Java, desde la clase y el método `main` hasta las expresiones, sentencias, identificadores y comentarios. Aprende a interpretar escapes Unicode, recibir argumentos y mostrar resultados en consola; la declaración de métodos y la entrada/salida avanzada se estudian más adelante."
+          "scope": "Conoce la estructura de un archivo Java, desde la clase y el método `main` hasta las expresiones, sentencias, identificadores y comentarios. Aprende a interpretar escapes Unicode, recibir argumentos y mostrar resultados en consola. La declaración de métodos y la entrada y salida avanzadas se estudian más adelante."
         },
         {
           "id": "M04",
@@ -637,7 +637,7 @@
                     {
                       "id": "U407",
                       "title": "Importación de un tipo",
-                      "description": "Aprende a importar un tipo accesible mediante su nombre canónico y comprende que esa importación solo afecta al archivo correspondiente.",
+                      "description": "Aprende a importar un tipo accesible mediante su nombre canónico, como `import java.util.Date;`, y comprende que esa importación solo afecta al archivo correspondiente.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -701,7 +701,7 @@
                     {
                       "id": "U412",
                       "title": "Importación estática individual",
-                      "description": "Utiliza `import static` para acceder a miembros estáticos accesibles de un tipo sin repetir su nombre delante de cada uso.",
+                      "description": "Aprende a importar los miembros estáticos accesibles de un nombre concreto, como con `import static java.lang.Math.PI;`, para utilizarlos sin anteponer el tipo.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -803,7 +803,7 @@
                     {
                       "id": "U505",
                       "title": "Formatos binarios",
-                      "description": "Compara `float` y `double` en cuanto al rango de valores y la precisión que ofrecen sus representaciones binarias.",
+                      "description": "Compara el rango y la precisión de `float` y `double` a partir de sus formatos binarios de 32 y 64 bits (binary32 y binary64).",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -815,7 +815,7 @@
                     {
                       "id": "U506",
                       "title": "Extremos finitos",
-                      "description": "Distingue `MAX_VALUE`, `MIN_NORMAL` y `MIN_VALUE` en `Float` y `Double`, y comprende por qué el último no es el número negativo más grande en magnitud.",
+                      "description": "Distingue `MAX_VALUE`, `MIN_NORMAL` y `MIN_VALUE` de `Float` y `Double`: el mayor valor finito positivo, el menor positivo normal y el menor positivo subnormal, respectivamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -827,7 +827,7 @@
                     {
                       "id": "U507",
                       "title": "Valores especiales",
-                      "description": "Conoce los valores especiales de punto flotante: `NaN`, infinito positivo y negativo, y los ceros `0.0` y `-0.0`.",
+                      "description": "Conoce los valores especiales de punto flotante, como `Double.NaN`, `Double.POSITIVE_INFINITY`, `Double.NEGATIVE_INFINITY`, `0.0` y `-0.0`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -875,7 +875,7 @@
                     {
                       "id": "U510",
                       "title": "Magnitud del mínimo negativo",
-                      "description": "Comprende el caso especial de los literales decimales que solo son válidos como operandos del signo menos unario al representar los mínimos de `int` y `long`.",
+                      "description": "Reconoce el caso especial de `2147483648` y `9223372036854775808L`, que solo pueden aparecer como operandos del menos unario para representar los mínimos de `int` y `long`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -930,7 +930,7 @@
                     {
                       "id": "U514",
                       "title": "Magnitudes no representables",
-                      "description": "Detecta cuándo un literal flotante de magnitud no nula es demasiado grande o demasiado pequeño para representarse y produce un error de compilación.",
+                      "description": "Detecta cuándo un literal flotante de magnitud distinta de cero es rechazado en compilación porque se redondearía a cero o a infinito.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -968,7 +968,7 @@
                     {
                       "id": "U516",
                       "title": "Comillas simples",
-                      "description": "Comprueba si un literal entre comillas simples representa exactamente una unidad UTF-16 después de interpretar los escapes Unicode.",
+                      "description": "Comprueba que un literal de carácter, como `'A'`, representa una sola unidad UTF-16 después de procesar los escapes Unicode y las secuencias de escape permitidas.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1007,7 +1007,7 @@
               ]
             }
           ],
-          "scope": "Conoce los ocho tipos primitivos, sus rangos y su representación, incluidos `boolean` y `char` como unidad UTF-16. Aprende a escribir literales numéricos y de caracteres con distintas bases, sufijos y escapes. Las conversiones y operaciones se profundizan en M08 y M09."
+          "scope": "Conoce los ocho tipos primitivos, sus rangos y su representación, incluidos `boolean`, que representa valores lógicos, y `char`, que almacena una unidad UTF-16. Aprende a escribir literales numéricos y de caracteres con distintas bases, sufijos y escapes. Las conversiones y operaciones se profundizan en M08 y M09."
         },
         {
           "id": "M06",
@@ -1024,7 +1024,7 @@
                     {
                       "id": "U601",
                       "title": "Variable local tipada",
-                      "description": "Reconoce el tipo, el nombre y el valor inicial opcional de una variable local primitiva en declaraciones como `int edad = 39;`.",
+                      "description": "Reconoce el tipo, el nombre y el valor inicial opcional de una variable local primitiva en declaraciones como `int cantidad = 10;`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1091,7 +1091,7 @@
                     {
                       "id": "U606",
                       "title": "Valores predeterminados primitivos",
-                      "description": "Aprende qué valor inicial recibe automáticamente un campo primitivo: cero del tipo correspondiente, `false` o el carácter nulo.",
+                      "description": "Descubre los valores predeterminados de los campos primitivos: el cero correspondiente a su tipo, `false` para `boolean` y `\\u0000` para `char`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1176,7 +1176,7 @@
                     {
                       "id": "U611",
                       "title": "Asignación única con final",
-                      "description": "Aprende cuándo puedes asignar por primera vez una variable local `final` que no recibió un valor inicial, sin infringir su restricción de asignación única.",
+                      "description": "Comprueba cuándo puedes asignar una variable local `final` sin inicializador: el compilador debe poder garantizar que aún no ha recibido un valor.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -1188,7 +1188,7 @@
                     {
                       "id": "U612",
                       "title": "Variable constante primitiva",
-                      "description": "Reconoce qué convierte a una variable primitiva `final` en una constante de compilación y por qué no puede reasignarse.",
+                      "description": "Reconoce los tres requisitos de una constante primitiva de compilación: tipo primitivo, modificador `final` e inicializador que sea una expresión constante.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1219,7 +1219,7 @@
                     {
                       "id": "U614",
                       "title": "Tipo inferido por var",
-                      "description": "Descubre cómo `var` permite inferir el tipo de una variable local a partir de su inicializador y por qué ese tipo no cambia al reasignarla.",
+                      "description": "Descubre cómo `var` deduce el tipo estático de una variable local a partir de un inicializador sencillo, como `var cantidad = 10;`, y por qué una reasignación no cambia ese tipo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -1233,7 +1233,7 @@
                     {
                       "id": "U615",
                       "title": "Restricciones de var",
-                      "description": "Identifica usos inválidos de `var`, como declararlo en campos, parámetros de métodos ordinarios o variables locales sin inicializador.",
+                      "description": "Detecta usos inválidos de `var` en campos, parámetros de métodos ordinarios, declaraciones de varias variables a la vez o variables locales sin inicializador.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -1265,7 +1265,7 @@
                     {
                       "id": "U701",
                       "title": "Valor de referencia",
-                      "description": "Comprende que una variable de referencia almacena una referencia a un objeto, no el objeto completo, y distingue ambos conceptos.",
+                      "description": "Distingue el objeto de la referencia que permite acceder a él. Una variable de referencia puede almacenar esa referencia o el valor `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -1398,7 +1398,7 @@
                     {
                       "id": "U710",
                       "title": "Boxing",
-                      "description": "Descubre cómo el boxing convierte automáticamente un valor primitivo en una referencia a su clase envolvente correspondiente durante una asignación.",
+                      "description": "Descubre cómo el boxing (empaquetado) convierte automáticamente un valor primitivo en una referencia a su clase envolvente durante una asignación.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1411,7 +1411,7 @@
                     {
                       "id": "U711",
                       "title": "Unboxing",
-                      "description": "Reconoce cómo el unboxing extrae automáticamente el valor primitivo de una referencia envolvente durante una asignación.",
+                      "description": "Reconoce cómo el unboxing (desempaquetado) extrae automáticamente el valor primitivo de una clase envolvente durante una asignación.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1436,7 +1436,7 @@
                     {
                       "id": "U713",
                       "title": "Identidad garantizada por boxing",
-                      "description": "Comprende cuándo el boxing garantiza reutilizar la misma referencia para expresiones constantes booleanas, caracteres de 0 a 127 y enteros con signo de -128 a 127.",
+                      "description": "Descubre cuándo dos conversiones de boxing de una misma expresión constante garantizan referencias idénticas: valores `boolean`, valores `char` de 0 a 127 y enteros con signo de -128 a 127.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1451,7 +1451,7 @@
                     {
                       "id": "U714",
                       "title": "Caché de Integer.valueOf",
-                      "description": "Descubre qué referencias garantiza reutilizar `Integer.valueOf()` para valores `int`, aunque no sean constantes, y por qué fuera de -128 a 127 no debes asumir la misma identidad.",
+                      "description": "Comprende por qué `Integer.valueOf(int)` garantiza reutilizar referencias para valores de -128 a 127, aunque no provengan de expresiones constantes, y por qué fuera de ese intervalo no debes asumirlo.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1469,7 +1469,7 @@
                     {
                       "id": "U715",
                       "title": "Parsing frente a valueOf",
-                      "description": "Compara `Integer.parseInt()` e `Integer.valueOf()`: ambos interpretan texto numérico, pero devuelven `int` e `Integer`, respectivamente.",
+                      "description": "Compara `Integer.parseInt(String)` e `Integer.valueOf(String)`: ambos interpretan texto numérico, pero devuelven `int` e `Integer`, respectivamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1521,7 +1521,7 @@
                     {
                       "id": "U719",
                       "title": "Texto booleano",
-                      "description": "Comprende cuándo `Boolean.parseBoolean()` devuelve `true` y por qué cualquier otro texto, incluido `null`, produce `false`.",
+                      "description": "Predice cuándo `Boolean.parseBoolean()` devuelve `true`: únicamente al recibir texto igual a `\"true\"` sin distinguir mayúsculas y minúsculas. Las demás entradas, incluido `null`, producen `false`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1603,7 +1603,7 @@
                     {
                       "id": "U802",
                       "title": "Cast integral restrictivo",
-                      "description": "Comprende cómo un cast a un tipo entero más pequeño conserva los bits menos significativos y cómo se interpreta el resultado según el tipo de destino.",
+                      "description": "Comprende cómo un cast entre tipos enteros que reduce el ancho conserva los bits menos significativos y cómo se interpreta el resultado según el tipo de destino.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1628,7 +1628,7 @@
                     {
                       "id": "U804",
                       "title": "De flotante a entero pequeño",
-                      "description": "Aprende por qué convertir un flotante a `byte`, `short` o `char` requiere pasar primero por `int` y después reducir el valor.",
+                      "description": "Descubre cómo Java realiza internamente un cast de punto flotante a `byte`, `short` o `char`: primero convierte el valor a `int` y después lo reduce al tipo final.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1673,7 +1673,7 @@
                     {
                       "id": "U807",
                       "title": "Conversión en llamadas",
-                      "description": "Descubre por qué una constante que puedes asignar sin cast a una variable pequeña puede necesitar una conversión explícita al pasarla a un método.",
+                      "description": "Descubre por qué puedes escribir `byte b = 10;` sin cast, pero necesitas una conversión explícita para pasar ese mismo literal a un parámetro de tipo `byte`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1685,7 +1685,7 @@
                     {
                       "id": "U808",
                       "title": "Unboxing seguido de ampliación",
-                      "description": "Distingue las asignaciones que permiten desempaquetar y ampliar un valor de aquellas que intentarían ampliarlo y después empaquetarlo, una combinación que no es equivalente.",
+                      "description": "Identifica cuándo una asignación admite desempaquetar y ampliar un valor primitivo, como de `Integer` a `long`. Distingue ese caso de ampliar y luego empaquetar, una combinación que Java no admite en asignación.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1698,7 +1698,7 @@
                     {
                       "id": "U809",
                       "title": "Constante seguida de boxing",
-                      "description": "Comprende cuándo una constante puede convertirse implícitamente en `Byte`, `Short` o `Character` durante una asignación y por qué esa regla no se aplica a las llamadas de métodos.",
+                      "description": "Descubre cuándo Java permite asignar una constante representable a `Byte`, `Short` o `Character`, aplicando primero la reducción del tipo primitivo y luego el boxing, y por qué esa regla no se aplica a las llamadas.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1711,7 +1711,7 @@
                     {
                       "id": "U810",
                       "title": "Conversión numérica por método",
-                      "description": "Predice qué ocurre cuando un método como `Integer.byteValue()` devuelve un valor numérico que no cabe en el tipo de retorno.",
+                      "description": "Comprende cómo un método como `Integer.byteValue()` reduce el valor original al tipo de retorno, incluso cuando ese valor no cabe en un `byte`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1724,7 +1724,7 @@
                     {
                       "id": "U811",
                       "title": "Promoción unaria",
-                      "description": "Descubre cómo Java desempaqueta y promociona operandos `byte`, `short` y `char` a `int` en operaciones numéricas unarias.",
+                      "description": "Aprende cómo la promoción numérica unaria desempaqueta las envolventes cuando corresponde y convierte operandos `byte`, `short` y `char` en `int`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1773,7 +1773,7 @@
                     {
                       "id": "U814",
                       "title": "Suma, resta y producto",
-                      "description": "Resuelve sumas, restas y multiplicaciones con `+`, `-` y `*`, teniendo en cuenta el tipo al que Java promociona los operandos.",
+                      "description": "Calcula sumas, restas y productos con `+`, `-` y `*` dentro del rango del tipo al que Java promociona los operandos.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1840,7 +1840,7 @@
                     {
                       "id": "U819",
                       "title": "Identidad con ==",
-                      "description": "Comprende que `==` entre referencias del mismo tipo comprueba si apuntan al mismo objeto o si ambas valen `null`, no si sus contenidos son iguales.",
+                      "description": "Comprende que `==` entre referencias del mismo tipo comprueba si apuntan al mismo objeto o si ambas valen `null`, sin comparar el contenido.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1953,7 +1953,7 @@
                     {
                       "id": "U827",
                       "title": "Distancia de desplazamiento",
-                      "description": "Comprende cómo Java ajusta una distancia de desplazamiento usando sus cinco o seis bits inferiores, según el tipo del operando izquierdo.",
+                      "description": "Descubre cómo Java promociona por separado los operandos de un desplazamiento y utiliza los cinco o seis bits inferiores de la distancia, según si el operando izquierdo es `int` o `long`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -2125,7 +2125,7 @@
                     {
                       "id": "U839",
                       "title": "Concatenación compuesta",
-                      "description": "Predice qué texto se agrega con `+=` a una variable `String`, teniendo en cuenta que primero se agrupa la expresión del lado derecho.",
+                      "description": "Predice qué texto se añade con `+=` a una variable `String`, considerando cómo se agrupa la expresión del lado derecho antes de concatenarla.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -2138,7 +2138,7 @@
                     {
                       "id": "U840",
                       "title": "Expresión constante",
-                      "description": "Reconoce qué expresiones de tipo primitivo o `String` pueden resolverse en compilación y cuáles dejan de ser constantes por usar llamadas, cambios de estado o variables no constantes.",
+                      "description": "Reconoce qué expresiones de tipo primitivo o `String` cumplen las reglas de una expresión constante de compilación y cuáles dejan de hacerlo por usar llamadas, mutaciones o variables no constantes.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -2184,7 +2184,7 @@
                     {
                       "id": "U843",
                       "title": "Selección con ?:",
-                      "description": "Utiliza el operador ternario `?:` para seleccionar un resultado y sigue la agrupación de derecha a izquierda cuando hay condicionales anidados.",
+                      "description": "Utiliza el operador ternario `?:` para elegir cuál de sus dos ramas se evalúa y aprende a agrupar condicionales anidados de derecha a izquierda.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -2196,7 +2196,7 @@
                     {
                       "id": "U844",
                       "title": "Tipo de un condicional numérico",
-                      "description": "Deduce el tipo de una expresión ternaria numérica, considerando primero las excepciones para tipos pequeños y constantes representables.",
+                      "description": "Deduce el tipo de una expresión ternaria numérica, considerando las reglas especiales de los tipos pequeños y las constantes representables antes de aplicar la promoción general.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -2235,7 +2235,7 @@
                     {
                       "id": "U847",
                       "title": "Condicional de referencia",
-                      "description": "Compara la asignación a un tipo explícito con la inferencia mediante `var` en un ternario de referencias que contiene una rama `null`.",
+                      "description": "Compara cómo se determina el tipo de una expresión ternaria con una rama `null` y otra de referencia cuando se asigna a un tipo explícito o se declara mediante `var`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -2250,7 +2250,7 @@
               ]
             }
           ],
-          "scope": "Aprende a leer y evaluar expresiones con operadores aritméticos, relacionales, lógicos, bit a bit, de desplazamiento, asignación y selección ternaria. Domina las conversiones de primitivos, la promoción numérica, la precedencia, el cortocircuito y el orden de evaluación. Las conversiones de referencias y los patrones se estudian en M19 y M28."
+          "scope": "Aprende a leer y evaluar expresiones con operadores aritméticos, relacionales, lógicos, bit a bit, de desplazamiento, asignación y selección ternaria. Comprende las conversiones de primitivos, la promoción numérica, la precedencia, el cortocircuito y el orden de evaluación. Las conversiones de referencias y los patrones se estudian en M19 y M28."
         },
         {
           "id": "M09",
@@ -2267,7 +2267,7 @@
                     {
                       "id": "U901",
                       "title": "Desbordamiento entero",
-                      "description": "Descubre qué resultado produce una operación entera cuando supera el rango del tipo y por qué ampliar el resultado después de calcularlo puede ser demasiado tarde.",
+                      "description": "Calcula cómo se desborda una operación entera al superar el rango de su tipo y comprende por qué convertir el resultado a un tipo más amplio después de calcularlo puede ser demasiado tarde.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -2384,7 +2384,7 @@
                     {
                       "id": "U910",
                       "title": "Desbordamiento y subdesbordamiento flotantes",
-                      "description": "Reconoce cuándo una operación flotante produce infinito, un número subnormal o un cero con signo al superar los límites de representación.",
+                      "description": "Reconoce cuándo una operación de punto flotante produce infinito por desbordamiento, un valor subnormal (menor que el mínimo normal) o un cero con signo por pérdida de magnitud.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -2423,7 +2423,7 @@
                     {
                       "id": "U913",
                       "title": "Operaciones indeterminadas",
-                      "description": "Identifica operaciones indeterminadas con infinitos que generan `NaN` y reconoce cómo se propaga ese valor en cálculos posteriores.",
+                      "description": "Identifica operaciones con infinitos que generan `NaN`, como sumar infinitos de signos opuestos, y comprende cómo se propaga en sumas y productos posteriores.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -2569,7 +2569,7 @@
                     {
                       "id": "U923",
                       "title": "Piso y techo",
-                      "description": "Compara `Math.floor()` y `Math.ceil()` para fracciones positivas y negativas, recordando que ambos métodos devuelven `double`.",
+                      "description": "Compara `Math.floor()` y `Math.ceil()` para redondear hacia abajo o hacia arriba, incluso con fracciones negativas. Ambos devuelven `double`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -2593,7 +2593,7 @@
                     {
                       "id": "U925",
                       "title": "Redondeo con round",
-                      "description": "Utiliza `Math.round()` para redondear un `float` o un `double`, distingue el tipo de retorno y aprende cómo resuelve los empates hacia infinito positivo.",
+                      "description": "Utiliza `Math.round()` con valores `float` o `double`, distingue sus resultados `int` y `long`, y comprende por qué los empates se resuelven hacia el entero mayor.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -2661,7 +2661,7 @@
                     {
                       "id": "U930",
                       "title": "Intervalo de random",
-                      "description": "Descubre qué valores puede devolver `Math.random()` y cómo escalar su resultado antes de convertirlo a un entero para obtener un intervalo discreto.",
+                      "description": "Identifica el intervalo que puede devolver `Math.random()`, desde `0.0` incluido hasta `1.0` excluido, y aprende a escalarlo para obtener enteros dentro de un intervalo.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -2706,7 +2706,7 @@
                     {
                       "id": "U1002",
                       "title": "Inmutabilidad de String",
-                      "description": "Descubre qué significa que `String` sea inmutable y por qué una transformación no cambia la cadena original si ignoras el valor devuelto.",
+                      "description": "Descubre qué significa que `String` sea inmutable: sus métodos de transformación no modifican el objeto original, por lo que debes utilizar el resultado que devuelven.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2",
@@ -2720,7 +2720,7 @@
                     {
                       "id": "U1003",
                       "title": "Pool de cadenas",
-                      "description": "Entiende cómo el pool de cadenas permite compartir referencias entre literales y concatenaciones constantes, y por qué no debes asumir lo mismo con una concatenación en ejecución.",
+                      "description": "Entiende cómo el pool de cadenas (conjunto de cadenas compartidas) garantiza identidad entre literales y concatenaciones constantes del mismo contenido, a diferencia de las concatenaciones no constantes.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -2734,7 +2734,7 @@
                     {
                       "id": "U1004",
                       "title": "Variable constante de tipo String",
-                      "description": "Identifica cuándo una variable `final` de tipo `String` es una constante de compilación y por qué inicializarla con `new` o con un método impide garantizar la identidad de una concatenación.",
+                      "description": "Reconoce cuándo una variable `final` de tipo `String` es una constante de compilación y por qué inicializarla con `new` o una llamada impide tratar la concatenación como constante.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -2746,7 +2746,7 @@
                     {
                       "id": "U1005",
                       "title": "Canonicalización con intern",
-                      "description": "Descubre cómo `String.intern()` devuelve la referencia canónica compartida por las cadenas con el mismo contenido.",
+                      "description": "Descubre cómo `String.intern()` devuelve la referencia canónica de una cadena: una referencia compartida con las demás cadenas internadas que tienen el mismo contenido.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -2789,7 +2789,7 @@
                     {
                       "id": "U1008",
                       "title": "Longitud de una cadena",
-                      "description": "Aprende qué cuenta realmente `String.length()` y por qué ciertos caracteres Unicode ocupan dos unidades UTF-16.",
+                      "description": "Descubre que `String.length()` cuenta unidades UTF-16 y no necesariamente caracteres completos: algunos puntos de código Unicode ocupan dos unidades.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -2813,7 +2813,7 @@
                     {
                       "id": "U1010",
                       "title": "Puntos de código",
-                      "description": "Compara `codePointAt()` y `codePointCount()` con las operaciones que trabajan sobre unidades UTF-16, especialmente en caracteres representados por pares sustitutos.",
+                      "description": "Compara `codePointAt()` y `codePointCount()` con las operaciones sobre unidades UTF-16 y aprende a reconocer cuándo dos unidades forman un único punto de código Unicode.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -2897,7 +2897,7 @@
                     {
                       "id": "U1016",
                       "title": "Búsqueda acotada",
-                      "description": "Utiliza la variante de `indexOf()` introducida en Java 21 para buscar dentro de un intervalo con inicio incluido y fin excluido, y detecta rangos inválidos.",
+                      "description": "Utiliza las variantes de `indexOf()` incorporadas en Java 21 para buscar dentro de un intervalo con inicio incluido y fin excluido, y detecta rangos inválidos.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -2910,7 +2910,7 @@
                     {
                       "id": "U1017",
                       "title": "Búsqueda hacia atrás",
-                      "description": "Busca coincidencias hacia atrás con `lastIndexOf()` y comprende cómo su índice inicial limita las posiciones de inicio que considera.",
+                      "description": "Busca coincidencias hacia atrás con `lastIndexOf()` y comprende que el índice inicial indicado limita la posición de comienzo de la coincidencia, no su final.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -2966,7 +2966,7 @@
                     {
                       "id": "U1021",
                       "title": "Recorte de extremos",
-                      "description": "Compara `trim()` con `strip()`, `stripLeading()` y `stripTrailing()` para entender qué caracteres eliminan y en qué extremos.",
+                      "description": "Compara `trim()`, que elimina caracteres de los extremos con valores de hasta `U+0020`, con `strip()`, `stripLeading()` y `stripTrailing()`, que se basan en los espacios reconocidos por `Character.isWhitespace()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -2990,7 +2990,7 @@
                     {
                       "id": "U1023",
                       "title": "Sustitución por patrón",
-                      "description": "Compara `replaceFirst()` y `replaceAll()` al sustituir texto mediante un patrón sencillo, sin introducir todavía metacaracteres complejos.",
+                      "description": "Compara `replaceFirst()` y `replaceAll()` al sustituir la primera coincidencia o todas las coincidencias de un patrón sencillo, usando un reemplazo sin metacaracteres.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -3014,7 +3014,7 @@
                     {
                       "id": "U1025",
                       "title": "Unión con delimitador",
-                      "description": "Utiliza `String.join()` para unir elementos con un delimitador y predice dónde aparecen los separadores y cómo se representa un elemento `null`.",
+                      "description": "Utiliza `String.join()` con argumentos individuales para unir elementos con un delimitador y predice dónde aparecen los separadores y cómo se representa un elemento `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -3050,7 +3050,7 @@
                     {
                       "id": "U1027",
                       "title": "Longitud y capacidad iniciales",
-                      "description": "Distingue la longitud y la capacidad de un `StringBuilder` vacío, creado con capacidad explícita o inicializado con texto.",
+                      "description": "Distingue `length()` (cantidad de unidades de texto) de `capacity()` (espacio disponible antes de ampliar el almacenamiento) en un `StringBuilder` vacío, con capacidad explícita o con texto inicial.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -3075,7 +3075,7 @@
                     {
                       "id": "U1029",
                       "title": "Cambio de longitud",
-                      "description": "Predice cómo `setLength()` recorta o rellena con caracteres nulos un `StringBuilder` y qué ocurre con una longitud negativa.",
+                      "description": "Predice cómo `setLength()` recorta o rellena con unidades UTF-16 nulas un `StringBuilder` y qué ocurre si recibe una longitud negativa.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -3114,7 +3114,7 @@
                     {
                       "id": "U1032",
                       "title": "Instantánea con toString",
-                      "description": "Convierte un `StringBuilder` a una cadena inmutable con `toString()` y comprende por qué los cambios posteriores del constructor no modifican ese resultado.",
+                      "description": "Obtén una cadena inmutable con `StringBuilder.toString()` y comprende por qué los cambios posteriores del objeto `StringBuilder` no modifican el texto obtenido.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -3146,7 +3146,7 @@
                     {
                       "id": "U1034",
                       "title": "Acumulación con append",
-                      "description": "Aprende a encadenar llamadas a `append()` con texto y valores primitivos, siguiendo cómo cambia el contenido sin crear un nuevo `StringBuilder` en cada llamada.",
+                      "description": "Aprende a encadenar llamadas a `append()` con texto y valores primitivos, siguiendo los cambios de contenido y comprobando que cada llamada devuelve la misma instancia de `StringBuilder`.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -3302,7 +3302,7 @@
                     {
                       "id": "U1045",
                       "title": "Normalización de líneas",
-                      "description": "Descubre cómo un bloque de texto convierte los terminadores CR y CRLF en LF antes de procesar la sangría.",
+                      "description": "Descubre cómo Java convierte los terminadores de línea CR (`\\r`) y CRLF (`\\r\\n`) en LF (`\\n`) dentro de un bloque de texto antes de procesar su sangría.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -3350,7 +3350,7 @@
                     {
                       "id": "U1049",
                       "title": "Comillas dentro de un bloque",
-                      "description": "Aprende cuándo puedes escribir comillas directamente dentro de un bloque de texto y cuándo necesitas escaparlas para evitar cerrar el bloque.",
+                      "description": "Reconoce cuándo puedes escribir comillas dobles directamente en un bloque de texto y cuándo debes escapar alguna con `\\\"` para evitar que la secuencia `\"\"\"` se interprete como el cierre.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -3362,7 +3362,7 @@
                     {
                       "id": "U1050",
                       "title": "Ajuste con stripIndent",
-                      "description": "Utiliza `stripIndent()` para eliminar sangría en tiempo de ejecución y comprende cómo influye la presencia de un terminador de línea final.",
+                      "description": "Utiliza `stripIndent()` para eliminar la sangría incidental de una cadena durante la ejecución y comprende cómo cambia el cálculo cuando hay un terminador de línea al final.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -3429,7 +3429,7 @@
                     {
                       "id": "U1102",
                       "title": "Creación con tamaño",
-                      "description": "Crea arreglos con `new` y una dimensión válida, distingue una longitud cero de una negativa y reconoce cuándo se produce `NegativeArraySizeException`.",
+                      "description": "Aprende qué tipos admite una expresión de tamaño al crear un arreglo con `new`, y distingue la longitud cero de una longitud negativa que provoca `NegativeArraySizeException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -3442,7 +3442,7 @@
                     {
                       "id": "U1103",
                       "title": "Elementos predeterminados",
-                      "description": "Descubre los valores predeterminados de los elementos de un arreglo de primitivos o referencias, sin confundirlos con una variable de arreglo que vale `null`.",
+                      "description": "Descubre los valores predeterminados de los componentes de un arreglo de primitivos o referencias, y distingue un arreglo ya creado de una variable de arreglo con valor `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -3525,7 +3525,7 @@
                     {
                       "id": "U1109",
                       "title": "Acceso a referencias almacenadas",
-                      "description": "Identifica por qué llamar a un método de instancia sobre un elemento de referencia que todavía vale `null` provoca un fallo.",
+                      "description": "Identifica cuándo llamar a un método de instancia sobre un elemento de arreglo que aún vale `null` provoca `NullPointerException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -3601,7 +3601,7 @@
                     {
                       "id": "U1115",
                       "title": "Separadores conservados",
-                      "description": "Explora `String.splitWithDelimiters()` de Java 21 para conservar separadores coincidentes en el arreglo y predice su posición con un límite negativo.",
+                      "description": "Utiliza `String.splitWithDelimiters()` de Java 21 para separar texto y conservar las coincidencias no vacías del delimitador, y predice su posición con un límite negativo.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -3650,7 +3650,7 @@
                     {
                       "id": "U1118",
                       "title": "Estructura irregular",
-                      "description": "Descubre por qué las filas de un arreglo multidimensional pueden tener diferentes longitudes o compartir una misma referencia.",
+                      "description": "Comprende cómo puedes sustituir una fila de un arreglo multidimensional por otra de diferente longitud o hacer que dos filas compartan el mismo subarreglo.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -3688,7 +3688,7 @@
                     {
                       "id": "U1120",
                       "title": "Clonación superficial",
-                      "description": "Comprende cómo `clone()` crea un nuevo arreglo, pero conserva las referencias de sus elementos, incluidas las filas de un arreglo multidimensional.",
+                      "description": "Descubre cómo `clone()` crea un arreglo nuevo y copia sus elementos: si contienen referencias, estas siguen apuntando a los mismos objetos o subarreglos.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -3714,7 +3714,7 @@
                     {
                       "id": "U1122",
                       "title": "Copia de un intervalo",
-                      "description": "Aprende a copiar un intervalo con `Arrays.copyOfRange()` y distingue las restricciones de los límites inicial y final y el posible relleno.",
+                      "description": "Aprende a copiar un intervalo con `Arrays.copyOfRange()` y distingue por qué el inicio debe estar dentro de los límites permitidos, mientras que un final mayor puede provocar relleno con valores predeterminados.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -3726,7 +3726,7 @@
                     {
                       "id": "U1123",
                       "title": "Copia sobre un destino",
-                      "description": "Utiliza `System.arraycopy()` para copiar elementos indicando origen, destino y cantidad, incluso cuando ambas regiones se superponen.",
+                      "description": "Utiliza `System.arraycopy()` indicando el arreglo de origen, su posición inicial, el arreglo de destino, su posición inicial y la cantidad de elementos, incluso cuando las regiones se superponen.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -3756,7 +3756,7 @@
                     {
                       "id": "U1125",
                       "title": "Texto de un arreglo",
-                      "description": "Compara `Arrays.toString()` y `Arrays.deepToString()` para mostrar el contenido de un arreglo y sus filas anidadas.",
+                      "description": "Compara `Arrays.toString()`, que no expande el contenido de los subarreglos, con `Arrays.deepToString()`, que permite mostrar las filas y otros arreglos anidados.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -3781,7 +3781,7 @@
                     {
                       "id": "U1127",
                       "title": "Igualdad profunda",
-                      "description": "Utiliza `Arrays.deepEquals()` para comparar el contenido de filas anidadas y comprende por qué una comparación superficial puede dar otro resultado.",
+                      "description": "Utiliza `Arrays.deepEquals()` para comparar el contenido de subarreglos independientes y comprende por qué `Arrays.equals()` solo realiza una comparación superficial en ese caso.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -3863,7 +3863,7 @@
                     {
                       "id": "U1133",
                       "title": "Precondición de binarySearch",
-                      "description": "Comprueba que el arreglo o intervalo esté ordenado con el criterio correcto antes de usar `Arrays.binarySearch()`; de lo contrario, su resultado no está definido.",
+                      "description": "Comprueba que el arreglo o intervalo esté ordenado con el criterio correcto antes de usar `Arrays.binarySearch()`; si no lo está, el resultado de la búsqueda queda sin especificar.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -3902,12 +3902,12 @@
               ]
             }
           ],
-          "scope": "Aprende a declarar, crear, modificar y copiar arreglos de primitivos o referencias, incluidos los multidimensionales e irregulares. Usa `Arrays` para comparar, ordenar y buscar elementos sin necesitar todavía ciclos. El recorrido con ciclos continúa en M12, la covarianza en M19 y los comparadores avanzados en M37."
+          "scope": "Aprende a declarar, crear, modificar y copiar arreglos de primitivos o referencias, incluidos los multidimensionales e irregulares. Usa `Arrays` para comparar, ordenar y buscar elementos sin necesitar todavía ciclos. El recorrido con ciclos continúa en M12, las conversiones entre tipos de arreglos en M19 y los comparadores avanzados en M37."
         },
         {
           "id": "M12",
           "title": "Control de flujo: decisiones, switch, ciclos y transferencias",
-          "scope": "Controla qué instrucciones se ejecutan con `if`, `else`, `switch`, `for`, `while` y `do-while`. Aprende a recorrer arreglos y a transferir el control con `break`, `continue`, `return` y `yield`, considerando el alcance y la alcanzabilidad. Los casos de enumeraciones, patrones y colecciones continúan en M23, M28 y M36.",
+          "scope": "Controla qué instrucciones se ejecutan con `if`, `else`, `switch`, `for`, `while` y los ciclos `do` seguidos de `while`. Aprende a recorrer arreglos y a transferir el control con `break`, `continue`, `return` y `yield`, considerando el alcance de las variables y las reglas de código alcanzable. Las enumeraciones, los patrones y las colecciones continúan en M23, M28 y M36.",
           "topics": [
             {
               "id": "M12T1",
@@ -3933,7 +3933,7 @@
                     {
                       "id": "U1202",
                       "title": "Cuerpo de una rama",
-                      "description": "Identifica qué instrucción controla un `if` cuando no utilizas llaves y descubre qué efecto puede tener un punto y coma aislado.",
+                      "description": "Identifica qué sentencia controla un `if` sin llaves y descubre cómo un punto y coma aislado (`;`) puede convertir su cuerpo en una sentencia vacía.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -3996,7 +3996,7 @@
                     {
                       "id": "U1207",
                       "title": "Asignación final por ramas",
-                      "description": "Aprende a asignar una variable `final` en distintas ramas sin que ningún camino de ejecución permita escribirla dos veces.",
+                      "description": "Aprende a asignar una variable local `final` en distintas ramas, comprobando que el compilador pueda garantizar que sigue sin asignarse antes de cada escritura.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -4092,7 +4092,7 @@
                     {
                       "id": "U1213",
                       "title": "Entrada por default",
-                      "description": "Comprende dónde empieza la ejecución de un `switch` cuando ninguna constante coincide, con o sin `default` y sin importar su posición.",
+                      "description": "Descubre qué ocurre en una sentencia `switch` cuando ninguna constante coincide: se entra por `default` si existe, sin importar su posición; si no existe, no se ejecuta ninguna rama.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -4104,7 +4104,7 @@
                     {
                       "id": "U1214",
                       "title": "Caída entre grupos",
-                      "description": "Sigue cómo se continúa ejecutando código en un `switch` con etiquetas `case:` hasta encontrar una salida, sin volver a comparar el selector.",
+                      "description": "Sigue cómo la ejecución puede continuar hacia el siguiente grupo de un `switch` con etiquetas de dos puntos (`:`), sin volver a evaluar el selector, hasta llegar a una salida o al final.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -4128,7 +4128,7 @@
                     {
                       "id": "U1216",
                       "title": "Alcance entre etiquetas",
-                      "description": "Reconoce qué variables comparten alcance entre etiquetas de `switch` con dos puntos y cuándo saltar directamente a una etiqueta evita su inicialización.",
+                      "description": "Reconoce cuándo las variables declaradas entre etiquetas de `switch` con dos puntos comparten alcance y cómo entrar directamente por otra etiqueta puede dejar una variable sin asignar.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1",
@@ -4186,7 +4186,7 @@
                     {
                       "id": "U1220",
                       "title": "Exhaustividad con tipos básicos",
-                      "description": "Reconoce cuándo una expresión `switch` sobre tipos básicos necesita `default` para cubrir todos los valores y en qué se diferencia de una sentencia clásica.",
+                      "description": "Comprueba cuándo una expresión `switch` sobre los tipos clásicos estudiados necesita `default` para cubrir todos los valores, a diferencia de una sentencia clásica.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -4289,7 +4289,7 @@
                     {
                       "id": "U1227",
                       "title": "Ciclo do-while",
-                      "description": "Comprende por qué `do-while` ejecuta el cuerpo al menos una vez y dónde debe escribirse el punto y coma final.",
+                      "description": "Comprende por qué un ciclo `do` seguido de `while` ejecuta el cuerpo al menos una vez y dónde debe escribirse el punto y coma final.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -4319,7 +4319,7 @@
                     {
                       "id": "U1229",
                       "title": "Listas en la cabecera del for",
-                      "description": "Aprende qué declaraciones y expresiones puedes colocar en la inicialización y actualización de un `for`, incluidas las listas separadas por comas.",
+                      "description": "Distingue las declaraciones de variables o listas de expresiones permitidas en la inicialización de `for` de las listas de expresiones de su actualización, donde no puedes declarar variables.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -4360,7 +4360,7 @@
                     {
                       "id": "U1232",
                       "title": "For-each sobre arreglos",
-                      "description": "Utiliza el ciclo for-each (`for (tipo elemento : arreglo)`) para recorrer elementos en orden y comprueba la compatibilidad de su tipo.",
+                      "description": "Utiliza el ciclo for-each, como `for (int elemento : numeros)`, para recorrer un arreglo en orden y comprueba si el tipo de la variable es compatible con sus elementos.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -4373,7 +4373,7 @@
                     {
                       "id": "U1233",
                       "title": "Copia del elemento",
-                      "description": "Distingue reasignar la variable de un for-each de modificar el objeto al que esa variable y el arreglo hacen referencia.",
+                      "description": "Comprende que un for-each copia cada elemento a su variable de iteración: reasignarla no modifica el arreglo, pero mutar un objeto referenciado puede afectar al objeto compartido.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -4535,7 +4535,7 @@
                     {
                       "id": "U1244",
                       "title": "Condiciones constantes en ciclos",
-                      "description": "Comprende qué código considera alcanzable Java cuando un `while` o `for` tiene una condición constantemente falsa o un ciclo infinito sin salida alcanzable.",
+                      "description": "Distingue el cuerpo inalcanzable de un `while` o `for` con condición constante `false` del código posterior a un ciclo infinito sin ninguna salida alcanzable.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -4548,7 +4548,7 @@
                     {
                       "id": "U1245",
                       "title": "Salida de do-while",
-                      "description": "Determina si el control llega a la condición de un `do-while` o a una salida mediante `break` cuando el cuerpo contiene una transferencia.",
+                      "description": "Determina si el control alcanza la condición de un ciclo `do` seguido de `while`, o si sale mediante `break`, cuando el cuerpo contiene transferencias de control.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
