@@ -1,5 +1,5 @@
 {
-  "version": "3.26",
+  "version": "3.27",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -4598,7 +4598,7 @@
                     {
                       "id": "U1301",
                       "title": "Cuerpo de clase",
-                      "description": "Distinguir declaraciones de campos y métodos de instrucciones que requieren un bloque ejecutable.",
+                      "description": "Identifica qué puedes declarar directamente en el cuerpo de una clase y qué instrucciones necesitan estar dentro de un método o bloque ejecutable.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4610,7 +4610,7 @@
                     {
                       "id": "U1302",
                       "title": "Estado independiente de las instancias",
-                      "description": "Determinar cuántas copias de un campo de instancia existen tras varias creaciones y copias de referencias.",
+                      "description": "Comprende por qué cada objeto tiene su propia copia de un campo de instancia y cómo compartir referencias no crea nuevas copias.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -4623,7 +4623,7 @@
                     {
                       "id": "U1303",
                       "title": "Acceso al estado mediante una referencia",
-                      "description": "Identificar el objeto que recibe una escritura de campo cuando cambia el valor de la referencia.",
+                      "description": "Sigue qué objeto cambia al asignar un valor a un campo mediante una referencia que puede apuntar a distintas instancias.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -4636,7 +4636,7 @@
                     {
                       "id": "U1304",
                       "title": "Comportamiento de instancia",
-                      "description": "Relacionar la ejecución de un método de instancia con el estado de su receptor.",
+                      "description": "Relaciona el comportamiento de un método de instancia con los datos del objeto sobre el que se ejecuta.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4655,7 +4655,7 @@
                     {
                       "id": "U1305",
                       "title": "Desambiguación mediante this",
-                      "description": "Resolver un campo sombreado por un parámetro mediante this y distinguir los destinos de escritura.",
+                      "description": "Utiliza `this` para distinguir un campo de un parámetro del mismo nombre y reconocer cuál de los dos recibe una asignación.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4668,7 +4668,7 @@
                     {
                       "id": "U1306",
                       "title": "Receptor implícito",
-                      "description": "Determinar qué instancia recibe una llamada de instancia sin calificador dentro de la misma clase.",
+                      "description": "Identifica qué objeto recibe una llamada a un método de instancia sin calificador cuando se realiza desde la misma clase.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4680,7 +4680,7 @@
                     {
                       "id": "U1307",
                       "title": "Identidad de this",
-                      "description": "Reconocer la referencia al objeto actual al pasar this como argumento.",
+                      "description": "Descubre cómo pasar `this` como argumento permite compartir la referencia al objeto que está ejecutando el método.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4705,7 +4705,7 @@
                     {
                       "id": "U1308",
                       "title": "Campo static",
-                      "description": "Deducir el valor compartido por las instancias de una misma clase tras escrituras sucesivas.",
+                      "description": "Comprende por qué un campo `static` pertenece a la clase y predice su valor después de modificarlo desde distintas instancias.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4717,7 +4717,7 @@
                     {
                       "id": "U1309",
                       "title": "Acceso estático mediante expresión",
-                      "description": "Determinar por qué se evalúa el calificador pero una referencia nula por sí sola no impide acceder al campo estático.",
+                      "description": "Descubre por qué Java evalúa la expresión que precede a un campo `static`, aunque su resultado sea `null`, y por qué el acceso no requiere desreferenciarla.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4736,7 +4736,7 @@
                     {
                       "id": "U1310",
                       "title": "Ausencia de receptor en static",
-                      "description": "Detectar usos ilegales de this y de miembros de instancia sin receptor desde código estático.",
+                      "description": "Reconoce por qué no puedes usar `this` ni acceder directamente a miembros de instancia desde un contexto `static` sin un receptor.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4749,7 +4749,7 @@
                     {
                       "id": "U1311",
                       "title": "Instancias desde un método de clase",
-                      "description": "Distinguir los accesos válidos con una referencia explícita dentro de main de los que exigirían una instancia implícita.",
+                      "description": "Aprende a utilizar objetos desde un método estático como `main` mediante referencias explícitas, sin asumir que existe una instancia actual.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4764,7 +4764,7 @@
               ]
             }
           ],
-          "scope": "Declaración de clases, instanciación con new, estado y comportamiento, campos de instancia y de clase, acceso a miembros, this y contexto estático; distinguir referencia y objeto. Métodos en M14, inicialización en M15."
+          "scope": "Aprende a declarar clases y crear objetos con `new`, distinguiendo sus referencias, estado y comportamiento. Comprende cómo utilizar campos de instancia, campos `static` y `this`. Los métodos y la inicialización se desarrollan en M14 y M15."
         },
         {
           "id": "M14",
@@ -4781,7 +4781,7 @@
                     {
                       "id": "U1401",
                       "title": "Declaración de método ordinario",
-                      "description": "Identificar modificadores, resultado, nombre, parámetros formales y bloque en una declaración concreta.",
+                      "description": "Reconoce las partes de una declaración de método: modificadores, tipo de retorno, nombre, parámetros y cuerpo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4794,7 +4794,7 @@
                     {
                       "id": "U1402",
                       "title": "Parámetros formales",
-                      "description": "Validar los tipos y nombres de los parámetros y su ámbito en el cuerpo.",
+                      "description": "Declara parámetros con tipos y nombres válidos y comprende dónde puedes utilizarlos dentro del método.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4807,7 +4807,7 @@
                     {
                       "id": "U1403",
                       "title": "Firma de método sin genéricos",
-                      "description": "Determinar la firma por nombre y tipos ordenados sin contar nombres de parámetros, retorno ni static.",
+                      "description": "Identifica la firma de un método no genérico a partir de su nombre y los tipos ordenados de sus parámetros. El tipo de retorno, los nombres de parámetros y `static` no forman parte de ella.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -4819,7 +4819,7 @@
                     {
                       "id": "U1404",
                       "title": "Compatibilidad de return",
-                      "description": "Comprobar la presencia y compatibilidad por asignación del valor devuelto según el tipo de resultado o void.",
+                      "description": "Comprueba qué valores puedes devolver con `return` según el tipo de retorno y cuándo un método `void` solo admite un retorno sin valor.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4833,7 +4833,7 @@
                     {
                       "id": "U1405",
                       "title": "Uso del resultado de una llamada",
-                      "description": "Decidir si el tipo declarado del resultado permite encadenar otra invocación o si void impide utilizarlo como valor.",
+                      "description": "Descubre cuándo el tipo de retorno de un método permite encadenar otra llamada y por qué no puedes utilizar un resultado `void` como valor.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4846,7 +4846,7 @@
                     {
                       "id": "U1406",
                       "title": "Terminación de métodos con resultado",
-                      "description": "Detectar si un método con resultado puede completar normalmente sin devolver un valor.",
+                      "description": "Detecta cuándo un método que debe devolver un valor puede llegar al final de su cuerpo sin hacerlo y, por tanto, no compila.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4859,7 +4859,7 @@
                     {
                       "id": "U1407",
                       "title": "Invocación estática y de instancia",
-                      "description": "Decidir si el calificador permite la llamada y si hace falta un receptor no nulo.",
+                      "description": "Distingue cómo se invocan métodos de instancia y métodos `static`, y cuándo necesitas una referencia no nula.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4879,7 +4879,7 @@
                     {
                       "id": "U1408",
                       "title": "Correspondencia de argumentos",
-                      "description": "Vincular argumentos evaluados de izquierda a derecha con parámetros por posición.",
+                      "description": "Relaciona cada argumento con su parámetro según su posición y sigue el orden de evaluación de izquierda a derecha.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4892,7 +4892,7 @@
                     {
                       "id": "U1409",
                       "title": "Copia de un argumento primitivo",
-                      "description": "Determinar el efecto externo de reasignar un parámetro primitivo.",
+                      "description": "Comprende por qué reasignar un parámetro primitivo dentro de un método no cambia la variable que utilizó quien lo llamó.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4905,7 +4905,7 @@
                     {
                       "id": "U1410",
                       "title": "Copia de una referencia al llamar",
-                      "description": "Distinguir la reasignación del parámetro de la mutación del objeto recibido.",
+                      "description": "Descubre por qué un método puede modificar el objeto que recibe, pero reasignar su parámetro no cambia la referencia original del llamador.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4918,7 +4918,7 @@
                     {
                       "id": "U1411",
                       "title": "Parámetro final",
-                      "description": "Precisar qué escrituras impide final sobre un parámetro de referencia.",
+                      "description": "Reconoce por qué declarar un parámetro de referencia como `final` impide reasignarlo, pero no necesariamente modificar su objeto.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -4943,7 +4943,7 @@
                     {
                       "id": "U1412",
                       "title": "Declaración de varargs",
-                      "description": "Validar la posición única y final de T... y su equivalencia en la firma con T[].",
+                      "description": "Aprende a declarar parámetros de cantidad variable (varargs) con `T...`, verifica que sean únicos y estén al final, y reconoce su equivalencia con `T[]` en la firma.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -4956,7 +4956,7 @@
                     {
                       "id": "U1413",
                       "title": "Empaquetado de argumentos",
-                      "description": "Deducir el contenido del arreglo creado al aportar cero o más argumentos individuales.",
+                      "description": "Descubre cómo Java reúne cero o más argumentos individuales en un arreglo al invocar un método mediante varargs.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -4969,7 +4969,7 @@
                     {
                       "id": "U1414",
                       "title": "Arreglo explícito en varargs",
-                      "description": "Determinar si el método puede modificar el arreglo original al recibirlo directamente.",
+                      "description": "Comprende cuándo pasar un arreglo directamente a un método varargs permite que ese método modifique el arreglo original.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -4982,7 +4982,7 @@
                     {
                       "id": "U1415",
                       "title": "Null en varargs de referencias",
-                      "description": "Distinguir un arreglo nulo de un arreglo con un elemento nulo mediante el tipo del argumento.",
+                      "description": "Distingue un arreglo `null` de un arreglo que contiene un único elemento `null` al invocar un método varargs de referencias, según el tipo del argumento.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -5001,7 +5001,7 @@
                     {
                       "id": "U1416",
                       "title": "Candidatos sobrecargados",
-                      "description": "Filtrar declaraciones por nombre y aridad potencial sin usar el tipo de retorno como desempate.",
+                      "description": "Identifica qué métodos sobrecargados pueden ser candidatos por su nombre y cantidad potencial de argumentos, sin utilizar el tipo de retorno para desempatar.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -5014,7 +5014,7 @@
                     {
                       "id": "U1417",
                       "title": "Primera fase de aplicabilidad",
-                      "description": "Identificar candidatos de aridad fija por identidad o ampliación sin boxing, incluido un varargs tratado como arreglo.",
+                      "description": "Identifica las sobrecargas aplicables en la primera fase por aridad fija y conversiones de identidad o ampliación, sin boxing ni unboxing. Un parámetro varargs también puede tratarse como arreglo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -5028,7 +5028,7 @@
                     {
                       "id": "U1418",
                       "title": "Invocación flexible",
-                      "description": "Decidir cuándo considerar boxing o unboxing al faltar candidatos estrictos y descartar conversiones encadenadas ilegales.",
+                      "description": "Descubre cuándo Java considera boxing y unboxing al resolver una sobrecarga y qué combinaciones de conversiones siguen siendo inválidas.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -5041,7 +5041,7 @@
                     {
                       "id": "U1419",
                       "title": "Fase de aridad variable",
-                      "description": "Determinar cuándo se permite empaquetar argumentos y por qué una fase previa aplicable excluye esta búsqueda.",
+                      "description": "Comprende cuándo Java puede agrupar argumentos en varargs y por qué solo considera esta fase si las anteriores no encuentran un método aplicable.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -5054,7 +5054,7 @@
                     {
                       "id": "U1420",
                       "title": "Especificidad entre primitivos",
-                      "description": "Elegir entre parámetros numéricos aplicables en la misma fase según las ampliaciones entre sus tipos.",
+                      "description": "Elige el método más específico entre sobrecargas numéricas aplicables en la misma fase, considerando qué tipos de parámetro pueden ampliarse a otros.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -5066,7 +5066,7 @@
                     {
                       "id": "U1421",
                       "title": "Ambigüedad cruzada",
-                      "description": "Detectar sobrecargas con varios parámetros cuando ninguna es más específica en todas las posiciones.",
+                      "description": "Detecta cuándo dos métodos con varios parámetros son ambiguos porque ninguno resulta más específico que el otro en todas las posiciones.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -5078,7 +5078,7 @@
                     {
                       "id": "U1422",
                       "title": "Null y tipos no relacionados",
-                      "description": "Detectar la ambigüedad de null entre parámetros como String e Integer y resolverla con una variable tipada.",
+                      "description": "Comprende por qué pasar `null` a sobrecargas que reciben `String` e `Integer` puede ser ambiguo y cómo resolverlo con una referencia tipada.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -5090,7 +5090,7 @@
                     {
                       "id": "U1423",
                       "title": "Competencia entre varargs",
-                      "description": "Comparar tipos de componente de dos sobrecargas variables incluso cuando la llamada no aporta argumentos.",
+                      "description": "Compara los tipos de componente de dos sobrecargas varargs para determinar cuál es más específica, incluso al llamar sin argumentos.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -5103,7 +5103,7 @@
                     {
                       "id": "U1424",
                       "title": "Selección de String.valueOf con null",
-                      "description": "Aplicar la especificidad de sobrecarga a String.valueOf(null): distinguir el literal null que selecciona char[] de una referencia Object nula que produce el texto null.",
+                      "description": "Descubre por qué `String.valueOf(null)` selecciona la sobrecarga de `char[]`, que lanza `NullPointerException`, mientras `String.valueOf((Object) null)` devuelve el texto `\"null\"`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -5117,7 +5117,7 @@
                     {
                       "id": "U1425",
                       "title": "Sobrecargas de append con null",
-                      "description": "Distinguir la ambigüedad de append(null) sin tipo de las llamadas con null tipado como String u Object y como char[], según la sobrecarga elegida.",
+                      "description": "Reconoce por qué `append(null)` es ambiguo en `StringBuilder`: un argumento `null` de tipo `String` u `Object` agrega el texto `\"null\"`, mientras uno de tipo `char[]` provoca `NullPointerException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -5133,7 +5133,7 @@
               ]
             }
           ],
-          "scope": "Declaraciones, firmas, retornos, invocación, métodos estáticos y de instancia, parámetros y argumentos, paso por valor de primitivos y referencias, sobrecarga y resolución por fases (invocación estricta, invocación flexible y aridad variable; selección del método más específico), ambigüedad y argumentos null. Sobrescritura en M19; genéricos en M31. Aplicar la resolución de sobrecargas a los casos límite de String.valueOf y StringBuilder.append con null una vez estudiados los arreglos; M10 conserva el contrato básico de texto."
+          "scope": "Aprende a declarar e invocar métodos, distinguir parámetros y argumentos y comprender el paso por valor de primitivos y referencias. Domina varargs y las fases de resolución de sobrecargas, incluidos los casos ambiguos con `null`, `String.valueOf()` y `StringBuilder.append()`. La sobrescritura y los genéricos continúan en M19 y M31."
         },
         {
           "id": "M15",
@@ -5150,7 +5150,7 @@
                     {
                       "id": "U1501",
                       "title": "Constructor declarado",
-                      "description": "Distinguir un constructor de un método homónimo con retorno y validar el nombre de la clase.",
+                      "description": "Distingue un constructor de un método que tiene el mismo nombre que la clase: comprueba cuándo corresponde declarar un tipo de retorno y cuándo no.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5163,7 +5163,7 @@
                     {
                       "id": "U1502",
                       "title": "Constructor por defecto",
-                      "description": "Determinar cuándo el compilador aporta un constructor sin parámetros en una clase ordinaria de nivel superior.",
+                      "description": "Descubre cuándo el compilador genera un constructor sin parámetros para una clase ordinaria de nivel superior.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -5175,7 +5175,7 @@
                     {
                       "id": "U1503",
                       "title": "Selección al crear un objeto",
-                      "description": "Aplicar las fases de sobrecarga a los argumentos de new y detectar la ausencia de constructor aplicable.",
+                      "description": "Aplica las reglas de sobrecarga al crear objetos con `new` y detecta cuándo los argumentos no corresponden a ningún constructor aplicable.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -5195,7 +5195,7 @@
                     {
                       "id": "U1504",
                       "title": "Delegación con this()",
-                      "description": "Seguir una llamada a otro constructor de la misma clase sin crear una segunda instancia.",
+                      "description": "Sigue una llamada a `this()` o `this(argumentos)` para reutilizar otro constructor de la misma clase sin crear un segundo objeto.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5207,7 +5207,7 @@
                     {
                       "id": "U1505",
                       "title": "Invocación de super()",
-                      "description": "Reconocer super() implícito como la delegación al constructor de la clase de la que se deriva la actual, Object si no se declara otra en una clase ordinaria distinta de Object.",
+                      "description": "Comprende por qué, salvo en `Object`, un constructor que no comienza con una invocación explícita a otro constructor incorpora un `super()` implícito; en una clase ordinaria sin `extends`, la superclase es `Object`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5219,7 +5219,7 @@
                     {
                       "id": "U1506",
                       "title": "Posición de la invocación de constructor",
-                      "description": "Rechazar en Java 21 instrucciones previas a this() o super() y la combinación de ambas en el mismo cuerpo.",
+                      "description": "Reconoce por qué en Java 21 una invocación explícita a `this()` o `super()` debe aparecer al principio del constructor y no puedes utilizar ambas en el mismo cuerpo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5232,7 +5232,7 @@
                     {
                       "id": "U1507",
                       "title": "Argumentos de la delegación",
-                      "description": "Detectar referencias prohibidas al objeto actual al calcular argumentos de this() o super().",
+                      "description": "Identifica qué referencias al objeto en construcción están prohibidas al calcular los argumentos de `this()` o `super()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5245,7 +5245,7 @@
                     {
                       "id": "U1508",
                       "title": "Recursión entre constructores",
-                      "description": "Detectar ciclos de delegación directa o indirecta mediante this().",
+                      "description": "Detecta ciclos de llamadas entre constructores que delegan mediante `this()`, tanto directos como a través de otros constructores.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5269,7 +5269,7 @@
                     {
                       "id": "U1509",
                       "title": "Primer uso activo",
-                      "description": "Determinar si crear una instancia, invocar un método estático o usar un campo estático desencadena inicialización y distinguir la lectura de constantes.",
+                      "description": "Identifica cuándo crear una instancia con `new`, llamar a un método estático o usar un campo estático activa la inicialización de la clase que declara el miembro; distingue la lectura de una constante de compilación.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5282,7 +5282,7 @@
                     {
                       "id": "U1510",
                       "title": "Secuencia estática",
-                      "description": "Ordenar valores predeterminados, constantes e inicializadores estáticos textuales y distinguir usos posteriores que no repiten la inicialización.",
+                      "description": "Sigue el orden entre los valores predeterminados, la inicialización de constantes y los inicializadores estáticos restantes en orden textual. Comprende por qué la inicialización no se repite con cada uso.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5295,7 +5295,7 @@
                     {
                       "id": "U1511",
                       "title": "Referencias adelantadas estáticas",
-                      "description": "Distinguir una lectura adelantada ilegal por nombre simple de una lectura cualificada que puede observar el valor predeterminado.",
+                      "description": "Distingue una lectura adelantada ilegal por nombre simple de un acceso cualificado a un campo `static` que todavía conserva su valor predeterminado.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5307,7 +5307,7 @@
                     {
                       "id": "U1512",
                       "title": "Lectura de campos durante una llamada estática",
-                      "description": "Deducir el valor observado cuando un inicializador invoca un método que lee un campo aún pendiente de inicialización explícita.",
+                      "description": "Predice qué valor observa un método llamado desde un inicializador estático cuando lee un campo cuya inicialización explícita aún no ha ocurrido.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5326,7 +5326,7 @@
                     {
                       "id": "U1513",
                       "title": "Inicializadores de instancia",
-                      "description": "Ordenar asignaciones de campos y bloques de instancia por posición textual después del retorno del constructor superior.",
+                      "description": "Sigue el orden textual de los inicializadores de campos y los bloques de instancia después de que termine el constructor de la superclase.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5340,7 +5340,7 @@
                     {
                       "id": "U1514",
                       "title": "Inicialización al delegar",
-                      "description": "Trazar la ejecución única de inicializadores por objeto y el retorno por los cuerpos de la cadena this().",
+                      "description": "Comprende por qué los inicializadores de instancia se ejecutan una sola vez por objeto, aunque varios constructores se encadenen mediante `this()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5353,7 +5353,7 @@
                     {
                       "id": "U1515",
                       "title": "Lectura adelantada de instancia",
-                      "description": "Distinguir una referencia simple ilegal a un campo posterior del acceso permitido mediante this en un inicializador.",
+                      "description": "Compara la lectura adelantada de un campo de instancia mediante su nombre simple con el acceso mediante `this` durante la inicialización.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5366,7 +5366,7 @@
                     {
                       "id": "U1516",
                       "title": "Terminación de bloques inicializadores",
-                      "description": "Detectar bloques de inicialización que no pueden completar normalmente o contienen un return prohibido.",
+                      "description": "Detecta bloques inicializadores que no pueden terminar normalmente o que contienen un `return` prohibido.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5385,7 +5385,7 @@
                     {
                       "id": "U1517",
                       "title": "Asignación de un final estático",
-                      "description": "Comprobar que el campo static final sin inicializador se asigne exactamente una vez al completar la inicialización de clase.",
+                      "description": "Comprueba que un campo `static final` sin inicializador reciba exactamente una asignación en cada ruta que complete la inicialización de la clase.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5397,7 +5397,7 @@
                     {
                       "id": "U1518",
                       "title": "Asignación de un final de instancia",
-                      "description": "Verificar que cada ruta normal de construcción inicialice el campo final sin repetir una escritura al volver de this().",
+                      "description": "Verifica que cada ruta normal de construcción asigne un campo `final` sin inicializador y que no se intente escribirlo de nuevo al regresar de `this()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -5412,7 +5412,7 @@
               ]
             }
           ],
-          "scope": "Constructores declarados explícitamente y constructor por defecto implícito, sobrecarga, this(), super() y reglas de Java 21; inicializadores de campos, bloques estáticos y de instancia, orden textual y campos final sin inicializar. Cadenas de inicialización entre superclases se completan en M18."
+          "scope": "Comprende cómo se crean e inicializan los objetos mediante constructores, `this()` y `super()`. Sigue el orden de los inicializadores estáticos y de instancia, las referencias adelantadas y la asignación de campos `final` en Java 21. Las cadenas entre superclases se completan en M18."
         },
         {
           "id": "M16",
@@ -5429,7 +5429,7 @@
                     {
                       "id": "U1601",
                       "title": "Visibilidad de clases superiores",
-                      "description": "Determinar la accesibilidad de una clase superior pública o de paquete y rechazar private y protected en esa posición.",
+                      "description": "Comprende cuándo una clase de nivel superior puede ser `public` o tener acceso de paquete y por qué no puede declararse `private` ni `protected`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -5442,7 +5442,7 @@
                     {
                       "id": "U1602",
                       "title": "Tipo accesible y miembro público",
-                      "description": "Comprobar por separado el acceso al tipo nombrado y a su miembro public sin atribuir permisos al import.",
+                      "description": "Comprueba por separado si puedes nombrar un tipo y acceder a su miembro `public`; una instrucción `import` no concede permisos adicionales.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -5455,7 +5455,7 @@
                     {
                       "id": "U1603",
                       "title": "Acceso de paquete",
-                      "description": "Determinar el acceso a un miembro sin modificador desde el mismo paquete, un subpaquete o un paquete distinto.",
+                      "description": "Descubre qué permite el acceso de paquete a un miembro sin modificador y por qué un subpaquete no cuenta como parte del mismo paquete.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -5467,7 +5467,7 @@
                     {
                       "id": "U1604",
                       "title": "Acceso privado entre objetos",
-                      "description": "Decidir si el código de una clase puede consultar un miembro private de otra instancia de esa clase.",
+                      "description": "Comprende por qué el código de una clase puede acceder a un miembro `private` de otra instancia de esa misma clase.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -5479,7 +5479,7 @@
                     {
                       "id": "U1605",
                       "title": "Protected dentro del paquete",
-                      "description": "Identificar accesos protected permitidos por compartir paquete sin requerir parentesco entre clases.",
+                      "description": "Reconoce que el acceso `protected` también está permitido entre clases del mismo paquete, aunque no exista una relación de herencia.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -5491,7 +5491,7 @@
                     {
                       "id": "U1606",
                       "title": "Acceso a constructores",
-                      "description": "Determinar si new está permitido según la visibilidad del constructor explícito o la del constructor por defecto.",
+                      "description": "Determina cuándo una expresión `new` puede invocar un constructor según su visibilidad, incluida la del constructor generado por defecto.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -5505,7 +5505,7 @@
                     {
                       "id": "U1607",
                       "title": "Sobrecargas accesibles",
-                      "description": "Excluir candidatos inaccesibles antes de elegir una sobrecarga desde otra clase.",
+                      "description": "Identifica qué sobrecargas son accesibles desde otra clase antes de aplicar las reglas de selección del método.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -5524,7 +5524,7 @@
                     {
                       "id": "U1608",
                       "title": "Combinaciones de acceso",
-                      "description": "Detectar modificadores repetidos o visibilidades incompatibles en clases, campos, métodos y constructores.",
+                      "description": "Detecta modificadores de acceso repetidos o incompatibles en clases, campos, métodos y constructores.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -5537,7 +5537,7 @@
                     {
                       "id": "U1609",
                       "title": "Modificadores de campos y métodos",
-                      "description": "Detectar el uso de transient o volatile fuera de campos y de native o synchronized como modificadores de campo sin estudiar su ejecución.",
+                      "description": "Reconoce por qué `transient` y `volatile` se aplican a campos, mientras `native` y `synchronized` no son modificadores válidos de campos.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -5547,7 +5547,7 @@
                     {
                       "id": "U1610",
                       "title": "Límites de static",
-                      "description": "Distinguir miembros que pueden ser static de constructores, variables locales y clases superiores.",
+                      "description": "Distingue qué miembros pueden declararse `static` y por qué no se admite este modificador en constructores, variables locales ni clases de nivel superior.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -5560,7 +5560,7 @@
                     {
                       "id": "U1611",
                       "title": "Alcance de final según declaración",
-                      "description": "Distinguir la restricción sobre clases y métodos de la asignación única de variables y rechazar constructores final.",
+                      "description": "Comprende qué restringe `final` al aplicarlo a una clase, un método o una variable, y por qué no puede aplicarse a un constructor.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -5585,7 +5585,7 @@
                     {
                       "id": "U1612",
                       "title": "Lectura mediante un getter",
-                      "description": "Determinar qué información de un campo privado expone un método de consulta y cuándo basta una propiedad de solo lectura.",
+                      "description": "Decide qué información conviene exponer mediante un método de consulta (getter) de un campo privado y cuándo es suficiente permitir solo la lectura.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -5598,7 +5598,7 @@
                     {
                       "id": "U1613",
                       "title": "Validación en un setter",
-                      "description": "Evaluar si la condición previa a la escritura conserva el intervalo permitido del campo.",
+                      "description": "Comprueba si la validación de un método de escritura (setter) impide que el campo reciba valores fuera del intervalo permitido.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -5612,7 +5612,7 @@
                     {
                       "id": "U1614",
                       "title": "Invariante desde la construcción",
-                      "description": "Detectar rutas de construcción o modificación pública que permitan eludir la misma restricción de estado.",
+                      "description": "Detecta cuándo un constructor o método público permite saltarse una restricción que debería mantenerse durante toda la vida del objeto.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -5627,12 +5627,12 @@
               ]
             }
           ],
-          "scope": "Visibilidad public, protected, acceso de paquete y private; reglas de acceso a tipos y miembros, encapsulación, getters/setters, final y modificadores pertinentes según declaración. Acceso protected entre paquetes se completa en M18; abstract, sealed y sincronización en sus módulos propios."
+          "scope": "Controla quién puede acceder a clases y miembros mediante `public`, `protected`, `private` o el acceso de paquete. Aprende a encapsular y validar el estado mediante getters y setters y a utilizar los modificadores según la declaración. El acceso protegido entre paquetes continúa en M18; los tipos abstractos, sellados y la sincronización se estudian por separado."
         },
         {
           "id": "M17",
           "title": "Ciclo de vida de objetos, referencias, memoria y Garbage Collection",
-          "scope": "Creación, alias, reasignación y pérdida de referencias, alcance frente a alcanzabilidad, elegibilidad para GC, ciclos de referencias y ausencia de garantía de recolección; stack y heap como modelo conceptual, sin asumir ubicación física de variables. No profundizar en algoritmos de GC fuera del objetivo.",
+          "scope": "Comprende cómo las referencias mantienen objetos alcanzables y cuándo estos pueden ser elegibles para la recolección de basura (GC). Explora el stack y el heap como modelos lógicos de memoria, la pérdida de referencias y los ciclos aislados, sin asumir ubicaciones físicas ni un momento garantizado de recolección.",
           "topics": [
             {
               "id": "M17T1",
@@ -5645,7 +5645,7 @@
                     {
                       "id": "U1701",
                       "title": "Marcos de invocación",
-                      "description": "Relacionar cada llamada con sus variables locales y pila de operandos en la pila lógica del hilo sin inferir ubicaciones físicas.",
+                      "description": "Conoce el marco lógico que se crea para cada llamada, con sus variables locales y pila de operandos, sin asumir cómo se ubican físicamente en memoria.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -5655,7 +5655,7 @@
                     {
                       "id": "U1702",
                       "title": "Heap y referencias",
-                      "description": "Distinguir objetos y arreglos del heap lógico de las referencias que pueden sobrevivir al retorno de una llamada.",
+                      "description": "Distingue los objetos y arreglos del heap (memoria lógica de objetos) de las referencias que pueden seguir disponibles después de terminar un método.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -5672,7 +5672,7 @@
                     {
                       "id": "U1703",
                       "title": "Caminos desde referencias vivas",
-                      "description": "Trazar rutas fuertes desde referencias activas o campos estáticos de clases vivas hasta objetos enlazados.",
+                      "description": "Sigue las cadenas de referencias fuertes desde variables activas o campos estáticos de clases vivas hasta los objetos que todavía son alcanzables.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -5686,7 +5686,7 @@
                     {
                       "id": "U1704",
                       "title": "Alcance léxico y vida del objeto",
-                      "description": "Explicar por qué el fin de un bloque no determina el último uso efectivo ni la supervivencia del objeto.",
+                      "description": "Comprende por qué el final del alcance de una variable no determina por sí solo el último uso de su objeto ni cuándo puede dejar de estar vivo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -5698,7 +5698,7 @@
                     {
                       "id": "U1705",
                       "title": "Referencias que escapan de una llamada",
-                      "description": "Determinar qué instancia sigue accesible mediante un retorno o una referencia almacenada fuera del método.",
+                      "description": "Identifica qué objetos siguen accesibles después de terminar una llamada porque se devolvió su referencia o se almacenó fuera del método.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -5723,7 +5723,7 @@
                     {
                       "id": "U1706",
                       "title": "Última referencia fuerte",
-                      "description": "Localizar la operación que elimina el último camino fuerte al reasignar variables o escribir null en un modelo sin referencias especiales.",
+                      "description": "Descubre cuándo reasignar una variable o escribir `null` elimina el último camino de referencias fuertes hacia un objeto, sin considerar aún referencias especiales.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -5735,7 +5735,7 @@
                     {
                       "id": "U1707",
                       "title": "Retención indirecta",
-                      "description": "Recalcular los objetos alcanzables después de sustituir un enlace en un campo o elemento de arreglo.",
+                      "description": "Sigue cómo cambia el conjunto de objetos alcanzables al sustituir una referencia almacenada en un campo o en un elemento de arreglo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -5748,7 +5748,7 @@
                     {
                       "id": "U1708",
                       "title": "Ciclos aislados",
-                      "description": "Determinar si un grupo que conserva referencias internas sigue conectado a algún origen vivo.",
+                      "description": "Comprueba si un grupo de objetos que se referencian entre sí puede quedar aislado de todas las referencias vivas.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -5766,7 +5766,7 @@
                     {
                       "id": "U1709",
                       "title": "Solicitud de recolección",
-                      "description": "Distinguir elegibilidad de recuperación efectiva y reconocer que System.gc() no garantiza momento ni cantidad de memoria liberada.",
+                      "description": "Distingue la elegibilidad para la recolección de basura de la recuperación efectiva de memoria. Una llamada a `System.gc()` no garantiza cuándo se realizará la recolección ni cuánta memoria se liberará.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -5796,7 +5796,7 @@
                     {
                       "id": "U1801",
                       "title": "Superclase directa",
-                      "description": "Reconstruir una cadena extends con Object como raíz implícita de las clases ordinarias sin cláusula extends.",
+                      "description": "Construye una jerarquía de clases mediante `extends` y reconoce a `Object` como raíz implícita de las clases ordinarias que no declaran otra superclase.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -5808,7 +5808,7 @@
                     {
                       "id": "U1802",
                       "title": "Herencia legal",
-                      "description": "Detectar intentos de extender varias clases, introducir ciclos o derivar de una clase final.",
+                      "description": "Detecta declaraciones de herencia inválidas, como extender varias clases, crear un ciclo o intentar derivar de una clase `final`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -5821,7 +5821,7 @@
                     {
                       "id": "U1803",
                       "title": "Herencia y composición",
-                      "description": "Elegir entre una relación de subtipo y un campo colaborador según se requiera sustitución o pertenencia.",
+                      "description": "Distingue cuándo una clase representa una especialización de otra y cuándo conviene contener un objeto colaborador mediante composición.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -5834,7 +5834,7 @@
                     {
                       "id": "U1804",
                       "title": "Delegación a un colaborador",
-                      "description": "Determinar el receptor que presta el comportamiento reutilizado mediante composición.",
+                      "description": "Sigue cómo una clase reutiliza el comportamiento de un objeto colaborador al delegarle una llamada, en lugar de heredarlo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -5853,7 +5853,7 @@
                     {
                       "id": "U1805",
                       "title": "Elementos no heredados",
-                      "description": "Distinguir miembros privados, constructores y bloques de inicialización del conjunto de miembros heredables.",
+                      "description": "Identifica qué elementos no se heredan, como miembros privados, constructores y bloques inicializadores, y cuáles pueden formar parte de la subclase.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -5867,7 +5867,7 @@
                     {
                       "id": "U1806",
                       "title": "Herencia a través de paquetes",
-                      "description": "Determinar dónde deja de heredarse un miembro de paquete aunque una descendiente vuelva al paquete original.",
+                      "description": "Descubre cuándo un miembro con acceso de paquete deja de heredarse al cruzar a otro paquete, aunque una clase descendiente regrese al paquete original.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -5880,7 +5880,7 @@
                     {
                       "id": "U1807",
                       "title": "Selección con super",
-                      "description": "Identificar el miembro accesible que se busca desde la superclase directa y rechazar super en contexto estático.",
+                      "description": "Utiliza `super` para buscar un miembro accesible a partir de la superclase directa y reconoce por qué no puede usarse en un contexto estático.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -5905,7 +5905,7 @@
                     {
                       "id": "U1808",
                       "title": "Condición de subclase",
-                      "description": "Identificar qué código de otro paquete tiene acceso protected por estar dentro del cuerpo de una subclase.",
+                      "description": "Identifica desde qué código de una subclase situada en otro paquete está permitido acceder a miembros `protected`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -5918,7 +5918,7 @@
                     {
                       "id": "U1809",
                       "title": "Receptor de un miembro protegido",
-                      "description": "Validar el acceso de instancia externo según el tipo declarado del receptor respecto de la subclase que accede.",
+                      "description": "Comprueba si una subclase de otro paquete puede acceder a un miembro `protected` de instancia según el tipo declarado de la referencia receptora.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -5931,7 +5931,7 @@
                     {
                       "id": "U1810",
                       "title": "Miembros protegidos estáticos",
-                      "description": "Resolver accesos de clase sin aplicar la restricción del receptor propia de los miembros de instancia.",
+                      "description": "Aprende a resolver accesos a miembros `protected static` sin aplicarles la restricción del receptor que existe para los miembros de instancia.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -5944,7 +5944,7 @@
                     {
                       "id": "U1811",
                       "title": "Construcción protegida entre paquetes",
-                      "description": "Contrastar la delegación permitida a super con new directo de la superclase desde otro paquete.",
+                      "description": "Distingue la llamada permitida a un constructor `protected` mediante `super` de la creación directa de una instancia de la superclase con `new` desde otro paquete.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -5969,7 +5969,7 @@
                     {
                       "id": "U1812",
                       "title": "Constructor superior aplicable",
-                      "description": "Detectar cuándo falla super() implícito por faltar un constructor accesible invocable sin argumentos.",
+                      "description": "Detecta cuándo falla un `super()` implícito porque no existe un constructor accesible que pueda invocarse sin argumentos.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -5984,7 +5984,7 @@
                     {
                       "id": "U1813",
                       "title": "Constructor superior de aridad variable",
-                      "description": "Identificar cuándo el constructor por defecto puede invocar super() mediante un varargs vacío y cuándo la resolución resulta ambigua.",
+                      "description": "Comprende cuándo un constructor por defecto puede delegar en un constructor varargs de la superclase mediante `super()` y cuándo hay ambigüedad.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -5996,7 +5996,7 @@
                     {
                       "id": "U1814",
                       "title": "Paso de argumentos a super",
-                      "description": "Seguir la cadena de this y super explícitos hasta identificar el constructor elegido en cada clase.",
+                      "description": "Sigue las llamadas explícitas a `this` y `super` con sus argumentos para identificar qué constructor se ejecuta en cada clase.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6015,7 +6015,7 @@
                     {
                       "id": "U1815",
                       "title": "Inicialización estática heredada",
-                      "description": "Determinar qué clase se inicializa al leer un campo estático heredado según la clase que lo declara.",
+                      "description": "Identifica qué clase se inicializa al leer un campo estático heredado no constante: la que lo declara, no necesariamente la utilizada como calificador.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6028,7 +6028,7 @@
                     {
                       "id": "U1816",
                       "title": "Campo estático compartido por subclases",
-                      "description": "Distinguir el único campo estático heredado que comparten varias subclases de los campos propios de cada instancia.",
+                      "description": "Comprende por qué distintas subclases pueden compartir un único campo `static` heredado, a diferencia de los campos propios de cada objeto.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6040,7 +6040,7 @@
                     {
                       "id": "U1817",
                       "title": "Primera utilización de la subclase",
-                      "description": "Ordenar inicialización estática de ancestros y descendientes al utilizar activamente la subclase.",
+                      "description": "Ordena la inicialización estática de las superclases y la subclase cuando esta última se utiliza activamente por primera vez.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6052,7 +6052,7 @@
                     {
                       "id": "U1818",
                       "title": "Construcción de la instancia derivada",
-                      "description": "Intercalar el estado predeterminado del objeto completo con inicializadores y cuerpos de constructor desde Object hasta la clase concreta.",
+                      "description": "Sigue la construcción de una instancia derivada desde los valores predeterminados de todo el objeto hasta los inicializadores y cuerpos de constructor de cada clase.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6068,7 +6068,7 @@
               ]
             }
           ],
-          "scope": "extends, jerarquía de clases, relación es-un y tiene-un, Object como raíz, miembros heredados y no heredados, super, acceso protected entre paquetes, clases final, encadenamiento de constructores y orden de inicialización entre clases. Despacho y ocultamiento en M19."
+          "scope": "Construye jerarquías de clases con `extends`, distingue la herencia de la composición y reconoce qué miembros se heredan. Aprende a usar `super`, comprender el acceso `protected` entre paquetes, las clases `final` y las cadenas de construcción e inicialización. El despacho y el ocultamiento continúan en M19."
         },
         {
           "id": "M19",
@@ -6085,7 +6085,7 @@
                     {
                       "id": "U1901",
                       "title": "Ampliación de referencia",
-                      "description": "Determinar si una referencia puede asignarse implícitamente a un supertipo conservando el mismo objeto.",
+                      "description": "Comprende cuándo puedes asignar una referencia a una variable de un supertipo de forma implícita sin cambiar el objeto al que apunta.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6098,7 +6098,7 @@
                     {
                       "id": "U1902",
                       "title": "Tipo declarado y clase real",
-                      "description": "Decidir qué miembros son visibles en compilación aunque la instancia pertenezca a un subtipo más específico.",
+                      "description": "Distingue el tipo declarado de una referencia de la clase real de su objeto y determina qué miembros puedes utilizar en compilación.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6111,7 +6111,7 @@
                     {
                       "id": "U1903",
                       "title": "Tipo inferido de una referencia",
-                      "description": "Determinar el tipo de var cuando una llamada devuelve un supertipo y produce un objeto derivado.",
+                      "description": "Deduce el tipo que infiere `var` al llamar a un método que declara un supertipo como retorno, aunque devuelva una instancia derivada.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5",
@@ -6125,7 +6125,7 @@
                     {
                       "id": "U1904",
                       "title": "Sobrecarga entre subtipos",
-                      "description": "Elegir el parámetro de referencia más específico según los tipos estáticos de los argumentos o el literal null.",
+                      "description": "Elige la sobrecarga con el parámetro de referencia más específico según los tipos estáticos de los argumentos, incluido el caso del literal `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6139,7 +6139,7 @@
                     {
                       "id": "U1905",
                       "title": "Boxing y ampliación de referencia",
-                      "description": "Resolver la competencia entre ampliación primitiva y boxing seguido de ampliación a Number u Object.",
+                      "description": "Compara la ampliación de un primitivo con el boxing seguido de una ampliación de referencia a `Number` u `Object` al seleccionar una sobrecarga.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -6164,7 +6164,7 @@
                     {
                       "id": "U1906",
                       "title": "Firma de sobrescritura",
-                      "description": "Distinguir sobrescritura de sobrecarga y de una nueva declaración cuando el método superior es privado o inaccesible.",
+                      "description": "Distingue una sobrescritura de una sobrecarga o una declaración independiente cuando el método de la superclase es privado o inaccesible.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6177,7 +6177,7 @@
                     {
                       "id": "U1907",
                       "title": "Retorno covariante",
-                      "description": "Validar un resultado de referencia más específico y exigir coincidencia para resultados primitivos o void.",
+                      "description": "Comprende cuándo una sobrescritura puede devolver un subtipo del resultado original y por qué los retornos primitivos o `void` deben coincidir.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6190,7 +6190,7 @@
                     {
                       "id": "U1908",
                       "title": "Acceso al sobrescribir",
-                      "description": "Determinar si el modificador conserva o amplía la visibilidad heredada.",
+                      "description": "Comprueba que un método que sobrescribe a otro conserva o amplía su visibilidad, sin hacerla más restrictiva.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6203,7 +6203,7 @@
                     {
                       "id": "U1909",
                       "title": "Método final heredado",
-                      "description": "Distinguir la redefinición prohibida de una sobrecarga válida con otro parámetro.",
+                      "description": "Reconoce por qué no puedes sobrescribir un método `final` heredado, aunque sí puedas declarar una sobrecarga con parámetros diferentes.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6222,7 +6222,7 @@
                     {
                       "id": "U1910",
                       "title": "Excepciones comprobadas y no comprobadas",
-                      "description": "Reconocer la jerarquía Throwable, Exception, RuntimeException y Error; clasificar como no comprobados RuntimeException, Error y sus subtipos, y como comprobados los demás tipos de excepción, incluido Throwable.",
+                      "description": "Conoce la jerarquía de `Throwable`, `Exception`, `RuntimeException` y `Error`. Los dos últimos y sus subtipos son no comprobados; los demás tipos de excepción, incluido `Throwable`, son comprobados.",
                       "kind": "E",
                       "objectiveIds": [
                         "EX1"
@@ -6234,7 +6234,7 @@
                     {
                       "id": "U1911",
                       "title": "Restricción de throws al sobrescribir",
-                      "description": "Determinar si cada excepción comprobada declarada en throws está cubierta por el método superior y reconocer que los tipos no comprobados no están sujetos a esa restricción.",
+                      "description": "Comprueba que las excepciones comprobadas declaradas en `throws` al sobrescribir un método estén permitidas por su contrato original; las no comprobadas no tienen esa restricción.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6255,7 +6255,7 @@
                     {
                       "id": "U1912",
                       "title": "Despacho dinámico",
-                      "description": "Identificar la implementación de instancia ejecutada para la firma seleccionada según la clase real del receptor.",
+                      "description": "Descubre cómo Java elige en ejecución la implementación de un método de instancia según la clase real del receptor y la firma seleccionada.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6268,7 +6268,7 @@
                     {
                       "id": "U1913",
                       "title": "Sobrecarga antes del despacho",
-                      "description": "Separar la firma seleccionada en compilación de la implementación que finalmente se invoca.",
+                      "description": "Separa la selección de una sobrecarga en compilación de la elección dinámica de la implementación que realmente se ejecutará.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6281,7 +6281,7 @@
                     {
                       "id": "U1914",
                       "title": "Invocación de la versión superior",
-                      "description": "Determinar qué implementación ejecuta super.m() al omitir la redefinición actual.",
+                      "description": "Utiliza una llamada como `super.m()` para invocar la implementación de la superclase sin pasar por la sobrescritura de la clase actual.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6294,7 +6294,7 @@
                     {
                       "id": "U1915",
                       "title": "Despacho durante la construcción",
-                      "description": "Detectar una llamada sobrescribible desde el constructor superior que observe campos derivados aún sin inicializar explícitamente.",
+                      "description": "Descubre por qué llamar a un método sobrescribible desde un constructor superior puede ejecutar código derivado antes de inicializar explícitamente sus campos.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6307,7 +6307,7 @@
                     {
                       "id": "U1916",
                       "title": "Ocultamiento de campos",
-                      "description": "Seleccionar el campo según el tipo del calificador o super aunque el receptor sea el mismo.",
+                      "description": "Comprende por qué el acceso a un campo depende del tipo del calificador o de `super` y no del despacho dinámico, aunque el objeto sea el mismo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6320,7 +6320,7 @@
                     {
                       "id": "U1917",
                       "title": "Ocultamiento estático",
-                      "description": "Resolver métodos static por tipo y rechazar el intercambio entre static e instancia para una firma heredada.",
+                      "description": "Distingue cómo se resuelven los métodos `static` por tipo y por qué una firma heredada no puede cambiar entre un método estático y uno de instancia.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6333,7 +6333,7 @@
                     {
                       "id": "U1918",
                       "title": "Comparación de envolventes a través de Object",
-                      "description": "Determinar qué implementación de equals se ejecuta al comparar dos referencias Object que apuntan a envolventes numéricos de clases distintas.",
+                      "description": "Predice qué implementación de `equals()` se ejecuta cuando dos referencias `Object` apuntan a envolventes numéricas de clases diferentes.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -6347,7 +6347,7 @@
                     {
                       "id": "U1919",
                       "title": "Igualdad de envolventes flotantes",
-                      "description": "Explicar por qué el despacho a Double.equals produce resultados distintos de == entre primitivos para NaN y ceros con signo.",
+                      "description": "Compara `Double.equals()` con `==` entre primitivos para descubrir cómo difieren al tratar `NaN` y los ceros con signo.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -6360,7 +6360,7 @@
                     {
                       "id": "U1920",
                       "title": "Ocultamiento de métodos final",
-                      "description": "Detectar cuándo una declaración estática intenta ocultar un método static final heredado en lugar de introducir otra firma.",
+                      "description": "Detecta cuándo un método estático intenta ocultar un método `static final` heredado, en lugar de declarar una firma diferente.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6385,7 +6385,7 @@
                     {
                       "id": "U1921",
                       "title": "Estrechamiento entre clases",
-                      "description": "Determinar cuándo una conversión explícita a una clase más específica es admisible y rechazar clases sin parentesco.",
+                      "description": "Reconoce cuándo Java permite convertir explícitamente una referencia a una clase más específica y cuándo rechaza clases sin relación de herencia.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6397,7 +6397,7 @@
                     {
                       "id": "U1922",
                       "title": "Comprobación en ejecución",
-                      "description": "Predecir éxito, null o ClassCastException según la instancia real y el destino de un cast permitido.",
+                      "description": "Predice si un cast permitido en compilación conserva la referencia al mismo objeto, devuelve `null` cuando la entrada es nula o provoca `ClassCastException` por incompatibilidad.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6410,7 +6410,7 @@
                     {
                       "id": "U1923",
                       "title": "Efecto de un cast en el acceso",
-                      "description": "Identificar qué cambia en la selección de miembros al convertir la referencia sin alterar el despacho dinámico.",
+                      "description": "Descubre cómo un cast cambia los miembros disponibles a través de una referencia sin modificar el objeto ni las reglas de despacho dinámico.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6423,7 +6423,7 @@
                     {
                       "id": "U1924",
                       "title": "Instanceof clásico",
-                      "description": "Validar la compatibilidad estática y determinar el resultado para un subtipo, una instancia incompatible o null.",
+                      "description": "Comprueba cuándo una prueba clásica con `instanceof` es válida en compilación y qué resultado produce ante un subtipo, un objeto incompatible o `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6435,7 +6435,7 @@
                     {
                       "id": "U1925",
                       "title": "Conversión protegida por instanceof",
-                      "description": "Determinar cuándo el cortocircuito garantiza la seguridad de un cast de la misma referencia estable.",
+                      "description": "Utiliza `instanceof` y el cortocircuito de `&&` para comprobar que un cast posterior de la misma referencia estable sea seguro.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6455,7 +6455,7 @@
                     {
                       "id": "U1926",
                       "title": "Subtipado de arreglos",
-                      "description": "Determinar si una ampliación entre arreglos es válida y distinguir int[] como Object de int[] como Object[].",
+                      "description": "Comprende las conversiones entre arreglos de referencias y por qué un `int[]` es un `Object`, pero no un `Object[]`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6468,7 +6468,7 @@
                     {
                       "id": "U1927",
                       "title": "Comprobación de escritura",
-                      "description": "Distinguir una asignación rechazada al compilar de ArrayStoreException por el componente real del arreglo.",
+                      "description": "Distingue una escritura inválida en compilación de una que provoca `ArrayStoreException` porque el elemento no es compatible con el tipo real del arreglo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6481,7 +6481,7 @@
                     {
                       "id": "U1928",
                       "title": "Conversión de un arreglo completo",
-                      "description": "Determinar el éxito del cast por la clase real del arreglo aunque todos sus elementos parezcan compatibles.",
+                      "description": "Predice si un cast de un arreglo completo tendrá éxito según su clase real, aunque todos sus elementos parezcan compatibles con el tipo de destino.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6496,7 +6496,7 @@
               ]
             }
           ],
-          "scope": "Tipo declarado frente a tipo real, despacho dinámico, sobrescritura y restricciones de firma, retorno covariante, acceso y excepciones declaradas (introducción a checked y unchecked; reglas completas en M29); ocultamiento de métodos estáticos y campos, widening/narrowing de referencias, casting, instanceof clásico, covarianza de arreglos y errores de casting. Patrones en M28."
+          "scope": "Comprende cómo el tipo declarado y la clase real de un objeto influyen en el acceso a miembros y la ejecución de métodos. Aprende las reglas de sobrescritura, retornos covariantes, visibilidad y excepciones declaradas, así como el ocultamiento de miembros `static`, los casts, `instanceof` y la covarianza de arreglos. Las excepciones se desarrollan en M29 y los patrones en M28."
         },
         {
           "id": "M20",
@@ -6513,7 +6513,7 @@
                     {
                       "id": "U2001",
                       "title": "Clase abstracta",
-                      "description": "Validar abstract incluso sin métodos abstractos y detectar la incompatibilidad con final.",
+                      "description": "Comprende por qué una clase puede declararse `abstract` aunque no tenga métodos abstractos y por qué no puede ser también `final`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6525,7 +6525,7 @@
                     {
                       "id": "U2002",
                       "title": "Referencia a un tipo abstracto",
-                      "description": "Distinguir la creación directa prohibida de una clase abstracta del uso de una instancia concreta a través de ese tipo.",
+                      "description": "Distingue crear directamente una clase abstracta, lo cual está prohibido, de utilizar una instancia concreta mediante una referencia de ese tipo abstracto.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6538,7 +6538,7 @@
                     {
                       "id": "U2003",
                       "title": "Constructor de clase abstracta",
-                      "description": "Determinar cuándo se ejecuta el constructor superior y qué estado inicializa en una instancia concreta.",
+                      "description": "Descubre cuándo se ejecuta el constructor de una clase abstracta y cómo contribuye a inicializar una instancia de una subclase concreta.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6557,7 +6557,7 @@
                     {
                       "id": "U2004",
                       "title": "Declaración abstracta de método",
-                      "description": "Reconocer la cabecera terminada en punto y coma y la obligación de declarar abstracta la clase que la contiene.",
+                      "description": "Reconoce la declaración de un método `abstract` sin cuerpo, terminada en `;`, y la obligación de que la clase que lo declara sea abstracta.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6569,7 +6569,7 @@
                     {
                       "id": "U2005",
                       "title": "Modificadores de un método abstracto",
-                      "description": "Detectar combinaciones ilegales con private, static, final, native, synchronized o strictfp.",
+                      "description": "Identifica las combinaciones inválidas de `abstract` con modificadores como `private`, `static`, `final`, `native`, `synchronized` y `strictfp`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6582,7 +6582,7 @@
                     {
                       "id": "U2006",
                       "title": "Llamada desde un método concreto",
-                      "description": "Resolver una invocación abstracta realizada por código concreto heredado según el receptor real.",
+                      "description": "Sigue una llamada a un método abstracto desde un método concreto heredado y determina qué implementación se ejecuta según el objeto real.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6607,7 +6607,7 @@
                     {
                       "id": "U2007",
                       "title": "Implementación válida",
-                      "description": "Determinar si una declaración concreta satisface el método abstracto heredado o solo introduce una sobrecarga.",
+                      "description": "Comprueba si un método concreto implementa correctamente el método abstracto heredado o si simplemente declara otra sobrecarga.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6622,7 +6622,7 @@
                     {
                       "id": "U2008",
                       "title": "Implementación parcial",
-                      "description": "Localizar la primera subclase concreta obligada a completar todos los métodos abstractos pendientes.",
+                      "description": "Identifica en qué subclase concreta deben implementarse todos los métodos abstractos que siguen pendientes en la jerarquía.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6634,7 +6634,7 @@
                     {
                       "id": "U2009",
                       "title": "Método abstracto de paquete",
-                      "description": "Detectar por qué una subclase externa no puede satisfacer directamente un método abstracto inaccesible de paquete.",
+                      "description": "Comprende por qué una subclase situada en otro paquete no puede implementar directamente un método abstracto inaccesible con acceso de paquete.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6646,7 +6646,7 @@
                     {
                       "id": "U2010",
                       "title": "Redefinición abstracta",
-                      "description": "Identificar cuándo una subclase abstracta vuelve a exigir implementación de un método concreto y deja de poder invocarlo con super.",
+                      "description": "Descubre cómo una subclase abstracta puede volver a declarar como `abstract` un método concreto heredado y por qué ya no puede llamar a esa versión mediante `super`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -6661,12 +6661,12 @@
               ]
             }
           ],
-          "scope": "Declaración, restricciones de instanciación, constructores, métodos concretos y abstractos, obligaciones de implementación, combinaciones válidas de modificadores y herencia de clases abstractas."
+          "scope": "Aprende a definir clases y métodos `abstract`, combinar comportamiento concreto con obligaciones de implementación y reconocer las restricciones de instanciación, constructores y modificadores. Comprende cómo las subclases completan los contratos heredados."
         },
         {
           "id": "M21",
           "title": "Interfaces y contratos de comportamiento",
-          "scope": "Declaración, implementación, herencia múltiple de interfaces, campos constantes, métodos abstractos, default, static y private, conflictos de métodos y reglas de resolución, Interface.super y criterios básicos de interfaz funcional. Lambdas y referencias a métodos en M43.",
+          "scope": "Define contratos con interfaces y aprende a implementarlos y extenderlos. Comprende sus campos y métodos `abstract`, `default`, `static` y `private`, los conflictos entre métodos heredados y las llamadas como `Interfaz.super.m()`. Identifica las interfaces funcionales antes de estudiar lambdas en M43.",
           "topics": [
             {
               "id": "M21T1",
@@ -6679,7 +6679,7 @@
                     {
                       "id": "U2101",
                       "title": "Declaración de interfaz",
-                      "description": "Distinguir una interfaz de una clase abstracta por la ausencia de constructores y de instanciación directa.",
+                      "description": "Conoce qué distingue a una interfaz de una clase abstracta, incluida la ausencia de constructores y la imposibilidad de crear una instancia directamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6691,7 +6691,7 @@
                     {
                       "id": "U2102",
                       "title": "Implementación de interfaces",
-                      "description": "Determinar qué obligaciones asume una clase que combina extends con uno o varios tipos en implements.",
+                      "description": "Aprende qué obligaciones adquiere una clase al utilizar `extends` junto con `implements` para incorporar uno o varios contratos de interfaz.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6704,7 +6704,7 @@
                     {
                       "id": "U2103",
                       "title": "Herencia de interfaces",
-                      "description": "Validar extends múltiple entre interfaces sin clases ni ciclos.",
+                      "description": "Comprueba cómo una interfaz puede extender varias interfaces con `extends`, sin extender clases ni introducir ciclos.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6716,7 +6716,7 @@
                     {
                       "id": "U2104",
                       "title": "Referencia de interfaz",
-                      "description": "Determinar la asignación y el despacho de una implementación a través del contrato de interfaz.",
+                      "description": "Utiliza una referencia de interfaz para acceder a una instancia que cumple su contrato y predice qué implementación ejecuta cada llamada.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6728,7 +6728,7 @@
                     {
                       "id": "U2105",
                       "title": "Cast entre clase e interfaz",
-                      "description": "Distinguir una conversión posible desde una clase extensible de otra imposible desde una clase final ajena al contrato.",
+                      "description": "Distingue un cast potencialmente válido de una clase extensible a una interfaz de otro imposible si la clase es `final` y no cumple el contrato.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6747,7 +6747,7 @@
                     {
                       "id": "U2106",
                       "title": "Campos de interfaz",
-                      "description": "Aplicar public static final implícitos y exigir un inicializador sin presumir que todo campo sea constante de compilación.",
+                      "description": "Reconoce los modificadores implícitos `public static final` de los campos de interfaz y la necesidad de inicializarlos, sin asumir que todos son constantes de compilación.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6760,7 +6760,7 @@
                     {
                       "id": "U2107",
                       "title": "Inicialización de interfaces",
-                      "description": "Identificar qué interfaz declara el campo no constante utilizado y por qué no se inicializan automáticamente todas sus superinterfaces.",
+                      "description": "Identifica qué interfaz se inicializa al utilizar un campo no constante que declara y comprende por qué no se inicializan automáticamente todas sus superinterfaces.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6772,7 +6772,7 @@
                     {
                       "id": "U2108",
                       "title": "Campos heredados homónimos",
-                      "description": "Distinguir una misma declaración recibida por dos rutas de dos campos ambiguos que exigen cualificación.",
+                      "description": "Distingue un campo heredado por dos caminos de dos campos distintos con el mismo nombre, que requieren indicar explícitamente su origen.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6797,7 +6797,7 @@
                     {
                       "id": "U2109",
                       "title": "Método abstracto de interfaz",
-                      "description": "Inferir public abstract en una declaración ordinaria sin cuerpo y exigir implementación pública.",
+                      "description": "Reconoce por qué un método ordinario de interfaz sin cuerpo es implícitamente `public abstract` y necesita una implementación pública.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6809,7 +6809,7 @@
                     {
                       "id": "U2110",
                       "title": "Comportamiento default",
-                      "description": "Determinar qué implementación de instancia con cuerpo hereda una clase que no redefine el método.",
+                      "description": "Descubre qué comportamiento de instancia proporciona un método `default` cuando una clase lo hereda sin sobrescribirlo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6822,7 +6822,7 @@
                     {
                       "id": "U2111",
                       "title": "Inicialización por métodos default",
-                      "description": "Identificar las superinterfaces que se inicializan antes de una clase por declarar métodos default.",
+                      "description": "Comprende qué superinterfaces se inicializan antes de una clase debido a que declaran métodos `default`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6835,7 +6835,7 @@
                     {
                       "id": "U2112",
                       "title": "Método static de interfaz",
-                      "description": "Exigir el tipo declarante para una llamada externa cualificada y descartar herencia por subinterfaces o clases.",
+                      "description": "Aprende a llamar a un método `static` de una interfaz desde fuera mediante el tipo que lo declara, o su importación estática cuando proceda. Estos métodos no se heredan.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6848,7 +6848,7 @@
                     {
                       "id": "U2113",
                       "title": "Auxiliares private",
-                      "description": "Validar llamadas internas a métodos privados de instancia o static sin heredarlos ni exponerlos al implementador.",
+                      "description": "Utiliza métodos `private` de instancia o estáticos como auxiliares dentro de una interfaz y reconoce por qué no se heredan ni se exponen al implementador.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6861,7 +6861,7 @@
                     {
                       "id": "U2114",
                       "title": "Métodos públicos de Object",
-                      "description": "Distinguir una redeclaración abstracta válida de un default prohibido por equivalencia con un método no privado de Object.",
+                      "description": "Distingue cuándo una interfaz puede redeclarar de forma abstracta un método público de `Object` y por qué no puede proporcionar un `default` equivalente a un método no privado de `Object`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6879,7 +6879,7 @@
                     {
                       "id": "U2115",
                       "title": "Prioridad de la superclase",
-                      "description": "Determinar cuándo un método concreto heredado prevalece sobre default o una declaración abstracta superior exige implementación.",
+                      "description": "Determina cuándo un método concreto heredado de la superclase prevalece sobre un `default` y cuándo una declaración abstracta superior exige implementación.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6891,7 +6891,7 @@
                     {
                       "id": "U2116",
                       "title": "Interfaz más específica",
-                      "description": "Resolver la prioridad de una redefinición en una subinterfaz y reconocer cuándo vuelve abstracto un default.",
+                      "description": "Resuelve conflictos a favor de la subinterfaz más específica y reconoce cuándo esta puede volver abstracto un método `default` heredado.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6904,7 +6904,7 @@
                     {
                       "id": "U2117",
                       "title": "Contratos independientes",
-                      "description": "Detectar conflictos entre dos default o entre default y abstract heredados de interfaces no relacionadas y exigir resolución explícita.",
+                      "description": "Detecta conflictos entre métodos `default` de interfaces independientes o entre uno `default` y otro abstracto, y comprende cuándo debes resolverlos explícitamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6916,7 +6916,7 @@
                     {
                       "id": "U2118",
                       "title": "Llamada Interface.super",
-                      "description": "Seleccionar un default accesible de una superinterfaz directa válida y rechazar calificadores redundantes.",
+                      "description": "Utiliza una expresión como `Interfaz.super.m()` para llamar a un método `default` de una superinterfaz directa válida, evitando calificadores redundantes.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6929,7 +6929,7 @@
                     {
                       "id": "U2119",
                       "title": "Métodos abstractos coincidentes",
-                      "description": "Determinar si una sola implementación puede cumplir dos contratos según retornos y la intersección de excepciones permitidas.",
+                      "description": "Comprueba cuándo una sola implementación puede satisfacer métodos abstractos coincidentes, considerando la compatibilidad del retorno y las excepciones permitidas por ambos.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6953,7 +6953,7 @@
                     {
                       "id": "U2120",
                       "title": "Identificación del método funcional",
-                      "description": "Contar contratos abstractos compatibles excluyendo los equivalentes a métodos públicos de Object y los métodos con cuerpo en interfaces no selladas.",
+                      "description": "Determina si una interfaz no sellada tiene un único contrato abstracto compatible, sin contar métodos con cuerpo ni los equivalentes a métodos públicos de `Object`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6966,7 +6966,7 @@
                     {
                       "id": "U2121",
                       "title": "Contrato funcional heredado",
-                      "description": "Determinar si una subinterfaz sin métodos propios conserva un único contrato funcional al combinar declaraciones heredadas con retornos covariantes.",
+                      "description": "Determina si una subinterfaz sin métodos propios sigue siendo funcional al heredar declaraciones compatibles con retornos covariantes.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -6996,7 +6996,7 @@
                     {
                       "id": "U2201",
                       "title": "Declaración de clase miembro",
-                      "description": "Distinguir una clase miembro static de una interna no estática y validar su visibilidad.",
+                      "description": "Distingue una clase miembro `static` de una clase interna no estática y reconoce qué modificadores de acceso puede utilizar.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -7008,7 +7008,7 @@
                     {
                       "id": "U2202",
                       "title": "Creación de una anidada estática",
-                      "description": "Interpretar new Exterior.Anidada() sin requerir una instancia exterior.",
+                      "description": "Crea una instancia de una clase anidada estática con una expresión como `new Exterior.Anidada()`, sin necesitar un objeto exterior.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -7021,7 +7021,7 @@
                     {
                       "id": "U2203",
                       "title": "Creación interna implícita",
-                      "description": "Identificar la instancia exterior asociada al crear una interna desde un método de instancia envolvente.",
+                      "description": "Identifica qué instancia exterior queda asociada a una clase interna creada desde un método de instancia de la clase que la contiene.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -7034,7 +7034,7 @@
                     {
                       "id": "U2204",
                       "title": "Creación interna cualificada",
-                      "description": "Validar exterior.new Interna() desde otro contexto y localizar el fallo si el calificador es nulo.",
+                      "description": "Aprende a crear una clase interna desde otro contexto mediante `exterior.new Interna()` y reconoce el fallo cuando `exterior` vale `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -7047,7 +7047,7 @@
                     {
                       "id": "U2205",
                       "title": "Miembros estáticos en clases internas",
-                      "description": "Reconocer la legalidad de campos, métodos y bloques static en internas de Java 21 sin otorgarles receptor implícito.",
+                      "description": "Descubre por qué en Java 21 una clase interna puede declarar campos, métodos y bloques `static`, sin que estos reciban un objeto implícito.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -7066,7 +7066,7 @@
                     {
                       "id": "U2206",
                       "title": "Acceso privado entre clases anidadas",
-                      "description": "Resolver accesos privados dentro de la misma clase superior distinguiendo permiso de acceso y existencia de receptor.",
+                      "description": "Comprende cuándo las clases anidadas pueden acceder a miembros privados dentro de una misma clase superior y por qué todavía necesitan una referencia si el miembro es de instancia.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7079,7 +7079,7 @@
                     {
                       "id": "U2207",
                       "title": "This cualificado",
-                      "description": "Seleccionar entre parámetro, campo interno y campo exterior homónimos mediante this y Exterior.this.",
+                      "description": "Distingue un parámetro, un campo de la clase interna y uno exterior con el mismo nombre mediante `this` y `Exterior.this`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7104,7 +7104,7 @@
                     {
                       "id": "U2208",
                       "title": "Alcance del tipo local",
-                      "description": "Delimitar dónde puede usarse el nombre de una clase local ordinaria y rechazar modificadores de acceso o static en su declaración.",
+                      "description": "Identifica dónde puedes utilizar el nombre de una clase local ordinaria y por qué no puede declararse con modificadores de acceso ni `static`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7117,7 +7117,7 @@
                     {
                       "id": "U2209",
                       "title": "Clase local en código estático",
-                      "description": "Determinar si existe instancia envolvente según el contexto de declaración de la clase local.",
+                      "description": "Determina si una clase local tiene una instancia exterior asociada según se declare en código de instancia o estático.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -7130,7 +7130,7 @@
                     {
                       "id": "U2210",
                       "title": "Variable efectivamente final",
-                      "description": "Distinguir inicialización única en caminos alternativos de reasignaciones o incrementos que impiden la captura.",
+                      "description": "Reconoce qué hace que una variable sea efectivamente final, distinguiendo una única asignación en rutas alternativas de una reasignación o incremento.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7142,7 +7142,7 @@
                     {
                       "id": "U2211",
                       "title": "Captura de locales y parámetros",
-                      "description": "Verificar asignación definida antes del cuerpo local y condición final o efectivamente final aun después de la declaración.",
+                      "description": "Comprueba que las variables locales o parámetros capturados por una clase local sean `final` o efectivamente finales, incluso después de declararla, y estén definitivamente asignados antes del cuerpo cuando corresponda.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7155,7 +7155,7 @@
                     {
                       "id": "U2212",
                       "title": "Mutación de un objeto capturado",
-                      "description": "Distinguir la modificación permitida del objeto de la reasignación prohibida de la variable capturada.",
+                      "description": "Descubre por qué una clase local puede modificar el objeto al que apunta una variable capturada, pero no reasignar esa variable.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7168,7 +7168,7 @@
                     {
                       "id": "U2213",
                       "title": "Captura en ciclos",
-                      "description": "Determinar si una clase local creada dentro de un for básico puede capturar el índice o necesita una copia local por iteración.",
+                      "description": "Identifica cuándo el índice de un `for` básico no puede capturarse por cambiar en cada iteración y cómo una copia local permite hacerlo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7187,7 +7187,7 @@
                     {
                       "id": "U2214",
                       "title": "Base de una clase anónima",
-                      "description": "Identificar la superclase o interfaz del cuerpo adjunto a new y comprobar las obligaciones de implementación.",
+                      "description": "Reconoce qué clase extiende o qué interfaz implementa una clase anónima creada con `new` y qué métodos debe proporcionar.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -7199,7 +7199,7 @@
                     {
                       "id": "U2215",
                       "title": "Inicialización anónima",
-                      "description": "Distinguir los argumentos del constructor superior y los bloques de instancia de una declaración de constructor prohibida.",
+                      "description": "Distingue los argumentos del constructor de la superclase y los bloques inicializadores de una clase anónima, que no puede declarar un constructor propio.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -7211,7 +7211,7 @@
                     {
                       "id": "U2216",
                       "title": "Contexto de creación anónima",
-                      "description": "Determinar si una expresión de creación anónima dispone de instancia envolvente incluso cuando el tipo base es una interfaz.",
+                      "description": "Determina cuándo una clase anónima dispone de una instancia exterior según su contexto de creación, incluso si su tipo base es una interfaz.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -7224,7 +7224,7 @@
                     {
                       "id": "U2217",
                       "title": "Constructor protegido en creación anónima",
-                      "description": "Reconocer el permiso especial para crear una subclase anónima de otro paquete mediante un constructor protegido.",
+                      "description": "Descubre el permiso especial que permite crear una subclase anónima de una clase de otro paquete mediante un constructor `protected`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1"
@@ -7237,7 +7237,7 @@
                     {
                       "id": "U2218",
                       "title": "Receptor y captura anónimos",
-                      "description": "Resolver this en un cuerpo anónimo y distinguir miembros del receptor, instancia exterior y locales capturadas.",
+                      "description": "Identifica a qué objeto se refiere `this` dentro de una clase anónima y distingue sus miembros de los de la instancia exterior y las variables capturadas.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7251,7 +7251,7 @@
                     {
                       "id": "U2219",
                       "title": "Tipo anónimo inferido",
-                      "description": "Determinar cuándo var permite llamar un método adicional que no está declarado por el supertipo explícito.",
+                      "description": "Comprende cuándo `var` conserva el tipo anónimo inferido y permite llamar a un método adicional que no existe en el supertipo declarado.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO1",
@@ -7267,7 +7267,7 @@
               ]
             }
           ],
-          "scope": "Clases miembro estáticas y no estáticas, clases locales y anónimas, instanciación, referencia a instancia envolvente, acceso y sombreado, captura de variables final o efectivamente final, restricciones de declaraciones y miembros en Java 21."
+          "scope": "Explora las clases miembro estáticas, internas, locales y anónimas. Aprende a instanciarlas, acceder a miembros y referencias exteriores, resolver nombres ocultos y capturar variables `final` o efectivamente finales, respetando las reglas de Java 21."
         },
         {
           "id": "M23",
@@ -7284,7 +7284,7 @@
                     {
                       "id": "U2301",
                       "title": "Naturaleza de enum",
-                      "description": "Identificar la superclase Enum implícita y las restricciones sobre extends, new y subclases externas.",
+                      "description": "Descubre cómo un `enum` deriva de `Enum` y por qué no admite un `extends` explícito, creación directa de instancias con `new` ni subclases externas.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7297,7 +7297,7 @@
                     {
                       "id": "U2302",
                       "title": "Lista de constantes",
-                      "description": "Validar la lista inicial de instancias, la coma final opcional y el punto y coma exigido antes de los miembros.",
+                      "description": "Declara las constantes de un `enum` al inicio de su cuerpo, reconoce la coma final opcional y aprende cuándo se requiere `;` antes de otros miembros.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7309,7 +7309,7 @@
                     {
                       "id": "U2303",
                       "title": "Constructor de enumeración",
-                      "description": "Resolver los argumentos de cada constante y rechazar constructores public o protected y llamadas explícitas a super.",
+                      "description": "Relaciona los argumentos de cada constante con su constructor y comprende por qué los constructores de un `enum` no pueden ser `public`, `protected` ni llamar explícitamente a `super`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7322,7 +7322,7 @@
                     {
                       "id": "U2304",
                       "title": "Estado por constante",
-                      "description": "Relacionar argumentos de construcción con campos y métodos de instancia diferenciándolos del estado estático común.",
+                      "description": "Distingue el estado propio de cada constante de un `enum` del estado `static` que todas comparten, relacionándolo con sus campos y métodos.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7335,7 +7335,7 @@
                     {
                       "id": "U2305",
                       "title": "Inicialización de constantes enum",
-                      "description": "Detectar referencias prohibidas a campos static no constantes del propio enum desde su constructor o inicializadores de instancia.",
+                      "description": "Detecta accesos prohibidos a campos `static` no constantes del propio `enum` desde sus constructores o inicializadores de instancia.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7354,7 +7354,7 @@
                     {
                       "id": "U2306",
                       "title": "Contrato implementado por un enum",
-                      "description": "Validar una implementación de interfaz común a todas las constantes.",
+                      "description": "Comprueba cómo un `enum` puede implementar una interfaz y proporcionar el comportamiento exigido para todas sus constantes.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7367,7 +7367,7 @@
                     {
                       "id": "U2307",
                       "title": "Cuerpo específico de constante",
-                      "description": "Identificar la subclase anónima implícita y resolver una sobrescritura por constante.",
+                      "description": "Descubre cómo el cuerpo específico de una constante define una subclase anónima y permite sobrescribir un método solo para esa constante.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7380,7 +7380,7 @@
                     {
                       "id": "U2308",
                       "title": "Métodos abstractos en enum",
-                      "description": "Verificar que cada constante proporcione el cuerpo requerido cuando el enum declara un método abstracto.",
+                      "description": "Verifica que cada constante proporcione una implementación cuando su `enum` declara un método abstracto.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7393,7 +7393,7 @@
                     {
                       "id": "U2309",
                       "title": "Métodos exclusivos de una constante",
-                      "description": "Determinar si un método añadido únicamente en el cuerpo de una constante es accesible mediante el tipo declarado del enum.",
+                      "description": "Determina si puedes llamar a un método que existe únicamente en el cuerpo de una constante a través del tipo declarado del `enum`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7417,7 +7417,7 @@
                     {
                       "id": "U2310",
                       "title": "Arreglo de values()",
-                      "description": "Deducir orden y contenido de las constantes y el efecto de modificar el arreglo devuelto sobre llamadas posteriores.",
+                      "description": "Comprende qué devuelve `values()`, en qué orden aparecen las constantes y por qué modificar ese arreglo no altera los resultados de llamadas posteriores.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7430,7 +7430,7 @@
                     {
                       "id": "U2311",
                       "title": "Posición ordinal",
-                      "description": "Calcular ordinal() desde cero y detectar el efecto de reordenar declaraciones.",
+                      "description": "Utiliza `ordinal()` para identificar la posición de una constante a partir de cero y descubre cómo cambia al reordenar las declaraciones.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7442,7 +7442,7 @@
                     {
                       "id": "U2312",
                       "title": "Nombre declarado y representación",
-                      "description": "Distinguir name() de toString() cuando se personaliza la representación.",
+                      "description": "Distingue el nombre original que devuelve `name()` de la representación que puedes personalizar sobrescribiendo `toString()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7454,7 +7454,7 @@
                     {
                       "id": "U2313",
                       "title": "Búsqueda con valueOf",
-                      "description": "Determinar el resultado de la búsqueda exacta por nombre y distinguir argumento nulo de nombre inexistente.",
+                      "description": "Utiliza `valueOf()` para localizar una constante por su nombre exacto y distingue el fallo por un nombre inexistente del provocado por `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7466,7 +7466,7 @@
                     {
                       "id": "U2314",
                       "title": "Identidad de constantes",
-                      "description": "Aplicar == entre constantes compatibles y distinguir la comparación con null de una llamada sobre receptor nulo.",
+                      "description": "Compara constantes compatibles mediante `==` y distingue esa comparación con `null` de llamar a un método sobre una referencia nula.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7485,7 +7485,7 @@
                     {
                       "id": "U2315",
                       "title": "Etiquetas enum",
-                      "description": "Validar constantes simples y cualificadas compatibles en un switch de Java 21 sobre su propio enum.",
+                      "description": "Aprende a utilizar constantes de enumeración simples y cualificadas como etiquetas `case` válidas en un `switch` de Java 21 sobre su propio `enum`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7498,7 +7498,7 @@
                     {
                       "id": "U2316",
                       "title": "Cobertura de constantes enum",
-                      "description": "Determinar cuándo una expresión switch puede omitir default al cubrir todas las constantes declaradas.",
+                      "description": "Comprueba cuándo una expresión `switch` puede omitir `default` al cubrir todas las constantes declaradas de un `enum`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO7"
@@ -7513,7 +7513,7 @@
               ]
             }
           ],
-          "scope": "Constantes enum, campos, constructores, métodos, cuerpos específicos por constante, values(), valueOf(), name(), ordinal(), interfaces y switch con enums; restricciones de instanciación y herencia."
+          "scope": "Aprende a modelar conjuntos de constantes con `enum`, incluyendo campos, constructores, métodos y comportamiento específico de cada constante. Utiliza `values()`, `valueOf()`, `name()` y `ordinal()`, implementa interfaces y selecciona constantes mediante `switch`, respetando las restricciones de herencia e instanciación."
         },
         {
           "id": "M24",
@@ -7530,7 +7530,7 @@
                     {
                       "id": "U2401",
                       "title": "Igualdad heredada de Object",
-                      "description": "Predecir cuándo equals conserva la semántica de identidad y por qué una referencia Object puede ejecutar otra implementación.",
+                      "description": "Descubre cuándo `Object.equals()` compara identidad y por qué una referencia de tipo `Object` puede ejecutar una implementación de igualdad diferente.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7543,7 +7543,7 @@
                     {
                       "id": "U2402",
                       "title": "getClass y clase en ejecución",
-                      "description": "Contrastar la clase exacta devuelta por getClass con el literal Tipo.class y distinguir esa identidad de la compatibilidad que verifica instanceof.",
+                      "description": "Compara la clase exacta que devuelve `getClass()` con un literal como `Tipo.class`, y distingue esa identidad de la compatibilidad comprobada por `instanceof`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7556,7 +7556,7 @@
                     {
                       "id": "U2403",
                       "title": "Firma de equals",
-                      "description": "Detectar la sobrecarga accidental de equals al sustituir el parámetro Object por el tipo propio.",
+                      "description": "Detecta cuándo declaras accidentalmente una sobrecarga de `equals()` al utilizar tu propio tipo como parámetro en lugar de `Object`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7575,7 +7575,7 @@
                     {
                       "id": "U2404",
                       "title": "Representación con toString",
-                      "description": "Reconocer la forma predeterminada con nombre de clase y hash hexadecimal y validar una sobrescritura pública de resultado String.",
+                      "description": "Reconoce la representación predeterminada de `toString()`, con el nombre de clase y el hash hexadecimal, y aprende a sobrescribirla con un método público que devuelve `String`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7588,7 +7588,7 @@
                     {
                       "id": "U2405",
                       "title": "Conversión implícita de objetos a texto",
-                      "description": "Determinar cuándo una concatenación usa la representación sobrescrita y cómo trata null.",
+                      "description": "Predice cómo una concatenación convierte un objeto en texto mediante su representación personalizada y qué ocurre si la referencia vale `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7601,7 +7601,7 @@
                     {
                       "id": "U2406",
                       "title": "Alcance de Object.clone",
-                      "description": "Distinguir la copia superficial de campos de la construcción normal y reconocer el papel de Cloneable.",
+                      "description": "Comprende cómo `Object.clone()` realiza una copia superficial de los campos en lugar de ejecutar una construcción normal y qué papel tiene `Cloneable`.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -7612,7 +7612,7 @@
                     {
                       "id": "U2407",
                       "title": "Monitor asociado a una instancia",
-                      "description": "Reconocer que cada objeto tiene un monitor asociado a su identidad y que dos referencias iguales según equals no implican el mismo monitor; reservar las operaciones de espera y señalización para M51.",
+                      "description": "Descubre que cada objeto tiene un monitor asociado a su identidad y que dos objetos iguales según `equals()` no necesariamente comparten monitor. La coordinación entre hilos se estudia en M51.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -7634,7 +7634,7 @@
                     {
                       "id": "U2408",
                       "title": "Reflexividad y argumento nulo",
-                      "description": "Verificar que una referencia no nula sea igual a sí misma y que equals(null) devuelva false.",
+                      "description": "Verifica dos requisitos de `equals()`: un objeto no nulo debe ser igual a sí mismo y su comparación con `null` debe devolver `false`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7646,7 +7646,7 @@
                     {
                       "id": "U2409",
                       "title": "Simetría entre tipos",
-                      "description": "Detectar desacuerdos entre las dos direcciones de equals al mezclar clases base y derivadas.",
+                      "description": "Detecta cuándo `a.equals(b)` y `b.equals(a)` devuelven resultados diferentes al comparar objetos de una clase base y una derivada.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7659,7 +7659,7 @@
                     {
                       "id": "U2410",
                       "title": "Transitividad",
-                      "description": "Identificar una terna que incumpla la igualdad exigida entre los extremos de dos comparaciones verdaderas.",
+                      "description": "Comprueba la transitividad de `equals()`: si dos comparaciones encadenadas son verdaderas, también debe serlo la comparación entre los extremos.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7671,7 +7671,7 @@
                     {
                       "id": "U2411",
                       "title": "Consistencia de equals",
-                      "description": "Determinar qué cambios en el estado comparado permiten que cambie el resultado entre llamadas.",
+                      "description": "Comprende cuándo `equals()` debe producir el mismo resultado en llamadas sucesivas y qué cambios del estado comparado permiten que varíe.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7684,7 +7684,7 @@
                     {
                       "id": "U2412",
                       "title": "Igualdad de campos",
-                      "description": "Determinar cuándo comparar el contenido de campos anulables mediante comprobaciones de null y equals o de arreglos mediante Arrays.equals.",
+                      "description": "Aprende a comparar campos de referencia que pueden ser `null` mediante comprobaciones y `equals()`, y arreglos mediante `Arrays.equals()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7703,7 +7703,7 @@
                     {
                       "id": "U2413",
                       "title": "Implicación entre igualdad y hash",
-                      "description": "Exigir el mismo hashCode a objetos iguales sin deducir igualdad de una colisión.",
+                      "description": "Comprende por qué dos objetos iguales según `equals()` deben tener el mismo `hashCode()`, aunque dos objetos con el mismo hash no tengan que ser iguales.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7715,7 +7715,7 @@
                     {
                       "id": "U2414",
                       "title": "Sobrescritura coordinada de hashCode",
-                      "description": "Detectar campos incompatibles con el criterio de equals al calcular un hash entero.",
+                      "description": "Detecta incoherencias cuando `hashCode()` utiliza campos que no respetan el criterio de igualdad definido en `equals()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7727,7 +7727,7 @@
                     {
                       "id": "U2415",
                       "title": "Estabilidad del hash",
-                      "description": "Determinar cuándo puede cambiar hashCode durante una ejecución y por qué no se exige el mismo valor entre ejecuciones.",
+                      "description": "Comprende que `hashCode()` debe mantenerse estable durante una ejecución mientras no cambien los datos utilizados por `equals()`, pero no necesita conservar su valor entre ejecuciones.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -7741,7 +7741,7 @@
               ]
             }
           ],
-          "scope": "Identidad y == frente a equals, contrato de equals y hashCode, consistencia y efectos de mutabilidad, sobrescritura de toString, getClass y papel de Object. Clone y mecanismos de monitor solo como referencias complementarias; concurrencia en M51."
+          "scope": "Distingue la identidad de los objetos de su igualdad lógica y aprende a implementar correctamente `equals()`, `hashCode()` y `toString()`. Comprende `getClass()`, la copia superficial con `Object.clone()` y el concepto de monitor asociado a cada objeto; la coordinación de hilos se desarrolla en M51."
         },
         {
           "id": "M25",
@@ -7758,7 +7758,7 @@
                     {
                       "id": "U2501",
                       "title": "Mutabilidad observable",
-                      "description": "Determinar si una operación altera el valor observable del objeto original o produce otro independiente.",
+                      "description": "Distingue una operación que modifica el estado observable de un objeto original de otra que produce un valor independiente.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7771,7 +7771,7 @@
                     {
                       "id": "U2502",
                       "title": "Campos finales y estado mutable",
-                      "description": "Localizar cambios posibles a través de los campos de referencia de una clase con todos los campos final.",
+                      "description": "Descubre por qué una clase con todos sus campos `final` todavía puede permitir cambios a través de referencias a objetos mutables.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7784,7 +7784,7 @@
                     {
                       "id": "U2503",
                       "title": "Alias de entrada",
-                      "description": "Detectar cómo conservar directamente un argumento mutable permite cambios externos tras la construcción.",
+                      "description": "Identifica cómo almacenar directamente un argumento mutable en un campo permite que otros objetos cambien el estado después de la construcción.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7797,7 +7797,7 @@
                     {
                       "id": "U2504",
                       "title": "Exposición por retorno",
-                      "description": "Identificar la fuga de estado cuando un getter devuelve una referencia interna modificable.",
+                      "description": "Detecta cuándo un getter expone una referencia interna modificable y permite alterar el objeto desde fuera de la clase.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7821,7 +7821,7 @@
                     {
                       "id": "U2505",
                       "title": "Copia al recibir datos",
-                      "description": "Identificar qué copia rompe el alias de entrada y por qué se valida la copia que se conservará.",
+                      "description": "Aprende a crear una copia defensiva de una entrada mutable y comprende por qué debes validar la copia que realmente conservarás.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7834,7 +7834,7 @@
                     {
                       "id": "U2506",
                       "title": "Copia al devolver datos",
-                      "description": "Determinar si el consumidor puede alterar el estado mediante el resultado de un accesor.",
+                      "description": "Comprueba si el resultado de un método de consulta permite modificar el estado interno y cuándo devolver una copia defensiva evita ese problema.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7847,7 +7847,7 @@
                     {
                       "id": "U2507",
                       "title": "Profundidad de la copia",
-                      "description": "Distinguir copiar el contenedor de copiar las filas o elementos mutables alcanzables.",
+                      "description": "Distingue una copia superficial del contenedor de una copia que también protege las filas o elementos mutables a los que hace referencia.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7861,7 +7861,7 @@
                     {
                       "id": "U2508",
                       "title": "Referencias compartibles",
-                      "description": "Justificar cuándo un componente inmutable puede compartirse sin copia adicional.",
+                      "description": "Comprende cuándo puedes compartir sin riesgo un componente inmutable y por qué no necesita una copia defensiva adicional.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7880,7 +7880,7 @@
                     {
                       "id": "U2509",
                       "title": "Protección frente a subclases",
-                      "description": "Detectar cómo una sobrescritura puede debilitar la garantía de inmutabilidad y cuándo cerrar la clase.",
+                      "description": "Detecta cómo una sobrescritura en una subclase puede debilitar las garantías de inmutabilidad y cuándo conviene impedir la herencia.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7893,7 +7893,7 @@
                     {
                       "id": "U2510",
                       "title": "Invariantes de un valor inmutable",
-                      "description": "Comprobar si toda ruta pública mantiene el estado validado sin exponer vías posteriores de cambio.",
+                      "description": "Comprueba que todas las rutas públicas mantengan el estado validado de un objeto inmutable sin exponer nuevas formas de modificarlo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7906,7 +7906,7 @@
                     {
                       "id": "U2511",
                       "title": "Transformación sin mutación",
-                      "description": "Distinguir una operación que devuelve un valor actualizado de otra que altera el estado del receptor.",
+                      "description": "Distingue una transformación que devuelve un nuevo valor actualizado de una que altera el estado del objeto original.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -7920,7 +7920,7 @@
               ]
             }
           ],
-          "scope": "Estado mutable e inmutable, final frente a inmutabilidad real, alias y exposición de referencias, copias defensivas, inmutabilidad superficial y profunda, diseño de clases inmutables. Records en M26; colecciones no modificables y mutabilidad de sus elementos en M36–M42."
+          "scope": "Aprende a diseñar objetos inmutables y a detectar referencias compartidas que permiten cambios inesperados. Distingue `final` de la inmutabilidad real, aplica copias defensivas y protege el estado frente a subclases. Los records y las colecciones no modificables se estudian en M26 y M36–M42."
         },
         {
           "id": "M26",
@@ -7937,7 +7937,7 @@
                     {
                       "id": "U2601",
                       "title": "Componentes del record",
-                      "description": "Validar nombres únicos y tipos explícitos de la cabecera y reconocer nombres reservados por métodos de Object.",
+                      "description": "Aprende a declarar los componentes de un `record` con nombres únicos y tipos explícitos, evitando los nombres reservados por métodos de `Object`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -7949,7 +7949,7 @@
                     {
                       "id": "U2602",
                       "title": "Componente de aridad variable",
-                      "description": "Determinar la posición admisible de un componente varargs y el tipo de arreglo resultante.",
+                      "description": "Comprueba dónde puede aparecer un componente varargs en un `record` y deduce el tipo de arreglo que representa.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -7962,7 +7962,7 @@
                     {
                       "id": "U2603",
                       "title": "Campos implícitos de componentes",
-                      "description": "Deducir los campos private final no estáticos generados para cada componente.",
+                      "description": "Descubre qué campo de instancia `private final` genera Java para cada componente declarado de un `record`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -7975,7 +7975,7 @@
                     {
                       "id": "U2604",
                       "title": "Accesores de componentes",
-                      "description": "Identificar nombre, retorno exacto y visibilidad pública del accesor y restricciones al declararlo explícitamente.",
+                      "description": "Reconoce el nombre, retorno exacto y acceso `public` de un accesor de componente, y las restricciones que debes respetar si lo declaras explícitamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -7988,7 +7988,7 @@
                     {
                       "id": "U2605",
                       "title": "Personalización de accesores",
-                      "description": "Determinar si un método declarado sin parámetros reemplaza el accesor o si una sobrecarga con argumentos deja disponible el método implícito.",
+                      "description": "Distingue un método que reemplaza el accesor de un componente de una sobrecarga con argumentos que deja disponible el accesor implícito.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -8000,7 +8000,7 @@
                     {
                       "id": "U2606",
                       "title": "Miembros adicionales",
-                      "description": "Distinguir métodos, campos y bloques estáticos permitidos de campos extra de instancia y bloques de instancia prohibidos.",
+                      "description": "Distingue los métodos de instancia y los métodos, campos y bloques estáticos permitidos en un `record` de los campos adicionales y bloques inicializadores de instancia, que están prohibidos.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -8018,7 +8018,7 @@
                     {
                       "id": "U2607",
                       "title": "Superclase de un record",
-                      "description": "Reconocer java.lang.Record como superclase directa y las restricciones de extends, abstract y final implícito.",
+                      "description": "Comprende por qué `java.lang.Record` es la superclase directa de un `record`, que es implícitamente `final` y no admite `extends` explícito ni `abstract`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8031,7 +8031,7 @@
                     {
                       "id": "U2608",
                       "title": "Record como implementación",
-                      "description": "Determinar si un accesor generado satisface una interfaz o hace falta implementar otro método.",
+                      "description": "Comprueba si un accesor generado para un `record` satisface el contrato de una interfaz o si necesitas implementar otro método.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8045,7 +8045,7 @@
                     {
                       "id": "U2609",
                       "title": "Records locales y miembro",
-                      "description": "Determinar el efecto de static implícito sobre la instancia envolvente y la captura local.",
+                      "description": "Descubre cómo el carácter implícitamente `static` de los records locales y miembro afecta la instancia exterior y la captura de variables locales.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -8071,7 +8071,7 @@
                     {
                       "id": "U2610",
                       "title": "Canónico implícito",
-                      "description": "Deducir los parámetros en orden, su asignación a campos y el acceso cuando no se declara constructor canónico.",
+                      "description": "Deduce cómo el constructor canónico generado recibe los componentes en orden, los asigna a sus campos y adopta la visibilidad correspondiente al `record`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -8084,7 +8084,7 @@
                     {
                       "id": "U2611",
                       "title": "Cabecera canónica explícita",
-                      "description": "Validar nombres, tipos, orden y aridad variable frente a los componentes declarados.",
+                      "description": "Comprueba que los nombres, tipos, orden y aridad variable de los parámetros del constructor canónico explícito coincidan con los componentes.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -8097,7 +8097,7 @@
                     {
                       "id": "U2612",
                       "title": "Restricciones del canónico",
-                      "description": "Detectar menor visibilidad que el record, cláusula throws o delegación explícita prohibida.",
+                      "description": "Detecta declaraciones inválidas de un constructor canónico, como una visibilidad más restrictiva que la del `record`, una cláusula `throws` o una delegación explícita.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -8110,7 +8110,7 @@
                     {
                       "id": "U2613",
                       "title": "Asignación canónica explícita",
-                      "description": "Verificar la inicialización de todos los campos de componente al terminar normalmente el constructor canónico ordinario.",
+                      "description": "Verifica que un constructor canónico ordinario explícito asigne todos los campos de componente en cada ruta que termine normalmente.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -8128,7 +8128,7 @@
                     {
                       "id": "U2614",
                       "title": "Constructor compacto",
-                      "description": "Reconocer los parámetros implícitos y la asignación automática posterior al cuerpo sin declarar a la vez otra forma canónica.",
+                      "description": "Reconoce los parámetros implícitos de un constructor compacto y la asignación automática de estos a sus campos al terminar normalmente su cuerpo; no puede coexistir con otro constructor canónico.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -8140,7 +8140,7 @@
                     {
                       "id": "U2615",
                       "title": "Validación compacta",
-                      "description": "Distinguir una ruta que rechaza argumentos por excepción de un return prohibido en un constructor compacto sin exigir todavía diseño de excepciones.",
+                      "description": "Distingue una validación que rechaza argumentos lanzando una excepción de un `return` prohibido dentro de un constructor compacto.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -8154,7 +8154,7 @@
                     {
                       "id": "U2616",
                       "title": "Normalización de parámetros",
-                      "description": "Distinguir la normalización de un parámetro implícito de la escritura prohibida de su campo en el cuerpo compacto.",
+                      "description": "Normaliza los valores de los parámetros implícitos de un constructor compacto y comprende por qué no puedes asignar directamente sus campos dentro del cuerpo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -8167,7 +8167,7 @@
                     {
                       "id": "U2617",
                       "title": "Constructor adicional de record",
-                      "description": "Seguir la delegación obligatoria mediante this hasta la construcción canónica.",
+                      "description": "Sigue cómo un constructor adicional de un `record` debe delegar mediante `this()` o `this(argumentos)` hasta llegar al constructor canónico.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2"
@@ -8191,7 +8191,7 @@
                     {
                       "id": "U2618",
                       "title": "Igualdad generada del record",
-                      "description": "Determinar la igualdad generada por clase y componentes, incluida la comparación por identidad de los arreglos.",
+                      "description": "Comprende cómo el `equals()` generado compara la clase y sus componentes, y por qué los componentes que son arreglos se comparan por identidad.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8204,7 +8204,7 @@
                     {
                       "id": "U2619",
                       "title": "Componentes flotantes",
-                      "description": "Resolver igualdad generada para NaN y ceros con signo según la comparación de los wrappers.",
+                      "description": "Descubre cómo la igualdad generada de un `record` trata `NaN` y los ceros con signo en componentes flotantes, siguiendo las reglas de sus envolventes.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8217,7 +8217,7 @@
                     {
                       "id": "U2620",
                       "title": "Hash generado del record",
-                      "description": "Deducir qué componentes intervienen sin suponer una fórmula numérica de combinación.",
+                      "description": "Identifica qué componentes intervienen en el `hashCode()` generado para un `record`, sin depender de una fórmula numérica concreta.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8230,7 +8230,7 @@
                     {
                       "id": "U2621",
                       "title": "Texto generado del record",
-                      "description": "Identificar qué nombres y valores proceden de los campos sin depender de un formato exacto ni de accesores redefinidos.",
+                      "description": "Comprende qué nombres y valores de campos aparecen en el `toString()` generado, sin depender de un formato exacto ni de accesores personalizados.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8243,7 +8243,7 @@
                     {
                       "id": "U2622",
                       "title": "Invariante de reconstrucción",
-                      "description": "Evaluar si al reconstruir desde los accesores se obtiene un valor igual tras personalizar métodos o normalizar componentes.",
+                      "description": "Comprueba si reconstruir un `record` a partir de los valores que devuelven sus accesores produce un objeto igual, incluso tras personalizar métodos o normalizar componentes.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8262,7 +8262,7 @@
                     {
                       "id": "U2623",
                       "title": "Inmutabilidad superficial del record",
-                      "description": "Determinar qué cambios siguen siendo visibles con componentes mutables y cómo una copia defensiva de arreglo afecta a la igualdad generada.",
+                      "description": "Descubre por qué un `record` solo garantiza inmutabilidad superficial y cómo copiar defensivamente un componente de arreglo puede afectar la igualdad generada.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO2",
@@ -8279,7 +8279,7 @@
               ]
             }
           ],
-          "scope": "Componentes, accesores, campos implícitos, constructor canónico y compacto, validación y normalización, constructores alternativos, métodos generados y sobrescritos, restricciones de miembros y herencia, implementación de interfaces e inmutabilidad superficial. Record patterns en M28."
+          "scope": "Aprende a declarar records con `record`, comprender sus campos, accesores y constructores canónicos o compactos y validar o normalizar componentes. Explora los métodos generados, las restricciones de herencia y miembros y la inmutabilidad superficial. Los patrones de record continúan en M28."
         },
         {
           "id": "M27",
@@ -8296,7 +8296,7 @@
                     {
                       "id": "U2701",
                       "title": "Clase sellada",
-                      "description": "Distinguir la restricción de derivación de sealed de la prohibición de instanciar una clase abstracta y detectar modificadores incompatibles.",
+                      "description": "Distingue la restricción de herencia de una clase `sealed` de la imposibilidad de instanciar una clase `abstract`, e identifica modificadores incompatibles.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8308,7 +8308,7 @@
                     {
                       "id": "U2702",
                       "title": "Interfaz sellada",
-                      "description": "Identificar clases implementadoras y subinterfaces directas sometidas a la autorización de la interfaz.",
+                      "description": "Reconoce qué clases implementadoras y subinterfaces directas necesitan autorización de una interfaz `sealed`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8321,7 +8321,7 @@
                     {
                       "id": "U2703",
                       "title": "Sellado y contrato funcional",
-                      "description": "Determinar por qué una interfaz sealed no es funcional aunque solo tenga un contrato abstracto.",
+                      "description": "Comprende por qué una interfaz `sealed` no puede ser funcional aunque declare un único contrato abstracto.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8340,7 +8340,7 @@
                     {
                       "id": "U2704",
                       "title": "Correspondencia de permits",
-                      "description": "Comprobar en ambas direcciones que la lista autorice precisamente los subtipos directos y que estos declaren la relación.",
+                      "description": "Comprueba que la cláusula `permits` y las declaraciones de subtipos directos concuerden: cada tipo listado debe declarar la relación y cada subtipo directo debe estar autorizado.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8352,7 +8352,7 @@
                     {
                       "id": "U2705",
                       "title": "Nombres de tipos permitidos",
-                      "description": "Rechazar entradas duplicadas, inaccesibles o sin nombre canónico como clases locales y anónimas.",
+                      "description": "Detecta entradas duplicadas, inaccesibles o sin nombre canónico en `permits`, como clases locales o anónimas.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8365,7 +8365,7 @@
                     {
                       "id": "U2706",
                       "title": "Inferencia de permits",
-                      "description": "Identificar los subtipos directos con nombre canónico en la misma unidad de compilación y detectar una lista inferida vacía.",
+                      "description": "Descubre cuándo Java puede inferir `permits` a partir de los subtipos directos con nombre canónico del mismo archivo y cuándo esa lista sería inválida por estar vacía.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8377,7 +8377,7 @@
                     {
                       "id": "U2707",
                       "title": "Proximidad de los subtipos",
-                      "description": "Comprobar el límite de permisos con el módulo ya identificado en el enunciado, mismo módulo si tiene nombre y mismo paquete si carece de él.",
+                      "description": "Con el módulo indicado en el enunciado, comprueba si los subtipos directos permitidos están en el mismo módulo con nombre o, para un módulo sin nombre, en el mismo paquete.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8402,7 +8402,7 @@
                     {
                       "id": "U2708",
                       "title": "Estado de una clase permitida",
-                      "description": "Verificar que una clase ordinaria directa indique final, sealed o non-sealed incluso si es abstracta.",
+                      "description": "Verifica que una clase ordinaria directamente permitida declare `final`, `sealed` o `non-sealed`, aunque también sea abstracta.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8414,7 +8414,7 @@
                     {
                       "id": "U2709",
                       "title": "Estado de una subinterfaz",
-                      "description": "Distinguir sealed y non-sealed como opciones de una subinterfaz permitida y descartar final.",
+                      "description": "Distingue las opciones `sealed` y `non-sealed` de una subinterfaz permitida y reconoce por qué no puede ser `final`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8426,7 +8426,7 @@
                     {
                       "id": "U2710",
                       "title": "Reapertura de una rama",
-                      "description": "Determinar dónde es legal non-sealed y qué descendientes ya no requieren autorización del ancestro sellado.",
+                      "description": "Descubre cuándo es válido utilizar `non-sealed` para reabrir una rama y por qué sus descendientes ya no requieren autorización del ancestro sellado.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8438,7 +8438,7 @@
                     {
                       "id": "U2711",
                       "title": "Varios contratos sellados",
-                      "description": "Comprobar la autorización de cada supertipo directo sellado de una misma clase.",
+                      "description": "Comprueba que una clase autorizada por varios supertipos sellados directos esté permitida por cada uno de ellos.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8457,7 +8457,7 @@
                     {
                       "id": "U2712",
                       "title": "Record como hoja permitida",
-                      "description": "Aplicar el carácter final implícito del record al implementar una interfaz sellada.",
+                      "description": "Comprende cómo un `record` puede implementar una interfaz sellada gracias a su carácter implícitamente `final`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8470,7 +8470,7 @@
                     {
                       "id": "U2713",
                       "title": "Sellado implícito de enum",
-                      "description": "Distinguir un enum final de uno implícitamente sellado por los cuerpos específicos de constantes.",
+                      "description": "Distingue un `enum` implícitamente `final` de otro implícitamente `sealed` que contiene cuerpos específicos de constantes.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8483,7 +8483,7 @@
                     {
                       "id": "U2714",
                       "title": "Tipos disjuntos por sellado",
-                      "description": "Decidir si un cast es imposible al descartar recursivamente todas las ramas permitidas sin asumir cerrada una rama non-sealed.",
+                      "description": "Determina cuándo dos tipos sellados hacen imposible un cast al descartar sus ramas permitidas, sin tratar como cerradas las ramas `non-sealed`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8498,12 +8498,12 @@
               ]
             }
           ],
-          "scope": "sealed, permits, final y non-sealed, subtipos directos permitidos, inferencia de permits y restricciones de paquetes y módulos (JPMS en M58); jerarquías cerradas, abstractas y records como implementaciones. Exhaustividad de patrones en M28."
+          "scope": "Controla qué clases e interfaces pueden extender o implementar un tipo mediante `sealed`, `permits`, `final` y `non-sealed`. Comprende las restricciones de paquetes y módulos, las ramas abiertas o cerradas y los records como implementaciones. La exhaustividad de patrones se estudia en M28 y JPMS en M58."
         },
         {
           "id": "M28",
           "title": "Pattern Matching con instanceof, switch y Record Patterns",
-          "scope": "Patrones de tipo y de record, variables de patrón y alcance dependiente del flujo, desestructuración anidada, guardas when, case null, dominancia, exhaustividad, MatchException y diferencia entre switch tradicional y switch mejorado y reglas de compatibilidad en Java 21; integración con jerarquías selladas, sin características preview. Limitar los ejemplos iniciales a tipos no genéricos; los patrones parametrizados que requieran genéricos se completan en M31, con referencia cruzada a este módulo.",
+          "scope": "Aprende a reconocer tipos y desestructurar records mediante patrones en `instanceof` y `switch`. Comprende las variables de patrón, su alcance según el flujo, las guardas `when`, `case null`, la dominancia, la exhaustividad y `MatchException`. Trabaja con tipos no genéricos y características estables de Java 21; los patrones parametrizados se completan en M31.",
           "topics": [
             {
               "id": "M28T1",
@@ -8516,7 +8516,7 @@
                     {
                       "id": "U2801",
                       "title": "Variable de patrón de tipo",
-                      "description": "Determinar cuándo la prueba crea una variable con el tipo del patrón y la referencia comprobada sin repetir la evaluación.",
+                      "description": "Utiliza una prueba como `obj instanceof String texto` para comprobar el tipo de un objeto y obtener una variable de patrón sin evaluar de nuevo la referencia.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8529,7 +8529,7 @@
                     {
                       "id": "U2802",
                       "title": "Aplicabilidad del patrón",
-                      "description": "Rechazar tipos disjuntos y distinguir un patrón de referencia permitido de una prueba primitiva no admitida en Java 21.",
+                      "description": "Comprueba cuándo un patrón de tipo es aplicable al tipo de la expresión, descarta tipos disjuntos y reconoce que Java 21 no admite patrones de tipo primitivo independientes.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8542,7 +8542,7 @@
                     {
                       "id": "U2803",
                       "title": "Reasignación de una variable de patrón",
-                      "description": "Distinguir la variable ordinaria introducida por el patrón de una declarada explícitamente final.",
+                      "description": "Descubre cuándo puedes reasignar una variable introducida por un patrón y cómo cambia la regla si se declara explícitamente `final`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8561,7 +8561,7 @@
                     {
                       "id": "U2804",
                       "title": "Alcance en if y else",
-                      "description": "Localizar la rama que garantiza la coincidencia al aplicar o negar instanceof.",
+                      "description": "Identifica en qué rama de `if` o `else` puedes utilizar una variable de patrón cuando la prueba `instanceof` es positiva o está negada.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5",
@@ -8575,7 +8575,7 @@
                     {
                       "id": "U2805",
                       "title": "Patrones y cortocircuito",
-                      "description": "Determinar si el operando derecho de && o de la disyunción condicional recibe una variable definitivamente vinculada.",
+                      "description": "Comprueba cuándo el segundo operando de `&&` o `||` puede utilizar una variable de patrón porque el flujo garantiza que la prueba tuvo éxito.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8588,7 +8588,7 @@
                     {
                       "id": "U2806",
                       "title": "Patrón en la condición ternaria",
-                      "description": "Determinar en qué alternativa de ?: se permite utilizar la variable introducida en la condición.",
+                      "description": "Identifica cuál de las ramas de una expresión ternaria `?:` permite utilizar una variable introducida por un patrón en su condición.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8601,7 +8601,7 @@
                     {
                       "id": "U2807",
                       "title": "Alcance tras una salida anticipada",
-                      "description": "Decidir si la terminación abrupta de la rama sin coincidencia permite usar la variable después del if.",
+                      "description": "Descubre cuándo una salida anticipada de la rama sin coincidencia permite utilizar una variable de patrón después de un `if`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8614,7 +8614,7 @@
                     {
                       "id": "U2808",
                       "title": "Alcance alrededor de while",
-                      "description": "Verificar la vinculación en el cuerpo y a la salida de un ciclo con prueba negada considerando posibles break.",
+                      "description": "Sigue el alcance de una variable de patrón dentro y después de un `while` con prueba negada, considerando las posibles salidas mediante `break`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8627,7 +8627,7 @@
                     {
                       "id": "U2809",
                       "title": "Conflictos entre nombres de patrones",
-                      "description": "Distinguir ámbitos disjuntos reutilizables de redeclaraciones que se solapan con locales o parámetros.",
+                      "description": "Distingue cuándo puedes reutilizar nombres de variables de patrón en alcances disjuntos y cuándo se solapan ilegalmente con otras variables o parámetros.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8652,7 +8652,7 @@
                     {
                       "id": "U2810",
                       "title": "Forma de un patrón de record",
-                      "description": "Comprobar tipo de record, número y orden de los patrones de componente sin declarar una variable para el record completo.",
+                      "description": "Aprende a reconocer un patrón de record comprobando su tipo, cantidad y orden de patrones de componente, sin introducir una variable para el record completo.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8665,7 +8665,7 @@
                     {
                       "id": "U2811",
                       "title": "Inferencia de componentes con var",
-                      "description": "Deducir el tipo de cada variable por el componente declarado y no por la clase dinámica del valor extraído.",
+                      "description": "Deduce el tipo de una variable de componente declarada con `var` a partir del componente declarado, no de la clase dinámica de su valor.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8678,7 +8678,7 @@
                     {
                       "id": "U2812",
                       "title": "Compatibilidad de componentes",
-                      "description": "Validar patrones de referencia más específicos y exigir coincidencia exacta para componentes primitivos con tipo explícito.",
+                      "description": "Comprueba la compatibilidad de patrones de componentes de referencia y por qué un componente primitivo con tipo explícito exige coincidencia exacta.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8691,7 +8691,7 @@
                     {
                       "id": "U2813",
                       "title": "Patrones anidados de record",
-                      "description": "Seguir la coincidencia recursiva y determinar cuándo un fallo interno impide vincular el conjunto de variables.",
+                      "description": "Sigue cómo los patrones de record anidados comprueban cada componente y cómo una coincidencia fallida impide vincular el conjunto de variables.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8703,7 +8703,7 @@
                     {
                       "id": "U2814",
                       "title": "Componentes nulos",
-                      "description": "Distinguir el rechazo de un record nulo de la aceptación de null por un patrón de tipo incondicional de componente.",
+                      "description": "Distingue un record completo `null`, que no coincide con un patrón de record, de un componente `null`, que puede coincidir con un patrón de tipo incondicional para el tipo declarado de ese componente.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8716,7 +8716,7 @@
                     {
                       "id": "U2815",
                       "title": "Fallo de un accesor",
-                      "description": "Reconocer cuándo un accesor que lanza una excepción al extraer un componente provoca MatchException y conserva la excepción original como causa.",
+                      "description": "Descubre cuándo una excepción lanzada por un accesor durante la extracción de un componente se convierte en `MatchException` y cómo conserva su causa original.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8741,7 +8741,7 @@
                     {
                       "id": "U2816",
                       "title": "Selector ampliado",
-                      "description": "Validar selectores de cualquier tipo de referencia sin extender la lista de primitivos permitidos en Java 21.",
+                      "description": "Reconoce qué tipos de referencia puede utilizar como selector un `switch` de Java 21 sin ampliar la lista de selectores primitivos permitidos.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -8753,7 +8753,7 @@
                     {
                       "id": "U2817",
                       "title": "Sentencia switch mejorada",
-                      "description": "Clasificar la sentencia por el tipo de selector y la presencia de patrones o case null independientemente del uso de flechas.",
+                      "description": "Distingue una sentencia `switch` clásica de una mejorada según el tipo del selector y el uso de patrones o `case null`, no solo por utilizar flechas.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -8766,7 +8766,7 @@
                     {
                       "id": "U2818",
                       "title": "Compatibilidad de case",
-                      "description": "Decidir si un patrón es aplicable al selector y distinguirlo de las restricciones para constantes numéricas o String.",
+                      "description": "Comprueba si un patrón de `case` es aplicable al selector y distingue esa regla de las restricciones sobre constantes numéricas o de tipo `String`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8779,7 +8779,7 @@
                     {
                       "id": "U2819",
                       "title": "Constantes enum con selector de interfaz",
-                      "description": "Validar etiquetas cualificadas de distintas enumeraciones compatibles con el supertipo del selector.",
+                      "description": "Utiliza constantes cualificadas de distintas enumeraciones en etiquetas `case` cuando son compatibles con el supertipo de interfaz del selector.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8792,7 +8792,7 @@
                     {
                       "id": "U2820",
                       "title": "Selección de case null",
-                      "description": "Determinar cuándo una etiqueta null evita NullPointerException y por qué default solo no captura el selector nulo.",
+                      "description": "Descubre cuándo `case null` permite tratar un selector nulo sin provocar `NullPointerException` y por qué `default` por sí solo no lo captura.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -8805,7 +8805,7 @@
                     {
                       "id": "U2821",
                       "title": "Etiqueta combinada de respaldo",
-                      "description": "Interpretar case null, default como respaldo final y rechazar su uso antes de otra etiqueta o la mezcla de null con constantes o patrones.",
+                      "description": "Comprende cómo `case null, default` combina el tratamiento del selector nulo con el respaldo final, y reconoce las combinaciones o posiciones ilegales.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -8817,7 +8817,7 @@
                     {
                       "id": "U2822",
                       "title": "Ámbito en una regla con patrón",
-                      "description": "Delimitar el uso de variables dentro de la guarda y el resultado de la regla frente a otras etiquetas.",
+                      "description": "Identifica dónde puedes utilizar las variables de patrón dentro de una guarda `when` y del cuerpo asociado a su etiqueta, sin extender su alcance a otras etiquetas.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8830,7 +8830,7 @@
                     {
                       "id": "U2823",
                       "title": "Caída y vinculación",
-                      "description": "Detectar entradas por caída o etiquetas agrupadas que permitan alcanzar un cuerpo sin haber vinculado las variables requeridas.",
+                      "description": "Detecta caídas entre grupos o agrupaciones de etiquetas `case` que permitirían entrar en un cuerpo sin haber vinculado las variables de patrón que este requiere.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -8849,7 +8849,7 @@
                     {
                       "id": "U2824",
                       "title": "Evaluación de when",
-                      "description": "Determinar cuándo se ejecuta la guarda y qué etiqueta se prueba a continuación cuando el resultado es false.",
+                      "description": "Sigue cuándo se evalúa una guarda `when` tras una coincidencia y cómo se continúa buscando otra etiqueta si la condición devuelve `false`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8861,7 +8861,7 @@
                     {
                       "id": "U2825",
                       "title": "Variables externas de una guarda",
-                      "description": "Detectar el uso de variables locales o parámetros externos que no son final ni efectivamente final.",
+                      "description": "Comprueba que las variables locales y parámetros externos utilizados en una guarda `when` sean `final` o efectivamente finales.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8874,7 +8874,7 @@
                     {
                       "id": "U2826",
                       "title": "Variable de patrón leída por when",
-                      "description": "Detectar por qué reasignar en la rama una variable de patrón que aparece en la guarda incumple la exigencia de ser final o efectivamente final.",
+                      "description": "Descubre por qué reasignar en el cuerpo una variable de patrón utilizada en su guarda `when` incumple el requisito de ser `final` o efectivamente final.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8887,7 +8887,7 @@
                     {
                       "id": "U2827",
                       "title": "Guardas constantes",
-                      "description": "Distinguir una guarda constante false ilegal de una constante true equivalente a una etiqueta sin guarda.",
+                      "description": "Distingue una guarda constante `false`, que no está permitida, de una guarda constante `true`, que equivale a un patrón sin guarda.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8899,7 +8899,7 @@
                     {
                       "id": "U2828",
                       "title": "Forma legal de una guarda",
-                      "description": "Rechazar when tras una constante o default y comprobar que la condición de una etiqueta de patrón sea boolean o Boolean.",
+                      "description": "Comprueba que una guarda `when` acompañe a un patrón y su condición sea `boolean` o `Boolean`; no se admite después de una constante ni de `default`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8917,7 +8917,7 @@
                     {
                       "id": "U2829",
                       "title": "Dominancia entre patrones de tipo",
-                      "description": "Detectar un patrón específico inalcanzable tras otro más general y aplicar la excepción de las guardas no constantes.",
+                      "description": "Detecta cuándo un patrón general sin guarda domina a otro más específico que aparece después y cómo influye una guarda no constante en esa regla.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8929,7 +8929,7 @@
                     {
                       "id": "U2830",
                       "title": "Dominancia sobre constantes",
-                      "description": "Determinar cuándo un patrón anterior impide una constante posterior y cómo afecta una guarda no constante.",
+                      "description": "Identifica cuándo un patrón anterior domina una constante posterior por su tipo. Distingue la regla para patrones sin guarda o con guarda constante `true` de una guarda no constante.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8942,7 +8942,7 @@
                     {
                       "id": "U2831",
                       "title": "Posición de default ante patrones",
-                      "description": "Distinguir el default intermedio de un switch clásico de la colocación ilegal de un patrón o de case null después de default.",
+                      "description": "Distingue la posición intermedia permitida de `default` en un `switch` clásico de las restricciones que impiden colocar después un patrón o `case null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8956,7 +8956,7 @@
                     {
                       "id": "U2832",
                       "title": "Dominancia estructural",
-                      "description": "Comparar patrones del mismo record componente a componente y detectar cuándo un patrón de tipo cubre al de record.",
+                      "description": "Compara la dominancia de patrones del mismo record componente a componente y descubre cuándo un patrón de tipo cubre un patrón de record.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8969,7 +8969,7 @@
                     {
                       "id": "U2833",
                       "title": "Patrón incondicional y respaldo",
-                      "description": "Detectar la combinación ilegal de un patrón incondicional no guardado para el selector con default en cualquier orden.",
+                      "description": "Detecta la combinación ilegal de `default` con un patrón incondicional para el tipo del selector que no tiene guarda o cuya guarda es constante `true`, sin importar su orden.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -8994,7 +8994,7 @@
                     {
                       "id": "U2834",
                       "title": "Obligación de exhaustividad",
-                      "description": "Distinguir la exigencia para expresiones y sentencias mejoradas de la posibilidad de omitir casos en sentencias clásicas.",
+                      "description": "Comprende por qué las expresiones `switch` y las sentencias mejoradas deben cubrir todos los casos posibles, mientras una sentencia clásica puede omitir algunos.",
                       "kind": "E",
                       "objectiveIds": [
                         "CF1"
@@ -9007,7 +9007,7 @@
                     {
                       "id": "U2835",
                       "title": "Cobertura de una rama guardada",
-                      "description": "Determinar qué patrones contribuyen a la cobertura estática sin deducir exhaustividad de condiciones arbitrarias complementarias.",
+                      "description": "Determina qué patrones con o sin guarda contribuyen a cubrir todos los casos en compilación, sin asumir que condiciones arbitrarias complementarias garantizan exhaustividad.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -9020,7 +9020,7 @@
                     {
                       "id": "U2836",
                       "title": "Cobertura de tipos sellados",
-                      "description": "Recorrer ramas permitidas y decidir si quedan valores posibles de una clase concreta o rama abierta sin cubrir.",
+                      "description": "Recorre los subtipos permitidos de una jerarquía sellada para identificar si quedan clases concretas o ramas abiertas cuyos valores no están cubiertos.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -9033,7 +9033,7 @@
                     {
                       "id": "U2837",
                       "title": "Cobertura de componentes de record",
-                      "description": "Comprobar si varias alternativas cubren las combinaciones de componentes de un record simple con tipos sellados.",
+                      "description": "Comprueba si varias alternativas de patrones cubren todas las combinaciones relevantes de componentes de un record con tipos sellados.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -9046,7 +9046,7 @@
                     {
                       "id": "U2838",
                       "title": "Evolución binaria y MatchException",
-                      "description": "Identificar el fallo de una selección compilada como exhaustiva ante una nueva constante o subtipo sin recompilar el consumidor.",
+                      "description": "Descubre cómo una selección que compiló como exhaustiva puede lanzar `MatchException` si se agrega una constante o subtipo sin recompilar el código consumidor.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -9059,7 +9059,7 @@
                     {
                       "id": "U2839",
                       "title": "Desestructuración exhaustiva sin coincidencia",
-                      "description": "Distinguir cobertura en compilación de MatchException por un componente anidado nulo sin otra regla aplicable.",
+                      "description": "Comprende por qué una desestructuración considerada exhaustiva en compilación puede lanzar `MatchException` ante un componente anidado nulo sin otra etiqueta aplicable.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
