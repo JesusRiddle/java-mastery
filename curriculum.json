@@ -1,5 +1,5 @@
 {
-  "version": "3.14",
+  "version": "3.15",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -8852,43 +8852,3327 @@
           "id": "M29",
           "title": "Excepciones, propagación y gestión de recursos",
           "scope": "Jerarquía Throwable, Error, Exception y RuntimeException; checked y unchecked, throw y throws, propagación, reglas de captura y orden de catch, multi-catch, finally y terminación abrupta, excepciones personalizadas, encadenamiento de causas y reglas de sobrescritura (M19). AutoCloseable, try-with-resources, variables final o efectivamente final, orden inverso de cierre, fallos de inicialización y excepciones suprimidas. Recursos concretos de I/O en M54–M56.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M29T1",
+              "title": "Lanzamiento y propagación",
+              "subtopics": [
+                {
+                  "id": "M29T1S1",
+                  "title": "Flujo excepcional",
+                  "microtopics": [
+                    {
+                      "id": "U2901",
+                      "title": "Captura según la jerarquía",
+                      "description": "Deducir qué ramas de Throwable interceptan Exception, RuntimeException y Error y qué fallos quedan fuera.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U1910",
+                        "U1901"
+                      ]
+                    },
+                    {
+                      "id": "U2902",
+                      "title": "Operando de throw",
+                      "description": "Validar el tipo de la expresión lanzada y determinar el resultado de lanzar null.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2901",
+                        "U906"
+                      ]
+                    },
+                    {
+                      "id": "U2903",
+                      "title": "Interrupción de la evaluación",
+                      "description": "Identificar efectos ya producidos y operaciones omitidas al lanzarse una excepción.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2902",
+                        "U735"
+                      ]
+                    },
+                    {
+                      "id": "U2904",
+                      "title": "Propagación entre llamadas",
+                      "description": "Seguir el abandono de marcos hasta un manejador compatible o la terminación del hilo por una excepción no capturada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2903",
+                        "U1701"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M29T1S2",
+                  "title": "Contrato comprobado",
+                  "microtopics": [
+                    {
+                      "id": "U2905",
+                      "title": "Capturar o declarar",
+                      "description": "Determinar qué excepciones deben tratarse o declararse en throws según las rutas que salen del método.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2901",
+                        "U1401"
+                      ]
+                    },
+                    {
+                      "id": "U2906",
+                      "title": "Contrato visible al invocar",
+                      "description": "Deducir qué debe manejar el llamador según la declaración elegida aunque la sobrescritura reduzca las excepciones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2905",
+                        "U1911"
+                      ]
+                    },
+                    {
+                      "id": "U2907",
+                      "title": "Excepciones de construcción",
+                      "description": "Determinar qué excepciones comprobadas de super e inicializadores de instancia deben declarar los constructores de una clase ordinaria nombrada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2905",
+                        "U1813"
+                      ]
+                    },
+                    {
+                      "id": "U2930",
+                      "title": "Excepciones en inicialización estática",
+                      "description": "Detectar una excepción comprobada que escapa de un inicializador estático y distinguirla de un fallo no comprobado que puede provocar ExceptionInInitializerError.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2905",
+                        "U1510"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M29T2",
+              "title": "Tratamiento estructurado",
+              "subtopics": [
+                {
+                  "id": "M29T2S1",
+                  "title": "Selección de manejadores",
+                  "microtopics": [
+                    {
+                      "id": "U2908",
+                      "title": "Estructura de try ordinario",
+                      "description": "Validar los bloques obligatorios y el orden de catch y finally sin recursos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2904"
+                      ]
+                    },
+                    {
+                      "id": "U2909",
+                      "title": "Primer catch compatible",
+                      "description": "Seleccionar el manejador por el tipo real del objeto lanzado y detectar capturas ocultas por una anterior.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2908"
+                      ]
+                    },
+                    {
+                      "id": "U2910",
+                      "title": "Captura comprobada imposible",
+                      "description": "Determinar cuándo se rechaza un catch de tipo comprobado si el try no puede lanzar fallos compatibles y reconocer la excepción para Exception y Throwable.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2909",
+                        "U2905"
+                      ]
+                    },
+                    {
+                      "id": "U2911",
+                      "title": "Excepción desde un catch",
+                      "description": "Localizar el siguiente manejador fuera de las cláusulas hermanas cuando falla el propio tratamiento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2909"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M29T2S2",
+                  "title": "Captura múltiple y relanzamiento",
+                  "microtopics": [
+                    {
+                      "id": "U2912",
+                      "title": "Alternativas de multi-catch",
+                      "description": "Validar tipos separados por barra vertical y rechazar alternativas relacionadas por subtipado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2909"
+                      ]
+                    },
+                    {
+                      "id": "U2913",
+                      "title": "Parámetro de captura múltiple",
+                      "description": "Determinar los miembros accesibles por el tipo común y reconocer la prohibición de reasignar el parámetro.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2912",
+                        "U1902"
+                      ]
+                    },
+                    {
+                      "id": "U2914",
+                      "title": "Relanzamiento preciso",
+                      "description": "Inferir los tipos comprobados que puede propagar throw al relanzar un parámetro final o efectivamente final tras capturas previas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2905",
+                        "U2210",
+                        "U2909"
+                      ]
+                    },
+                    {
+                      "id": "U2931",
+                      "title": "Relanzamiento desde multi-catch",
+                      "description": "Determinar qué alternativas deben declararse al relanzar el parámetro de captura múltiple sin sustituirlas por su supertipo común.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2913",
+                        "U2914"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M29T2S3",
+                  "title": "Terminación y limpieza",
+                  "microtopics": [
+                    {
+                      "id": "U2915",
+                      "title": "Ejecución de finally",
+                      "description": "Trazar la limpieza al salir normalmente, retornar, saltar o propagar una excepción.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2908",
+                        "U838"
+                      ]
+                    },
+                    {
+                      "id": "U2916",
+                      "title": "Retorno pendiente",
+                      "description": "Distinguir el valor calculado antes de finally de cambios posteriores en la variable o el objeto referenciado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2915",
+                        "U1409"
+                      ]
+                    },
+                    {
+                      "id": "U2917",
+                      "title": "Salida abrupta de finally",
+                      "description": "Determinar qué retorno o excepción se pierde si la limpieza termina abruptamente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2915"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M29T2S4",
+                  "title": "Excepciones propias",
+                  "microtopics": [
+                    {
+                      "id": "U2918",
+                      "title": "Tipo de excepción personalizada",
+                      "description": "Elegir entre extender Exception o RuntimeException según la obligación de tratamiento y delegar el mensaje al constructor superior.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2905",
+                        "U1813"
+                      ]
+                    },
+                    {
+                      "id": "U2919",
+                      "title": "Encadenamiento de causas",
+                      "description": "Distinguir envolver un fallo conservando getCause de copiar solo getMessage o relanzar la misma instancia.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2918",
+                        "U2911"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M29T3",
+              "title": "Gestión automática de recursos",
+              "subtopics": [
+                {
+                  "id": "M29T3S1",
+                  "title": "Contrato y ámbito",
+                  "microtopics": [
+                    {
+                      "id": "U2920",
+                      "title": "AutoCloseable.close",
+                      "description": "Determinar qué fallos de cierre se deben manejar según el tipo estático del recurso y la firma de close.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2109",
+                        "U2905"
+                      ]
+                    },
+                    {
+                      "id": "U2921",
+                      "title": "Declaración en try con recursos",
+                      "description": "Validar recursos inicializados de tipo AutoCloseable, su carácter final y la omisión de catch y finally cuando proceda.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2920",
+                        "U2908"
+                      ]
+                    },
+                    {
+                      "id": "U2922",
+                      "title": "Recurso ya declarado",
+                      "description": "Distinguir locales y parámetros efectivamente finales de campos que deben ser final al reutilizar una variable como recurso.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2921",
+                        "U2210"
+                      ]
+                    },
+                    {
+                      "id": "U2923",
+                      "title": "Visibilidad de los recursos",
+                      "description": "Resolver referencias desde inicializadores posteriores, cuerpo, catch y finally según el lugar de declaración.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2921"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M29T3S2",
+                  "title": "Orden y fallos",
+                  "microtopics": [
+                    {
+                      "id": "U2924",
+                      "title": "Secuencia de cierre",
+                      "description": "Ordenar apertura de izquierda a derecha y cierre inverso de recursos no nulos antes de catch o finally.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2921",
+                        "U2915"
+                      ]
+                    },
+                    {
+                      "id": "U2932",
+                      "title": "Captura de fallos de cierre",
+                      "description": "Identificar qué catch del try con recursos puede interceptar un fallo de apertura o cierre aunque el cuerpo no lance excepciones.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2924",
+                        "U2909"
+                      ]
+                    },
+                    {
+                      "id": "U2925",
+                      "title": "Apertura parcial",
+                      "description": "Identificar los recursos que se cierran si falla un inicializador y el cuerpo nunca comienza.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2924"
+                      ]
+                    },
+                    {
+                      "id": "U2926",
+                      "title": "Fallo del cuerpo y del cierre",
+                      "description": "Identificar la excepción primaria y distinguir getSuppressed de getCause cuando también falla close.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2924",
+                        "U2919"
+                      ]
+                    },
+                    {
+                      "id": "U2927",
+                      "title": "Varios fallos al cerrar",
+                      "description": "Determinar el orden de excepciones suprimidas y la primaria cuando el cuerpo termina normalmente y varios cierres fallan.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2926"
+                      ]
+                    },
+                    {
+                      "id": "U2928",
+                      "title": "Fallo de cierre tras apertura parcial",
+                      "description": "Deducir qué excepción se propaga y cuáles se suprimen al cerrar recursos anteriores tras una inicialización fallida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2926",
+                        "U2925"
+                      ]
+                    },
+                    {
+                      "id": "U2929",
+                      "title": "Cierre frente a retorno",
+                      "description": "Determinar cuándo una excepción de cierre impide entregar el valor calculado por return.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "EX1"
+                      ],
+                      "prerequisites": [
+                        "U2924",
+                        "U2916"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "M30",
           "title": "Aserciones e invariantes",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M30T1",
+              "title": "Semántica de assert",
+              "subtopics": [
+                {
+                  "id": "M30T1S1",
+                  "title": "Condición y detalle",
+                  "microtopics": [
+                    {
+                      "id": "U3001",
+                      "title": "Condición de aserción",
+                      "description": "Validar boolean o Boolean y distinguir AssertionError por condición falsa del fallo de desempaquetar null con aserciones activas.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U801",
+                        "U2901"
+                      ]
+                    },
+                    {
+                      "id": "U3002",
+                      "title": "Expresión de detalle",
+                      "description": "Determinar qué valores admite la segunda expresión y cuándo se evalúa para construir AssertionError.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3001",
+                        "U318"
+                      ]
+                    },
+                    {
+                      "id": "U3003",
+                      "title": "Aserción desactivada",
+                      "description": "Identificar qué evaluaciones se omiten por completo y detectar cambios de estado que desaparecerían en ejecución.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3001",
+                        "U735"
+                      ]
+                    },
+                    {
+                      "id": "U3010",
+                      "title": "Asignación definida y assert",
+                      "description": "Detectar una lectura que depende de una asignación dentro de assert y que no está garantizada al deshabilitar las comprobaciones.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3003"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M30T1S2",
+                  "title": "Configuración de la JVM",
+                  "microtopics": [
+                    {
+                      "id": "U3004",
+                      "title": "Activación con java",
+                      "description": "Interpretar el estado predeterminado y la posición de -ea y -da frente al nombre de la clase inicial.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U206",
+                        "U3003"
+                      ]
+                    },
+                    {
+                      "id": "U3005",
+                      "title": "Selección de clases y paquetes",
+                      "description": "Resolver el alcance de opciones por clase o paquete con puntos suspensivos y distinguir -esa y -dsa para clases del sistema.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3004",
+                        "U401"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M30T2",
+              "title": "Comprobaciones internas",
+              "subtopics": [
+                {
+                  "id": "M30T2S1",
+                  "title": "Contratos de diseño",
+                  "microtopics": [
+                    {
+                      "id": "U3006",
+                      "title": "Precondiciones públicas e internas",
+                      "description": "Detectar cuándo una entrada exige validación siempre activa en vez de una aserción destinada a detectar errores internos.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3003",
+                        "U1612"
+                      ]
+                    },
+                    {
+                      "id": "U3007",
+                      "title": "Poscondición",
+                      "description": "Localizar una comprobación del resultado antes de devolverlo sin repetir la operación ni modificar el valor.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3003",
+                        "U1404"
+                      ]
+                    },
+                    {
+                      "id": "U3008",
+                      "title": "Invariante de clase",
+                      "description": "Identificar los puntos estables donde comprobar una propiedad del objeto sin exigirla durante una transición interna.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3003",
+                        "U1613"
+                      ]
+                    },
+                    {
+                      "id": "U3009",
+                      "title": "Fallo de aserción y recuperación",
+                      "description": "Distinguir una hipótesis interna rota de una condición recuperable y determinar por qué catch de Exception no captura AssertionError.",
+                      "kind": "F",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3001",
+                        "U2909"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "assert con y sin mensaje, habilitación y deshabilitación mediante opciones de java, AssertionError, evaluación condicional de expresiones, precondiciones, poscondiciones e invariantes; evitar efectos secundarios y distinguir aserciones internas de validación de entradas y manejo de excepciones. Complementario al examen."
         },
         {
           "id": "M31",
           "title": "Genéricos, límites de tipos, wildcards y borrado de tipos",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M31T1",
+              "title": "Declaraciones parametrizadas",
+              "subtopics": [
+                {
+                  "id": "M31T1S1",
+                  "title": "Tipos y miembros",
+                  "microtopics": [
+                    {
+                      "id": "U3101",
+                      "title": "Parámetros de tipo de clase",
+                      "description": "Relacionar T con su argumento de referencia y rechazar primitivos o cantidades incorrectas de argumentos.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U1301",
+                        "U909"
+                      ]
+                    },
+                    {
+                      "id": "U3102",
+                      "title": "Sustitución en miembros",
+                      "description": "Deducir tipos de campos, parámetros y resultados al usar una instancia parametrizada.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3101",
+                        "U1902"
+                      ]
+                    },
+                    {
+                      "id": "U3103",
+                      "title": "Contexto estático genérico",
+                      "description": "Detectar el uso ilegal del parámetro de la clase en un miembro estático.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3102"
+                      ]
+                    },
+                    {
+                      "id": "U3104",
+                      "title": "Interfaces parametrizadas",
+                      "description": "Seguir la fijación o propagación de un argumento desde una implementación hasta su contrato.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3101",
+                        "U2102"
+                      ]
+                    },
+                    {
+                      "id": "U3105",
+                      "title": "Herencia de parametrizaciones incompatibles",
+                      "description": "Detectar dos rutas que heredan la misma interfaz genérica con argumentos distintos.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3104",
+                        "U2103"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M31T1S2",
+                  "title": "Métodos y constructores",
+                  "microtopics": [
+                    {
+                      "id": "U3106",
+                      "title": "Parámetro propio de método",
+                      "description": "Reconocer la lista anterior al resultado y distinguir su alcance del parámetro homónimo de la clase.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3101",
+                        "U1401"
+                      ]
+                    },
+                    {
+                      "id": "U3107",
+                      "title": "Constructor genérico",
+                      "description": "Distinguir parámetros propios del constructor de los parámetros de la clase incluso si esta no es genérica.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3106",
+                        "U1501"
+                      ]
+                    },
+                    {
+                      "id": "U3108",
+                      "title": "Argumentos de tipo explícitos",
+                      "description": "Ubicar el testigo de tipo en una invocación y verificar la compatibilidad de los argumentos tras sustituirlo.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3106",
+                        "U1406"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M31T1S3",
+                  "title": "Límites",
+                  "microtopics": [
+                    {
+                      "id": "U3109",
+                      "title": "Límite superior simple",
+                      "description": "Determinar los miembros utilizables dentro del cuerpo con T sin límite explícito o con T extends Tipo.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3102"
+                      ]
+                    },
+                    {
+                      "id": "U3110",
+                      "title": "Intersección de límites",
+                      "description": "Validar una cota de clase solo en primera posición, exigir interfaces en posiciones posteriores y rechazar cotas adicionales tras una variable de tipo.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3109",
+                        "U2103"
+                      ]
+                    },
+                    {
+                      "id": "U3111",
+                      "title": "Satisfacción de varios límites",
+                      "description": "Comprobar que un argumento satisface simultáneamente todos los contratos de una intersección legal.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3110",
+                        "U3105"
+                      ]
+                    },
+                    {
+                      "id": "U3112",
+                      "title": "Límite recursivo",
+                      "description": "Comprobar una restricción como T extends Contrato<T> sustituyendo un tipo concreto.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3109",
+                        "U3104"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M31T2",
+              "title": "Compatibilidad y captura",
+              "subtopics": [
+                {
+                  "id": "M31T2S1",
+                  "title": "Variación de argumentos",
+                  "microtopics": [
+                    {
+                      "id": "U3113",
+                      "title": "Invariancia",
+                      "description": "Distinguir la herencia entre tipos parametrizados de la relación entre sus argumentos sin trasladar la covarianza de arreglos.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3102"
+                      ]
+                    },
+                    {
+                      "id": "U3114",
+                      "title": "Comodín sin límite",
+                      "description": "Determinar el tipo seguro de lectura y por qué solo null se puede proporcionar directamente como valor de un parámetro desconocido sin cota explícita.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3113"
+                      ]
+                    },
+                    {
+                      "id": "U3115",
+                      "title": "Comodín superior",
+                      "description": "Determinar qué puede leerse como T de una Caja<? extends T> y por qué no se garantiza la escritura de T.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3114",
+                        "U3109"
+                      ]
+                    },
+                    {
+                      "id": "U3116",
+                      "title": "Comodín inferior",
+                      "description": "Deducir qué subtipos de T pueden suministrarse a Caja<? super T> y el tipo de lectura garantizado si la clase no declara cota.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3113"
+                      ]
+                    },
+                    {
+                      "id": "U3117",
+                      "title": "Asignación entre comodines",
+                      "description": "Validar el sentido de las conversiones entre cotas superiores o inferiores de una misma declaración.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3115",
+                        "U3116"
+                      ]
+                    },
+                    {
+                      "id": "U3118",
+                      "title": "Productor y consumidor",
+                      "description": "Elegir extends o super según el flujo de datos de una transferencia y reconocer cuándo conviene compartir un parámetro de tipo.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3115",
+                        "U3116"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M31T2S2",
+                  "title": "Identidad del tipo desconocido",
+                  "microtopics": [
+                    {
+                      "id": "U3119",
+                      "title": "Conversión de captura",
+                      "description": "Explicar por qué dos referencias con el mismo comodín no garantizan el mismo tipo concreto.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3114"
+                      ]
+                    },
+                    {
+                      "id": "U3120",
+                      "title": "Auxiliar de captura",
+                      "description": "Determinar cómo un método con parámetro de tipo propio conserva la relación entre lectura y escritura sobre un único objeto.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3119",
+                        "U3106"
+                      ]
+                    },
+                    {
+                      "id": "U3121",
+                      "title": "Restricciones de comodines",
+                      "description": "Distinguir un argumento desconocido en una referencia de su uso ilegal como argumento explícito de método o de creación directa.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3114",
+                        "U3106"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M31T3",
+              "title": "Inferencia en compilación",
+              "subtopics": [
+                {
+                  "id": "M31T3S1",
+                  "title": "Tipo objetivo",
+                  "microtopics": [
+                    {
+                      "id": "U3122",
+                      "title": "Diamante en new",
+                      "description": "Deducir argumentos a partir del destino y del constructor y distinguir <> de omitir la parametrización.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3101",
+                        "U1503"
+                      ]
+                    },
+                    {
+                      "id": "U3123",
+                      "title": "Diamante y constructor genérico",
+                      "description": "Detectar la combinación ilegal de diamante con argumentos explícitos propios del constructor.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3122",
+                        "U3107"
+                      ]
+                    },
+                    {
+                      "id": "U3124",
+                      "title": "Inferencia desde argumentos",
+                      "description": "Resolver restricciones sencillas de una invocación genérica con parámetros repetidos y comprobar el límite declarado.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3106",
+                        "U3109"
+                      ]
+                    },
+                    {
+                      "id": "U3125",
+                      "title": "Inferencia desde el destino",
+                      "description": "Determinar cómo el destino interviene en el tipo de una llamada genérica cuando los argumentos no bastan.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3124",
+                        "U1404"
+                      ]
+                    },
+                    {
+                      "id": "U3126",
+                      "title": "Inferencia sin destino con var",
+                      "description": "Predecir el argumento inferido al eliminar el tipo objetivo de una fábrica o construcción con diamante.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3125",
+                        "U3122",
+                        "U612"
+                      ]
+                    },
+                    {
+                      "id": "U3147",
+                      "title": "Proyección de capturas con var",
+                      "description": "Determinar por qué el tipo inferido para una lectura de Caja<? extends Number> puede ser Number aunque el tipo capturado sea desconocido.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3126",
+                        "U3119",
+                        "U3115"
+                      ]
+                    },
+                    {
+                      "id": "U3127",
+                      "title": "Sobrecarga genérica",
+                      "description": "Separar inferencia de aplicabilidad y selección del candidato más específico sin usar el retorno para desempatar.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3124",
+                        "U1418",
+                        "U1419"
+                      ]
+                    },
+                    {
+                      "id": "U3128",
+                      "title": "Diamante con clase anónima",
+                      "description": "Detectar métodos no privados adicionales que incumplen la obligación de sobrescribir al utilizar diamante.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3122",
+                        "U2214"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M31T4",
+              "title": "Borrado y seguridad de tipos",
+              "subtopics": [
+                {
+                  "id": "M31T4S1",
+                  "title": "Representación",
+                  "microtopics": [
+                    {
+                      "id": "U3129",
+                      "title": "Borrado de tipos",
+                      "description": "Obtener el tipo borrado de una parametrización o de una variable según su primer límite.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3110"
+                      ]
+                    },
+                    {
+                      "id": "U3130",
+                      "title": "Colisión de firmas borradas",
+                      "description": "Detectar sobrecargas cuyas listas de parámetros se vuelven idénticas por borrado.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3129"
+                      ]
+                    },
+                    {
+                      "id": "U3148",
+                      "title": "Borrados en límites múltiples",
+                      "description": "Detectar dos cotas de una intersección con el mismo borrado aunque sus argumentos difieran.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3129"
+                      ]
+                    },
+                    {
+                      "id": "U3131",
+                      "title": "Método puente",
+                      "description": "Reconocer cuándo el compilador conserva el despacho polimórfico mediante un método sintético tras el borrado.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3129",
+                        "U1906"
+                      ]
+                    },
+                    {
+                      "id": "U3132",
+                      "title": "Tipos reificables",
+                      "description": "Distinguir parametrizaciones con comodines sin límite de tipos cuyos argumentos concretos no pueden comprobarse en ejecución.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3129",
+                        "U3114"
+                      ]
+                    },
+                    {
+                      "id": "U3133",
+                      "title": "Creación con una variable de tipo",
+                      "description": "Explicar por qué new T() y T.class no identifican una clase concreta disponible en ejecución.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3129"
+                      ]
+                    },
+                    {
+                      "id": "U3134",
+                      "title": "Restricciones de excepciones genéricas",
+                      "description": "Distinguir la prohibición de subclases genéricas de Throwable y catch de T del uso permitido de una variable acotada en throws.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3129",
+                        "U2901"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M31T4S2",
+                  "title": "Compatibilidad heredada",
+                  "microtopics": [
+                    {
+                      "id": "U3135",
+                      "title": "Tipo raw frente a comodín",
+                      "description": "Deducir el tipo borrado de un miembro usado mediante una referencia sin parametrizar y distinguirlo del acceso con captura.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3129",
+                        "U3114"
+                      ]
+                    },
+                    {
+                      "id": "U3136",
+                      "title": "Conversión no comprobada",
+                      "description": "Identificar la dirección de asignación entre raw y parametrizado que genera una advertencia unchecked.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3135"
+                      ]
+                    },
+                    {
+                      "id": "U3137",
+                      "title": "Cast no comprobado",
+                      "description": "Distinguir un cast ilegal, una comprobación completa y una conversión que no puede verificar los argumentos de tipo.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3136",
+                        "U1919",
+                        "U3132"
+                      ]
+                    },
+                    {
+                      "id": "U3138",
+                      "title": "Contaminación del heap",
+                      "description": "Localizar la escritura insegura mediante un alias raw y la lectura posterior que puede fallar por un cast insertado.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3136"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M31T4S3",
+                  "title": "Arreglos y aridad variable",
+                  "microtopics": [
+                    {
+                      "id": "U3139",
+                      "title": "Creación de arreglos genéricos",
+                      "description": "Distinguir las declaraciones T[] y Caja<String>[] de las expresiones de creación permitidas, como new Caja<?>[2].",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3132"
+                      ]
+                    },
+                    {
+                      "id": "U3140",
+                      "title": "Varargs no reificables",
+                      "description": "Identificar advertencias en la declaración y en la creación implícita del arreglo de argumentos.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3139"
+                      ]
+                    },
+                    {
+                      "id": "U3141",
+                      "title": "Contaminación mediante varargs",
+                      "description": "Seguir una escritura incompatible a través de Object[] que supera la comprobación del componente borrado y falla al leer.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S3"
+                      ],
+                      "prerequisites": [
+                        "U3140",
+                        "U1924",
+                        "U3138"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M31T5",
+              "title": "Patrones con tipos parametrizados",
+              "subtopics": [
+                {
+                  "id": "M31T5S1",
+                  "title": "Compatibilidad estática",
+                  "microtopics": [
+                    {
+                      "id": "U3142",
+                      "title": "Instanceof con argumentos de tipo",
+                      "description": "Determinar cuándo el tipo estático permite comprobar una parametrización no reificable sin conversión unchecked.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U3137",
+                        "U1921"
+                      ]
+                    },
+                    {
+                      "id": "U3143",
+                      "title": "Patrón de tipo parametrizado",
+                      "description": "Decidir qué patrón permite vincular argumentos concretos y cuándo se necesita un comodín para evitar una prueba insegura.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U3142",
+                        "U2802"
+                      ]
+                    },
+                    {
+                      "id": "U3144",
+                      "title": "Inferencia en patrones de record genérico",
+                      "description": "Deducir argumentos omitidos a partir del selector y determinar el tipo de los componentes capturados con var.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U3143",
+                        "U2811"
+                      ]
+                    },
+                    {
+                      "id": "U3145",
+                      "title": "Dominancia tras borrado",
+                      "description": "Determinar si un patrón parametrizado domina otro aplicable al comparar los tipos borrados.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U3143",
+                        "U2827"
+                      ]
+                    },
+                    {
+                      "id": "U3146",
+                      "title": "Exhaustividad sellada genérica",
+                      "description": "Descartar subtipos permitidos incompatibles con la parametrización del selector antes de comprobar cobertura.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "OO5"
+                      ],
+                      "prerequisites": [
+                        "U3143",
+                        "U2833",
+                        "U3104"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "Clases, interfaces, constructores y métodos genéricos, parámetros de tipo, inferencia y diamante, límites simples y múltiples, invariancia, wildcards sin límite y con extends/super, captura y PECS, raw types, conversiones unchecked, borrado de tipos, tipos reificables, heap pollution, varargs genéricos y restricciones de creación de arreglos e instanceof. Inferencia en invocaciones y sobrecarga genérica, límites de la inferencia con var; métodos puente como profundización. Aplicaciones en colecciones y streams en niveles posteriores; completar las reglas de instanceof y patrones parametrizados de M28 que dependan de genéricos."
         },
         {
           "id": "M32",
           "title": "Anotaciones estándar y reglas de uso",
           "scope": "Sintaxis y aplicación de anotaciones, efectos en compilación, advertencias y restricciones de Override, FunctionalInterface, Deprecated, SuppressWarnings y SafeVarargs; distinguir declaración de anotaciones, elementos, Target, Retention y demás metaanotaciones como profundización, sin exigir reflexión avanzada. Relacionar SafeVarargs con heap pollution de M31 y FunctionalInterface con M21 y M43.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M32T1",
+              "title": "Anotaciones del compilador",
+              "subtopics": [
+                {
+                  "id": "M32T1S1",
+                  "title": "Forma y comprobación",
+                  "microtopics": [
+                    {
+                      "id": "U3201",
+                      "title": "Aplicación de una anotación",
+                      "description": "Reconocer una anotación marcadora, la forma abreviada de value y los pares nombre y valor en una declaración.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S2"
+                      ],
+                      "prerequisites": [
+                        "U1401"
+                      ]
+                    },
+                    {
+                      "id": "U3202",
+                      "title": "Comprobación con @Override",
+                      "description": "Detectar firmas que no sobrescriben ni implementan un método y distinguir la sobrecarga accidental.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S2"
+                      ],
+                      "prerequisites": [
+                        "U3201",
+                        "U2109"
+                      ]
+                    },
+                    {
+                      "id": "U3203",
+                      "title": "Casos especiales de @Override",
+                      "description": "Validar la anotación en declaraciones equivalentes a métodos públicos de Object en interfaces y en accesores explícitos de records.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S2"
+                      ],
+                      "prerequisites": [
+                        "U3202",
+                        "U2114",
+                        "U2604"
+                      ]
+                    },
+                    {
+                      "id": "U3204",
+                      "title": "Uso de @FunctionalInterface",
+                      "description": "Determinar si el compilador acepta la anotación sin atribuirle la creación del contrato funcional.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S2"
+                      ],
+                      "prerequisites": [
+                        "U3201",
+                        "U2703"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M32T1S2",
+                  "title": "Obsolescencia y advertencias",
+                  "microtopics": [
+                    {
+                      "id": "U3205",
+                      "title": "Efecto de @Deprecated",
+                      "description": "Distinguir la advertencia por uso de una API obsoleta de un error que impide compilar y del aviso documental @deprecated.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S2"
+                      ],
+                      "prerequisites": [
+                        "U3201"
+                      ]
+                    },
+                    {
+                      "id": "U3206",
+                      "title": "Metadatos de obsolescencia",
+                      "description": "Interpretar since y forRemoval y distinguir la advertencia de eliminación prevista de la de obsolescencia ordinaria.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S2"
+                      ],
+                      "prerequisites": [
+                        "U3205"
+                      ]
+                    },
+                    {
+                      "id": "U3207",
+                      "title": "Ámbito de @SuppressWarnings",
+                      "description": "Determinar qué declaraciones anidadas quedan cubiertas por una supresión sin ocultar errores de compilación.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S2"
+                      ],
+                      "prerequisites": [
+                        "U3201",
+                        "U3136"
+                      ]
+                    },
+                    {
+                      "id": "U3208",
+                      "title": "Claves de advertencia",
+                      "description": "Elegir entre unchecked, rawtypes, deprecation y removal en javac y combinar claves mediante un arreglo.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S2"
+                      ],
+                      "prerequisites": [
+                        "U3207",
+                        "U3206"
+                      ]
+                    },
+                    {
+                      "id": "U3218",
+                      "title": "Diagnóstico con javac",
+                      "description": "Relacionar -Xlint:unchecked y -Xlint:rawtypes con las advertencias concretas antes de decidir si una supresión local está justificada.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S2"
+                      ],
+                      "prerequisites": [
+                        "U3208",
+                        "U204"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M32T1S3",
+                  "title": "Seguridad de argumentos variables",
+                  "microtopics": [
+                    {
+                      "id": "U3209",
+                      "title": "Declaraciones aptas para @SafeVarargs",
+                      "description": "Validar constructores y métodos static, final o private de aridad variable y rechazar métodos sobrescribibles.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S2"
+                      ],
+                      "prerequisites": [
+                        "U3201",
+                        "U3140",
+                        "U1909"
+                      ]
+                    },
+                    {
+                      "id": "U3210",
+                      "title": "Alcance de @SafeVarargs",
+                      "description": "Distinguir las advertencias suprimidas en declaración y llamadas de los usos inseguros del arreglo que siguen siendo posibles.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S2"
+                      ],
+                      "prerequisites": [
+                        "U3209",
+                        "U3141"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M32T2",
+              "title": "Definición de anotaciones",
+              "subtopics": [
+                {
+                  "id": "M32T2S1",
+                  "title": "Contrato de elementos",
+                  "microtopics": [
+                    {
+                      "id": "U3211",
+                      "title": "Interfaz de anotación",
+                      "description": "Reconocer @interface y los tipos de retorno admisibles de sus elementos sin parámetros.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3201"
+                      ]
+                    },
+                    {
+                      "id": "U3212",
+                      "title": "Valores de elementos",
+                      "description": "Distinguir valores obligatorios y predeterminados y validar constantes, literales de clase, enumeraciones y anotaciones anidadas.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3211"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M32T2S2",
+                  "title": "Metaanotaciones",
+                  "microtopics": [
+                    {
+                      "id": "U3213",
+                      "title": "Destinos con @Target",
+                      "description": "Determinar si una anotación se admite en una declaración o en un uso de tipo según ElementType.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3211"
+                      ]
+                    },
+                    {
+                      "id": "U3214",
+                      "title": "Persistencia con @Retention",
+                      "description": "Distinguir SOURCE, CLASS y RUNTIME e identificar la retención por defecto.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3211"
+                      ]
+                    },
+                    {
+                      "id": "U3215",
+                      "title": "Herencia con @Inherited",
+                      "description": "Delimitar la herencia de anotaciones de clases frente a interfaces o miembros.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3211",
+                        "U1801"
+                      ]
+                    },
+                    {
+                      "id": "U3216",
+                      "title": "Repetición con @Repeatable",
+                      "description": "Identificar el contenedor requerido y el arreglo que representa varias apariciones de una anotación.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3211"
+                      ]
+                    },
+                    {
+                      "id": "U3217",
+                      "title": "Documentación con @Documented",
+                      "description": "Reconocer cuándo una anotación forma parte de la documentación pública generada.",
+                      "kind": "P",
+                      "objectiveIds": [],
+                      "prerequisites": [
+                        "U3211"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "M33",
           "title": "Fundamentos de Java Logging API",
-          "topics": [],
+          "topics": [
+            {
+              "id": "M33T1",
+              "title": "Registradores y niveles",
+              "subtopics": [
+                {
+                  "id": "M33T1S1",
+                  "title": "Identidad y jerarquía",
+                  "microtopics": [
+                    {
+                      "id": "U3301",
+                      "title": "Obtención de Logger",
+                      "description": "Identificar por nombre un registrador de java.util.logging con Logger.getLogger y reconocer el nombre vacío de la raíz.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U1406"
+                      ]
+                    },
+                    {
+                      "id": "U3302",
+                      "title": "Jerarquía de nombres",
+                      "description": "Deducir el padre existente más próximo por segmentos separados por puntos sin exigir que coincidan con paquetes reales.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3301"
+                      ]
+                    },
+                    {
+                      "id": "U3303",
+                      "title": "Orden de Level",
+                      "description": "Ordenar FINEST, FINER, FINE, CONFIG, INFO, WARNING y SEVERE y distinguir los umbrales ALL y OFF.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3301"
+                      ]
+                    },
+                    {
+                      "id": "U3304",
+                      "title": "Nivel efectivo",
+                      "description": "Seguir la búsqueda del primer nivel no nulo en los ancestros sin confundirlo con getLevel del registrador local.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3303",
+                        "U3302"
+                      ]
+                    },
+                    {
+                      "id": "U3305",
+                      "title": "Admisión de un mensaje",
+                      "description": "Predecir isLoggable por nivel y distinguir esa decisión inicial de la publicación efectiva.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3304"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M33T2",
+              "title": "Generación y salida de registros",
+              "subtopics": [
+                {
+                  "id": "M33T2S1",
+                  "title": "Contenido del evento",
+                  "microtopics": [
+                    {
+                      "id": "U3306",
+                      "title": "Métodos de registro",
+                      "description": "Relacionar info, warning y severe con la llamada equivalente a log que recibe Level y mensaje.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3305"
+                      ]
+                    },
+                    {
+                      "id": "U3307",
+                      "title": "Parámetros de un mensaje",
+                      "description": "Asociar marcadores numerados con un argumento o un Object[] cuando el formateador aplica formatMessage.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3306",
+                        "U1205"
+                      ]
+                    },
+                    {
+                      "id": "U3308",
+                      "title": "Registro de una excepción",
+                      "description": "Distinguir el Throwable adjunto a un registro de su mensaje o su uso como parámetro de sustitución.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3306",
+                        "U2919"
+                      ]
+                    },
+                    {
+                      "id": "U3316",
+                      "title": "Sobrecargas de Logger.log",
+                      "description": "Determinar si el tipo estático del tercer argumento selecciona Throwable, Object u Object[] y detectar la ambigüedad de null sin tipo.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3308",
+                        "U3307",
+                        "U1904"
+                      ]
+                    },
+                    {
+                      "id": "U3309",
+                      "title": "Costo de los argumentos",
+                      "description": "Determinar qué expresiones de una llamada directa se evalúan aunque se descarte el mensaje y cuándo protegerlas con isLoggable.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3306",
+                        "U735"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M33T2S2",
+                  "title": "Publicación",
+                  "microtopics": [
+                    {
+                      "id": "U3310",
+                      "title": "Filtro de Logger",
+                      "description": "Determinar cuándo un Filter puede descartar un LogRecord admitido por el umbral inicial.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3305"
+                      ]
+                    },
+                    {
+                      "id": "U3311",
+                      "title": "Destino mediante Handler",
+                      "description": "Identificar qué manejadores aceptan el registro según sus propios niveles y filtros.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3310"
+                      ]
+                    },
+                    {
+                      "id": "U3312",
+                      "title": "Propagación a manejadores superiores",
+                      "description": "Predecir recorridos y duplicados con useParentHandlers sin volver a aplicar los niveles o filtros de los Logger ancestros.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3311"
+                      ]
+                    },
+                    {
+                      "id": "U3313",
+                      "title": "Representación con Formatter",
+                      "description": "Distinguir el formato final producido por Formatter del mensaje parametrizado y del destino del Handler.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3311",
+                        "U3307"
+                      ]
+                    },
+                    {
+                      "id": "U3314",
+                      "title": "Configuración básica de consola",
+                      "description": "Diagnosticar por qué no aparece un mensaje al configurar por separado Logger y ConsoleHandler y comprobar su asociación.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3312",
+                        "U3313"
+                      ]
+                    },
+                    {
+                      "id": "U3315",
+                      "title": "Configuración al arrancar",
+                      "description": "Identificar el archivo elegido mediante java.util.logging.config.file y relacionar las propiedades básicas de nivel y manejadores con la salida.",
+                      "kind": "S",
+                      "objectiveIds": [
+                        "S1"
+                      ],
+                      "prerequisites": [
+                        "U3314",
+                        "U206"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
           "scope": "java.util.logging: Logger, obtención y jerarquía de registradores, Level, mensajes y parámetros, métodos de registro, registro de excepciones, filtrado por nivel efectivo, nociones de Handler, Formatter y configuración básica. Evitar frameworks externos y configuración avanzada; dependencia java.logging en proyectos modulares se retoma en M58."
         },
         {
           "id": "M34",
           "title": "API java.time: fechas, horas, instantes, duraciones y zonas horarias",
           "scope": "LocalDate, LocalTime, LocalDateTime, Instant, OffsetDateTime, ZonedDateTime, ZoneId y ZoneOffset; creación, acceso, comparación y operaciones inmutables; Period frente a Duration, unidades y ajustes temporales, diferencias entre valores locales e instantes, conversiones y horario de verano (huecos y solapamientos), excepciones por operaciones incompatibles. Parsing y formateo ISO básico; formateo localizado y patrones personalizados en M35.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M34T1",
+              "title": "Valores locales e inmutabilidad",
+              "subtopics": [
+                {
+                  "id": "M34T1S1",
+                  "title": "Creación",
+                  "microtopics": [
+                    {
+                      "id": "U3401",
+                      "title": "Elección del tipo local",
+                      "description": "Distinguir LocalDate, LocalTime y LocalDateTime según los datos disponibles y reconocer la ausencia de zona.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U1406"
+                      ]
+                    },
+                    {
+                      "id": "U3402",
+                      "title": "Fecha de calendario",
+                      "description": "Validar LocalDate.of con mes numérico o Month y detectar fechas inexistentes mediante DateTimeException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3401",
+                        "U2302",
+                        "U2901"
+                      ]
+                    },
+                    {
+                      "id": "U3403",
+                      "title": "Campos y años bisiestos",
+                      "description": "Deducir día del año y longitud de febrero con isLeapYear, lengthOfMonth y getDayOfYear.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3402"
+                      ]
+                    },
+                    {
+                      "id": "U3404",
+                      "title": "Mes y día de semana",
+                      "description": "Distinguir el valor ISO de Month y DayOfWeek de ordinal y de los campos numéricos del calendario.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3402"
+                      ]
+                    },
+                    {
+                      "id": "U3405",
+                      "title": "Hora local y precisión",
+                      "description": "Validar LocalTime.of, los campos omitidos y el intervalo de getNano sin admitir 24 como hora.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3401"
+                      ]
+                    },
+                    {
+                      "id": "U3406",
+                      "title": "Composición de fecha y hora",
+                      "description": "Construir LocalDateTime con of o atTime y recuperar sus partes mediante toLocalDate y toLocalTime.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3402",
+                        "U3405"
+                      ]
+                    },
+                    {
+                      "id": "U3407",
+                      "title": "Lectura del reloj local",
+                      "description": "Determinar qué información aporta now en cada tipo local y por qué dos lecturas sucesivas no forman una instantánea garantizada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3406"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M34T1S2",
+                  "title": "Operaciones",
+                  "microtopics": [
+                    {
+                      "id": "U3408",
+                      "title": "Resultados inmutables",
+                      "description": "Seguir operaciones encadenadas y distinguir el resultado devuelto de la referencia original al omitir una reasignación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3406",
+                        "U2511"
+                      ]
+                    },
+                    {
+                      "id": "U3409",
+                      "title": "Ajuste al último día válido",
+                      "description": "Predecir el resultado de sumar meses o años a un fin de mes y detectar cuándo la operación inversa pierde el día original.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3408",
+                        "U3403"
+                      ]
+                    },
+                    {
+                      "id": "U3410",
+                      "title": "Reemplazo de campos",
+                      "description": "Contrastar el ajuste de withMonth con el rechazo de un día inexistente por withDayOfMonth.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3409"
+                      ]
+                    },
+                    {
+                      "id": "U3411",
+                      "title": "Cruce de medianoche",
+                      "description": "Distinguir la vuelta modular de LocalTime de la actualización de fecha en LocalDateTime al sumar o restar horas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3408"
+                      ]
+                    },
+                    {
+                      "id": "U3412",
+                      "title": "Orden local",
+                      "description": "Usar isBefore, isAfter, equals y el signo de compareTo para ordenar valores locales del mismo tipo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3406"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M34T1S3",
+                  "title": "Unidades y ajustes",
+                  "microtopics": [
+                    {
+                      "id": "U3413",
+                      "title": "Unidades de ChronoUnit",
+                      "description": "Determinar qué unidades admiten fecha, hora o fecha con hora y cuándo surge UnsupportedTemporalTypeException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3408"
+                      ]
+                    },
+                    {
+                      "id": "U3414",
+                      "title": "Campos de ChronoField",
+                      "description": "Comprobar la disponibilidad de un campo con isSupported y distinguir lecturas con get y getLong cuando el rango no cabe en int.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3413"
+                      ]
+                    },
+                    {
+                      "id": "U3415",
+                      "title": "Unidades completas entre valores",
+                      "description": "Calcular el signo y el truncamiento de until y ChronoUnit.between con extremos compatibles.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3413",
+                        "U3412"
+                      ]
+                    },
+                    {
+                      "id": "U3416",
+                      "title": "Ajustes de calendario",
+                      "description": "Determinar la fecha obtenida con firstDayOfMonth y lastDayOfMonth mediante with y TemporalAdjusters.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3404",
+                        "U3408"
+                      ]
+                    },
+                    {
+                      "id": "U3417",
+                      "title": "Ajuste por día de semana",
+                      "description": "Distinguir next y previous de sus variantes OrSame cuando el día de partida coincide.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3416"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M34T2",
+              "title": "Cantidades temporales",
+              "subtopics": [
+                {
+                  "id": "M34T2S1",
+                  "title": "Period",
+                  "microtopics": [
+                    {
+                      "id": "U3418",
+                      "title": "Componentes de Period",
+                      "description": "Interpretar años, meses y días de of y la conversión de semanas a días de ofWeeks.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3402"
+                      ]
+                    },
+                    {
+                      "id": "U3419",
+                      "title": "Normalización de meses",
+                      "description": "Predecir normalized y distinguir igualdad de componentes de equivalencia tras normalizar sin convertir días en meses.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3418"
+                      ]
+                    },
+                    {
+                      "id": "U3420",
+                      "title": "Aplicación de un periodo",
+                      "description": "Seguir la combinación de años y meses antes de añadir días y distinguirla de sumas sucesivas al final del mes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3418",
+                        "U3409"
+                      ]
+                    },
+                    {
+                      "id": "U3421",
+                      "title": "Period.between",
+                      "description": "Descomponer el intervalo dirigido entre fechas en meses completos y días restantes con extremo final exclusivo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3420",
+                        "U3412"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M34T2S2",
+                  "title": "Duration",
+                  "microtopics": [
+                    {
+                      "id": "U3422",
+                      "title": "Duración exacta",
+                      "description": "Relacionar ofDays, ofHours, ofMinutes y ofSeconds con segundos transcurridos y días fijos de 24 horas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3405"
+                      ]
+                    },
+                    {
+                      "id": "U3423",
+                      "title": "Fracciones y signo en Duration",
+                      "description": "Interpretar segundos negativos con un ajuste de nanosegundos no negativo al consultar getSeconds y getNano.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3422"
+                      ]
+                    },
+                    {
+                      "id": "U3424",
+                      "title": "Totales frente a partes",
+                      "description": "Distinguir toMinutes de toMinutesPart y toHours de toHoursPart para cantidades que exceden un día.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3422"
+                      ]
+                    },
+                    {
+                      "id": "U3425",
+                      "title": "Duration.between local",
+                      "description": "Calcular una duración dirigida entre horas o fechas con hora sin suponer automáticamente el día siguiente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3422",
+                        "U3411"
+                      ]
+                    },
+                    {
+                      "id": "U3426",
+                      "title": "Compatibilidad de cantidades",
+                      "description": "Identificar qué unidades no nulas impiden aplicar un Period a una hora o una Duration a una fecha sin hora.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3422",
+                        "U3418",
+                        "U3413"
+                      ]
+                    },
+                    {
+                      "id": "U3427",
+                      "title": "Aritmética de cantidades",
+                      "description": "Identificar por qué invocar una fábrica estática a través de un Period o Duration previo no acumula sus componentes como lo hace plus.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3422",
+                        "U3418"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M34T3",
+              "title": "Línea temporal y zonas",
+              "subtopics": [
+                {
+                  "id": "M34T3S1",
+                  "title": "Instant",
+                  "microtopics": [
+                    {
+                      "id": "U3428",
+                      "title": "Origen de Instant",
+                      "description": "Relacionar EPOCH, ofEpochSecond y ofEpochMilli con un punto anterior o posterior al origen UTC.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3423"
+                      ]
+                    },
+                    {
+                      "id": "U3450",
+                      "title": "Normalización del ajuste de nanosegundos",
+                      "description": "Deducir el segundo de época y la fracción resultante de Instant.ofEpochSecond con un ajuste negativo o superior a un segundo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3428"
+                      ]
+                    },
+                    {
+                      "id": "U3429",
+                      "title": "Precisión del instante",
+                      "description": "Deducir qué precisión se pierde al convertir un Instant a milisegundos y reconstruirlo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3428"
+                      ]
+                    },
+                    {
+                      "id": "U3430",
+                      "title": "Operaciones sobre Instant",
+                      "description": "Determinar unidades admitidas y distinguir un día exacto de una operación de meses no soportada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3428",
+                        "U3413"
+                      ]
+                    },
+                    {
+                      "id": "U3431",
+                      "title": "Tiempo transcurrido",
+                      "description": "Ordenar instantes con isBefore o isAfter y determinar la duración entre dos lecturas del reloj.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3430",
+                        "U3425"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M34T3S2",
+                  "title": "Desplazamiento y región",
+                  "microtopics": [
+                    {
+                      "id": "U3432",
+                      "title": "Desplazamiento UTC",
+                      "description": "Interpretar ZoneOffset.UTC y desplazamientos firmados con límites de ±18 horas y coherencia de signos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3406"
+                      ]
+                    },
+                    {
+                      "id": "U3433",
+                      "title": "Identificador de zona",
+                      "description": "Distinguir ZoneId regional de un desplazamiento fijo y reconocer el efecto de systemDefault o de un ID desconocido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3432"
+                      ]
+                    },
+                    {
+                      "id": "U3434",
+                      "title": "OffsetDateTime e instante",
+                      "description": "Convertir una fecha y hora con desplazamiento a Instant y reconstruir el valor local para otro desplazamiento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3432",
+                        "U3428"
+                      ]
+                    },
+                    {
+                      "id": "U3435",
+                      "title": "Cambio de desplazamiento",
+                      "description": "Contrastar withOffsetSameInstant y withOffsetSameLocal identificando qué dato se conserva.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3434"
+                      ]
+                    },
+                    {
+                      "id": "U3436",
+                      "title": "Igualdad de OffsetDateTime",
+                      "description": "Distinguir isEqual de equals y del desempate local de compareTo para el mismo instante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3435",
+                        "U3412"
+                      ]
+                    },
+                    {
+                      "id": "U3437",
+                      "title": "Construcción de ZonedDateTime",
+                      "description": "Determinar qué reglas intervienen al asociar una zona a una hora local frente a proyectar un instante en esa zona.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3433",
+                        "U3434"
+                      ]
+                    },
+                    {
+                      "id": "U3438",
+                      "title": "Pérdida de información de zona",
+                      "description": "Identificar qué se conserva al convertir a LocalDateTime, OffsetDateTime o Instant y si puede recuperarse la región original.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3437"
+                      ]
+                    },
+                    {
+                      "id": "U3439",
+                      "title": "Cambio de región",
+                      "description": "Distinguir withZoneSameInstant y withZoneSameLocal y determinar si cambia el instante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3437",
+                        "U3435"
+                      ]
+                    },
+                    {
+                      "id": "U3440",
+                      "title": "Orden de valores zonificados",
+                      "description": "Comparar igualdad estructural, igualdad temporal y orden natural cuando dos zonas representan el mismo instante.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3439",
+                        "U3436"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M34T3S3",
+                  "title": "Transiciones de horario",
+                  "microtopics": [
+                    {
+                      "id": "U3441",
+                      "title": "Desplazamientos válidos",
+                      "description": "Interpretar cero, uno o dos desplazamientos de ZoneRules.getValidOffsets para una fecha y hora local.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3437"
+                      ]
+                    },
+                    {
+                      "id": "U3442",
+                      "title": "Hueco horario",
+                      "description": "Predecir el ajuste hacia delante por la duración real del hueco al resolver una hora inexistente con atZone.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3441"
+                      ]
+                    },
+                    {
+                      "id": "U3451",
+                      "title": "Inicio civil de un día",
+                      "description": "Determinar por qué LocalDate.atStartOfDay con una región devuelve la primera hora válida aunque no sea medianoche.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3442"
+                      ]
+                    },
+                    {
+                      "id": "U3443",
+                      "title": "Solapamiento horario",
+                      "description": "Determinar el desplazamiento inicial elegido por atZone y seleccionar la otra ocurrencia mediante withEarlierOffsetAtOverlap o withLaterOffsetAtOverlap.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3441"
+                      ]
+                    },
+                    {
+                      "id": "U3444",
+                      "title": "Resolución estricta de zona",
+                      "description": "Detectar cuándo ZonedDateTime.ofStrict rechaza la combinación de valor local, desplazamiento y región.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3443",
+                        "U3442"
+                      ]
+                    },
+                    {
+                      "id": "U3445",
+                      "title": "Día civil frente a 24 horas",
+                      "description": "Contrastar plusDays y Period con plusHours y Duration al cruzar una transición y calcular el tiempo real transcurrido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3442",
+                        "U3443",
+                        "U3420"
+                      ]
+                    },
+                    {
+                      "id": "U3446",
+                      "title": "Desplazamiento preferido",
+                      "description": "Determinar si se conserva el desplazamiento anterior al ajustar la fecha local de un ZonedDateTime hacia un solapamiento.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3443"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M34T4",
+              "title": "Intercambio ISO",
+              "subtopics": [
+                {
+                  "id": "M34T4S1",
+                  "title": "Texto temporal",
+                  "microtopics": [
+                    {
+                      "id": "U3447",
+                      "title": "Representación ISO local",
+                      "description": "Elegir parse según fecha, hora o fecha con hora y detectar DateTimeParseException por sintaxis o valor inválido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3406"
+                      ]
+                    },
+                    {
+                      "id": "U3448",
+                      "title": "Texto con desplazamiento o región",
+                      "description": "Distinguir Z, desplazamiento numérico y región entre corchetes al interpretar texto ISO con Instant, OffsetDateTime o ZonedDateTime.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3437",
+                        "U3447"
+                      ]
+                    },
+                    {
+                      "id": "U3449",
+                      "title": "Cantidades ISO",
+                      "description": "Interpretar P y T en Period.parse y Duration.parse y distinguir meses de minutos y días civiles de días exactos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "DT3"
+                      ],
+                      "prerequisites": [
+                        "U3422",
+                        "U3418"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "M35",
           "title": "Internacionalización, localización, parsing y formateo",
           "scope": "Locale y locales predeterminados, categorías, etiquetas de idioma, ResourceBundle de propiedades y clases, búsqueda de candidatos, fallback y claves ausentes. NumberFormat y DecimalFormat para números, monedas y porcentajes, patrones y parsing, MessageFormat y sus argumentos, DateTimeFormatter con estilos, patrones y Locale; distinguir formato de valor subyacente y tratar errores de análisis. API temporal y DST en M34; API heredada solo como contexto cuando sea útil.",
-          "topics": []
+          "topics": [
+            {
+              "id": "M35T1",
+              "title": "Selección de idioma y región",
+              "subtopics": [
+                {
+                  "id": "M35T1S1",
+                  "title": "Identidad de Locale",
+                  "microtopics": [
+                    {
+                      "id": "U3501",
+                      "title": "Componentes de Locale",
+                      "description": "Distinguir idioma, escritura, región y variante de Locale frente a una zona horaria o una codificación.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U1406"
+                      ]
+                    },
+                    {
+                      "id": "U3502",
+                      "title": "Creación de locales",
+                      "description": "Seleccionar constantes, Locale.ROOT o Locale.of con idioma, región y variante sin depender de constructores obsoletos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3501"
+                      ]
+                    },
+                    {
+                      "id": "U3503",
+                      "title": "Etiquetas BCP 47",
+                      "description": "Relacionar forLanguageTag y toLanguageTag con componentes separados por guiones y distinguir el texto producido por toString.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3502"
+                      ]
+                    },
+                    {
+                      "id": "U3504",
+                      "title": "Validación con Locale.Builder",
+                      "description": "Distinguir el rechazo de una etiqueta mal formada con setLanguageTag del análisis tolerante de forLanguageTag.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3503",
+                        "U2901"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M35T1S2",
+                  "title": "Valores predeterminados",
+                  "microtopics": [
+                    {
+                      "id": "U3505",
+                      "title": "Categorías de Locale",
+                      "description": "Distinguir getDefault sin categoría de DISPLAY y FORMAT al elegir nombres visibles o formatos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3502"
+                      ]
+                    },
+                    {
+                      "id": "U3506",
+                      "title": "Cambio del locale predeterminado",
+                      "description": "Determinar el alcance de setDefault global o por categoría y distinguir una selección explícita de una fábrica que usa el valor vigente.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3505"
+                      ]
+                    },
+                    {
+                      "id": "U3507",
+                      "title": "Nombres localizados",
+                      "description": "Determinar qué locale designa el elemento y cuál el idioma de presentación en getDisplayLanguage y getDisplayCountry.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3505"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M35T2",
+              "title": "Recursos localizados en el classpath",
+              "subtopics": [
+                {
+                  "id": "M35T2S1",
+                  "title": "Definición y carga",
+                  "microtopics": [
+                    {
+                      "id": "U3508",
+                      "title": "Nombre base de ResourceBundle",
+                      "description": "Relacionar un nombre base cualificado y un locale con rutas de archivos .properties y el paquete del recurso raíz.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3502",
+                        "U403"
+                      ]
+                    },
+                    {
+                      "id": "U3509",
+                      "title": "Contenido de propiedades",
+                      "description": "Identificar claves, separadores y valores textuales en un bundle de propiedades y distinguirlos del texto formateado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3508"
+                      ]
+                    },
+                    {
+                      "id": "U3510",
+                      "title": "Recursos basados en clases",
+                      "description": "Reconocer una subclase pública de ListResourceBundle con constructor público sin argumentos y pares clave y valor en el Object[][] de getContents.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3508",
+                        "U1214",
+                        "U2007"
+                      ]
+                    },
+                    {
+                      "id": "U3511",
+                      "title": "Prioridad de formatos",
+                      "description": "Determinar qué recurso carga getBundle cuando existe una clase válida y un archivo de propiedades para el mismo candidato.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3510",
+                        "U3509"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M35T2S2",
+                  "title": "Elección del bundle",
+                  "microtopics": [
+                    {
+                      "id": "U3512",
+                      "title": "Candidatos por especificidad",
+                      "description": "Ordenar los candidatos ordinarios desde idioma, región y variante hasta la raíz al buscar el locale solicitado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3508",
+                        "U3503"
+                      ]
+                    },
+                    {
+                      "id": "U3513",
+                      "title": "Candidatos con escritura",
+                      "description": "Determinar las rutas con y sin código de escritura en un locale ordinario con script y región.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3512"
+                      ]
+                    },
+                    {
+                      "id": "U3514",
+                      "title": "Fallback al locale predeterminado",
+                      "description": "Distinguir el hallazgo de un candidato no raíz de la reserva de la raíz mientras se intenta el locale predeterminado.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3512",
+                        "U3505"
+                      ]
+                    },
+                    {
+                      "id": "U3515",
+                      "title": "Resultado de getBundle",
+                      "description": "Identificar mediante getLocale el recurso finalmente elegido y detectar MissingResourceException cuando no hay ninguno.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3514"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M35T2S3",
+                  "title": "Consulta de valores",
+                  "microtopics": [
+                    {
+                      "id": "U3516",
+                      "title": "Cadena de padres",
+                      "description": "Resolver una clave ausente en el recurso elegido mediante sus padres sin reiniciar la búsqueda con otro locale.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3515"
+                      ]
+                    },
+                    {
+                      "id": "U3517",
+                      "title": "Tipo de los recursos",
+                      "description": "Seleccionar getObject, getString o getStringArray según el valor almacenado y detectar ClassCastException.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3516",
+                        "U3510"
+                      ]
+                    },
+                    {
+                      "id": "U3518",
+                      "title": "Claves inexistentes",
+                      "description": "Predecir containsKey y MissingResourceException cuando la clave no existe en toda la cadena.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3516"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M35T3",
+              "title": "Números localizados",
+              "subtopics": [
+                {
+                  "id": "M35T3S1",
+                  "title": "Fábricas y representación",
+                  "microtopics": [
+                    {
+                      "id": "U3519",
+                      "title": "Selección de NumberFormat",
+                      "description": "Distinguir las fábricas de números decimales y enteros y el locale FORMAT utilizado al omitirlo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3505"
+                      ]
+                    },
+                    {
+                      "id": "U3520",
+                      "title": "Separadores y agrupación",
+                      "description": "Interpretar los símbolos locales de agrupación y decimal y el efecto de setGroupingUsed sin cambiar el valor original.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3519"
+                      ]
+                    },
+                    {
+                      "id": "U3521",
+                      "title": "Dígitos y redondeo",
+                      "description": "Predecir relleno y redondeo según límites de fracción y el modo HALF_EVEN de los formatos numéricos estándar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3519",
+                        "U1021"
+                      ]
+                    },
+                    {
+                      "id": "U3522",
+                      "title": "Formato monetario",
+                      "description": "Identificar la moneda predeterminada de una región y distinguir el cambio de símbolo o moneda de una conversión de importes.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3519"
+                      ]
+                    },
+                    {
+                      "id": "U3523",
+                      "title": "Porcentajes",
+                      "description": "Relacionar el valor fraccionario con la escala de getPercentInstance al formatear y analizar.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3519"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M35T3S2",
+                  "title": "Patrones de DecimalFormat",
+                  "microtopics": [
+                    {
+                      "id": "U3524",
+                      "title": "Dígitos obligatorios y opcionales",
+                      "description": "Interpretar 0 y # en las partes entera y fraccionaria de un patrón y su efecto sobre ceros y precisión.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3520",
+                        "U3521"
+                      ]
+                    },
+                    {
+                      "id": "U3525",
+                      "title": "Símbolos de DecimalFormat",
+                      "description": "Distinguir la sintaxis de applyPattern de applyLocalizedPattern según DecimalFormatSymbols y el texto emitido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3524"
+                      ]
+                    },
+                    {
+                      "id": "U3526",
+                      "title": "Subpatrones de signo",
+                      "description": "Resolver prefijos y sufijos positivos y negativos separados por punto y coma sin asignar una precisión independiente al negativo.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3524"
+                      ]
+                    },
+                    {
+                      "id": "U3527",
+                      "title": "Símbolos especiales del patrón",
+                      "description": "Distinguir un porcentaje que escala el valor y un marcador de moneda de los mismos símbolos citados como literales.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3524",
+                        "U3522",
+                        "U3523"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M35T3S3",
+                  "title": "Análisis de números",
+                  "microtopics": [
+                    {
+                      "id": "U3528",
+                      "title": "Resultado de NumberFormat.parse",
+                      "description": "Interpretar el resultado Number y reconocer ParseException cuando no puede iniciarse el análisis.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3519",
+                        "U2905"
+                      ]
+                    },
+                    {
+                      "id": "U3550",
+                      "title": "Tipo numérico tras el análisis",
+                      "description": "Distinguir Long y Double en DecimalFormat al analizar valores ordinarios con la configuración predeterminada y reconocer el efecto de setParseBigDecimal.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3528",
+                        "U3524"
+                      ]
+                    },
+                    {
+                      "id": "U3529",
+                      "title": "Consumo parcial del texto",
+                      "description": "Distinguir un prefijo numérico válido de una entrada consumida por completo mediante ParsePosition y su índice de error.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3528"
+                      ]
+                    },
+                    {
+                      "id": "U3530",
+                      "title": "Análisis de enteros",
+                      "description": "Predecir dónde se detiene setParseIntegerOnly ante una fracción sin confundirlo con el redondeo de salida.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3529"
+                      ]
+                    },
+                    {
+                      "id": "U3531",
+                      "title": "Pérdida de precisión al reformatear",
+                      "description": "Determinar por qué analizar un texto redondeado no recupera necesariamente el número anterior.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3528",
+                        "U3521"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M35T4",
+              "title": "Mensajes parametrizados",
+              "subtopics": [
+                {
+                  "id": "M35T4S1",
+                  "title": "Composición",
+                  "microtopics": [
+                    {
+                      "id": "U3532",
+                      "title": "Posiciones de MessageFormat",
+                      "description": "Resolver índices desde cero, repeticiones y reordenación de argumentos en una plantilla de MessageFormat.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U1412",
+                        "U1101"
+                      ]
+                    },
+                    {
+                      "id": "U3551",
+                      "title": "Plantilla localizada y argumentos",
+                      "description": "Distinguir el locale usado para recuperar el mensaje del elegido para formatear sus argumentos cuando el recurso proviene de un padre.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3532",
+                        "U3516",
+                        "U3519"
+                      ]
+                    },
+                    {
+                      "id": "U3533",
+                      "title": "Comillas y llaves",
+                      "description": "Interpretar comillas simples duplicadas y llaves citadas para distinguir texto literal de un marcador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3532"
+                      ]
+                    },
+                    {
+                      "id": "U3534",
+                      "title": "Subformatos numéricos",
+                      "description": "Elegir number, integer, currency o percent en un marcador y determinar el locale que usa MessageFormat al crearse.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3532",
+                        "U3523",
+                        "U3522"
+                      ]
+                    },
+                    {
+                      "id": "U3552",
+                      "title": "Subformatos de fecha y hora en mensajes",
+                      "description": "Identificar qué argumentos admiten date y time en MessageFormat de Java 21 y por qué un LocalDate no sustituye directamente a java.util.Date.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3534",
+                        "U3401"
+                      ]
+                    },
+                    {
+                      "id": "U3535",
+                      "title": "Argumentos ausentes o incompatibles",
+                      "description": "Distinguir un marcador sin argumento, un valor null y un argumento rechazado por su subformato.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3534"
+                      ]
+                    },
+                    {
+                      "id": "U3536",
+                      "title": "Análisis de mensajes",
+                      "description": "Relacionar los índices del arreglo devuelto por MessageFormat.parse con los argumentos y reconocer pérdidas por índices repetidos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3532",
+                        "U3529"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "M35T5",
+              "title": "Formato de fechas y horas",
+              "subtopics": [
+                {
+                  "id": "M35T5S1",
+                  "title": "Selección del formateador",
+                  "microtopics": [
+                    {
+                      "id": "U3537",
+                      "title": "Estilos localizados",
+                      "description": "Seleccionar ofLocalizedDate, ofLocalizedTime u ofLocalizedDateTime y distinguir los niveles de detalle de FormatStyle.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3447",
+                        "U3505"
+                      ]
+                    },
+                    {
+                      "id": "U3538",
+                      "title": "Locale del formateador",
+                      "description": "Determinar qué instancia conserva el locale original después de llamar a withLocale y cómo cambia el texto emitido.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3537",
+                        "U3408"
+                      ]
+                    },
+                    {
+                      "id": "U3539",
+                      "title": "Compatibilidad del valor temporal",
+                      "description": "Detectar campos o zona ausentes al aplicar un formateador a un tipo que no puede suministrarlos.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3537",
+                        "U3437"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M35T5S2",
+                  "title": "Patrones personalizados",
+                  "microtopics": [
+                    {
+                      "id": "U3540",
+                      "title": "Estructura de ofPattern",
+                      "description": "Interpretar repeticiones, literales citados y secciones opcionales y detectar patrones ilegales al construir el formateador.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3537"
+                      ]
+                    },
+                    {
+                      "id": "U3541",
+                      "title": "Mes, día y texto local",
+                      "description": "Distinguir M de m, d de D y la presentación numérica o textual de meses y días de semana.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3540",
+                        "U3404"
+                      ]
+                    },
+                    {
+                      "id": "U3542",
+                      "title": "Año civil y año de semana",
+                      "description": "Contrastar u, y y Y cerca de un cambio de año considerando era y reglas de semana del locale.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3540"
+                      ]
+                    },
+                    {
+                      "id": "U3543",
+                      "title": "Hora y fracción",
+                      "description": "Distinguir H de h con a e interpretar minutos, segundos y anchura de la fracción S.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3540"
+                      ]
+                    },
+                    {
+                      "id": "U3544",
+                      "title": "Zona en un patrón",
+                      "description": "Distinguir región VV, nombre z y desplazamientos X y x al representar una fecha zonificada.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3540",
+                        "U3433"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "M35T5S3",
+                  "title": "Resolución y errores",
+                  "microtopics": [
+                    {
+                      "id": "U3545",
+                      "title": "Análisis con patrón explícito",
+                      "description": "Elegir el tipo destino según los campos presentes y distinguir un fallo de análisis de un error al crear el patrón.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3540"
+                      ]
+                    },
+                    {
+                      "id": "U3546",
+                      "title": "Estilos de resolución",
+                      "description": "Comparar STRICT, SMART y LENIENT ante un día inválido y reconocer el estilo inicial de ofPattern.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3545",
+                        "U3403"
+                      ]
+                    },
+                    {
+                      "id": "U3547",
+                      "title": "Año de era en análisis estricto",
+                      "description": "Detectar por qué yyyy sin era puede impedir resolver una LocalDate con STRICT y cuándo usar uuuu.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3546",
+                        "U3542"
+                      ]
+                    },
+                    {
+                      "id": "U3548",
+                      "title": "Análisis de nombres locales",
+                      "description": "Determinar cuándo el idioma del mes impide analizar texto y distinguir el locale de la sensibilidad a mayúsculas.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3545",
+                        "U3538"
+                      ]
+                    },
+                    {
+                      "id": "U3549",
+                      "title": "Texto zonificado ambiguo",
+                      "description": "Determinar qué instante se obtiene al resolver una fecha y hora de solapamiento con desplazamiento explícito y región.",
+                      "kind": "E",
+                      "objectiveIds": [
+                        "LO1"
+                      ],
+                      "prerequisites": [
+                        "U3545",
+                        "U3443",
+                        "U3544"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
