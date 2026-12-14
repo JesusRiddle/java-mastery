@@ -1,5 +1,5 @@
 {
-  "version": "3.28",
+  "version": "3.29",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -12578,7 +12578,7 @@
                     {
                       "id": "U3601",
                       "title": "Iterable y Collection",
-                      "description": "Determinar qué operaciones permite cada tipo declarado y por qué Collection hereda la capacidad de iterar.",
+                      "description": "Distingue las operaciones de `Iterable`, que permite recorrer elementos, de las de `Collection`, que añade consultas y operaciones propias de una colección. Comprende por qué `Collection` hereda de `Iterable`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12591,7 +12591,7 @@
                     {
                       "id": "U3602",
                       "title": "Collection y Collections",
-                      "description": "Distinguir métodos de instancia de Collection de algoritmos estáticos de la clase de utilidad Collections al seleccionar una llamada.",
+                      "description": "Distingue la interfaz `Collection`, que representa colecciones de elementos, de la clase de utilidad `Collections`, que proporciona algoritmos estáticos para trabajar con ellas.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12603,7 +12603,7 @@
                     {
                       "id": "U3603",
                       "title": "Familias de contenedores",
-                      "description": "Distinguir List, Set y Queue como colecciones de elementos de Map como asociación de claves y valores fuera de Collection.",
+                      "description": "Elige entre `List`, `Set` y `Queue` según cómo quieras almacenar elementos, y reconoce por qué `Map` representa asociaciones de claves y valores sin extender `Collection`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12615,7 +12615,7 @@
                     {
                       "id": "U3604",
                       "title": "Lista mínima para operaciones comunes",
-                      "description": "Crear un ArrayList parametrizado y deducir los métodos visibles a través de List o Collection.",
+                      "description": "Crea una lista sencilla con `ArrayList` y argumentos de tipo, y descubre qué operaciones puedes utilizar al declararla como `List` o `Collection`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12628,7 +12628,7 @@
                     {
                       "id": "U3605",
                       "title": "Orden y multiplicidad",
-                      "description": "Identificar por separado si un contrato garantiza orden de encuentro y si permite elementos repetidos.",
+                      "description": "Distingue dos características independientes de una colección: si garantiza un orden de recorrido y si admite elementos repetidos.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12640,7 +12640,7 @@
                     {
                       "id": "U3606",
                       "title": "Elementos no admisibles",
-                      "description": "Distinguir rechazo al insertar null o un tipo incompatible de una consulta que puede devolver false o lanzar una excepción.",
+                      "description": "Identifica cuándo intentar insertar `null` o un elemento incompatible produce una excepción, y por qué una consulta de pertenencia con un elemento no admisible puede devolver `false` o lanzar una excepción, según la implementación.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12653,7 +12653,7 @@
                     {
                       "id": "U3607",
                       "title": "Operaciones opcionales",
-                      "description": "Distinguir un método disponible al compilar de una modificación que puede lanzar UnsupportedOperationException incluso si no cambiaría el contenido.",
+                      "description": "Comprende por qué una operación de modificación puede estar disponible en compilación y aun así lanzar `UnsupportedOperationException`, incluso cuando no cambiaría el contenido.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12672,7 +12672,7 @@
                     {
                       "id": "U3608",
                       "title": "Resultado de add",
-                      "description": "Predecir el booleano de add según cambie la colección y distinguir un duplicado rechazado de una inserción prohibida.",
+                      "description": "Interpreta el resultado booleano de `add()`: distingue una inserción que cambia la colección de un duplicado que se descarta o de una inserción que no está permitida.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12685,7 +12685,7 @@
                     {
                       "id": "U3609",
                       "title": "Tamaño lógico",
-                      "description": "Determinar size e isEmpty tras inserciones y el efecto de clear cuando se admite.",
+                      "description": "Predice cómo cambian `size()` e `isEmpty()` después de insertar elementos y qué efecto tiene `clear()` cuando la colección admite esa modificación.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12697,7 +12697,7 @@
                     {
                       "id": "U3610",
                       "title": "Pertenencia con contains",
-                      "description": "Explicar por qué contains recibe Object y decidir la pertenencia por igualdad en una lista.",
+                      "description": "Descubre por qué `contains(Object)` recibe un argumento de tipo `Object` y cómo determina si un elemento está presente en una lista mediante la igualdad.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12710,7 +12710,7 @@
                     {
                       "id": "U3611",
                       "title": "Eliminación mediante Collection",
-                      "description": "Determinar el resultado de remove(Object) y cuántas ocurrencias se retiran por llamada.",
+                      "description": "Utiliza `Collection.remove(Object)` para eliminar una ocurrencia de un elemento y reconoce qué significa el resultado booleano.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12729,7 +12729,7 @@
                     {
                       "id": "U3612",
                       "title": "Fuentes de addAll",
-                      "description": "Verificar la compatibilidad de Collection<? extends E> y determinar si la incorporación cambia el destino.",
+                      "description": "Comprueba qué colecciones admite `addAll()` mediante el parámetro `Collection<? extends E>` y determina si incorporar sus elementos modifica el destino.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12742,7 +12742,7 @@
                     {
                       "id": "U3613",
                       "title": "Fuente y destino compartidos",
-                      "description": "Reconocer la falta de garantías de addAll cuando la fuente no vacía se modifica durante la operación por ser también el destino.",
+                      "description": "Descubre por qué `addAll()` no garantiza un resultado definido si la fuente no está vacía y se modifica durante la incorporación, como al añadir una colección a sí misma.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12754,7 +12754,7 @@
                     {
                       "id": "U3614",
                       "title": "Inclusión con containsAll",
-                      "description": "Evaluar pertenencia conjunta sin exigir el mismo número de apariciones de cada elemento.",
+                      "description": "Utiliza `containsAll()` para comprobar que todos los elementos de otra colección están presentes, sin exigir que coincida la cantidad de repeticiones.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12766,7 +12766,7 @@
                     {
                       "id": "U3615",
                       "title": "Eliminación masiva",
-                      "description": "Determinar qué ocurrencias desaparecen con removeAll y cuándo devuelve false.",
+                      "description": "Predice qué elementos desaparecen al utilizar `removeAll()` y cuándo su resultado `false` indica que la colección no cambió.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12778,7 +12778,7 @@
                     {
                       "id": "U3616",
                       "title": "Retención por pertenencia",
-                      "description": "Determinar el contenido restante y el indicador de cambio de retainAll incluso con una fuente vacía.",
+                      "description": "Utiliza `retainAll()` para conservar únicamente los elementos presentes en otra colección. Predice el contenido restante y si devuelve `true` o `false`, incluso si la fuente está vacía.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12802,7 +12802,7 @@
                     {
                       "id": "U3617",
                       "title": "Avance del iterador",
-                      "description": "Distinguir la consulta hasNext del avance next y localizar NoSuchElementException al agotar el recorrido.",
+                      "description": "Distingue consultar si quedan elementos con `hasNext()` de avanzar con `next()`, y reconoce cuándo se produce `NoSuchElementException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12816,7 +12816,7 @@
                     {
                       "id": "U3618",
                       "title": "For-each sobre Iterable",
-                      "description": "Relacionar la traducción de for-each con una sola obtención del iterador y el tipo de la variable de iteración.",
+                      "description": "Comprende cómo un ciclo for-each sobre `Iterable` obtiene el iterador una sola vez y sigue las llamadas a `hasNext()` y `next()` para recorrer los elementos, teniendo en cuenta el tipo de la variable de iteración.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12829,7 +12829,7 @@
                     {
                       "id": "U3619",
                       "title": "Desempaquetado durante el recorrido",
-                      "description": "Localizar la iteración que falla al asignar un elemento null a la variable primitiva de un for-each.",
+                      "description": "Identifica por qué recorrer una colección de envolventes con una variable primitiva puede provocar `NullPointerException` al encontrar un elemento `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12841,7 +12841,7 @@
                     {
                       "id": "U3620",
                       "title": "Eliminación con Iterator.remove",
-                      "description": "Identificar el último elemento devuelto y detectar remove antes de next o repetido sin nuevo avance en un iterador modificable.",
+                      "description": "Aprende a utilizar `Iterator.remove()` para eliminar el último elemento devuelto por `next()` cuando el iterador lo permite. Reconoce el `IllegalStateException` al eliminar antes de avanzar o dos veces sin otro avance.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12854,7 +12854,7 @@
                     {
                       "id": "U3621",
                       "title": "Modificación estructural durante el recorrido",
-                      "description": "Distinguir cambios directos de tamaño de una lista de la mutación del objeto visitado y de la eliminación por el iterador.",
+                      "description": "Distingue las modificaciones estructurales realizadas directamente sobre una lista de los cambios en un objeto almacenado y de las eliminaciones realizadas mediante el iterador.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12867,7 +12867,7 @@
                     {
                       "id": "U3622",
                       "title": "Límites de fail-fast",
-                      "description": "Reconocer cuándo puede aparecer ConcurrentModificationException incluso en un hilo y por qué su ausencia no valida la modificación.",
+                      "description": "Comprende por qué un iterador fail-fast puede lanzar `ConcurrentModificationException` incluso en un solo hilo y por qué la ausencia de esa excepción no garantiza que el recorrido sea válido.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12891,7 +12891,7 @@
                     {
                       "id": "U3623",
                       "title": "Resultado de toArray sin argumentos",
-                      "description": "Deducir el tipo real Object[], el orden garantizado y la independencia del contenedor resultante.",
+                      "description": "Convierte una colección en un arreglo mediante `toArray()`: su tipo real es `Object[]`, respeta el orden de recorrido si está garantizado y el arreglo es independiente del contenedor.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12904,7 +12904,7 @@
                     {
                       "id": "U3624",
                       "title": "Arreglo destino de toArray",
-                      "description": "Determinar cuándo se reutiliza el arreglo tipado, dónde se coloca el null final si sobra espacio y cuándo falla la escritura.",
+                      "description": "Utiliza `toArray(T[])` para obtener un arreglo tipado. Descubre cuándo se reutiliza el arreglo recibido, dónde se escribe `null` si sobra espacio y cuándo se lanza `ArrayStoreException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12917,7 +12917,7 @@
                     {
                       "id": "U3625",
                       "title": "Tipo de arreglo y colección de envolventes",
-                      "description": "Distinguir la conversión de Collection<Integer> a Integer[] de la incompatibilidad de int[] en toArray sin recurrir a streams.",
+                      "description": "Aprende a convertir una `Collection<Integer>` en un `Integer[]` con `toArray()` y comprende por qué ese método no admite un arreglo primitivo `int[]` como destino.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12935,7 +12935,7 @@
                     {
                       "id": "U3626",
                       "title": "Copia mediante constructor",
-                      "description": "Distinguir los cambios estructurales independientes de los cambios compartidos en elementos mutables al copiar a un ArrayList.",
+                      "description": "Crea una copia con el constructor de `ArrayList` y distingue los cambios independientes de cada contenedor de las modificaciones a objetos mutables que ambos comparten.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12948,7 +12948,7 @@
                     {
                       "id": "U3627",
                       "title": "Vista respaldada de solo lectura",
-                      "description": "Deducir qué cambios se observan mediante Collections.unmodifiableCollection y por qué su contenido puede variar.",
+                      "description": "Descubre cómo `Collections.unmodifiableCollection()` crea una vista de solo lectura que refleja los cambios de la colección original, sin convertirse en una copia independiente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12961,7 +12961,7 @@
                     {
                       "id": "U3628",
                       "title": "Límites de la no modificabilidad",
-                      "description": "Identificar qué mutaciones de elementos siguen siendo posibles aun sin un alias modificable del contenedor.",
+                      "description": "Comprende por qué impedir la modificación de una colección no impide necesariamente cambiar el estado de los objetos que almacena.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12973,7 +12973,7 @@
                     {
                       "id": "U3629",
                       "title": "Selección por contrato",
-                      "description": "Descartar familias incompatibles con requisitos de duplicados, orden de encuentro, recuperación y admisión de null.",
+                      "description": "Selecciona una familia de colecciones según tus necesidades de orden, duplicados, búsqueda y admisión de `null`, descartando las que no cumplen esos requisitos.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -12988,7 +12988,7 @@
               ]
             }
           ],
-          "scope": "Jerarquías Iterable, Collection y Map (Map no extiende Collection), contratos de orden, duplicados, null y operaciones opcionales; add, remove, contains, size, clear y operaciones masivas, Iterator, for-each, eliminación segura y modificaciones estructurales, fail-fast sin garantía absoluta, toArray y criterios de elección de implementación. Introducir List y ArrayList solo como ejemplo mínimo para preparar M37; sus contratos específicos pertenecen a M38. Distinguir copias, vistas respaldadas, colecciones no modificables y objetos inmutables; fábricas específicas en M38–M42. Operaciones con lambdas se retoman en M43; concurrencia en M52."
+          "scope": "Conoce las familias de colecciones de Java y elige entre `Iterable`, `Collection`, `List`, `Set`, `Queue` y `Map` según sus contratos. Aprende operaciones comunes, recorridos con `Iterator`, eliminación segura, conversiones a arreglos, copias y vistas no modificables. Utiliza una lista mínima para preparar M37; las implementaciones específicas continúan en M38–M42, las lambdas en M43 y la concurrencia en M52."
         },
         {
           "id": "M37",
@@ -13005,7 +13005,7 @@
                     {
                       "id": "U3701",
                       "title": "Orden natural con Comparable",
-                      "description": "Implementar compareTo para un tipo propio e interpretar el signo sin exigir resultados de magnitud uno.",
+                      "description": "Define el orden natural de una clase mediante `Comparable` y su método `compareTo()`. Interpreta el signo del resultado, sin exigir que sea exactamente -1, 0 o 1.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13018,7 +13018,7 @@
                     {
                       "id": "U3702",
                       "title": "Orden externo con Comparator",
-                      "description": "Definir compare en una clase ordinaria o anónima y distinguir su criterio del orden natural.",
+                      "description": "Implementa un criterio de ordenación externo mediante `Comparator.compare()` en una clase ordinaria o anónima y distingue ese criterio del orden natural.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13031,7 +13031,7 @@
                     {
                       "id": "U3703",
                       "title": "Desbordamiento al comparar",
-                      "description": "Detectar la inversión de signo al restar enteros extremos y sustituir la resta por Integer.compare o Long.compare.",
+                      "description": "Descubre por qué restar enteros extremos para compararlos puede invertir el signo por desbordamiento y cómo evitarlo con `Integer.compare()` o `Long.compare()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13044,7 +13044,7 @@
                     {
                       "id": "U3704",
                       "title": "Comparación de flotantes",
-                      "description": "Aplicar Double.compare para ordenar NaN y ceros con signo sin perder distinciones por una resta seguida de cast.",
+                      "description": "Utiliza `Double.compare()` para ordenar valores flotantes, incluidos `NaN` y los ceros con signo, sin perder información al restar y convertir el resultado a entero.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13063,7 +13063,7 @@
                     {
                       "id": "U3705",
                       "title": "Simetría de signos",
-                      "description": "Verificar que invertir los argumentos invierta el signo y que un elemento comparable consigo mismo dé cero.",
+                      "description": "Comprueba el contrato de signos de `compareTo()` y `compare()`: invertir los operandos debe invertir el signo. Si comparar un elemento consigo mismo está permitido, el resultado debe ser cero.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13075,7 +13075,7 @@
                     {
                       "id": "U3706",
                       "title": "Comparación excepcional",
-                      "description": "Detectar la ruptura del contrato si una comparación lanza una excepción y la comparación inversa termina normalmente.",
+                      "description": "Detecta una infracción del contrato de comparación cuando una llamada lanza una excepción y la llamada con los argumentos invertidos termina normalmente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13088,7 +13088,7 @@
                     {
                       "id": "U3707",
                       "title": "Transitividad del orden",
-                      "description": "Detectar una terna en la que dos comparaciones positivas no implican la tercera.",
+                      "description": "Comprueba la transitividad de un criterio de ordenación: si un elemento es mayor que otro y este es mayor que un tercero, el primero debe ser mayor que el tercero.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13100,7 +13100,7 @@
                     {
                       "id": "U3708",
                       "title": "Equivalencia en la comparación",
-                      "description": "Comprobar que dos elementos empatados conservan el mismo signo frente a cualquier tercero.",
+                      "description": "Comprende por qué dos elementos que empatan al compararse deben producir el mismo signo cuando se comparan con cualquier tercer elemento.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13112,7 +13112,7 @@
                     {
                       "id": "U3709",
                       "title": "Coherencia con equals",
-                      "description": "Detectar empates entre objetos no iguales y distinguir la recomendación de consistencia de las obligaciones del orden.",
+                      "description": "Comprende qué significa que un criterio de comparación sea consistente con `equals()`: sus empates coinciden con la igualdad de objetos. Distingue esta recomendación de los requisitos obligatorios del contrato de comparación.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13125,7 +13125,7 @@
                     {
                       "id": "U3710",
                       "title": "Posición de null",
-                      "description": "Contrastar el rechazo de null en compareTo con nullsFirst y nullsLast aplicados a un comparador.",
+                      "description": "Compara el rechazo de `null` en el orden natural de `Comparable` con la posibilidad de situar valores nulos al principio o al final mediante `Comparator.nullsFirst()` y `Comparator.nullsLast()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13138,7 +13138,7 @@
                     {
                       "id": "U3711",
                       "title": "Inversión del criterio",
-                      "description": "Predecir el efecto de Collections.reverseOrder y de invertir los argumentos de compare sin negar un entero extremo.",
+                      "description": "Invierte un criterio con `Collections.reverseOrder()` o intercambiando los argumentos de `compare()`, sin arriesgarte a desbordar al negar un resultado entero extremo.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13162,7 +13162,7 @@
                     {
                       "id": "U3712",
                       "title": "Ordenación natural de una lista",
-                      "description": "Verificar la cota Comparable<? super T> de Collections.sort y la necesidad de poder reemplazar elementos.",
+                      "description": "Ordena una lista mediante `Collections.sort()` con su orden natural, comprueba el límite `Comparable<? super T>` y reconoce por qué la lista debe permitir sustituir elementos.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13177,7 +13177,7 @@
                     {
                       "id": "U3713",
                       "title": "Ordenación personalizada",
-                      "description": "Elegir la sobrecarga con Comparator<? super T> y determinar el criterio usado cuando el comparador es null.",
+                      "description": "Utiliza la sobrecarga de `Collections.sort()` que recibe `Comparator<? super T>` y comprende que un comparador `null` indica orden natural.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13190,7 +13190,7 @@
                     {
                       "id": "U3714",
                       "title": "Estabilidad al ordenar",
-                      "description": "Determinar la posición relativa de elementos distintos que empatan según el criterio elegido.",
+                      "description": "Descubre qué significa que una ordenación sea estable: los elementos que empatan según el criterio conservan su posición relativa.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13203,7 +13203,7 @@
                     {
                       "id": "U3715",
                       "title": "Inversión de posiciones",
-                      "description": "Predecir el cambio in situ de Collections.reverse sin asumir que la lista ya estaba ordenada.",
+                      "description": "Utiliza `Collections.reverse()` para invertir las posiciones de una lista modificable, independientemente de si estaba ordenada previamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13222,7 +13222,7 @@
                     {
                       "id": "U3716",
                       "title": "Orden previo de binarySearch",
-                      "description": "Reconocer que binarySearch requiere una secuencia ascendente bajo su criterio de búsqueda y que sin esa condición el resultado queda indefinido.",
+                      "description": "Comprueba la precondición de `Collections.binarySearch()`: la lista debe estar ordenada de menor a mayor según el criterio utilizado en la búsqueda, aunque dicho criterio invierta el orden natural. Si no lo está, el resultado es indefinido.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13234,7 +13234,7 @@
                     {
                       "id": "U3717",
                       "title": "Coincidencia por comparación",
-                      "description": "Interpretar el índice encontrado sin exigir equals ni la primera posición entre elementos empatados.",
+                      "description": "Interpreta el índice que devuelve `Collections.binarySearch()` cuando encuentra una coincidencia según el criterio de comparación, sin exigir `equals()` ni la primera posición entre empates.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13247,7 +13247,7 @@
                     {
                       "id": "U3718",
                       "title": "Inserción en una lista ordenada",
-                      "description": "Deducir el índice de inserción a partir del resultado negativo de Collections.binarySearch incluso con orden descendente.",
+                      "description": "Aprende a recuperar el punto de inserción a partir de un resultado negativo de `Collections.binarySearch()` mediante `-resultado - 1`, incluso cuando el comparador impone un orden descendente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13260,7 +13260,7 @@
                     {
                       "id": "U3719",
                       "title": "Criterio de búsqueda distinto del usado al ordenar",
-                      "description": "Verificar si una lista ordenada por dos campos sigue siendo apta para buscar solo por el primero o solo por el segundo y justificar el resultado.",
+                      "description": "Comprueba si una lista ordenada por dos campos sigue siendo válida para una búsqueda basada solo en el primero o solo en el segundo, según el orden real de sus elementos.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13272,7 +13272,7 @@
                     {
                       "id": "U3720",
                       "title": "Extremos de una colección",
-                      "description": "Seleccionar min o max según el criterio natural o explícito y reconocer NoSuchElementException en una colección vacía.",
+                      "description": "Utiliza `Collections.min()` y `Collections.max()` con el orden natural o un comparador explícito y reconoce `NoSuchElementException` si la colección está vacía.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13287,7 +13287,7 @@
               ]
             }
           ],
-          "scope": "Comparable y Comparator, orden natural y personalizado, contratos, transitividad, consistencia con equals, comparación de null y desbordamiento al comparar números; Collections.sort, binarySearch y precondiciones de búsqueda, min, max y reverse. Usar primero comparadores mediante clases o clases anónimas; composición funcional en M43. Usar el ejemplo mínimo de List introducido en M36 para ordenar y buscar; listas concretas en M38 y Arrays básico en M11."
+          "scope": "Define criterios de ordenación mediante `Comparable` y `Comparator`, utilizando primero clases ordinarias o anónimas. Comprende sus contratos, la consistencia con `equals()`, el tratamiento de `null` y el desbordamiento. Aprende a ordenar, buscar, invertir y localizar extremos mediante `Collections`. La composición funcional continúa en M43."
         },
         {
           "id": "M38",
@@ -13304,7 +13304,7 @@
                     {
                       "id": "U3801",
                       "title": "Acceso con List.get",
-                      "description": "Validar índices desde cero en ArrayList y LinkedList, que mantienen posiciones independientes para duplicados y admiten null.",
+                      "description": "Accede a elementos de `ArrayList` y `LinkedList` mediante `get()` e índices desde cero, considerando que ambas listas admiten duplicados y `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13317,7 +13317,7 @@
                     {
                       "id": "U3802",
                       "title": "Inserción posicional",
-                      "description": "Distinguir el intervalo admitido por add(index, elemento) del de get y seguir el desplazamiento del sufijo.",
+                      "description": "Inserta un elemento con `add(index, elemento)` y descubre por qué se permite insertar al final aunque ese índice no sea válido para `get()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13329,7 +13329,7 @@
                     {
                       "id": "U3803",
                       "title": "Inserción de un bloque",
-                      "description": "Predecir el orden de los elementos incorporados por addAll(index, fuente) para una fuente independiente con recorrido definido.",
+                      "description": "Utiliza `addAll(index, fuente)` para insertar varios elementos en una posición y predice su orden según el recorrido de una fuente independiente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13342,7 +13342,7 @@
                     {
                       "id": "U3804",
                       "title": "Sustitución con set",
-                      "description": "Identificar el valor anterior devuelto y comprobar qué posiciones permanecen sin cambios.",
+                      "description": "Reemplaza un elemento con `set()`, identifica el valor anterior que devuelve y comprueba que las demás posiciones permanecen intactas.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13354,7 +13354,7 @@
                     {
                       "id": "U3805",
                       "title": "Eliminación posicional",
-                      "description": "Determinar el elemento que devuelve remove(int) y los nuevos índices del sufijo.",
+                      "description": "Elimina un elemento mediante `remove(int)` y sigue cómo cambian los índices de los elementos posteriores y qué valor devuelve la operación.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13366,7 +13366,7 @@
                     {
                       "id": "U3806",
                       "title": "Sobrecargas de remove en listas numéricas",
-                      "description": "Resolver remove(int) frente a remove(Object) según el tipo del argumento y el tipo estático del receptor.",
+                      "description": "Descubre por qué `remove(1)` y `remove(Integer.valueOf(1))` pueden eliminar elementos distintos en una `List<Integer>`, y cómo cambia la sobrecarga disponible al declarar el receptor como `Collection<Integer>`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13379,7 +13379,7 @@
                     {
                       "id": "U3807",
                       "title": "Eliminación de duplicados en List",
-                      "description": "Determinar qué posición se elimina al solicitar remove(Object) cuando varias posiciones contienen elementos iguales.",
+                      "description": "Descubre qué ocurrencia elimina `List.remove(Object)` cuando la lista contiene varios elementos iguales.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13391,7 +13391,7 @@
                     {
                       "id": "U3808",
                       "title": "Índices de coincidencias",
-                      "description": "Determinar indexOf y lastIndexOf para valores repetidos, ausentes o nulos admitidos.",
+                      "description": "Localiza la primera y última coincidencia con `indexOf()` y `lastIndexOf()`, considerando duplicados, valores ausentes y `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13404,7 +13404,7 @@
                     {
                       "id": "U3809",
                       "title": "Igualdad entre listas",
-                      "description": "Comparar listas de implementaciones distintas por tamaño y elementos en posiciones correspondientes y deducir la obligación de hash.",
+                      "description": "Compara listas de distintas implementaciones mediante `equals()`: deben tener el mismo tamaño y elementos iguales en las mismas posiciones, con un `hashCode()` coherente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13423,7 +13423,7 @@
                     {
                       "id": "U3810",
                       "title": "Capacidad de ArrayList",
-                      "description": "Distinguir la capacidad inicial de las posiciones existentes y el efecto de ensureCapacity en size.",
+                      "description": "Distingue la capacidad interna de un `ArrayList` de su cantidad real de elementos y comprueba por qué `ensureCapacity()` no aumenta `size()`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -13433,7 +13433,7 @@
                     {
                       "id": "U3811",
                       "title": "Costes de ArrayList",
-                      "description": "Relacionar acceso constante, adición final amortizada y desplazamiento lineal de elementos con el arreglo interno.",
+                      "description": "Comprende por qué `ArrayList` ofrece acceso por índice constante, inserción al final de coste constante amortizado y desplazamientos lineales al insertar o eliminar en otras posiciones.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -13444,7 +13444,7 @@
                     {
                       "id": "U3812",
                       "title": "Acceso en LinkedList",
-                      "description": "Distinguir el coste de llegar al nodo desde el extremo más próximo del coste de enlazar un nodo en una posición ya localizada.",
+                      "description": "Descubre cómo `LinkedList` localiza un nodo desde el extremo más cercano y distingue ese coste del de enlazar o desenlazar un nodo ya localizado.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -13454,7 +13454,7 @@
                     {
                       "id": "U3813",
                       "title": "Selección de implementación de List",
-                      "description": "Comparar ArrayList y LinkedList para recorridos secuenciales y accesos repetidos por índice considerando el coste de localizar cada posición.",
+                      "description": "Compara `ArrayList` y `LinkedList` para recorridos secuenciales y accesos repetidos por índice, considerando el coste de localizar cada elemento.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -13477,7 +13477,7 @@
                     {
                       "id": "U3814",
                       "title": "Posición de ListIterator",
-                      "description": "Situar el cursor inicial de listIterator(index) y deducir nextIndex y previousIndex en ambos extremos.",
+                      "description": "Sitúa el cursor de `listIterator(index)` entre elementos y predice `nextIndex()` y `previousIndex()`, incluso al principio o al final de la lista.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13490,7 +13490,7 @@
                     {
                       "id": "U3815",
                       "title": "Avance y retroceso",
-                      "description": "Predecir el elemento devuelto al alternar next y previous y detectar cuándo no hay vecino disponible.",
+                      "description": "Recorre una lista en ambos sentidos con `next()` y `previous()`; identifica qué elemento devuelve cada llamada al alternar direcciones y cuándo lanza `NoSuchElementException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13502,7 +13502,7 @@
                     {
                       "id": "U3816",
                       "title": "Eliminación bidireccional",
-                      "description": "Determinar qué elemento retira remove después de previous o next y dónde queda el cursor.",
+                      "description": "Identifica qué elemento elimina `ListIterator.remove()` después de una llamada a `next()` o `previous()` y dónde queda el cursor.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13515,7 +13515,7 @@
                     {
                       "id": "U3817",
                       "title": "Reemplazo por el cursor",
-                      "description": "Validar set sobre el último elemento devuelto y distinguir su efecto de mover el cursor.",
+                      "description": "Utiliza `ListIterator.set()` para sustituir el último elemento devuelto por `next()` o `previous()`, sin mover el cursor. Identifica cuándo una llamada previa a `add()` o `remove()` impide hacerlo.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13528,7 +13528,7 @@
                     {
                       "id": "U3818",
                       "title": "Inserción por el cursor",
-                      "description": "Localizar el elemento añadido por ListIterator.add y determinar cuándo vuelven a ser legales set y remove.",
+                      "description": "Descubre dónde inserta un elemento `ListIterator.add()` y cuándo vuelven a estar permitidas las operaciones `set()` y `remove()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13547,7 +13547,7 @@
                     {
                       "id": "U3819",
                       "title": "Límites de subList",
-                      "description": "Traducir índices relativos al intervalo semiabierto de la lista original y detectar límites invertidos o fuera de rango.",
+                      "description": "Obtén una vista con `subList()` y traduce sus índices a los de la lista original, considerando el inicio incluido, el fin excluido y los límites inválidos.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13560,7 +13560,7 @@
                     {
                       "id": "U3820",
                       "title": "Escritura en una sublista",
-                      "description": "Seguir sustituciones en ambas direcciones y el efecto de subList.clear sobre la lista de origen modificable.",
+                      "description": "Sigue cómo una sustitución en `subList()` afecta a la lista original y viceversa, y cómo `clear()` en una sublista modificable elimina su intervalo del origen.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13573,7 +13573,7 @@
                     {
                       "id": "U3821",
                       "title": "Validez de una sublista",
-                      "description": "Reconocer cuándo una modificación estructural externa deja indefinido el comportamiento de la vista.",
+                      "description": "Comprende por qué el comportamiento de `subList()` queda indefinido si la lista de respaldo se modifica estructuralmente por una vía distinta de esa sublista.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13598,7 +13598,7 @@
                     {
                       "id": "U3822",
                       "title": "Respaldo de Arrays.asList",
-                      "description": "Seguir las escrituras entre el arreglo de referencias y la lista de tamaño fijo y distinguir set de cambios de tamaño.",
+                      "description": "Descubre cómo `Arrays.asList()` crea una lista de tamaño fijo respaldada por un arreglo de referencias: permite reemplazar elementos, pero no cambiar la cantidad de posiciones.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13610,7 +13610,7 @@
                     {
                       "id": "U3823",
                       "title": "Copia modificable desde un arreglo",
-                      "description": "Distinguir el efecto de modificar la lista de Arrays.asList de hacerlo sobre un ArrayList construido a partir de ella, incluidos elementos nulos.",
+                      "description": "Compara modificar una lista de `Arrays.asList()` con modificar un `ArrayList` construido a partir de ella, incluso si contiene elementos `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13623,7 +13623,7 @@
                     {
                       "id": "U3824",
                       "title": "Arreglo primitivo como argumento",
-                      "description": "Deducir el tipo y tamaño de la lista al pasar int[] frente a Integer[] a Arrays.asList.",
+                      "description": "Descubre por qué `Arrays.asList(new int[]{1, 2})` crea una `List<int[]>` de un elemento, mientras pasar un `Integer[]` puede crear una `List<Integer>` con sus componentes.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13635,7 +13635,7 @@
                     {
                       "id": "U3825",
                       "title": "Ordenación con List.sort",
-                      "description": "Determinar si se puede ordenar una lista de tamaño fijo y cómo queda el arreglo de respaldo tras aplicar un comparador.",
+                      "description": "Comprueba cuándo puedes ordenar una lista de tamaño fijo con `List.sort()` y cómo esa operación modifica el arreglo que respalda la lista de `Arrays.asList()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13654,7 +13654,7 @@
                     {
                       "id": "U3826",
                       "title": "Creación con List.of",
-                      "description": "Validar orden, duplicados y rechazo de null y determinar qué escrituras están prohibidas incluso sin cambiar el tamaño.",
+                      "description": "Crea listas con `List.of()` conservando el orden y los duplicados, y comprende por qué rechazan `null` y no permiten modificaciones, ni siquiera sustituir elementos.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13666,7 +13666,7 @@
                     {
                       "id": "U3827",
                       "title": "Lista de elementos o lista de un arreglo",
-                      "description": "Deducir cuándo List.of recibe los componentes de un arreglo de referencias como varargs y cómo un argumento de tipo explícito conserva el arreglo como elemento.",
+                      "description": "Distingue cuándo `List.of()` recibe los componentes de un arreglo de referencias como varargs y cómo un argumento de tipo explícito permite conservar el arreglo como un solo elemento.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13679,7 +13679,7 @@
                     {
                       "id": "U3828",
                       "title": "Instantánea con List.copyOf",
-                      "description": "Predecir el orden y la independencia estructural frente a la fuente sin asumir una instancia nueva ni copias profundas.",
+                      "description": "Utiliza `List.copyOf()` para obtener una lista no modificable que conserva el orden y no refleja cambios estructurales posteriores de la fuente. No admite `null` ni garantiza una instancia nueva o una copia profunda.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13692,7 +13692,7 @@
                     {
                       "id": "U3829",
                       "title": "Vista con unmodifiableList",
-                      "description": "Contrastar la propagación de cambios desde la lista fuente con una copia no modificable.",
+                      "description": "Compara una vista de `Collections.unmodifiableList()`, que refleja cambios de su lista original, con una copia no modificable que no depende de esos cambios.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13707,7 +13707,7 @@
               ]
             }
           ],
-          "scope": "ArrayList y LinkedList, orden posicional y duplicados, acceso por índice, add, set, get, remove por índice frente a objeto, indexOf, ListIterator, subList como vista, List.of, List.copyOf, Arrays.asList de tamaño fijo y respaldo por arreglo; mutabilidad, null, igualdad y costes típicos de operaciones. List.sort aplica M37; extremos y vistas inversas en M42."
+          "scope": "Aprende a trabajar con listas posicionales mediante `ArrayList` y `LinkedList`, considerando duplicados, índices, sobrecargas de eliminación, igualdad y costes. Recorre en ambos sentidos con `ListIterator` y distingue las vistas de `subList()` y `Arrays.asList()` de las listas creadas con `List.of()` y `List.copyOf()`. Aplica los comparadores de M37 y estudia los extremos secuenciados en M42."
         },
         {
           "id": "M39",
@@ -13724,7 +13724,7 @@
                     {
                       "id": "U3901",
                       "title": "Inserción en HashSet",
-                      "description": "Distinguir una colisión de hash de un duplicado y determinar si add conserva el objeto existente.",
+                      "description": "Comprende por qué una colisión de `hashCode()` no convierte dos objetos en duplicados de `HashSet`: la igualdad también importa. Predice cuándo `add()` conserva el objeto existente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13737,7 +13737,7 @@
                     {
                       "id": "U3902",
                       "title": "Mutación de un elemento de HashSet",
-                      "description": "Identificar cuándo cambiar campos de igualdad de un elemento almacenado invalida las garantías de búsqueda y eliminación.",
+                      "description": "Descubre por qué cambiar campos que participan en `equals()` o `hashCode()` mientras un objeto pertenece a `HashSet` puede invalidar las garantías de búsqueda y eliminación.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13750,7 +13750,7 @@
                     {
                       "id": "U3903",
                       "title": "Null y recorrido en HashSet",
-                      "description": "Determinar la admisión de un único null sin inferir un orden de iteración a partir de las inserciones.",
+                      "description": "Reconoce que `HashSet` admite un único elemento `null` y que su orden de recorrido no está garantizado por el orden de inserción.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13763,7 +13763,7 @@
                     {
                       "id": "U3904",
                       "title": "Coste de dispersión",
-                      "description": "Distinguir el coste esperado de operaciones básicas con buena dispersión del recorrido dependiente de tamaño y capacidad.",
+                      "description": "Relaciona el rendimiento esperado de `HashSet` con una buena dispersión de hashes y descubre por qué su recorrido depende tanto del tamaño como de la capacidad interna.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -13773,7 +13773,7 @@
                     {
                       "id": "U3905",
                       "title": "Orden de LinkedHashSet",
-                      "description": "Seguir el orden de inserción ante add repetido y ante eliminación seguida de reinserción, incluido null.",
+                      "description": "Sigue el orden de inserción de `LinkedHashSet` al agregar un duplicado o eliminar y volver a insertar un elemento, incluido `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13785,7 +13785,7 @@
                     {
                       "id": "U3906",
                       "title": "Igualdad entre conjuntos",
-                      "description": "Aplicar igualdad por tamaño y pertenencia sin exigir orden coincidente y distinguirla de la igualdad con una lista.",
+                      "description": "Compara conjuntos mediante `equals()` según su tamaño y pertenencia de elementos, sin exigir el mismo orden ni confundir su igualdad con la de una lista.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13798,7 +13798,7 @@
                     {
                       "id": "U3907",
                       "title": "Operaciones entre conjuntos",
-                      "description": "Determinar si una unión, intersección o diferencia mediante addAll, retainAll o removeAll cambia el conjunto destino sin alterar una fuente independiente.",
+                      "description": "Aplica `addAll()`, `retainAll()` y `removeAll()` para realizar uniones, intersecciones y diferencias sobre un conjunto modificable, sin alterar una fuente independiente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13819,7 +13819,7 @@
                     {
                       "id": "U3908",
                       "title": "Creación con Set.of",
-                      "description": "Distinguir rechazo de duplicados y de null y evitar suponer un orden en el conjunto no modificable.",
+                      "description": "Crea conjuntos no modificables con `Set.of()` y distingue el rechazo de elementos duplicados y `null`, sin asumir un orden de recorrido.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13831,7 +13831,7 @@
                     {
                       "id": "U3909",
                       "title": "Consolidación con Set.copyOf",
-                      "description": "Determinar el tamaño al copiar una fuente con repetidos sin asumir qué representante igual se conserva ni el orden de recorrido.",
+                      "description": "Utiliza `Set.copyOf()` para consolidar elementos repetidos en un conjunto no modificable y reconoce por qué no debes asumir qué objeto igual conservará ni en qué orden aparecerá.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13844,7 +13844,7 @@
                     {
                       "id": "U3910",
                       "title": "Copia con orden de encuentro",
-                      "description": "Determinar qué representante de cada grupo de duplicados y qué orden conserva un LinkedHashSet construido desde una lista.",
+                      "description": "Crea un `LinkedHashSet` a partir de una lista y predice qué primer representante de cada grupo de duplicados se conserva y en qué orden se recorre.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13869,7 +13869,7 @@
                     {
                       "id": "U3911",
                       "title": "Orden de TreeSet",
-                      "description": "Deducir el recorrido y el valor de comparator() según se use orden natural o un criterio explícito.",
+                      "description": "Descubre cómo `TreeSet` ordena sus elementos por orden natural o mediante un comparador, y qué devuelve `comparator()` en cada caso.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13882,7 +13882,7 @@
                     {
                       "id": "U3912",
                       "title": "Unicidad por comparación",
-                      "description": "Predecir add y contains cuando el comparador devuelve cero para objetos distintos según equals y reconocer la ruptura del contrato de Set.",
+                      "description": "Predice qué devuelven `add()` y `contains()` de `TreeSet` cuando dos elementos comparan como iguales aunque `equals()` los distinga, y reconoce por qué ese criterio incumple el contrato general de `Set`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13895,7 +13895,7 @@
                     {
                       "id": "U3913",
                       "title": "Admisión en TreeSet",
-                      "description": "Distinguir fallos de comparabilidad de la admisión de null mediante un comparador compatible.",
+                      "description": "Identifica cuándo `TreeSet` rechaza elementos que no pueden compararse y cuándo un comparador adecuado permite almacenar `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13908,7 +13908,7 @@
                     {
                       "id": "U3914",
                       "title": "Extremos de SortedSet",
-                      "description": "Determinar first y last según el criterio vigente y el fallo de ambos sobre un conjunto vacío.",
+                      "description": "Utiliza `SortedSet.first()` y `last()` para obtener los extremos según el criterio de orden vigente y reconoce el fallo cuando el conjunto está vacío.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13920,7 +13920,7 @@
                     {
                       "id": "U3915",
                       "title": "Coste de TreeSet",
-                      "description": "Relacionar el árbol ordenado con el coste logarítmico de add, remove y contains.",
+                      "description": "Relaciona la estructura de árbol ordenado de `TreeSet` con el coste logarítmico garantizado de `add()`, `remove()` y `contains()`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -13936,7 +13936,7 @@
                     {
                       "id": "U3916",
                       "title": "Vecinos inferiores",
-                      "description": "Distinguir lower de floor según exista coincidencia y reconocer la ausencia de candidato en NavigableSet.",
+                      "description": "Encuentra el mayor elemento estrictamente menor con `lower()` o el mayor menor o igual con `floor()`, según el comparador vigente. Si no hay candidato, estos métodos devuelven `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13948,7 +13948,7 @@
                     {
                       "id": "U3917",
                       "title": "Vecinos superiores",
-                      "description": "Distinguir ceiling de higher según el orden del conjunto incluso cuando sea descendente.",
+                      "description": "Encuentra el menor elemento mayor o igual con `ceiling()` o el menor estrictamente mayor con `higher()`, interpretando esas relaciones según el orden vigente, incluso si es descendente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13960,7 +13960,7 @@
                     {
                       "id": "U3918",
                       "title": "Extracción de extremos ordenados",
-                      "description": "Seguir pollFirst y pollLast al vaciar un NavigableSet modificable y distinguir el resultado de first y last.",
+                      "description": "Retira extremos de un `NavigableSet` modificable mediante `pollFirst()` y `pollLast()`, que devuelven `null` si está vacío, a diferencia de `first()` y `last()`, que lanzan `NoSuchElementException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13978,7 +13978,7 @@
                     {
                       "id": "U3919",
                       "title": "Rangos de SortedSet",
-                      "description": "Delimitar headSet, tailSet y subSet con sus extremos predeterminados según el orden vigente.",
+                      "description": "Delimita las vistas de rango `headSet()`, `tailSet()` y `subSet()` de `SortedSet`, considerando qué extremos se incluyen por defecto y el criterio vigente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -13991,7 +13991,7 @@
                     {
                       "id": "U3920",
                       "title": "Inclusión explícita de extremos",
-                      "description": "Determinar el intervalo de las sobrecargas de NavigableSet con indicadores de inclusión y límites coincidentes.",
+                      "description": "Utiliza las sobrecargas de `NavigableSet` que permiten incluir o excluir explícitamente cada extremo y determina qué sucede cuando ambos límites coinciden.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14003,7 +14003,7 @@
                     {
                       "id": "U3921",
                       "title": "Escritura en un rango de conjunto",
-                      "description": "Seguir modificaciones compartidas y detectar inserciones fuera del intervalo o subrangos incompatibles.",
+                      "description": "Comprende cómo una vista de rango refleja modificaciones de su conjunto original y por qué rechaza insertar elementos fuera del intervalo o solicitar subrangos incompatibles.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14015,7 +14015,7 @@
                     {
                       "id": "U3922",
                       "title": "Vista descendingSet",
-                      "description": "Traducir las consultas de navegación de descendingSet al criterio inverso de un NavigableSet respaldado.",
+                      "description": "Utiliza `descendingSet()` para navegar un conjunto en orden inverso y predice cómo se reinterpretan sus consultas de vecinos y extremos.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14040,7 +14040,7 @@
                     {
                       "id": "U3923",
                       "title": "Dominio de EnumSet",
-                      "description": "Deducir el tipo único permitido y el orden de declaración al usar noneOf, allOf y of sin admitir null.",
+                      "description": "Crea conjuntos de enumeraciones mediante `EnumSet.noneOf()`, `allOf()` y `of()`, respetando un único tipo de enumeración, el orden de declaración y el rechazo de `null`.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -14051,7 +14051,7 @@
                     {
                       "id": "U3924",
                       "title": "Rangos y complementos de enum",
-                      "description": "Calcular range con extremos incluidos y complementOf dentro de las constantes del mismo tipo.",
+                      "description": "Utiliza `EnumSet.range()` para seleccionar un intervalo inclusivo de constantes y `complementOf()` para obtener las que faltan del mismo tipo de enumeración.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -14063,7 +14063,7 @@
               ]
             }
           ],
-          "scope": "HashSet, LinkedHashSet y TreeSet; unicidad, equals/hashCode, orden de encuentro frente a orden de comparación, SortedSet y NavigableSet, operaciones de navegación y vistas de rango; Set.of y Set.copyOf, null según implementación, elementos mutables y consistencia del comparador. EnumSet como profundización; operaciones secuenciadas en M42."
+          "scope": "Modela conjuntos de elementos únicos con `HashSet`, `LinkedHashSet` y `TreeSet`. Comprende la igualdad, el hash, los criterios de orden, la navegación y las vistas de rango mediante `SortedSet` y `NavigableSet`. Distingue las fábricas no modificables y las políticas de `null`, y explora `EnumSet` como profundización. Las operaciones secuenciadas continúan en M42."
         },
         {
           "id": "M40",
@@ -14080,7 +14080,7 @@
                     {
                       "id": "U4001",
                       "title": "Selección de la cabeza",
-                      "description": "Determinar qué elemento es el próximo en salir según una política FIFO o de prioridad sin asumir FIFO para toda Queue.",
+                      "description": "Identifica qué elemento ocupa la cabeza de una `Queue` según su política de orden, como FIFO (primero en entrar, primero en salir) o prioridad.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14092,7 +14092,7 @@
                     {
                       "id": "U4002",
                       "title": "Inserción con capacidad limitada",
-                      "description": "Contrastar add y offer ante falta de espacio sin confundirla con el rechazo de un elemento inválido.",
+                      "description": "Compara `add()` y `offer()` ante una restricción de capacidad: la primera puede lanzar `IllegalStateException`, mientras la segunda devuelve `false` si no hay espacio. Un elemento inválido puede provocar otras excepciones.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14105,7 +14105,7 @@
                     {
                       "id": "U4003",
                       "title": "Consulta de la cabeza",
-                      "description": "Determinar element y peek sin retirar elementos y distinguir excepción de resultado null en vacío.",
+                      "description": "Consulta la cabeza de una cola sin extraerla: `element()` lanza `NoSuchElementException` si está vacía, mientras `peek()` devuelve `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14118,7 +14118,7 @@
                     {
                       "id": "U4004",
                       "title": "Retirada de la cabeza",
-                      "description": "Distinguir remove() y poll ante vacío y separar la extracción de remove(Object).",
+                      "description": "Extrae la cabeza con `remove()` o `poll()`: en una cola vacía, la primera lanza `NoSuchElementException` y la segunda devuelve `null`. Distingue ambas de `remove(Object)`, que elimina una ocurrencia.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14131,7 +14131,7 @@
                     {
                       "id": "U4005",
                       "title": "Null como indicador de ausencia",
-                      "description": "Explicar la ambigüedad de peek o poll si la implementación admite almacenar null.",
+                      "description": "Comprende por qué `peek()` y `poll()` pueden resultar ambiguos cuando la implementación permite almacenar `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14156,7 +14156,7 @@
                     {
                       "id": "U4006",
                       "title": "Inserción en los extremos de Deque",
-                      "description": "Trazar addFirst, addLast, offerFirst y offerLast vinculando add y offer con el extremo final.",
+                      "description": "Inserta elementos en ambos extremos de un `Deque` con `addFirst()`, `addLast()`, `offerFirst()` y `offerLast()`, y reconoce por qué `add()` y `offer()` utilizan el extremo final.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14168,7 +14168,7 @@
                     {
                       "id": "U4007",
                       "title": "Inspección en ambos extremos",
-                      "description": "Relacionar getFirst y getLast con peekFirst y peekLast y resolver las consultas heredadas de Queue.",
+                      "description": "Consulta los extremos mediante `getFirst()`, `getLast()`, `peekFirst()` y `peekLast()` y relaciona esas operaciones con las heredadas de `Queue`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14181,7 +14181,7 @@
                     {
                       "id": "U4008",
                       "title": "Extracción en ambos extremos",
-                      "description": "Distinguir removeFirst y removeLast de pollFirst y pollLast y localizar el extremo usado por poll.",
+                      "description": "Extrae elementos desde ambos extremos con `removeFirst()`, `removeLast()`, `pollFirst()` y `pollLast()` y reconoce qué extremo utiliza `poll()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14194,7 +14194,7 @@
                     {
                       "id": "U4009",
                       "title": "Pila con push y pop",
-                      "description": "Reconstruir el orden LIFO al combinar push, pop y peek en el primer extremo.",
+                      "description": "Utiliza un `Deque` como pila LIFO (último en entrar, primero en salir), siguiendo `push()`, `pop()` y `peek()` en el primer extremo.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14206,7 +14206,7 @@
                     {
                       "id": "U4010",
                       "title": "Eliminación de una ocurrencia",
-                      "description": "Determinar qué duplicado se retira con removeFirstOccurrence, removeLastOccurrence o remove(Object).",
+                      "description": "Identifica qué ocurrencia de un elemento repetido se elimina mediante `removeFirstOccurrence()`, `removeLastOccurrence()` o `remove(Object)`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14218,7 +14218,7 @@
                     {
                       "id": "U4011",
                       "title": "Recorrido de Deque",
-                      "description": "Predecir el orden de iterator y descendingIterator sin extraer elementos.",
+                      "description": "Recorre un `Deque` con `iterator()` y `descendingIterator()` en sentidos opuestos, sin retirar los elementos.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14237,7 +14237,7 @@
                     {
                       "id": "U4012",
                       "title": "ArrayDeque redimensionable",
-                      "description": "Distinguir capacidad inicial de un límite fijo y detectar inserciones nulas rechazadas.",
+                      "description": "Comprende por qué la capacidad inicial de `ArrayDeque` no es un límite fijo y por qué esa implementación rechaza insertar `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14250,7 +14250,7 @@
                     {
                       "id": "U4013",
                       "title": "LinkedList como Deque",
-                      "description": "Deducir qué operaciones se exponen según el tipo estático List, Queue o Deque y contrastar su admisión de null con ArrayDeque.",
+                      "description": "Descubre qué operaciones de `LinkedList` están disponibles según se declare como `List`, `Queue` o `Deque`, y compara su admisión de `null` con `ArrayDeque`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14263,7 +14263,7 @@
                     {
                       "id": "U4014",
                       "title": "Igualdad de implementaciones de Deque",
-                      "description": "Contrastar la igualdad heredada de Object en ArrayDeque con la igualdad posicional de LinkedList aun cuando ambas se declaren como Deque.",
+                      "description": "Comprende por qué `ArrayDeque` hereda de `Object` la igualdad por identidad, mientras `LinkedList` compara sus elementos por posición, incluso si ambas referencias tienen tipo declarado `Deque`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14276,7 +14276,7 @@
                     {
                       "id": "U4015",
                       "title": "Costes de ArrayDeque",
-                      "description": "Distinguir el coste constante amortizado de los extremos de la búsqueda lineal de una ocurrencia.",
+                      "description": "Relaciona las operaciones en los extremos de `ArrayDeque` con un coste constante amortizado y distingue el coste lineal de buscar una ocurrencia.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -14299,7 +14299,7 @@
                     {
                       "id": "U4016",
                       "title": "Prioridad natural y personalizada",
-                      "description": "Identificar el menor elemento según el comparador de la cola y predecir cómo cambia la cabeza al insertar.",
+                      "description": "Descubre cómo `PriorityQueue` elige como cabeza el elemento menor según el orden natural o su comparador, y predice cómo cambia al insertar nuevos elementos.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14312,7 +14312,7 @@
                     {
                       "id": "U4017",
                       "title": "Empates de prioridad",
-                      "description": "Determinar qué garantías quedan entre elementos empatados y por qué no se puede exigir estabilidad FIFO.",
+                      "description": "Comprende por qué `PriorityQueue` no garantiza que los elementos con la misma prioridad salgan en el orden en que entraron.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14324,7 +14324,7 @@
                     {
                       "id": "U4018",
                       "title": "Elementos de PriorityQueue",
-                      "description": "Detectar el rechazo de null aun con comparador tolerante y el riesgo de elementos no comparables bajo orden natural.",
+                      "description": "Descubre por qué `PriorityQueue` no admite `null` ni siquiera con un comparador tolerante, y cuándo intentar insertar elementos no comparables bajo el orden natural puede lanzar `ClassCastException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14337,7 +14337,7 @@
                     {
                       "id": "U4019",
                       "title": "Extracción frente a recorrido",
-                      "description": "Distinguir el orden obtenido por poll repetido de los órdenes no garantizados del iterador y de toArray.",
+                      "description": "Distingue el orden de extracción que obtienes con llamadas sucesivas a `poll()` del orden no garantizado de `iterator()` y `toArray()` en `PriorityQueue`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14351,7 +14351,7 @@
                     {
                       "id": "U4020",
                       "title": "Prioridad mutable",
-                      "description": "Reconocer la pérdida de garantías de prioridad al modificar un elemento en la cola e identificar cuándo retirarlo y reinsertarlo.",
+                      "description": "Descubre por qué modificar la prioridad de un objeto ya almacenado en `PriorityQueue` no reorganiza automáticamente la cola, y cuándo conviene retirarlo y volver a insertarlo.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14364,7 +14364,7 @@
                     {
                       "id": "U4021",
                       "title": "Costes de PriorityQueue",
-                      "description": "Distinguir consulta constante de cabeza, inserción y extracción logarítmicas y búsqueda lineal por objeto.",
+                      "description": "Compara los costes típicos de `PriorityQueue`: consulta constante de la cabeza, inserción y extracción logarítmicas y búsqueda lineal por objeto.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -14377,7 +14377,7 @@
               ]
             }
           ],
-          "scope": "FIFO, LIFO y prioridad, ArrayDeque, LinkedList y PriorityQueue; add/offer, remove/poll, element/peek y variantes First/Last, push/pop, diferencias ante vacío o capacidad limitada y políticas de null. Orden de extracción frente a iteración de PriorityQueue, comparación y costes típicos. Operaciones secuenciadas en M42 y colas concurrentes en M52."
+          "scope": "Aprende a utilizar `Queue` y `Deque` como colas y pilas, distinguiendo FIFO, LIFO y prioridad. Compara `ArrayDeque`, `LinkedList` y `PriorityQueue`, sus operaciones de inserción, consulta y extracción, las políticas de `null` y los costes habituales. Las operaciones secuenciadas y concurrentes se completan en M42 y M52."
         },
         {
           "id": "M41",
@@ -14394,7 +14394,7 @@
                     {
                       "id": "U4101",
                       "title": "Creación de HashMap",
-                      "description": "Relacionar K y V con claves únicas y valores repetibles sin exigir orden de recorrido ni excluir la clave null.",
+                      "description": "Crea un `HashMap<K, V>` y distingue los tipos de claves únicas y valores repetibles, considerando que admite una clave `null` y no garantiza el orden de recorrido.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14408,7 +14408,7 @@
                     {
                       "id": "U4102",
                       "title": "Resultado de put",
-                      "description": "Seguir el tamaño y el valor anterior al insertar o sustituir una asociación con una clave igual.",
+                      "description": "Utiliza `put()` para insertar o actualizar asociaciones y predice cómo cambian el tamaño y el valor anterior devuelto al usar una clave igual.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14420,7 +14420,7 @@
                     {
                       "id": "U4103",
                       "title": "Transferencia con putAll",
-                      "description": "Validar los límites de tipos de clave y valor y calcular qué asociaciones se reemplazan al incorporar un segundo mapa.",
+                      "description": "Comprueba qué tipos de claves y valores admite `putAll()` y determina qué asociaciones existentes se sustituyen al incorporar otro mapa.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14433,7 +14433,7 @@
                     {
                       "id": "U4104",
                       "title": "Ausencia y valor null",
-                      "description": "Distinguir con get y containsKey una clave ausente de una asociación explícita a null.",
+                      "description": "Distingue una clave inexistente de una clave asociada explícitamente a `null` mediante `get()` y `containsKey()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14445,7 +14445,7 @@
                     {
                       "id": "U4105",
                       "title": "Respaldo con getOrDefault",
-                      "description": "Determinar cuándo se devuelve el valor alternativo y comprobar que la consulta no crea una entrada.",
+                      "description": "Utiliza `getOrDefault()` para devolver un valor alternativo solo cuando la clave no está presente, no cuando está asociada a `null`. La consulta no crea una asociación.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14457,7 +14457,7 @@
                     {
                       "id": "U4106",
                       "title": "Búsqueda de valores",
-                      "description": "Predecir containsValue ante repeticiones y cambios en distintas claves.",
+                      "description": "Utiliza `containsValue()` para localizar valores aunque aparezcan en varias claves, y predice cómo cambia el resultado al actualizar las asociaciones.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14469,7 +14469,7 @@
                     {
                       "id": "U4107",
                       "title": "Inserción con putIfAbsent",
-                      "description": "Distinguir el efecto y el retorno ante ausencia, asociación nula o valor no nulo.",
+                      "description": "Comprende cómo `putIfAbsent()` se comporta cuando una clave está ausente, asociada a `null` o asociada a un valor no nulo, y qué valor devuelve.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14481,7 +14481,7 @@
                     {
                       "id": "U4108",
                       "title": "Eliminación por clave",
-                      "description": "Interpretar el resultado de remove(key) incluso con valor null y determinar el efecto de clear sobre el mapa.",
+                      "description": "Elimina una asociación con `remove(key)` e interpreta el resultado incluso cuando el valor anterior es `null`; reconoce también el efecto de `clear()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14493,7 +14493,7 @@
                     {
                       "id": "U4109",
                       "title": "Tamaño de un mapa",
-                      "description": "Deducir size e isEmpty a partir del número de claves presentes incluso con valores repetidos o nulos.",
+                      "description": "Deduce `size()` e `isEmpty()` a partir de las claves presentes, aunque varias compartan el mismo valor o tengan valores `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14506,7 +14506,7 @@
                     {
                       "id": "U4110",
                       "title": "Eliminación condicionada",
-                      "description": "Determinar si remove(key, value) elimina la entrada y qué booleano devuelve al comparar con null.",
+                      "description": "Utiliza `remove(key, value)` para eliminar una asociación solo si coinciden la clave y el valor, y predice su resultado booleano incluso con `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14518,7 +14518,7 @@
                     {
                       "id": "U4111",
                       "title": "Sustitución de valores",
-                      "description": "Distinguir las dos formas de replace según presencia de la clave, coincidencia exigida y tipo de retorno.",
+                      "description": "Compara las dos sobrecargas de `replace()` según la presencia de la clave, la necesidad de que coincida su valor anterior y el tipo de resultado que devuelven.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14530,7 +14530,7 @@
                     {
                       "id": "U4112",
                       "title": "Claves mutables de HashMap",
-                      "description": "Detectar cuándo un cambio de estado de la clave afecta a su localización y distinguirlo de modificar el valor asociado.",
+                      "description": "Comprende por qué modificar campos de una clave que intervienen en `equals()` o `hashCode()` puede impedir localizarla en `HashMap`, a diferencia de modificar su valor asociado.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14543,7 +14543,7 @@
                     {
                       "id": "U4113",
                       "title": "Igualdad de mapas",
-                      "description": "Comparar asociaciones por claves y valores con independencia del orden de recorrido y de la implementación.",
+                      "description": "Compara mapas mediante `equals()` según sus asociaciones de claves y valores, independientemente del orden de recorrido y de la implementación.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14561,7 +14561,7 @@
                     {
                       "id": "U4114",
                       "title": "Orden de inserción de claves",
-                      "description": "Deducir la posición de una clave tras sustituir su valor o eliminarla e insertarla de nuevo en LinkedHashMap.",
+                      "description": "Sigue el orden de inserción de `LinkedHashMap` cuando actualizas el valor de una clave existente o la eliminas y vuelves a insertar.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14573,7 +14573,7 @@
                     {
                       "id": "U4115",
                       "title": "Orden de acceso",
-                      "description": "Determinar el efecto del constructor con accessOrder activo y de get o getOrDefault sobre la posición de una clave presente.",
+                      "description": "Descubre cómo configurar `LinkedHashMap` con `accessOrder` activado y cómo las consultas `get()` y `getOrDefault()` cambian la posición de una clave presente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14586,7 +14586,7 @@
                     {
                       "id": "U4116",
                       "title": "Accesos que reordenan",
-                      "description": "Distinguir el efecto de putIfAbsent y replace exitoso del de containsKey o una sustitución fallida sobre el orden de acceso.",
+                      "description": "Descubre por qué `putIfAbsent()` cuenta como acceso si la entrada existe al terminar, y `replace()` solo cuando sustituye el valor, mientras `containsKey()` no cuenta como acceso en un `LinkedHashMap` ordenado por acceso.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14599,7 +14599,7 @@
                     {
                       "id": "U4117",
                       "title": "Orden de acceso tras putAll",
-                      "description": "Seguir la actualización de posiciones en un LinkedHashMap por acceso según el recorrido de entradas de un mapa fuente independiente.",
+                      "description": "Sigue el orden de acceso de un `LinkedHashMap` al ejecutar `putAll()`, considerando el orden en que se recorren las entradas de un mapa fuente independiente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14612,7 +14612,7 @@
                     {
                       "id": "U4118",
                       "title": "Lectura estructural",
-                      "description": "Reconocer cuándo consultar una clave durante la iteración puede invalidar el iterador de un mapa ordenado por acceso.",
+                      "description": "Comprende por qué consultar una clave con `get()` en un `LinkedHashMap` ordenado por acceso puede ser una modificación estructural que invalida un iterador.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14637,7 +14637,7 @@
                     {
                       "id": "U4119",
                       "title": "Vista keySet",
-                      "description": "Deducir cómo eliminar claves desde la vista modifica el mapa y por qué no admite agregar claves directamente.",
+                      "description": "Utiliza la vista `keySet()` para consultar y eliminar claves del mapa, y descubre por qué no permite agregar claves directamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14650,7 +14650,7 @@
                     {
                       "id": "U4120",
                       "title": "Vista values",
-                      "description": "Determinar cuántas entradas elimina values().remove cuando se repite el valor sin presuponer una clave concreta si no hay orden.",
+                      "description": "Descubre cómo `values().remove()` elimina una sola asociación que contiene el valor indicado, sin asumir qué clave se elimina cuando el mapa no garantiza orden.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14663,7 +14663,7 @@
                     {
                       "id": "U4121",
                       "title": "Recorrido de entrySet",
-                      "description": "Recuperar pares con getKey y getValue en un for-each sobre entradas y distinguirlos de las claves aisladas.",
+                      "description": "Recorre `entrySet()` con un for-each y utiliza `getKey()` y `getValue()` para trabajar con cada par de clave y valor.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14676,7 +14676,7 @@
                     {
                       "id": "U4122",
                       "title": "Eliminación durante el recorrido de entradas",
-                      "description": "Determinar el cambio reflejado en el mapa al retirar la entrada actual mediante el iterador de entrySet.",
+                      "description": "Aprende a eliminar la asociación actual mediante `Iterator.remove()` durante el recorrido de `entrySet()` y observa cómo se modifica el mapa original.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14689,7 +14689,7 @@
                     {
                       "id": "U4123",
                       "title": "Vigencia de Map.Entry",
-                      "description": "Precisar cuándo setValue escribe en el mapa y por qué una entrada del iterador no debe conservarse como instantánea fuera del recorrido.",
+                      "description": "Comprende cuándo `setValue()` de una entrada obtenida por el iterador de `entrySet()` actualiza el mapa, si está admitido. Su vinculación no está garantizada fuera del recorrido ni después de modificaciones ajenas a ese método.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14701,7 +14701,7 @@
                     {
                       "id": "U4124",
                       "title": "Igualdad de entradas",
-                      "description": "Determinar si dos entradas son iguales por sus claves y valores y aplicar ese criterio al retirar un par mediante entrySet.",
+                      "description": "Compara objetos `Map.Entry` por sus claves y valores y utiliza ese criterio para determinar si una entrada puede eliminarse mediante `entrySet()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14714,7 +14714,7 @@
                     {
                       "id": "U4125",
                       "title": "Entrada independiente",
-                      "description": "Distinguir Map.entry y Map.Entry.copyOf de una entrada vinculada al mapa y reconocer sus restricciones de null y modificación.",
+                      "description": "Distingue las entradas independientes creadas con `Map.entry()` o `Map.Entry.copyOf()` de las vinculadas a un mapa, considerando su rechazo de componentes `null` y de modificaciones.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14726,7 +14726,7 @@
                     {
                       "id": "U4126",
                       "title": "Comparadores de Map.Entry",
-                      "description": "Seleccionar comparingByKey o comparingByValue y comprobar la compatibilidad de la clave o el valor con el orden natural o un comparador proporcionado.",
+                      "description": "Utiliza `Map.Entry.comparingByKey()` y `Map.Entry.comparingByValue()` para ordenar entradas por clave o valor, comprobando los requisitos del orden natural o de un comparador explícito.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14745,7 +14745,7 @@
                     {
                       "id": "U4127",
                       "title": "Pares de Map.of",
-                      "description": "Determinar la aridad disponible hasta diez pares y detectar claves duplicadas o componentes nulos sin prohibir valores repetidos.",
+                      "description": "Crea mapas no modificables con `Map.of()` y hasta diez pares de argumentos, evitando claves duplicadas y componentes `null`, pero permitiendo valores repetidos.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14758,7 +14758,7 @@
                     {
                       "id": "U4128",
                       "title": "Construcción con Map.ofEntries",
-                      "description": "Validar una secuencia variable de entradas y distinguirla de argumentos alternados de clave y valor.",
+                      "description": "Utiliza `Map.ofEntries()` para crear un mapa no modificable a partir de una cantidad variable de entradas, en lugar de alternar argumentos de clave y valor.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14771,7 +14771,7 @@
                     {
                       "id": "U4129",
                       "title": "Copia con Map.copyOf",
-                      "description": "Distinguir independencia estructural de copia profunda y reconocer el rechazo de null y la ausencia de orden garantizado.",
+                      "description": "Obtén un mapa no modificable mediante `Map.copyOf()`, distinguiendo su independencia estructural de una copia profunda y considerando el rechazo de `null` y el orden no garantizado.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14784,7 +14784,7 @@
                     {
                       "id": "U4130",
                       "title": "Vista con unmodifiableMap",
-                      "description": "Seguir cambios del mapa de respaldo e identificar escrituras bloqueadas también a través de vistas y entradas.",
+                      "description": "Comprende cómo `Collections.unmodifiableMap()` refleja los cambios del mapa de respaldo, pero impide modificarlo a través del envoltorio, sus vistas o sus entradas.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14808,7 +14808,7 @@
                     {
                       "id": "U4131",
                       "title": "Equivalencia de claves de TreeMap",
-                      "description": "Determinar si put crea una entrada o sustituye el valor según el orden natural o un comparador de claves.",
+                      "description": "Descubre cómo `TreeMap` utiliza la comparación de claves para determinar si `put()` agrega una asociación o actualiza una existente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14821,7 +14821,7 @@
                     {
                       "id": "U4132",
                       "title": "Ordenación de asociaciones por clave o valor",
-                      "description": "Distinguir el orden por clave de un TreeMap de ordenar una lista independiente de entradas por valor mediante un comparador.",
+                      "description": "Distingue ordenar las asociaciones por clave mediante `TreeMap` de ordenar una lista independiente de entradas por valor mediante un comparador.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14835,7 +14835,7 @@
                     {
                       "id": "U4133",
                       "title": "Null en TreeMap",
-                      "description": "Distinguir la restricción de null en las claves según el comparador de la posibilidad de almacenar valores nulos.",
+                      "description": "Comprende cuándo `TreeMap` admite claves `null` según su comparador y por qué puede almacenar valores nulos.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14848,7 +14848,7 @@
                     {
                       "id": "U4134",
                       "title": "Claves extremas",
-                      "description": "Aplicar firstKey y lastKey en SortedMap y reconocer su fallo en vacío.",
+                      "description": "Utiliza `SortedMap.firstKey()` y `lastKey()` para obtener las claves extremas y reconoce el fallo de ambas operaciones cuando el mapa está vacío.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14861,7 +14861,7 @@
                     {
                       "id": "U4135",
                       "title": "Navegación por clave",
-                      "description": "Determinar lowerKey, floorKey, ceilingKey y higherKey y distinguir falta de vecino de una clave null permitida.",
+                      "description": "Encuentra claves vecinas mediante `lowerKey()`, `floorKey()`, `ceilingKey()` y `higherKey()`, considerando que `null` puede indicar ausencia o una clave nula permitida.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14875,7 +14875,7 @@
                     {
                       "id": "U4136",
                       "title": "Entradas de navegación",
-                      "description": "Identificar las instantáneas no modificables de lowerEntry, floorEntry, ceilingEntry y higherEntry y distinguir una entrada con valor null de un resultado ausente.",
+                      "description": "Utiliza `lowerEntry()`, `floorEntry()`, `ceilingEntry()` y `higherEntry()` para consultar instantáneas no modificables de asociaciones vecinas, distinguiendo una entrada con valor `null` de la ausencia de entrada.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14888,7 +14888,7 @@
                     {
                       "id": "U4137",
                       "title": "Intervalos de claves",
-                      "description": "Delimitar subMap, headMap y tailMap con límites predeterminados o explícitos y detectar escrituras fuera de rango.",
+                      "description": "Delimita rangos de claves mediante `subMap()`, `headMap()` y `tailMap()`, considerando los extremos incluidos o excluidos y el rechazo de escrituras fuera del rango.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14901,7 +14901,7 @@
                     {
                       "id": "U4138",
                       "title": "Navegación inversa del mapa",
-                      "description": "Relacionar descendingMap, navigableKeySet y descendingKeySet con el criterio de comparación y los cambios del mapa.",
+                      "description": "Explora las vistas `descendingMap()`, `navigableKeySet()` y `descendingKeySet()` y sigue cómo sus criterios de recorrido y modificaciones se relacionan con el mapa original.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14926,7 +14926,7 @@
                     {
                       "id": "U4146",
                       "title": "Contrato de cálculo de una entrada",
-                      "description": "Implementar Function<K,V> mediante una clase anónima y rastrear su método apply(K) hasta un resultado V, sin introducir todavía expresiones lambda.",
+                      "description": "Implementa `Function<K, V>` mediante una clase anónima y comprende cómo su método `apply(K)` recibe una clave y devuelve un valor de tipo `V`, antes de estudiar lambdas.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -14938,7 +14938,7 @@
                     {
                       "id": "U4147",
                       "title": "Contrato de cálculo de dos entradas",
-                      "description": "Implementar BiFunction<K,V,V> mediante una clase anónima y asociar cada argumento de apply con su tipo y el resultado, sin usar lambdas.",
+                      "description": "Implementa `BiFunction<K, V, V>` mediante una clase anónima e identifica cómo `apply()` recibe dos argumentos y devuelve un resultado de tipo `V`, sin utilizar lambdas todavía.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -14948,7 +14948,7 @@
                     {
                       "id": "U4139",
                       "title": "Cálculo con computeIfAbsent",
-                      "description": "Seguir una Function anónima ante clave ausente o valor nulo y determinar el efecto de un resultado null.",
+                      "description": "Utiliza `computeIfAbsent()` con una `Function` anónima cuando falta la clave o su valor es `null`. Si la función devuelve `null`, no se crea una asociación nueva ni se sustituye una asociación nula existente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14962,7 +14962,7 @@
                     {
                       "id": "U4140",
                       "title": "Cálculo con computeIfPresent",
-                      "description": "Seguir una BiFunction anónima para una asociación no nula y localizar cuándo su resultado elimina la clave.",
+                      "description": "Utiliza `computeIfPresent()` con una `BiFunction` anónima para actualizar una asociación no nula y descubre cuándo un resultado `null` elimina la clave.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14976,7 +14976,7 @@
                     {
                       "id": "U4141",
                       "title": "Recomputación con compute",
-                      "description": "Determinar el valor previo entregado a la función y el estado final al devolver null incluso con una asociación nula inicial.",
+                      "description": "Sigue cómo `compute()` recibe la clave y su valor anterior, que puede ser `null` por ausencia o por una asociación nula. Si la función devuelve `null`, se elimina la asociación si existía.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -14988,7 +14988,7 @@
                     {
                       "id": "U4142",
                       "title": "Combinación con merge",
-                      "description": "Distinguir la inserción directa del valor no nulo suministrado en merge de la llamada a BiFunction con el valor anterior y el suministrado; determinar cuándo el resultado null elimina la clave.",
+                      "description": "Comprende cómo `merge()` inserta directamente el valor no nulo suministrado cuando falta la clave o su valor es `null`. En otro caso aplica una `BiFunction` al valor anterior y al suministrado; si devuelve `null`, elimina la asociación.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15001,7 +15001,7 @@
                     {
                       "id": "U4143",
                       "title": "Fallo de una función de cálculo",
-                      "description": "Reconocer la propagación de una excepción sin aplicar el resultado y la restricción de no modificar el mapa desde la función.",
+                      "description": "Identifica cómo se propaga una excepción de una función de cálculo de `compute()` o `merge()` sin aplicar el reemplazo previsto. Comprende por qué la función no debe modificar el mapa durante el cálculo.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15015,7 +15015,7 @@
                     {
                       "id": "U4144",
                       "title": "Transformación con replaceAll",
-                      "description": "Determinar el reemplazo de cada valor y distinguir almacenar null donde se permite de eliminar una asociación.",
+                      "description": "Utiliza `replaceAll()` para transformar los valores de un mapa y distingue almacenar `null` donde esté permitido de eliminar una asociación.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15028,7 +15028,7 @@
                     {
                       "id": "U4148",
                       "title": "Contrato de acción de dos entradas",
-                      "description": "Implementar BiConsumer<K,V> con accept(K,V) sin valor de retorno y distinguir una acción observable de un cálculo que reemplaza un valor.",
+                      "description": "Implementa `BiConsumer<K, V>` con una clase anónima y comprende que `accept(K, V)` realiza una acción sin devolver un valor que reemplace la asociación.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -15039,7 +15039,7 @@
                     {
                       "id": "U4145",
                       "title": "Recorrido con Map.forEach",
-                      "description": "Seguir las llamadas a un BiConsumer anónimo según el orden de entradas disponible y determinar dónde se interrumpe el recorrido ante una excepción.",
+                      "description": "Recorre un mapa con `Map.forEach()` y un `BiConsumer` anónimo, siguiendo el orden de entradas que ofrezca el mapa y detectando dónde se interrumpe si la acción lanza una excepción.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15056,7 +15056,7 @@
               ]
             }
           ],
-          "scope": "HashMap, LinkedHashMap y TreeMap; claves únicas, valores repetidos, put/get/remove/replace, containsKey/containsValue, getOrDefault, putIfAbsent, valores null frente a ausencia; keySet, values, entrySet y Map.Entry como vistas o entradas según contrato, iteración y eliminación; Map.of, ofEntries, entry y copyOf, igualdad y claves mutables; SortedMap y NavigableMap, rangos y navegación, orden de inserción frente a acceso. compute, merge, replaceAll y forEach: contratos y uso con clases anónimas o tras M43 para lambdas; concurrencia en M52. Introducir localmente las firmas de Function, BiFunction y BiConsumer mediante clases anónimas antes de aplicar los contratos de Map; la formulación con lambdas y composición se trabaja en M43."
+          "scope": "Aprende a asociar claves y valores con `HashMap`, `LinkedHashMap` y `TreeMap`, distinguiendo ausencia, `null`, igualdad, orden y claves mutables. Explora las vistas de claves, valores y entradas, las fábricas no modificables y la navegación mediante `SortedMap` y `NavigableMap`. Utiliza `Function`, `BiFunction` y `BiConsumer` mediante clases anónimas para calcular y recorrer asociaciones antes de introducir lambdas en M43; la concurrencia continúa en M52."
         },
         {
           "id": "M42",
@@ -15073,7 +15073,7 @@
                     {
                       "id": "U4201",
                       "title": "SequencedCollection",
-                      "description": "Identificar el contrato común de List y Deque y determinar qué operaciones de extremos se pierden al declarar solo Collection.",
+                      "description": "Conoce `SequencedCollection`, la interfaz común que `List` y `Deque` extienden desde Java 21. Distingue las operaciones de extremos que no puedes invocar directamente mediante una referencia declarada solo como `Collection`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15086,7 +15086,7 @@
                     {
                       "id": "U4202",
                       "title": "SequencedSet",
-                      "description": "Reconocer la combinación de unicidad y orden definido en LinkedHashSet y SortedSet sin extender esa garantía a HashSet.",
+                      "description": "Descubre cómo `SequencedSet` combina elementos únicos con un orden de encuentro definido en `LinkedHashSet` y `SortedSet`, sin atribuir esa garantía a `HashSet`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15100,7 +15100,7 @@
                     {
                       "id": "U4203",
                       "title": "SequencedMap",
-                      "description": "Situar LinkedHashMap y SortedMap en la jerarquía de Map y distinguirlos de HashMap y de SequencedCollection.",
+                      "description": "Reconoce que `SequencedMap` extiende `Map` y es implementada por `LinkedHashMap`; `SortedMap` también extiende esa interfaz. Distingue esa jerarquía de `HashMap` y `SequencedCollection`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15113,7 +15113,7 @@
                     {
                       "id": "U4204",
                       "title": "Origen del orden de encuentro",
-                      "description": "Determinar si la posición depende de la inserción, el acceso o la comparación sin suponer que todo contenedor secuenciado esté ordenado por valor.",
+                      "description": "Comprende cómo el orden de encuentro de un contenedor secuenciado puede depender de la inserción, del acceso o de una comparación, sin exigir que los elementos estén ordenados por valor.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15133,7 +15133,7 @@
                     {
                       "id": "U4205",
                       "title": "Lectura de extremos secuenciados",
-                      "description": "Resolver getFirst y getLast mediante SequencedCollection y distinguir NoSuchElementException en vacío de un elemento null legítimo.",
+                      "description": "Consulta los extremos de una `SequencedCollection` mediante `getFirst()` y `getLast()` y distingue el fallo `NoSuchElementException` en vacío de un elemento `null` válido.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15146,7 +15146,7 @@
                     {
                       "id": "U4206",
                       "title": "Inserción por extremo en listas",
-                      "description": "Traducir addFirst y addLast a posiciones de una lista modificable y determinar el resultado en una lista vacía.",
+                      "description": "Utiliza `addFirst()` y `addLast()` para insertar elementos en los extremos de una lista modificable y predice sus posiciones, incluso cuando la lista está vacía.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15159,7 +15159,7 @@
                     {
                       "id": "U4207",
                       "title": "Retirada por extremo en listas",
-                      "description": "Determinar qué devuelve removeFirst o removeLast y el efecto de vaciar una lista modificable.",
+                      "description": "Extrae elementos de los extremos de una lista modificable mediante `removeFirst()` y `removeLast()` y reconoce qué sucede al retirar el último elemento.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15172,7 +15172,7 @@
                     {
                       "id": "U4208",
                       "title": "Restricciones de tamaño y escritura",
-                      "description": "Distinguir operaciones de extremo admitidas por una lista de tamaño fijo de las permitidas por una lista no modificable.",
+                      "description": "Distingue las consultas de extremos permitidas en listas de tamaño fijo o no modificables de las inserciones y retiradas que no admiten. Una lista de tamaño fijo puede permitir sustituir elementos, pero una no modificable tampoco permite eso.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15187,7 +15187,7 @@
                     {
                       "id": "U4209",
                       "title": "Reposicionamiento en LinkedHashSet",
-                      "description": "Seguir addFirst y addLast sobre un elemento ya presente sin duplicarlo y contrastar con add ordinario.",
+                      "description": "Aprende a reposicionar elementos existentes de `LinkedHashSet` con `addFirst()` y `addLast()` sin duplicarlos, y contrasta ese comportamiento con `add()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15199,7 +15199,7 @@
                     {
                       "id": "U4210",
                       "title": "Extremos de un conjunto ordenado",
-                      "description": "Distinguir las extracciones permitidas en TreeSet de addFirst y addLast que lanzarían UnsupportedOperationException.",
+                      "description": "Distingue la extracción de extremos que admite `TreeSet` de los intentos de insertarlos con `addFirst()` o `addLast()`, que provocan `UnsupportedOperationException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15224,7 +15224,7 @@
                     {
                       "id": "U4211",
                       "title": "Inversión mediante vista",
-                      "description": "Distinguir reversed de Collections.reverse por el efecto inmediato sobre la colección original y el orden de dos inversiones sucesivas.",
+                      "description": "Compara la vista de orden inverso de `reversed()` con la inversión in situ de `Collections.reverse()` y comprende qué ocurre al invertir una vista dos veces.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15237,7 +15237,7 @@
                     {
                       "id": "U4212",
                       "title": "Tipo declarado de la vista inversa",
-                      "description": "Deducir el retorno covariante de reversed según la interfaz estática de la lista, deque, conjunto o mapa.",
+                      "description": "Deduce el retorno covariante de `reversed()` según el tipo declarado: `List`, `Deque`, `SequencedSet` o `SequencedMap`, entre otros tipos que especializan la operación.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15251,7 +15251,7 @@
                     {
                       "id": "U4213",
                       "title": "Propagación desde la vista",
-                      "description": "Determinar cómo las escrituras admitidas se transmiten al origen y cuándo la visibilidad de cambios del origen depende de la implementación.",
+                      "description": "Comprende el contrato de una vista `reversed()`: las modificaciones que admite se reflejan en el origen; la garantía de observar cambios realizados directamente en el origen depende de la implementación.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15270,7 +15270,7 @@
                     {
                       "id": "U4214",
                       "title": "Índices invertidos de List",
-                      "description": "Traducir get y set de una vista inversa de una lista modificable a la posición correspondiente del origen.",
+                      "description": "Traduce los índices de `get()` y `set()` de una vista inversa de una lista modificable a las posiciones correspondientes de la lista original.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15283,7 +15283,7 @@
                     {
                       "id": "U4215",
                       "title": "Inserción en una lista inversa",
-                      "description": "Determinar dónde aparece un elemento insertado en un hueco de la vista inversa incluido su extremo final.",
+                      "description": "Predice dónde aparece en la lista original un elemento que insertas en una posición de su vista `reversed()`, incluso en sus extremos.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15296,7 +15296,7 @@
                     {
                       "id": "U4216",
                       "title": "Ordenación desde una vista inversa",
-                      "description": "Predecir el orden del ArrayList original al ordenar con List.sort su vista reversed modificable.",
+                      "description": "Descubre cómo ordenar la vista `reversed()` de un `ArrayList` con `List.sort()` cambia también el orden de la lista original.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15309,7 +15309,7 @@
                     {
                       "id": "U4217",
                       "title": "Inversión de Deque",
-                      "description": "Traducir operaciones de cola y pila de la vista reversed a los extremos opuestos del deque original.",
+                      "description": "Utiliza `reversed()` sobre un `Deque` para identificar cómo las operaciones de cola y pila de la vista se traducen a los extremos opuestos del origen.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15322,7 +15322,7 @@
                     {
                       "id": "U4218",
                       "title": "Orden inverso de LinkedHashSet",
-                      "description": "Deducir cómo cambia el orden original al reposicionar una entrada desde un extremo de la vista inversa.",
+                      "description": "Sigue cómo cambia el orden de un `LinkedHashSet` cuando reposicionas un elemento desde uno de los extremos de su vista inversa.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15335,7 +15335,7 @@
                     {
                       "id": "U4219",
                       "title": "Vistas de tipos ordenados",
-                      "description": "Relacionar reversed con descendingSet y descendingMap en tipos navegables sin perder las restricciones de inserción por comparación.",
+                      "description": "Relaciona `reversed()` con `descendingSet()` y `descendingMap()` en tipos navegables y comprende por qué invertir el orden no elimina las restricciones de inserción por comparación.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15360,7 +15360,7 @@
                     {
                       "id": "U4220",
                       "title": "Instantáneas de firstEntry y lastEntry",
-                      "description": "Identificar el par no modificable que representa cada extremo en el momento de la consulta y el resultado null en vacío.",
+                      "description": "Consulta los extremos de un mapa secuenciado con `firstEntry()` y `lastEntry()`: devuelven instantáneas de las asociaciones cuyo `setValue()` no está admitido, o `null` si el mapa está vacío.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15373,7 +15373,7 @@
                     {
                       "id": "U4221",
                       "title": "Extracción con pollFirstEntry y pollLastEntry",
-                      "description": "Determinar la instantánea devuelta y la asociación eliminada de un mapa modificable incluso si el valor es null.",
+                      "description": "Extrae los extremos de un mapa secuenciado modificable mediante `pollFirstEntry()` y `pollLastEntry()`, identificando tanto la instantánea devuelta como la asociación eliminada, incluso con valor `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15385,7 +15385,7 @@
                     {
                       "id": "U4222",
                       "title": "Extremos de un mapa ordenado vacío",
-                      "description": "Contrastar firstKey y lastKey con firstEntry y lastEntry cuando un TreeMap carece de asociaciones.",
+                      "description": "Compara `firstKey()` y `lastKey()` con `firstEntry()` y `lastEntry()` cuando un `TreeMap` está vacío, distinguiendo las excepciones de los resultados `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15398,7 +15398,7 @@
                     {
                       "id": "U4223",
                       "title": "Posición explícita en LinkedHashMap",
-                      "description": "Seguir putFirst y putLast con claves nuevas o existentes y deducir el valor anterior devuelto.",
+                      "description": "Utiliza `putFirst()` y `putLast()` en `LinkedHashMap` para insertar o reposicionar una clave y reconoce qué valor anterior devuelve la operación.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15410,7 +15410,7 @@
                     {
                       "id": "U4224",
                       "title": "Posicionamiento frente a acceso",
-                      "description": "Distinguir una posición impuesta explícitamente en un LinkedHashMap de orden por acceso del desplazamiento provocado por una consulta posterior.",
+                      "description": "Distingue el posicionamiento explícito mediante `putFirst()` o `putLast()`, que no genera un acceso, del desplazamiento que puede provocar una consulta posterior en un `LinkedHashMap` ordenado por acceso.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15423,7 +15423,7 @@
                     {
                       "id": "U4225",
                       "title": "Posición en SortedMap",
-                      "description": "Reconocer por qué putFirst y putLast no están admitidos aunque TreeMap permita actualizar valores por clave.",
+                      "description": "Comprende por qué un `SortedMap` no admite `putFirst()` ni `putLast()`, aunque un `TreeMap` modificable permita actualizar sus valores por clave.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15435,7 +15435,7 @@
                     {
                       "id": "U4226",
                       "title": "Acceso mediante un mapa invertido",
-                      "description": "Localizar el extremo al que se mueve una entrada tras get en reversed de un LinkedHashMap ordenado por acceso.",
+                      "description": "Descubre por qué `get()` sobre la vista `reversed()` de un `LinkedHashMap` ordenado por acceso mueve la entrada consultada al principio de la vista, equivalente al final del mapa original.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15454,7 +15454,7 @@
                     {
                       "id": "U4227",
                       "title": "Claves secuenciadas",
-                      "description": "Distinguir el tipo de sequencedKeySet del de keySet y seguir una eliminación por extremo hasta el mapa.",
+                      "description": "Distingue la vista `sequencedKeySet()` de `keySet()` por su tipo y operaciones de extremos, y sigue cómo eliminar una clave de la vista elimina su asociación del mapa.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15467,7 +15467,7 @@
                     {
                       "id": "U4228",
                       "title": "Valores secuenciados",
-                      "description": "Identificar la asociación afectada al retirar un extremo de sequencedValues con valores repetidos.",
+                      "description": "Utiliza `sequencedValues()` para identificar qué asociación desaparece al retirar un extremo de la vista, incluso si varios valores son iguales.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15480,7 +15480,7 @@
                     {
                       "id": "U4229",
                       "title": "Entradas secuenciadas",
-                      "description": "Distinguir las entradas recorridas mediante el iterador de sequencedEntrySet de las instantáneas de firstEntry y lastEntry.",
+                      "description": "Distingue las entradas del iterador de `sequencedEntrySet()`, que pueden estar vinculadas al mapa durante el recorrido, de las instantáneas no modificables de `firstEntry()` y `lastEntry()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15492,7 +15492,7 @@
                     {
                       "id": "U4230",
                       "title": "Restricciones de las vistas del mapa",
-                      "description": "Distinguir la eliminación respaldada de los intentos de añadir directamente elementos a las vistas secuenciadas de LinkedHashMap.",
+                      "description": "Comprende por qué las vistas secuenciadas de `LinkedHashMap` permiten eliminar asociaciones respaldadas por el mapa, pero no añadir elementos directamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15506,7 +15506,7 @@
                     {
                       "id": "U4231",
                       "title": "Orden compartido de las vistas",
-                      "description": "Alinear las claves, valores y entradas de un mapa invertido con el recorrido inverso de las vistas correspondientes.",
+                      "description": "Relaciona el orden de las vistas de claves, valores y entradas de un mapa invertido con el recorrido inverso de las vistas del mapa original.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15519,7 +15519,7 @@
                     {
                       "id": "U4232",
                       "title": "Envoltorios secuenciados no modificables",
-                      "description": "Elegir unmodifiableSequencedCollection, unmodifiableSequencedSet o unmodifiableSequencedMap para conservar la interfaz y bloquear escrituras también desde la vista invertida.",
+                      "description": "Utiliza `Collections.unmodifiableSequencedCollection()`, `Collections.unmodifiableSequencedSet()` y `Collections.unmodifiableSequencedMap()` para conservar las interfaces secuenciadas en vistas no modificables. Comprueba que tampoco se permiten escrituras mediante sus vistas invertidas.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15535,7 +15535,7 @@
               ]
             }
           ],
-          "scope": "SequencedCollection, SequencedSet y SequencedMap, jerarquía y orden de encuentro definido, getFirst/getLast, addFirst/addLast, removeFirst/removeLast, reversed como vista de orden inverso, con propagación de cambios según contrato; firstEntry/lastEntry, pollFirstEntry/pollLastEntry, putFirst/putLast y vistas sequencedKeySet, sequencedValues, sequencedEntrySet. Distinguir instantáneas de entradas y vistas, reposicionamiento, colecciones vacías, operaciones opcionales y restricciones de colecciones ordenadas por comparador. Aplicar sobre List, Deque, LinkedHashSet, LinkedHashMap y tipos ordenados; distinguir orden de encuentro de orden natural."
+          "scope": "Explora las interfaces secuenciadas incorporadas en Java 21: `SequencedCollection`, `SequencedSet` y `SequencedMap`. Aprende a consultar, insertar, retirar y reposicionar extremos, obtener vistas inversas mediante `reversed()` y trabajar con entradas y vistas de mapas. Distingue las modificaciones opcionales, instantáneas, restricciones de ordenación y propagación de cambios en las implementaciones estudiadas."
         }
       ]
     },
