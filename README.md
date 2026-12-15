@@ -2,7 +2,7 @@
 
 Dominar Java SE 21 desde los fundamentos y preparar la certificación Oracle 1Z0-830 mediante sesiones diarias de aproximadamente 10 minutos.
 
-- [Visor del temario v1.2](https://jesusriddle.github.io/java-mastery/) (GitHub Pages, rama main).
+- [Visor del temario v1.0](https://jesusriddle.github.io/java-mastery/) (GitHub Pages, rama main).
 - [Temario maestro v1.0](curriculum.json): Los 9 niveles y 61 módulos cuentan con 1,798 lecciones con nomenclatura jerárquica completa.
 - [Objetivos del examen](exam-objectives.json): resumen y correspondencia con los módulos.
 - [Guía de aprendizaje](AGENTS.md): reglas para desarrollar el índice y generar sesiones bajo demanda.
@@ -26,7 +26,7 @@ La versión 1.0 del temario es la primera edición definitiva. La revisión edit
 ## Versionado independiente
 
 - Temario v1.0: la versión se declara en `curriculum.json`, en el campo `version`. Solo cambia al modificar contenidos, estructura, dependencias o su correspondencia con los objetivos.
-- Visor v1.2: la versión se declara en `index.html`, en la constante `VIEWER_VERSION`. Cambia con los ajustes del HTML, CSS o JavaScript del visor, sin incrementar la versión del temario.
+- Visor v1.0: la versión se declara en `index.html`, en la constante `VIEWER_VERSION`. Cambia con los ajustes del HTML, CSS o JavaScript del visor, sin incrementar la versión del temario.
 
 Actualizar la versión correspondiente y su referencia en este README. Usar versiones mayor.menor: incrementar la menor para cambios compatibles y la mayor para cambios incompatibles, reiniciando entonces la menor a cero. Los ajustes documentales sin cambios en los componentes no incrementan sus versiones. Mostrar ambas versiones en el visor.
 

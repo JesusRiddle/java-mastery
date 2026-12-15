@@ -18,7 +18,6 @@
 #tree summary:hover{filter:brightness(.97)}
 .hierarchy-heading{min-width:0;display:flex;flex-direction:column;gap:2px}
 .hierarchy-meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px;font-size:11px;line-height:1.4}
-.hierarchy-label{font-weight:700;letter-spacing:.07em;text-transform:uppercase}
 #tree .id{font-size:11px;color:inherit;margin:0;opacity:.9}
 #tree .count{font-size:11px;line-height:1.4;margin:0;color:inherit;opacity:.85;font-weight:400}
 .hierarchy-title{display:block;overflow-wrap:anywhere;font-weight:650}
@@ -65,7 +64,7 @@
 </main>
 <script>
 'use strict';
-const VIEWER_VERSION='1.2';
+const VIEWER_VERSION='1.0';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
 const inline=(tag,value,cls)=>{const e=el(tag,undefined,cls);const parts=String(value).split('`');if(parts.length%2===0){e.textContent=value;return e}parts.forEach((part,i)=>{if(i%2)e.append(el('code',part));else if(part)e.append(document.createTextNode(part))});return e};
@@ -80,12 +79,11 @@ const levels=c.levels, modules=levels.flatMap(l=>l.modules), objectives=examResu
 $('subtitle').textContent='Java SE '+c.javaVersion+' · Oracle '+c.exam+' · Temario v'+c.version+' · Visor v'+VIEWER_VERSION;
 for(const [v,label] of [[levels.length,'Niveles'],[modules.length,'Módulos'],[total,'Lecciones'],[c.sessionMinutes+' min','Por sesión']]){const s=el('div',undefined,'stat');s.append(el('strong',v),el('span',label));$('stats').append(s)}
 for(const l of levels){const o=el('option','Nivel '+Number(l.id.slice(1))+' — '+l.title);o.value=l.id;$('levelFilter').append(o)}
-const labels=['Nivel','Módulo','Tema','Subtema','Lección'];
 const classes=['level','module','topic','subtopic','leaf'];
 const bookIcon=()=>{const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','lesson-icon');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(ns,'path');p.setAttribute('d','M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z');p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','1.6');p.setAttribute('stroke-linejoin','round');svg.append(p);return svg};
 function heading(n,depth,ordinal){
  const box=el('div',undefined,'hierarchy-heading'),meta=el('div',undefined,'hierarchy-meta'),title=el('span',undefined,'hierarchy-title');
- meta.append(el('span',labels[depth],'hierarchy-label'),el('span',n.id,'id'));
+ meta.append(el('span',n.id,'id'));
  if(depth===4)title.append(bookIcon());
  title.append(document.createTextNode(ordinal+'. '+n.title));box.append(title,meta);
  if(depth<4){const count=children(n).length;const names=[['módulo','módulos'],['tema','temas'],['subtema','subtemas'],['lección','lecciones']][depth];meta.append(el('span','— '+count+' '+names[count===1?0:1],'count'))}
