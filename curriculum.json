@@ -1,5 +1,5 @@
 {
-  "version": "3.32",
+  "version": "3.33",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -24141,7 +24141,7 @@
                     {
                       "id": "U5701",
                       "title": "Compilación conjunta de paquetes",
-                      "description": "Determinar qué fuentes pasar a javac en una invocación sin imponer un orden por las referencias entre clases.",
+                      "description": "Compila fuentes de distintos paquetes en una sola invocación, por ejemplo `javac -d out src/a/A.java src/b/B.java`. No necesitas ordenar los archivos según las referencias entre clases: el compilador analiza conjuntamente las fuentes proporcionadas.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24154,7 +24154,7 @@
                     {
                       "id": "U5702",
                       "title": "Árbol de clases generado",
-                      "description": "Reconstruir la salida de javac -d para varios paquetes y clases miembro a partir de sus nombres binarios.",
+                      "description": "Predice el árbol de salida de `javac -d out`: una clase `a.b.Exterior` genera `out/a/b/Exterior.class`, mientras su clase miembro `Interior` genera `out/a/b/Exterior$Interior.class`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24168,7 +24168,7 @@
                     {
                       "id": "U5703",
                       "title": "Búsqueda de fuentes",
-                      "description": "Deducir qué archivo puede localizar javac con --source-path desde el nombre cualificado de un tipo no incluido explícitamente.",
+                      "description": "Utiliza `--source-path` para indicar raíces de fuentes. Por ejemplo, si `javac` busca el tipo `a.b.Util` en la raíz `src`, puede localizar `src/a/b/Util.java` sin que lo hayas incluido explícitamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24180,7 +24180,7 @@
                     {
                       "id": "U5704",
                       "title": "Compilación por etapas",
-                      "description": "Identificar cuándo la salida previa debe figurar en --class-path al compilar dependientes sin módulos.",
+                      "description": "Aprende a compilar por etapas: si unas clases se generaron en `out`, incluye ese directorio mediante `javac --class-path out` cuando compiles otras fuentes que dependen de ellas.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24192,7 +24192,7 @@
                     {
                       "id": "U5705",
                       "title": "Dependencias de compilación y ejecución",
-                      "description": "Detectar cuándo una biblioteca indicada a javac debe volver a indicarse al lanzador aunque las fuentes ya hayan compilado.",
+                      "description": "Comprende por qué una biblioteca disponible durante la compilación con `javac` también debe estar disponible durante la ejecución si el programa la necesita.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24205,7 +24205,7 @@
                     {
                       "id": "U5706",
                       "title": "Resolución implícita en javac",
-                      "description": "Distinguir la búsqueda de clases y fuentes cuando se omite --source-path y reconocer la selección predeterminada por fecha entre ambas.",
+                      "description": "Comprende que, al compilar sin módulos y sin `--source-path`, `javac` también busca fuentes en el classpath. Si encuentra un archivo fuente y uno de clase para el mismo tipo, por defecto utiliza el más reciente.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24218,7 +24218,7 @@
                     {
                       "id": "U5707",
                       "title": "Recursos ajenos a javac",
-                      "description": "Localizar los recursos que deben copiarse al árbol de salida para conservar su ruta sin esperar que javac los empaquete.",
+                      "description": "Identifica los recursos que debes copiar al directorio de salida manteniendo sus rutas, porque `javac` compila código fuente pero no empaqueta automáticamente archivos de configuración o imágenes.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24237,7 +24237,7 @@
                     {
                       "id": "U5708",
                       "title": "Destino de --release",
-                      "description": "Determinar cómo --release restringe sintaxis, API documentada y versión del archivo de clase para una versión admitida.",
+                      "description": "Utiliza `javac --release 17` para generar clases compatibles con Java 17 desde un JDK que admite esa versión. La opción restringe las características del lenguaje, las API documentadas y la versión de los archivos de clase.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24250,7 +24250,7 @@
                     {
                       "id": "U5709",
                       "title": "Opciones de versión incompatibles",
-                      "description": "Detectar la combinación ilegal de --release con --source o --target y el límite de usar solo --target frente a API posteriores.",
+                      "description": "Reconoce que `--release` no puede combinarse con `--source` ni `--target`. Utilizar únicamente `--target` controla la versión del bytecode, pero no impide compilar contra API que faltan en la JVM de destino.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24274,7 +24274,7 @@
                     {
                       "id": "U5710",
                       "title": "Raíces del classpath",
-                      "description": "Seleccionar la raíz de paquetes o el JAR que debe recibir java -cp al lanzar una clase por nombre cualificado.",
+                      "description": "Selecciona la raíz del árbol de paquetes, no el directorio del paquete final: si tienes `out/a/b/Main.class`, puedes lanzar la clase mediante `java -cp out a.b.Main`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24287,7 +24287,7 @@
                     {
                       "id": "U5711",
                       "title": "Entradas del classpath",
-                      "description": "Interpretar -cp, -classpath y --class-path con varias entradas usando punto y coma en Windows y dos puntos en sistemas Unix.",
+                      "description": "Utiliza `-cp`, `-classpath` o `--class-path` con varias entradas, separándolas mediante punto y coma en Windows o dos puntos en sistemas Unix.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24299,7 +24299,7 @@
                     {
                       "id": "U5712",
                       "title": "Ruta predeterminada de clases",
-                      "description": "Resolver la prioridad de la opción explícita frente a CLASSPATH y al directorio actual y decidir cuándo añadir el punto.",
+                      "description": "Comprende la prioridad del classpath: una opción como `-cp` sustituye `CLASSPATH`; si ninguna está presente, se utiliza el directorio actual. Cuando necesitas ese directorio junto con otras entradas, inclúyelo explícitamente como `.`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24311,7 +24311,7 @@
                     {
                       "id": "U5713",
                       "title": "Orden y comodines de búsqueda",
-                      "description": "Distinguir el orden de entradas explícitas del orden no garantizado de los JAR incluidos al lanzar java con un comodín de directorio no recursivo.",
+                      "description": "Distingue el orden de búsqueda de entradas explícitas de un comodín como `lib/*`, que incorpora los JAR de ese directorio, no de sus subdirectorios, y no garantiza el orden entre ellos.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24329,7 +24329,7 @@
                     {
                       "id": "U5714",
                       "title": "Dependencia ausente",
-                      "description": "Distinguir el símbolo no resuelto por javac del fallo al cargar una dependencia ausente al ejecutar código ya compilado.",
+                      "description": "Distingue un error de símbolo no encontrado durante la compilación con `javac` de un fallo al intentar cargar una dependencia que falta durante la ejecución.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24342,7 +24342,7 @@
                     {
                       "id": "U5715",
                       "title": "Carga explícita y resolución implícita",
-                      "description": "Contrastar ClassNotFoundException en una búsqueda por nombre con NoClassDefFoundError al resolver una referencia binaria ausente.",
+                      "description": "Distingue `ClassNotFoundException` al buscar una clase por nombre, por ejemplo con `Class.forName()`, de `NoClassDefFoundError` al resolver una dependencia binaria que no está disponible durante la ejecución.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24355,7 +24355,7 @@
                     {
                       "id": "U5716",
                       "title": "Incompatibilidad binaria",
-                      "description": "Reconocer NoSuchMethodError al enlazar con una versión de biblioteca que ya no proporciona el método compilado.",
+                      "description": "Reconoce cómo puede producirse `NoSuchMethodError` si ejecutas una aplicación con una versión de una biblioteca que ya no contiene el método contra el que se compiló.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24369,7 +24369,7 @@
                     {
                       "id": "U5717",
                       "title": "Versión de clase no admitida",
-                      "description": "Identificar UnsupportedClassVersionError al cargar bytecode posterior al admitido por la JVM elegida.",
+                      "description": "Identifica `UnsupportedClassVersionError` cuando intentas ejecutar bytecode compilado para una versión posterior a la que admite la JVM seleccionada.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24382,7 +24382,7 @@
                     {
                       "id": "U5718",
                       "title": "Inspección con javap",
-                      "description": "Usar el classpath de javap para comprobar firmas y la versión mayor con -verbose en el artefacto realmente seleccionado.",
+                      "description": "Utiliza `javap` con el classpath correspondiente para inspeccionar las firmas de las clases y consulta la versión mayor del bytecode mediante `-verbose`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -24405,7 +24405,7 @@
                     {
                       "id": "U5719",
                       "title": "Creación de un JAR",
-                      "description": "Deducir las rutas internas producidas por jar --create --file y el cambio de directorio -C para conservar las raíces de paquetes.",
+                      "description": "Crea un JAR mediante `jar --create --file app.jar -C out .`: `-C out` permite empaquetar el contenido desde esa raíz y conservar las rutas de paquetes esperadas por el cargador de clases.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24417,7 +24417,7 @@
                     {
                       "id": "U5720",
                       "title": "Nombres de entrada y recursos",
-                      "description": "Resolver el nombre de un recurso mediante Clase.class.getResource con o sin barra inicial y distinguir un recurso ausente de una clase no localizada.",
+                      "description": "Compara `Tipo.class.getResource(\"config.txt\")`, que busca respecto al paquete de `Tipo`, con `Tipo.class.getResource(\"/config.txt\")`, que parte de la raíz correspondiente. Si el recurso no se encuentra o no es accesible según el contrato, el resultado puede ser `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24430,7 +24430,7 @@
                     {
                       "id": "U5721",
                       "title": "Listado del contenido",
-                      "description": "Verificar con jar --list o -tf la ubicación de clases, recursos y META-INF/MANIFEST.MF sin extraerlos.",
+                      "description": "Inspecciona un JAR con `jar --list --file` o `jar -tf` para comprobar sus clases, recursos y el manifiesto `META-INF/MANIFEST.MF` sin extraerlos.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24442,7 +24442,7 @@
                     {
                       "id": "U5722",
                       "title": "Extracción selectiva",
-                      "description": "Determinar qué entradas recupera jar --extract o -xf según sus nombres internos y el directorio de trabajo.",
+                      "description": "Utiliza `jar --extract --file` o `jar -xf` para recuperar entradas concretas de un JAR según sus nombres internos y reconoce dónde se extraen.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24454,7 +24454,7 @@
                     {
                       "id": "U5723",
                       "title": "Actualización de entradas",
-                      "description": "Identificar qué recurso se añade o reemplaza con jar --update o -uf sin confundir rutas distintas del mismo nombre simple.",
+                      "description": "Utiliza `jar --update --file` o `jar -uf` para añadir o sustituir entradas de un JAR, distinguiendo recursos con el mismo nombre simple pero ubicaciones internas diferentes.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24472,7 +24472,7 @@
                     {
                       "id": "U5724",
                       "title": "Clase principal de un JAR",
-                      "description": "Relacionar jar --main-class con el atributo Main-Class del manifiesto y validar el nombre binario sin extensión.",
+                      "description": "Configura una clase principal mediante `jar --main-class` y reconoce cómo se representa en el atributo `Main-Class` del manifiesto, utilizando su nombre binario sin extensión.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24484,7 +24484,7 @@
                     {
                       "id": "U5725",
                       "title": "Manifiesto externo",
-                      "description": "Determinar cuándo jar --manifest incorpora un manifiesto suministrado y detectar una definición conflictiva de Main-Class con --main-class.",
+                      "description": "Utiliza `jar --manifest manifiesto.mf` para incorporar un manifiesto existente al crear un JAR. Reconoce el conflicto al suministrar `--main-class` si ese manifiesto ya declara `Main-Class`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24496,7 +24496,7 @@
                     {
                       "id": "U5726",
                       "title": "Dependencias del manifiesto",
-                      "description": "Resolver las referencias relativas separadas por espacios de Class-Path respecto al JAR contenedor y no al directorio de trabajo.",
+                      "description": "Interpreta las entradas del atributo `Class-Path` como referencias URL separadas por espacios. Una entrada relativa como `lib/util.jar` se resuelve respecto a la ubicación del JAR que contiene el manifiesto, no al directorio de trabajo.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24509,7 +24509,7 @@
                     {
                       "id": "U5727",
                       "title": "Ejecución con java -jar",
-                      "description": "Determinar el punto de entrada y los argumentos al lanzar el archivo y por qué -cp externo no aporta dependencias en este modo.",
+                      "description": "Ejecuta una aplicación con `java -jar archivo.jar`, reconoce de dónde se obtiene su clase principal y cómo se entregan los argumentos posteriores. Comprende por qué otros ajustes de classpath se ignoran en este modo.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24522,7 +24522,7 @@
                     {
                       "id": "U5728",
                       "title": "JAR como entrada de -cp",
-                      "description": "Seleccionar una clase diferente de Main-Class o ejecutar desde un JAR sin clase principal mediante el nombre cualificado.",
+                      "description": "Utiliza un JAR como entrada de `java -cp` para elegir explícitamente una clase ejecutable, aunque el archivo no declare `Main-Class` o declare una clase principal diferente.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24536,12 +24536,12 @@
               ]
             }
           ],
-          "scope": "Compilar múltiples archivos y paquetes con javac, opciones -d, -classpath/--class-path, --source-path y --release; distinguir rutas de fuentes, clases y recursos, resolución de dependencias y errores de compilación frente a carga y enlace. Ejecutar clases por nombre cualificado con java y classpath, directorios y JAR, separadores según plataforma. Crear, listar, extraer y actualizar JAR no modulares con jar, manifiesto Main-Class y Class-Path, ejecución mediante java -jar y sus diferencias con -cp. javap como complemento de diagnóstico. Compilación y empaquetado modular en M58; migración e imágenes en M60."
+          "scope": "Aprende a compilar aplicaciones con varios archivos y paquetes mediante `javac`, configurar las rutas de fuentes y clases y seleccionar una versión objetivo con `--release`. Ejecuta clases con `java`, distingue fallos de compilación, carga y enlace y utiliza `jar` para crear, inspeccionar, extraer y actualizar archivos JAR con recursos y manifiestos. Comprende `Main-Class`, `Class-Path` y `java -jar`; explora `javap` como herramienta de diagnóstico. La compilación modular continúa en M58 y la migración e imágenes en M60."
         },
         {
           "id": "M58",
           "title": "Sistema de módulos de Java (JPMS), dependencias y acceso reflexivo",
-          "scope": "Módulos explícitos, module-info.java, nombres, paquetes, grafo de dependencias, resolución, legibilidad y accesibilidad; java.base implícito y módulos de plataforma como java.logging. Directivas requires, requires transitive, requires static y combinaciones válidas, restricciones de módulos y paquetes aplicables a tipos sellados de M27, exports y exports to, opens y opens to, open module; distinguir acceso ordinario y reflexión profunda, Class y miembros reflectivos como fundamento, restricciones de setAccessible/trySetAccessible. Compilar módulos con --module-path, --module-source-path y -d; crear JAR modular con jar, module-info.class y clase principal modular; ejecutar mediante java --module-path y --module; describir módulos con jar --describe-module y java --describe-module. Detectar dependencias ausentes, ciclos y conflictos de paquetes. Servicios en M59; módulos automáticos y sin nombre en M60.",
+          "scope": "Aprende a organizar aplicaciones mediante módulos explícitos de JPMS y sus descriptores `module-info.java`. Comprende resolución, legibilidad, dependencias normales, transitivas y opcionales, exportaciones y aperturas, conflictos de paquetes y restricciones de tipos sellados. Explora la reflexión y sus límites de acceso, y utiliza `javac`, `jar` y `java` para compilar, empaquetar, lanzar e inspeccionar módulos. Los servicios se estudian en M59 y los módulos automáticos y sin nombre en M60.",
           "topics": [
             {
               "id": "M58T1",
@@ -24554,7 +24554,7 @@
                     {
                       "id": "U5801",
                       "title": "Descriptor de módulo explícito",
-                      "description": "Identificar module-info.java como unidad modular separada de las declaraciones de paquetes y clases.",
+                      "description": "Reconoce `module-info.java` como la unidad que declara un módulo explícito y distingue su función de las declaraciones de paquetes y clases.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24566,7 +24566,7 @@
                     {
                       "id": "U5802",
                       "title": "Nombres de módulos",
-                      "description": "Validar nombres separados por puntos sin inferir relaciones jerárquicas ni exigir coincidencia con el paquete principal.",
+                      "description": "Reconoce nombres de módulos como `com.ejemplo.app`, formados por identificadores separados por puntos. Los puntos no crean relaciones de herencia o dependencia, y no obligan a utilizar paquetes con el mismo nombre.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24578,7 +24578,7 @@
                     {
                       "id": "U5803",
                       "title": "Pertenencia de paquetes",
-                      "description": "Determinar qué paquetes pertenecen a un módulo nombrado y detectar declaraciones de tipos en el paquete sin nombre que no pueden pertenecer a él.",
+                      "description": "Determina qué paquetes pertenecen a un módulo nombrado y reconoce por qué los tipos declarados en el paquete sin nombre no pueden pertenecer a él.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24591,7 +24591,7 @@
                     {
                       "id": "U5804",
                       "title": "Subtipos sellados entre paquetes",
-                      "description": "Relacionar paquetes y descriptores reales para detectar una cláusula permits inválida aunque las dependencias y exportaciones permitan nombrar todos los tipos.",
+                      "description": "Aplica las restricciones de `sealed` y `permits`: en un módulo nombrado, los subtipos directos permitidos deben pertenecer al mismo módulo, aunque estén en paquetes distintos. Leer y exportar otro módulo no elimina esta restricción.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24610,7 +24610,7 @@
                     {
                       "id": "U5805",
                       "title": "Lectura con requires",
-                      "description": "Trazar la dependencia dirigida desde el módulo consumidor al requerido sin confundir requires con import.",
+                      "description": "Utiliza `requires` para declarar que un módulo necesita leer otro y distingue esta relación de dependencia de una instrucción `import`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24622,7 +24622,7 @@
                     {
                       "id": "U5806",
                       "title": "Dependencias de plataforma",
-                      "description": "Distinguir la lectura implícita de java.base de la declaración necesaria para usar java.util.logging desde un módulo sin otra vía de lectura.",
+                      "description": "Comprende que `java.base` se lee implícitamente. Si un módulo necesita tipos de `java.util.logging` y no dispone de otra relación de lectura, debe declarar `requires java.logging;`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24635,7 +24635,7 @@
                     {
                       "id": "U5807",
                       "title": "Resolución desde módulos raíz",
-                      "description": "Deducir qué módulos observables entran al grafo siguiendo dependencias obligatorias y cuáles quedan fuera.",
+                      "description": "Sigue la resolución ordinaria del grafo desde los módulos raíz y sus dependencias obligatorias. Distingue que un módulo esté disponible en la ruta de que forme parte de la configuración resuelta.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24647,7 +24647,7 @@
                     {
                       "id": "U5808",
                       "title": "Ausencia y ciclos en requires",
-                      "description": "Detectar dependencias obligatorias no observables y ciclos directos o indirectos en las declaraciones.",
+                      "description": "Detecta dependencias obligatorias ausentes y ciclos directos o indirectos entre módulos declarados mediante `requires`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24665,7 +24665,7 @@
                     {
                       "id": "U5809",
                       "title": "Propagación con requires transitive",
-                      "description": "Calcular el conjunto de módulos leídos al atravesar varias aristas requires transitive desde una dependencia directa.",
+                      "description": "Utiliza `requires transitive` para transmitir legibilidad a los consumidores y sigue cómo se propaga a través de varias dependencias transitivas.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24677,7 +24677,7 @@
                     {
                       "id": "U5810",
                       "title": "Dependencia redundante y lectura directa",
-                      "description": "Distinguir declarar una lectura directa además de recibirla transitivamente de repetir ilegalmente requires para el mismo módulo.",
+                      "description": "Distingue añadir una dependencia directa que ya se lee transitivamente de declarar dos directivas `requires` para el mismo módulo dentro de un descriptor.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24689,7 +24689,7 @@
                     {
                       "id": "U5811",
                       "title": "Dependencia con requires static",
-                      "description": "Distinguir la exigencia al compilar de la ausencia permitida al resolver en ejecución y el riesgo de utilizar el tipo ausente.",
+                      "description": "Comprende que `requires static` exige la dependencia durante la compilación pero no fuerza su resolución en ejecución. Si el módulo no se incorpora por otra vía, utilizar sus tipos en ejecución puede provocar un fallo de enlace.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24702,7 +24702,7 @@
                     {
                       "id": "U5812",
                       "title": "Dependencia estática transitiva",
-                      "description": "Determinar qué consumidores leen la dependencia static transitive si el módulo opcional también se resuelve por otra vía.",
+                      "description": "Sigue cómo `requires static transitive` combina una dependencia opcional en ejecución con la propagación de legibilidad hacia sus consumidores, siempre que el módulo opcional también se haya resuelto.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24727,7 +24727,7 @@
                     {
                       "id": "U5813",
                       "title": "Exportación de paquetes",
-                      "description": "Determinar si un tipo público es accesible comprobando legibilidad, exports y visibilidad sin extender la exportación a subpaquetes.",
+                      "description": "Determina si puedes acceder a un tipo público de otro módulo comprobando la legibilidad, la directiva `exports` y la visibilidad del tipo. Exportar un paquete no exporta automáticamente sus subpaquetes.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24740,7 +24740,7 @@
                     {
                       "id": "U5814",
                       "title": "Exportación cualificada",
-                      "description": "Delimitar los módulos autorizados mediante exports to sin generar una dependencia inversa ni permitir el acceso a miembros privados.",
+                      "description": "Utiliza `exports paquete to modulo` para restringir el acceso ordinario a determinados módulos, sin crear una dependencia inversa ni permitir el acceso a miembros privados.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24752,7 +24752,7 @@
                     {
                       "id": "U5815",
                       "title": "Destinatario no observable",
-                      "description": "Distinguir el aviso de javac por un destinatario ausente en exports to del error por un módulo requerido no encontrado.",
+                      "description": "Distingue una exportación cualificada como `exports api to cliente;`, cuyo destinatario no observable puede generar un aviso de `javac`, de `requires cliente;`, que exige encontrar ese módulo para compilar.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24765,7 +24765,7 @@
                     {
                       "id": "U5816",
                       "title": "Tipos de una API transitiva",
-                      "description": "Determinar si un consumidor puede nombrar un tipo de otro módulo que aparece en una firma pública exportada.",
+                      "description": "Identifica qué dependencias necesita un consumidor para nombrar un tipo de otro módulo presente en una firma pública exportada y reconoce cuándo resulta útil `requires transitive`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24778,7 +24778,7 @@
                     {
                       "id": "U5817",
                       "title": "Conflictos de paquetes visibles",
-                      "description": "Detectar un módulo que lee dos exportaciones del mismo paquete o que declara localmente un paquete también visible desde otro módulo.",
+                      "description": "Detecta conflictos cuando un módulo recibe dos exportaciones visibles del mismo paquete o contiene un paquete que también le exporta otro módulo que lee.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24797,7 +24797,7 @@
                     {
                       "id": "U5818",
                       "title": "Obtención de Class",
-                      "description": "Elegir entre nombre binario con Class.forName, literal de clase y getClass para obtener metadatos sin confundir carga e inicialización.",
+                      "description": "Compara `Class.forName(\"a.b.Tipo\")`, que normalmente carga e inicializa la clase, con el literal `Tipo.class` y `objeto.getClass()`, que permiten obtener el objeto `Class` sin que su mera consulta implique inicialización de la clase nombrada.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -24808,7 +24808,7 @@
                     {
                       "id": "U5819",
                       "title": "Descubrimiento de miembros",
-                      "description": "Contrastar getMethod y getField con sus variantes declaradas según herencia y visibilidad sin presuponer permiso de uso.",
+                      "description": "Compara `getMethod()` y `getField()` con `getDeclaredMethod()` y `getDeclaredField()` según la visibilidad y la herencia de los miembros que buscas, sin asumir que encontrarlos permite utilizarlos.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -24819,7 +24819,7 @@
                     {
                       "id": "U5820",
                       "title": "Selección reflectiva por firma",
-                      "description": "Identificar el método por nombre y tipos formales exactos sin aplicar automáticamente las conversiones de una llamada ordinaria.",
+                      "description": "Localiza un método mediante `getDeclaredMethod(\"procesar\", int.class)`. La búsqueda exige los tipos formales exactos: por ejemplo, `Integer.class` no sustituye automáticamente a `int.class`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -24830,7 +24830,7 @@
                     {
                       "id": "U5821",
                       "title": "Receptor de una invocación reflectiva",
-                      "description": "Determinar qué instancia requiere Method.invoke para un método público de instancia frente a un método estático y dónde se entrega el resultado.",
+                      "description": "Utiliza `Method.invoke(receptor, argumentos)` para ejecutar un método encontrado mediante reflexión. Un método de instancia necesita un receptor compatible; uno estático ignora ese argumento. El resultado se devuelve como `Object`, con `null` para un método `void`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -24846,7 +24846,7 @@
                     {
                       "id": "U5822",
                       "title": "Apertura de un paquete",
-                      "description": "Distinguir el acceso reflexivo profundo permitido por opens del acceso ordinario permitido por exports.",
+                      "description": "Distingue `exports`, que permite el acceso ordinario a tipos públicos según las reglas de legibilidad y visibilidad, de `opens`, que permite reflexión profunda sobre los miembros del paquete sin habilitar su acceso ordinario en código fuente.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24859,7 +24859,7 @@
                     {
                       "id": "U5823",
                       "title": "Apertura cualificada",
-                      "description": "Determinar si opens to habilita la reflexión privada desde el módulo solicitante sin conceder el mismo permiso a terceros.",
+                      "description": "Utiliza `opens paquete to modulo` para permitir reflexión profunda desde módulos concretos sin conceder el mismo acceso a otros módulos.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24872,7 +24872,7 @@
                     {
                       "id": "U5824",
                       "title": "Módulo abierto",
-                      "description": "Deducir qué paquetes quedan abiertos con open module y detectar directivas opens explícitas incompatibles con esa forma.",
+                      "description": "Reconoce cómo `open module` abre todos los paquetes del módulo para reflexión profunda y por qué no puede contener directivas `opens` explícitas.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24884,7 +24884,7 @@
                     {
                       "id": "U5825",
                       "title": "Supresión de controles de acceso",
-                      "description": "Predecir si trySetAccessible devuelve false o setAccessible(true) lanza InaccessibleObjectException para un miembro privado de otro módulo.",
+                      "description": "Comprende que, al intentar suprimir comprobaciones de acceso de un miembro privado de otro módulo que no abre su paquete al solicitante, `trySetAccessible()` devuelve `false` y `setAccessible(true)` puede lanzar `InaccessibleObjectException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24896,7 +24896,7 @@
                     {
                       "id": "U5826",
                       "title": "Acceso público mediante reflexión",
-                      "description": "Reconocer cuándo basta una exportación para acceder a un miembro público de una clase pública y la lectura asumida por las comprobaciones reflectivas.",
+                      "description": "Comprende cuándo la exportación de un paquete basta para acceder por reflexión a un miembro público de una clase pública. Las comprobaciones de acceso de `AccessibleObject` asumen la legibilidad del módulo que declara el miembro.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24908,7 +24908,7 @@
                     {
                       "id": "U5827",
                       "title": "Límites de escritura reflexiva",
-                      "description": "Reconocer que permitir acceso reflexivo no autoriza escribir un campo static final ni el campo final de un record.",
+                      "description": "Reconoce los campos finales no modificables mediante la reflexión ordinaria, incluso después de `setAccessible(true)`: campos `static final`, campos finales de records y campos finales de clases ocultas.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -24934,7 +24934,7 @@
                     {
                       "id": "U5828",
                       "title": "Ruta de módulos compilados",
-                      "description": "Distinguir --module-path o -p de --class-path e identificar módulos expandidos, JAR modulares y directorios de módulos.",
+                      "description": "Utiliza `--module-path` o `-p` para localizar módulos compilados y distingue sus entradas, como JAR modulares, módulos expandidos y directorios de módulos, del classpath.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24947,7 +24947,7 @@
                     {
                       "id": "U5829",
                       "title": "Compilación de un módulo",
-                      "description": "Determinar dónde quedan module-info.class y las clases de paquetes al compilar un módulo explícito con javac -d.",
+                      "description": "Compila un módulo explícito mediante `javac -d out src/module-info.java ...` y reconoce que, al compilar un solo módulo en esta modalidad, `module-info.class` queda en la raíz de `out` y las clases en sus directorios de paquetes.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24959,7 +24959,7 @@
                     {
                       "id": "U5830",
                       "title": "Compilación de varios módulos",
-                      "description": "Relacionar --module-source-path con las raíces de fuentes por módulo y la estructura generada por -d al seleccionar módulos con --module.",
+                      "description": "Utiliza `javac --module-source-path src -d out --module aplicacion,biblioteca` para seleccionar módulos a partir de un árbol de fuentes organizado por módulo. Predice la salida separada por nombre modular.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24972,7 +24972,7 @@
                     {
                       "id": "U5831",
                       "title": "Módulos homónimos",
-                      "description": "Distinguir el primer módulo encontrado en entradas sucesivas del error por dos módulos del mismo nombre en un único directorio de módulos.",
+                      "description": "Distingue módulos homónimos encontrados en entradas sucesivas de la ruta, donde el buscador utiliza el primero, de dos módulos con el mismo nombre dentro de un único directorio de módulos, que pueden provocar `FindException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -24990,7 +24990,7 @@
                     {
                       "id": "U5832",
                       "title": "Creación de un JAR modular",
-                      "description": "Elegir el directorio de -C para colocar module-info.class en la raíz de un JAR ordinario de una sola versión.",
+                      "description": "Crea un JAR modular mediante `jar --create --file app.jar -C out/app .`, suponiendo que `out/app` es la raíz del módulo compilado. Así `module-info.class` queda en la raíz del JAR.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25003,7 +25003,7 @@
                     {
                       "id": "U5833",
                       "title": "Clase principal modular",
-                      "description": "Distinguir el punto de entrada registrado en el descriptor con jar --main-class del atributo del manifiesto utilizado por java -jar.",
+                      "description": "Comprende que `jar --main-class` puede registrar la clase principal de un JAR modular en el descriptor y en el manifiesto. El lanzamiento con `java -m` utiliza el descriptor; `java -jar` utiliza `Main-Class`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25016,7 +25016,7 @@
                     {
                       "id": "U5834",
                       "title": "Lanzamiento de un módulo",
-                      "description": "Resolver java -p con -m o --module según se indique módulo/clase o se use la clase principal registrada.",
+                      "description": "Lanza una aplicación modular mediante `java -p mods -m app/com.ejemplo.Main`. Si `app` tiene registrada una clase principal modular, puedes omitir `/com.ejemplo.Main`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25028,7 +25028,7 @@
                     {
                       "id": "U5835",
                       "title": "Descripción desde el archivo",
-                      "description": "Interpretar jar --describe-module --file para reconocer nombre, dependencias, paquetes exportados y clase principal si existe.",
+                      "description": "Inspecciona un archivo JAR mediante `jar --describe-module --file` para conocer su nombre modular, dependencias, paquetes exportados y clase principal si está registrada.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25040,7 +25040,7 @@
                     {
                       "id": "U5836",
                       "title": "Descripción desde el entorno",
-                      "description": "Comparar la selección por nombre de java --describe-module en la ruta observable con la inspección directa de un archivo.",
+                      "description": "Utiliza `java --describe-module` para inspeccionar un módulo por nombre entre los módulos observables y distingue esa selección de inspeccionar directamente un archivo JAR.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25053,7 +25053,7 @@
                     {
                       "id": "U5837",
                       "title": "Diagnóstico del arranque modular",
-                      "description": "Distinguir un módulo raíz no encontrado de una dependencia ausente o de una clase inicial inválida dentro del módulo resuelto.",
+                      "description": "Diagnostica fallos de lanzamiento modular distinguiendo un módulo raíz inexistente, una dependencia obligatoria ausente y una clase principal inválida dentro de un módulo resuelto.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25066,7 +25066,7 @@
                     {
                       "id": "U5838",
                       "title": "Grafo efectivo al arrancar",
-                      "description": "Interpretar java --show-module-resolution para distinguir una dependencia resuelta de un módulo simplemente disponible en la ruta.",
+                      "description": "Utiliza `java --show-module-resolution` para examinar el grafo efectivo de arranque y distinguir los módulos resueltos de los que solo están disponibles en la ruta.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25096,7 +25096,7 @@
                     {
                       "id": "U5901",
                       "title": "Tipo de servicio",
-                      "description": "Identificar la interfaz o clase que define el contrato y distinguirla de los tipos concretos que lo implementan.",
+                      "description": "Identifica el servicio como una interfaz o clase que define un contrato y distingue ese tipo de las implementaciones concretas que pueden ofrecerlo.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25109,7 +25109,7 @@
                     {
                       "id": "U5902",
                       "title": "Acceso compartido a la API",
-                      "description": "Determinar qué requires y exports hacen visible el paquete del servicio para un consumidor y un proveedor en módulos distintos.",
+                      "description": "Determina qué directivas `requires` y `exports` permiten que los módulos del consumidor y del proveedor accedan al paquete de la API del servicio.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25121,7 +25121,7 @@
                     {
                       "id": "U5903",
                       "title": "Consumo declarado con uses",
-                      "description": "Identificar el módulo que debe declarar uses para llamar a ServiceLoader.load y detectar el fallo si un módulo explícito omite la directiva.",
+                      "description": "Declara `uses Servicio;` en el módulo explícito cuyo código invoca `ServiceLoader.load(Servicio.class)`. Si falta la declaración requerida, la API puede lanzar `ServiceConfigurationError`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25133,7 +25133,7 @@
                     {
                       "id": "U5904",
                       "title": "Registro con provides with",
-                      "description": "Verificar que el tipo proveedor pertenezca al módulo que lo declara y distinguir el tipo de servicio de la lista de proveedores.",
+                      "description": "Utiliza `provides Servicio with Proveedor` para registrar una o varias implementaciones y verifica que cada tipo proveedor pertenezca al módulo que lo declara.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25145,7 +25145,7 @@
                     {
                       "id": "U5905",
                       "title": "Encapsulación del proveedor",
-                      "description": "Determinar por qué un proveedor puede descubrirse sin exportar ni abrir su paquete de implementación.",
+                      "description": "Comprende por qué `ServiceLoader` puede descubrir un proveedor aunque su paquete de implementación no esté exportado ni abierto al consumidor.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25158,7 +25158,7 @@
                     {
                       "id": "U5906",
                       "title": "Resolución y enlace de servicios",
-                      "description": "Distinguir la incorporación de proveedores observables durante el enlace de servicios de una arista de lectura ordinaria del consumidor al proveedor.",
+                      "description": "Distingue incorporar módulos proveedores observables mediante el enlace de servicios de crear una dependencia de lectura ordinaria desde el consumidor hacia la implementación.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25178,7 +25178,7 @@
                     {
                       "id": "U5907",
                       "title": "Tipo proveedor permitido",
-                      "description": "Validar un tipo público superior o anidado estático y descartar una clase interna que requiera instancia envolvente.",
+                      "description": "Comprueba que un tipo proveedor declarado en `provides ... with` sea público, de nivel superior o anidado estático. Una clase interna no estática requiere una instancia envolvente y no cumple esta condición.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25191,7 +25191,7 @@
                     {
                       "id": "U5908",
                       "title": "Instanciación mediante constructor",
-                      "description": "Verificar que un proveedor sin método de fábrica sea concreto, subtipo del servicio y tenga constructor público sin parámetros.",
+                      "description": "Comprueba que un proveedor basado en constructor sea una clase concreta asignable al tipo de servicio y tenga un constructor público sin argumentos.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25204,7 +25204,7 @@
                     {
                       "id": "U5909",
                       "title": "Fábrica provider",
-                      "description": "Validar el método público static provider sin parámetros y su retorno asignable al servicio aunque el tipo que lo declara no lo implemente.",
+                      "description": "Reconoce la alternativa de declarar un método `public static provider()` sin argumentos cuyo retorno sea asignable al servicio, aunque la clase que lo declara no implemente directamente ese contrato.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25217,7 +25217,7 @@
                     {
                       "id": "U5910",
                       "title": "Prioridad de la fábrica",
-                      "description": "Determinar qué mecanismo se utiliza al declarar un método provider válido y detectar el error de un retorno declarado incompatible.",
+                      "description": "Reconoce que el mecanismo de un módulo explícito prioriza un método de fábrica `public static provider()` sin argumentos cuando existe. Su tipo de retorno debe ser un subtipo del servicio; un constructor válido no corrige una fábrica incompatible.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25242,7 +25242,7 @@
                     {
                       "id": "U5911",
                       "title": "Solicitud del cargador de servicios",
-                      "description": "Relacionar ServiceLoader.load con el literal del contrato y el tipo de instancia que podrá obtener el consumidor.",
+                      "description": "Solicita implementaciones de un servicio mediante `ServiceLoader.load(Servicio.class)` y deduce el tipo de instancia que podrá obtener el consumidor.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25254,7 +25254,7 @@
                     {
                       "id": "U5912",
                       "title": "Iteración diferida",
-                      "description": "Distinguir la creación del cargador de la localización e instanciación durante el avance del iterador.",
+                      "description": "Comprende que crear un `ServiceLoader` no implica instanciar inmediatamente todos sus proveedores: su localización y creación se realizan de forma diferida al recorrerlos.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25267,7 +25267,7 @@
                     {
                       "id": "U5913",
                       "title": "Caché de proveedores",
-                      "description": "Determinar qué instancias reutiliza una nueva iteración del mismo cargador y qué invalida reload.",
+                      "description": "Comprende que el recorrido de un mismo `ServiceLoader` reutiliza las instancias ya cargadas antes de descubrir otras. `reload()` vacía la caché y permite descubrir y cargar proveedores nuevamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25279,7 +25279,7 @@
                     {
                       "id": "U5914",
                       "title": "Iterador tras recargar servicios",
-                      "description": "Determinar cuándo reload invalida un iterador obtenido previamente y por qué debe solicitarse otro antes de continuar.",
+                      "description": "Reconoce que `reload()` invalida los iteradores obtenidos antes de la recarga. Intentar utilizarlos posteriormente puede provocar `ConcurrentModificationException`; solicita un nuevo iterador.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25292,7 +25292,7 @@
                     {
                       "id": "U5915",
                       "title": "Ausencia de implementaciones",
-                      "description": "Interpretar findFirst sin proveedores y distinguir un Optional vacío de una configuración defectuosa.",
+                      "description": "Utiliza `findFirst()` para obtener un proveedor si existe y distingue un `Optional` vacío de un fallo de configuración durante su descubrimiento o creación.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25305,7 +25305,7 @@
                     {
                       "id": "U5916",
                       "title": "Elección entre varios proveedores",
-                      "description": "Distinguir el primer proveedor descubierto de una prioridad contractual y evitar depender del orden entre módulos independientes.",
+                      "description": "Comprende por qué el primer proveedor encontrado no representa necesariamente el de mayor prioridad y evita depender del orden entre módulos proveedores independientes.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25317,7 +25317,7 @@
                     {
                       "id": "U5917",
                       "title": "Errores de configuración",
-                      "description": "Localizar ServiceConfigurationError ante fallos de creación o una fábrica que devuelve null y reconocer que no deriva de Exception.",
+                      "description": "Identifica `ServiceConfigurationError` cuando un proveedor no puede localizarse o instanciarse, o su fábrica devuelve `null`. Como deriva de `Error`, no queda capturado por `catch (Exception e)`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25336,7 +25336,7 @@
                     {
                       "id": "U5918",
                       "title": "Stream de proveedores",
-                      "description": "Distinguir Stream<ServiceLoader.Provider<S>> del recorrido de instancias S y reconocer el descubrimiento diferido.",
+                      "description": "Utiliza `ServiceLoader.stream()` para recorrer objetos `ServiceLoader.Provider<S>` y distingue descubrir un proveedor de materializar inmediatamente una instancia del servicio.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25349,7 +25349,7 @@
                     {
                       "id": "U5919",
                       "title": "Tipo publicado por Provider.type",
-                      "description": "Deducir si type devuelve la clase proveedora o el tipo de retorno declarado de la fábrica sin crear el servicio.",
+                      "description": "Utiliza `Provider.type()` para consultar el tipo publicado sin instanciar el servicio. Si se emplea un constructor, devuelve la clase proveedora; si se emplea una fábrica, devuelve el tipo declarado de retorno de `provider()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25362,7 +25362,7 @@
                     {
                       "id": "U5920",
                       "title": "Materialización con Provider.get",
-                      "description": "Determinar qué proveedores se instancian al filtrar por tipo antes de invocar get sin presuponer identidad entre llamadas.",
+                      "description": "Filtra proveedores por su tipo antes de llamar a `Provider.get()` para materializar solo los seleccionados y reconoce que llamadas repetidas a ese método no garantizan identidad de instancia.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25388,7 +25388,7 @@
                     {
                       "id": "U5921",
                       "title": "Archivo META-INF/services",
-                      "description": "Construir el nombre del recurso desde el nombre binario del servicio y ubicarlo en el JAR del classpath.",
+                      "description": "Registra proveedores del servicio `a.b.Servicio` en el recurso `META-INF/services/a.b.Servicio` del JAR utilizado en el classpath. El nombre del archivo corresponde al nombre binario del servicio.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25401,7 +25401,7 @@
                     {
                       "id": "U5922",
                       "title": "Contenido de la configuración",
-                      "description": "Interpretar nombres binarios de proveedores en UTF-8, comentarios, líneas vacías y registros duplicados.",
+                      "description": "Escribe los nombres binarios de proveedores en UTF-8, uno por línea. El carácter `#` inicia un comentario; las líneas vacías y las declaraciones duplicadas se ignoran.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25414,7 +25414,7 @@
                     {
                       "id": "U5923",
                       "title": "Proveedor en el classpath",
-                      "description": "Detectar implementaciones no visibles, no asignables o sin constructor público sin argumentos aunque declaren un método provider.",
+                      "description": "Comprueba los requisitos de un proveedor del classpath: debe ser localizable, asignable al servicio y disponer de un constructor público sin argumentos. El mecanismo modular `provider()` no se aplica aquí.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25427,7 +25427,7 @@
                     {
                       "id": "U5924",
                       "title": "Registro doble del proveedor",
-                      "description": "Reconocer cuándo se ignora la entrada de META-INF/services que apunta a un proveedor de un módulo nombrado para evitar su registro doble.",
+                      "description": "Reconoce cuándo el cargador ignora una entrada de `META-INF/services` que identifica a un proveedor de un módulo nombrado, evitando tratarlo también como proveedor del classpath.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25439,7 +25439,7 @@
                     {
                       "id": "U5925",
                       "title": "Proveedor en un módulo automático",
-                      "description": "Reconocer la configuración de servicios derivada de META-INF/services al describir un JAR sin descriptor y la restricción al mecanismo de constructor.",
+                      "description": "Identifica cómo un JAR automático obtiene declaraciones de proveedor a partir de `META-INF/services`. Comprueba el descriptor derivado con `jar --describe-module`; estos proveedores deben utilizar un constructor público sin argumentos.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25454,12 +25454,12 @@
               ]
             }
           ],
-          "scope": "Diseño de servicio mediante interfaz o clase, separación de API, proveedor y consumidor; directivas uses y provides ... with, dependencias requires y visibilidad de paquetes de servicio sin exportar innecesariamente implementaciones. Requisitos de proveedores explícitos (clase pública con constructor público sin argumentos y subtipo del servicio, o método provider público estático sin argumentos con retorno compatible), restricciones para proveedores automáticos y classpath. ServiceLoader.load, descubrimiento diferido, iteración, stream de Provider, type/get, errores ServiceConfigurationError; configuración META-INF/services para JAR no modulares. Distinguir legibilidad ordinaria de resolución de proveedores y enlace de servicios en imágenes (M60)."
+          "scope": "Aprende a separar el contrato de un servicio, sus proveedores y sus consumidores mediante módulos. Utiliza `uses`, `provides ... with` y `ServiceLoader` para descubrir e instanciar implementaciones sin exponer innecesariamente sus paquetes. Comprende los mecanismos de constructor y fábrica, el descubrimiento diferido, la caché y el tratamiento de errores. Compara el registro de proveedores en módulos explícitos, automáticos y JAR del classpath; el enlace de servicios en imágenes continúa en M60."
         },
         {
           "id": "M60",
           "title": "Migración modular, imágenes de ejecución y despliegue",
-          "scope": "Comparar módulos explícitos, automáticos y sin nombre; ubicación de JAR en classpath frente a module path, Automatic-Module-Name y nombre derivado del archivo cuando no existe Automatic-Module-Name, reglas de legibilidad, exportación y apertura, dependencias desde módulos explícitos hacia automáticos y limitaciones respecto al módulo sin nombre. Migración ascendente y descendente, paquetes divididos y dependencias incompatibles; analizar con jdeps, --print-module-deps y --generate-module-info, revisar resultados antes de aplicar. Opciones --add-modules, --add-reads, --add-exports y --add-opens como mecanismos delimitados de compatibilidad. Crear imágenes de ejecución con jlink, --module-path, --add-modules, --output y --bind-services, requisitos de módulos explícitos (no admite módulos automáticos), verificar y ejecutar imagen generada; JMOD como formato complementario y distinguir imagen de ejecución de JAR y empaquetadores como jpackage. No introducir herramientas externas.",
+          "scope": "Compara módulos explícitos, automáticos y sin nombre, y aprende a migrar aplicaciones y bibliotecas al sistema modular mediante estrategias ascendentes o descendentes. Analiza dependencias con `jdeps`, revisa descriptores generados y distingue los ajustes temporales de lectura, exportación y apertura. Crea y verifica imágenes de ejecución con `jlink`, incluidos los proveedores de servicios, y distingue JAR, JMOD e instaladores de `jpackage`. No se introducen herramientas externas.",
           "topics": [
             {
               "id": "M60T1",
@@ -25472,7 +25472,7 @@
                     {
                       "id": "U6001",
                       "title": "JAR en el classpath",
-                      "description": "Determinar por qué un JAR modular o tradicional aporta clases al módulo sin nombre del cargador al usarse en el classpath.",
+                      "description": "Comprende cómo las clases de un JAR, modular o tradicional, pertenecen al módulo sin nombre de su cargador cuando el archivo se utiliza en el classpath en lugar de la ruta de módulos.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25485,7 +25485,7 @@
                     {
                       "id": "U6002",
                       "title": "JAR en la ruta de módulos",
-                      "description": "Clasificar un JAR como explícito o automático según el descriptor aplicable al situarlo en el module path.",
+                      "description": "Distingue un módulo explícito de uno automático según el JAR tenga un descriptor modular aplicable al colocarse en la ruta de módulos.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25497,7 +25497,7 @@
                     {
                       "id": "U6003",
                       "title": "Nombre automático declarado",
-                      "description": "Identificar la prioridad de Automatic-Module-Name del manifiesto y el rechazo de un nombre inválido sin recurrir al nombre de archivo.",
+                      "description": "Comprueba el manifiesto: si declara `Automatic-Module-Name`, su valor determina el nombre del módulo automático. Un valor inválido provoca un fallo de descubrimiento, no una sustitución por el nombre del archivo.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25510,7 +25510,7 @@
                     {
                       "id": "U6004",
                       "title": "Nombre deducido del archivo",
-                      "description": "Eliminar la extensión .jar, cortar ante el primer guion seguido de dígitos y punto o fin y normalizar separadores para deducir el nombre modular.",
+                      "description": "Deduce el nombre automático desde el archivo JAR: elimina `.jar`, separa la versión en el primer guion seguido de dígitos y un punto o el fin del nombre, convierte caracteres no alfanuméricos en puntos y elimina puntos repetidos o de los extremos. Por ejemplo, `mi-lib-2.0.jar` produce `mi.lib`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25522,7 +25522,7 @@
                     {
                       "id": "U6005",
                       "title": "Validación de un módulo automático",
-                      "description": "Detectar nombres derivados ilegales o clases en el paquete sin nombre y comprobar el descriptor automático con jar --describe-module.",
+                      "description": "Detecta cuándo un nombre deducido es inválido o un JAR contiene clases en el paquete sin nombre, y utiliza `jar --describe-module` para examinar su descriptor automático.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25541,7 +25541,7 @@
                     {
                       "id": "U6006",
                       "title": "Alcance del módulo sin nombre",
-                      "description": "Determinar qué paquetes de módulos resueltos puede usar el código del classpath y por qué no se puede nombrar su módulo en requires.",
+                      "description": "Comprende que el módulo sin nombre lee los módulos resueltos y puede utilizar sus paquetes exportados según las reglas de acceso. Carece de nombre que puedas indicar en una directiva `requires`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25554,7 +25554,7 @@
                     {
                       "id": "U6007",
                       "title": "Acceso desde un módulo automático",
-                      "description": "Identificar los módulos resueltos y sin nombre que puede leer y el efecto de exportar y abrir todos sus paquetes.",
+                      "description": "Comprende que un módulo automático lee todos los módulos de la configuración resuelta y, en ejecución, los módulos sin nombre. Sus paquetes se tratan como exportados y abiertos, aunque el descriptor derivado no incluya directivas explícitas para cada uno.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25567,7 +25567,7 @@
                     {
                       "id": "U6008",
                       "title": "Resolución de módulos automáticos",
-                      "description": "Distinguir la incorporación de otros módulos automáticos observables de la lectura de módulos explícitos que no se resuelven solo por estar disponibles.",
+                      "description": "Distingue que resolver un módulo automático incorpora los demás automáticos observables de que ese módulo pueda leer módulos explícitos: un explícito no se resuelve únicamente por estar disponible en la ruta.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25579,7 +25579,7 @@
                     {
                       "id": "U6009",
                       "title": "Dependencia explícita hacia un automático",
-                      "description": "Deducir qué módulos automáticos adicionales lee el consumidor sin asumir que hereda el acceso al classpath de su dependencia.",
+                      "description": "Sigue cómo un módulo explícito que lee un módulo automático obtiene también legibilidad hacia otros módulos automáticos resueltos. No hereda por ello la lectura que el automático tiene del módulo sin nombre.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25592,7 +25592,7 @@
                     {
                       "id": "U6010",
                       "title": "Conversión a módulo explícito",
-                      "description": "Identificar qué nombre, dependencias, exportaciones y declaraciones de proveedor deben conservarse al sustituir el descriptor derivado.",
+                      "description": "Identifica qué nombre, dependencias, paquetes exportados y registros de proveedores conviene preservar o declarar explícitamente al sustituir un módulo automático por uno explícito.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25617,7 +25617,7 @@
                     {
                       "id": "U6011",
                       "title": "Migración ascendente",
-                      "description": "Elegir bibliotecas hoja para modularizar primero y determinar dónde situarlas mientras el consumidor sigue en el classpath.",
+                      "description": "Planifica la migración ascendente comenzando por bibliotecas hoja, cuyas dependencias ya pueden resolverse modularmente. Si el consumidor sigue ejecutándose en el classpath, puede utilizar los JAR modularizados allí como parte del módulo sin nombre.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25629,7 +25629,7 @@
                     {
                       "id": "U6012",
                       "title": "Migración descendente",
-                      "description": "Determinar qué bibliotecas tradicionales deben pasar al module path como automáticas al modularizar primero la aplicación.",
+                      "description": "Planifica la migración descendente modularizando primero la aplicación y trasladando sus bibliotecas tradicionales a la ruta de módulos como automáticas cuando sean compatibles, para poder declararlas mediante `requires`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25641,7 +25641,7 @@
                     {
                       "id": "U6013",
                       "title": "Paquetes divididos en migración",
-                      "description": "Localizar qué dependencias exponen un paquete conflictivo y distinguir una reorganización viable de un simple cambio de nombre de módulo.",
+                      "description": "Detecta paquetes divididos entre dependencias durante una migración y comprende por qué cambiar únicamente el nombre de un módulo no resuelve el conflicto de paquetes.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25654,7 +25654,7 @@
                     {
                       "id": "U6014",
                       "title": "Conflictos de identidad modular",
-                      "description": "Detectar módulos homónimos o un requires roto al sustituir una biblioteca cuyo nombre derivado cambia entre versiones.",
+                      "description": "Identifica conflictos entre módulos homónimos y dependencias `requires` que dejan de resolverse cuando cambia el nombre automático derivado de una biblioteca al actualizarla.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25673,7 +25673,7 @@
                     {
                       "id": "U6015",
                       "title": "Dependencias estáticas con jdeps",
-                      "description": "Interpretar las dependencias de clases compiladas y distinguir una referencia de bytecode de una carga dinámica que el análisis puede omitir.",
+                      "description": "Utiliza `jdeps` para analizar dependencias de clases compiladas y distingue referencias presentes en el bytecode de cargas dinámicas que el análisis estático puede no detectar.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25685,7 +25685,7 @@
                     {
                       "id": "U6016",
                       "title": "Resolución del análisis",
-                      "description": "Elegir --class-path o --module-path para analizar con jdeps y localizar referencias ausentes antes de usar el resultado.",
+                      "description": "Configura `--class-path` o `--module-path` al ejecutar `jdeps` según las dependencias que necesitas resolver, e identifica referencias faltantes antes de confiar en los resultados.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25698,7 +25698,7 @@
                     {
                       "id": "U6017",
                       "title": "Dependencias internas del JDK",
-                      "description": "Interpretar jdeps --jdk-internals durante la migración y reconocer las referencias dinámicas que el análisis estático puede omitir.",
+                      "description": "Utiliza `jdeps --jdk-internals` para localizar usos detectables de API internas del JDK durante una migración, sin asumir que encuentra accesos realizados dinámicamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25710,7 +25710,7 @@
                     {
                       "id": "U6018",
                       "title": "Lista de dependencias modulares",
-                      "description": "Interpretar --print-module-deps como lista reducida de módulos y distinguirla del grafo completo de dependencias transitivas.",
+                      "description": "Utiliza `jdeps --print-module-deps` para obtener una lista separada por comas de las dependencias modulares reducidas, que puede alimentar `jlink --add-modules`. No representa todas las aristas del grafo transitivo.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25722,7 +25722,7 @@
                     {
                       "id": "U6019",
                       "title": "Borrador de descriptor",
-                      "description": "Identificar el archivo fuente producido por jdeps --generate-module-info para un JAR tradicional y la compilación posterior necesaria.",
+                      "description": "Genera un borrador con `jdeps --generate-module-info generated biblioteca.jar`. La herramienta produce fuentes de descriptores; no convierte por sí sola el JAR original en un módulo explícito listo para desplegarse.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25734,7 +25734,7 @@
                     {
                       "id": "U6020",
                       "title": "Revisión del descriptor generado",
-                      "description": "Contrastar las exportaciones y dependencias propuestas con la API pública y las necesidades dinámicas de reflexión y servicios.",
+                      "description": "Revisa las dependencias y exportaciones propuestas por `jdeps` antes de adoptar su descriptor, considerando la API pública y las necesidades de servicios, reflexión y carga dinámica.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25753,7 +25753,7 @@
                     {
                       "id": "U6021",
                       "title": "Raíces adicionales",
-                      "description": "Determinar cuándo --add-modules incorpora un módulo observable al grafo sin conceder por sí mismo acceso a un paquete encapsulado.",
+                      "description": "Utiliza `--add-modules` para añadir módulos raíz observables al grafo y distingue resolver un módulo de obtener acceso a sus paquetes encapsulados.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25765,7 +25765,7 @@
                     {
                       "id": "U6022",
                       "title": "Lecturas adicionales",
-                      "description": "Aplicar --add-reads origen=destino y reconocer ALL-UNNAMED como destino para una dependencia temporal del classpath.",
+                      "description": "Utiliza `--add-reads app=ALL-UNNAMED` para conceder a `app` lectura hacia los módulos sin nombre, por ejemplo al migrar una dependencia del classpath. No convierte la biblioteca en un módulo nombrado.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25778,7 +25778,7 @@
                     {
                       "id": "U6023",
                       "title": "Exportación adicional",
-                      "description": "Identificar el módulo propietario, paquete y destinatario en --add-exports y comprobar por separado la legibilidad.",
+                      "description": "Utiliza `--add-exports biblioteca/interno=app` para añadir una exportación cualificada. Comprueba que `app` también lea `biblioteca`, porque exportar el paquete no establece esa lectura.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25791,7 +25791,7 @@
                     {
                       "id": "U6024",
                       "title": "Apertura adicional",
-                      "description": "Elegir --add-opens en ejecución para reflexión profunda sobre un paquete sin habilitar su uso ordinario al compilar.",
+                      "description": "Utiliza `java --add-opens biblioteca/interno=app ...` para habilitar reflexión profunda desde `app` sobre el paquete indicado, sin conceder acceso ordinario durante la compilación.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25804,7 +25804,7 @@
                     {
                       "id": "U6025",
                       "title": "Persistencia de los ajustes",
-                      "description": "Distinguir los ajustes de acceso necesarios en javac y java de las directivas persistidas en module-info.class.",
+                      "description": "Distingue los ajustes de compatibilidad que necesitas proporcionar a `javac` o `java` de las directivas que permanecen registradas en `module-info.class`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25828,7 +25828,7 @@
                     {
                       "id": "U6026",
                       "title": "Contenido de una imagen",
-                      "description": "Determinar qué módulos raíz y dependencias transitivas selecciona jlink con --add-modules sin confundir la imagen con un JAR.",
+                      "description": "Crea una imagen de ejecución con `jlink --add-modules` y determina qué módulos raíz y dependencias resueltas incorpora, sin confundir la imagen con un archivo JAR.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25841,7 +25841,7 @@
                     {
                       "id": "U6027",
                       "title": "Entradas enlazables",
-                      "description": "Verificar que todos los módulos necesarios sean explícitos y detectar una dependencia automática incompatible con jlink.",
+                      "description": "Comprueba que los módulos necesarios para `jlink` tengan descriptores explícitos. Un JAR que solo puede resolverse como módulo automático no es una entrada enlazable directamente y debe modularizarse antes.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25854,7 +25854,7 @@
                     {
                       "id": "U6028",
                       "title": "Ruta de enlace",
-                      "description": "Seleccionar --module-path para localizar módulos de la aplicación y del JDK y reconocer el tratamiento de java.base ausente de la ruta indicada.",
+                      "description": "Configura `jlink --module-path` con las ubicaciones de los módulos de entrada. Si la ruta especificada no permite resolver `java.base`, la herramienta añade su directorio de JMOD del JDK cuando está disponible.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25866,7 +25866,7 @@
                     {
                       "id": "U6029",
                       "title": "Directorio de salida",
-                      "description": "Identificar qué crea jlink --output y distinguir la imagen resultante del directorio de módulos usado como entrada.",
+                      "description": "Utiliza `jlink --output` para elegir el directorio de la imagen generada y distingue ese resultado de la ruta de módulos que proporciona los artefactos de entrada.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25878,7 +25878,7 @@
                     {
                       "id": "U6030",
                       "title": "Lanzador de la aplicación",
-                      "description": "Interpretar --launcher nombre=módulo/clase de jlink y determinar cuándo la clase puede omitirse por existir una principal modular.",
+                      "description": "Crea un lanzador con `--launcher ejecutar=app/com.ejemplo.Main`. Si `app` tiene clase principal registrada, basta `--launcher ejecutar=app`.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25890,7 +25890,7 @@
                     {
                       "id": "U6031",
                       "title": "Enlace de proveedores",
-                      "description": "Deducir qué proveedores observables y dependencias adicionales incorpora --bind-services frente a seleccionar solo las raíces de la aplicación.",
+                      "description": "Comprende cómo `jlink --bind-services` incorpora módulos proveedores observables de los servicios utilizados por los módulos resueltos, junto con sus dependencias. Sin esa opción, un proveedor no entra solo por ofrecer un servicio.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25909,7 +25909,7 @@
                     {
                       "id": "U6032",
                       "title": "Inventario de la imagen",
-                      "description": "Comprobar los módulos incluidos mediante el ejecutable bin/java de la imagen con --list-modules sin consultar por error el JDK anfitrión.",
+                      "description": "Inspecciona los módulos incluidos en una imagen mediante su propio ejecutable `bin/java --list-modules`, evitando consultar accidentalmente el JDK instalado en el equipo.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25921,7 +25921,7 @@
                     {
                       "id": "U6033",
                       "title": "Arranque desde la imagen",
-                      "description": "Seleccionar el módulo y la clase principal con el lanzador generado y detectar una aplicación ausente de la imagen.",
+                      "description": "Ejecuta la aplicación mediante el lanzador generado o selecciona su módulo y clase con el ejecutable Java de la imagen, comprobando que el módulo esté incluido.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25933,7 +25933,7 @@
                     {
                       "id": "U6034",
                       "title": "Diagnóstico de un servicio ausente",
-                      "description": "Distinguir una imagen sin proveedores incluidos de un proveedor presente que falla durante su creación.",
+                      "description": "Diagnostica un servicio que no funciona dentro de una imagen distinguiendo un proveedor no incluido durante el enlace de un proveedor presente que falla al crearse.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25947,7 +25947,7 @@
                     {
                       "id": "U6035",
                       "title": "Función de JMOD",
-                      "description": "Distinguir el contenedor de enlace que admite bibliotecas nativas de un JAR modular utilizable directamente en ejecución.",
+                      "description": "Distingue JMOD de JAR modular: JMOD puede contener bibliotecas nativas, ejecutables y otros recursos destinados al enlace de imágenes, pero no se admite directamente en la ruta de módulos de ejecución.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -25957,7 +25957,7 @@
                     {
                       "id": "U6036",
                       "title": "Imagen frente a paquete instalable",
-                      "description": "Delimitar el papel de jlink y jpackage al distinguir una imagen específica de plataforma de un paquete de distribución.",
+                      "description": "Compara `jlink`, que crea una imagen de ejecución con módulos seleccionados para una plataforma, con `jpackage`, que permite distribuir una aplicación mediante una imagen de aplicación o un instalador específico de plataforma.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
