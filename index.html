@@ -21,6 +21,14 @@
 #tree .id{font-size:11px;color:inherit;margin:0;opacity:.9}
 #tree .count{font-size:11px;line-height:1.4;margin:0;color:inherit;opacity:.85;font-weight:400}
 .hierarchy-title{display:block;overflow-wrap:anywhere;font-weight:650}
+.hierarchy-number{display:inline-block;white-space:pre}
+.hierarchy-heading{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:0;row-gap:2px}
+.hierarchy-title{grid-column:1/-1}
+.hierarchy-meta{grid-column:2;min-width:0}
+.hierarchy-number-width{grid-column:1;grid-row:2;height:0;visibility:hidden;white-space:pre;line-height:0;pointer-events:none}
+#tree .leaf .hierarchy-title{display:block}
+#tree .leaf .lesson-icon{display:inline-block;vertical-align:-2px;margin-right:7px}
+#tree .leaf .hierarchy-number-width{padding-left:21px}
 #tree .level>summary{background:#172b43;color:#fff}
 #tree .level>summary .hierarchy-title{font-size:24px;font-weight:750}
 #tree .level>summary .hierarchy-meta,#tree .level>summary .count{color:#c9d9eb}
@@ -46,6 +54,10 @@
 #locationPath{display:flex;flex-wrap:wrap;gap:2px 7px;font:12px/1.4 ui-monospace,monospace;color:#315b84}
 #locationTitle{font-size:14px;font-weight:650;overflow-wrap:anywhere}
 @media(max-width:600px){#tree{--indent:5px}#tree .level-body,#tree .body{margin-left:3px}#tree summary{padding:7px 8px;gap:5px}#tree .level>summary .hierarchy-title{font-size:21px}#tree .module>summary .hierarchy-title{font-size:18px}#tree .topic>summary .hierarchy-title{font-size:16px}#tree .subtopic>summary .hierarchy-title{font-size:15px}#tree .leaf .hierarchy-title{font-size:14px}#tree .leaf{padding:8px 8px}#location{padding:7px 9px}#locationTitle{font-size:13px}}
+
+#tree .hierarchy-heading>.hierarchy-number-width{grid-column:1;grid-row:2;display:block;overflow:visible;height:0;line-height:0;white-space:pre}
+#tree .hierarchy-heading>.hierarchy-meta{grid-column:2;grid-row:2}
+#tree .leaf .hierarchy-heading>.hierarchy-title:not(.hierarchy-number-width){display:block}
 </style>
 </head>
 <body>
@@ -85,7 +97,8 @@ function heading(n,depth,ordinal){
  const box=el('div',undefined,'hierarchy-heading'),meta=el('div',undefined,'hierarchy-meta'),title=el('span',undefined,'hierarchy-title');
  meta.append(el('span',n.id,'id'));
  if(depth===4)title.append(bookIcon());
- title.append(document.createTextNode(ordinal+'. '+n.title));box.append(title,meta);
+ const number=ordinal+'. ';title.append(el('span',number,'hierarchy-number'),document.createTextNode(n.title));
+ const indent=el('span',number,'hierarchy-number-width hierarchy-title');indent.setAttribute('aria-hidden','true');box.append(title,indent,meta);
  if(depth<4){const count=children(n).length;const names=[['módulo','módulos'],['tema','temas'],['subtema','subtemas'],['lección','lecciones']][depth];meta.append(el('span','— '+count+' '+names[count===1?0:1],'count'))}
  return box;
 }
