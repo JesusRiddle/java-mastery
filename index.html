@@ -49,6 +49,15 @@
 #locationTitle{font-size:14px;font-weight:650;overflow-wrap:anywhere}
 @media(max-width:600px){#tree{--indent:5px}#tree .level-body,#tree .body{margin-left:3px}#tree summary{padding:7px 8px;gap:5px}#tree .level>summary .hierarchy-title{font-size:21px}#tree .module>summary .hierarchy-title{font-size:18px}#tree .topic>summary .hierarchy-title{font-size:16px}#tree .subtopic>summary .hierarchy-title{font-size:15px}#tree .leaf .hierarchy-title{font-size:14px}#tree .leaf{padding:8px 8px}#location{padding:7px 9px}#locationTitle{font-size:13px}}
 
+
+#location{display:flex;align-items:center;justify-content:space-between;gap:8px 16px}
+.location-context{flex:1;min-width:0}
+.location-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px;flex-shrink:0}
+.location-actions button{font-size:12px;line-height:1.3;padding:6px 9px;border-radius:5px;color:#315b84;background:transparent;border:1px solid #cbd7e4;white-space:nowrap}
+.location-actions button:hover{background:#e3edf7}
+#stickyTop{background:#172b43;color:white;border-color:#172b43}
+#stickyTop:hover{background:#315b84}
+@media(max-width:700px){#location{flex-wrap:wrap;gap:6px}.location-context{flex-basis:100%}.location-actions{width:100%;justify-content:flex-end}.location-actions button{font-size:11px;padding:5px 7px}}
 </style>
 </head>
 <body>
@@ -58,7 +67,7 @@
 <section id="content" hidden>
 <div class="toolbar"><input id="search" type="search" placeholder="Buscar tema, módulo o identificador…" aria-label="Buscar en el temario"><select id="levelFilter" aria-label="Filtrar nivel"><option value="">Todos los niveles</option></select><button id="expand" type="button">Expandir todo</button><button id="collapse" type="button">Contraer todo</button></div>
 <p class="muted" id="results" aria-live="polite" hidden></p>
-<nav id="location" aria-label="Ubicación actual" hidden><div class="location-label">Ubicación actual</div><div id="locationPath"></div><div id="locationTitle"></div></nav>
+<nav id="location" aria-label="Ubicación actual y navegación" hidden><div class="location-context"><div class="location-label">Ubicación actual</div><div id="locationPath"></div><div id="locationTitle"></div></div><div class="location-actions"><button id="stickyExpand" type="button">Expandir todo</button><button id="stickyCollapse" type="button">Contraer todo</button><button id="stickyTop" type="button" aria-label="Ir hacia arriba"><span aria-hidden="true">↑</span> Ir hacia arriba</button></div></nav>
 <div id="tree"></div>
 <details id="examPanel"><summary>Objetivos de certificación</summary><div class="body" id="objectives"></div></details>
 <footer><a href="https://github.com/JesusRiddle/java-mastery">Repositorio en GitHub</a> · <a href="curriculum.json">Temario JSON</a> · <a href="exam-objectives.json">Objetivos JSON</a> · <a href="https://github.com/JesusRiddle/java-mastery/blob/main/AGENTS.md">Metodología</a></footer>
@@ -128,7 +137,10 @@ function node(n,depth,q,ancestorMatch=false,ordinal=1){
  if(!kids.length)b.append(el('p','Desglose pendiente.','muted'));d.append(b);d.open=depth===0||Boolean(q);return d
 }
 function render(){const q=normalize($('search').value.trim()), filter=$('levelFilter').value;const tree=$('tree');tree.replaceChildren();let shown=0;for(const l of levels){if(filter&&filter!==l.id)continue;if(q&&!matches(l,q))continue;shown+=l.modules.filter(m=>!q||normalize(l.title+' '+l.id).includes(q)||matches(m,q)).length;tree.append(node(l,0,q,false,levels.indexOf(l)+1))}$('results').textContent=shown+' de '+modules.length+' módulos';$('results').hidden=!(q||filter);if(!shown)tree.append(el('p','No hay coincidencias.','muted'));rebuildLocation()}
-$('search').addEventListener('input',render);$('levelFilter').addEventListener('change',render);$('expand').onclick=()=>{$('tree').querySelectorAll('details').forEach(d=>d.open=true)};$('collapse').onclick=()=>{$('tree').querySelectorAll('details').forEach(d=>d.open=false)};
+$('search').addEventListener('input',render);$('levelFilter').addEventListener('change',render);function setExpanded(open){$('tree').querySelectorAll('details').forEach(d=>d.open=open);rebuildLocation()}
+$('expand').onclick=$('stickyExpand').onclick=()=>setExpanded(true);
+$('collapse').onclick=$('stickyCollapse').onclick=()=>setExpanded(false);
+$('stickyTop').onclick=()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 if(examResult){$('objectives').append(el('p',objectives.filter(o=>o.kind==='E').length+' objetivos de evaluación · '+objectives.filter(o=>o.kind==='S').length+' conocimientos suplementarios','muted'));for(const o of objectives){const p=el('p',undefined,'objective');p.append(el('span',o.id,'tag'),document.createTextNode(o.description+' · '+o.modules.join(', ')));$('objectives').append(p)}$('objectives').append(el('p','Correspondencia estructural; no equivale a cobertura granular ni a dominio.','muted'))}else{$('objectives').append(el('p','No fue posible cargar los objetivos. El temario sigue disponible.','muted'))}
 render();$('status').hidden=true;$('content').hidden=false;rebuildLocation();
 }
