@@ -45,7 +45,7 @@ Al cerrar una sesión evaluada:
 
 1. Leer el progreso y currículo vigentes; preservar registros ajenos.
 2. Actualizar exclusivamente estados, fechas e historial respaldados por la evaluación real.
-3. Crear o enriquecer lessons/<ID>.md según la guía editorial y plantilla; no transcribir conversaciones. En un repaso de varias lecciones, actualizar las fichas que realmente lo necesiten y conservar las existentes.
+3. Crear o enriquecer lessons/<ID>.md según la guía editorial y plantilla, organizando las ideas en una secuencia pedagógica sin apartados redundantes y conservando los diagramas útiles; no transcribir conversaciones. En un repaso de varias lecciones, actualizar las fichas que realmente lo necesiten y conservar las existentes.
 4. Guardar cambios de ficha y progreso en un único commit de main; comprobar IDs, existencia de fichas marcadas content: true y resultado del commit. Si no se pudo guardar, informar sin afirmar éxito.
 
 El visor calcula el progreso por lección y jerarquía; si progress.json no está disponible, no asumir cero. El repositorio es público: guardar solo información técnica y estados mínimos de aprendizaje, nunca respuestas personales, calificaciones detalladas, secretos ni conversaciones.

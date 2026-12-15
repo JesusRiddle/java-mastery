@@ -1,32 +1,8 @@
 # Título exacto de la lección
 
-## Concepto
+## Título específico del concepto
 
-<!-- Explicar qué es, por qué importa y cuándo se utiliza. -->
-
-## Reglas fundamentales
-
-<!-- Reglas precisas, condiciones y límites de aplicación. -->
-
-## Ejemplos prácticos
-
-<!-- Ejemplos originales mínimos. Usar bloques de código cercados con triple acento grave y lenguaje java, bash o text. Explicar el resultado o error de compilación. Conservar diagramas pertinentes mediante bloques diagram según EDITORIAL.md. -->
-
-## Casos límite
-
-<!-- Incluir únicamente casos pertinentes al alcance. -->
-
-## Errores frecuentes
-
-<!-- Aclarar confusiones técnicas, sin identificar al estudiante. -->
-
-## Claves para la certificación
-
-<!-- Vincular al objetivo correspondiente si aplica; no afirmar que una pregunta concreta aparecerá en el examen. -->
-
-## Puntos para recordar
-
-<!-- Lista breve para recuperación activa y consulta rápida. -->
+<!-- Explicar qué es, por qué importa y cómo funciona. Integrar las reglas, condiciones, ejemplos y aclaraciones donde correspondan. Usar código cercado java, bash o text y diagramas según EDITORIAL.md. Añadir otros apartados solo si ayudan a comprender ideas distintas; no repetir información en resúmenes ni crear secciones vacías. -->
 
 ## Referencias oficiales
 
