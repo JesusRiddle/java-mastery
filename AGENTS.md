@@ -2,7 +2,7 @@
 
 ## Construcción del temario
 
-- Los objetivos de evaluación usan identificadores internos O01–O24 y los conocimientos suplementarios C01–C03, con numeración independiente por categoría. Mantener sus IDs estables y actualizar todas las referencias de objectiveIds si se autoriza una migración. No atribuir estos identificadores a Oracle.
+- Los objetivos de evaluación usan identificadores internos E01–E24 y los conocimientos suplementarios C01–C03, con numeración independiente por categoría. Mantener sus IDs estables y actualizar todas las referencias de objectiveIds si se autoriza una migración. No atribuir estos identificadores a Oracle.
 
 - Trabajar con Java SE 21, sin características preview. Conservar los 9 niveles y 61 módulos aprobados salvo corrección justificada.
 - Jerarquía: nivel → módulo → tema → subtema → lección. Las lecciones son las únicas unidades de estudio diario.
