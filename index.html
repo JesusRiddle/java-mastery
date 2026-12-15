@@ -22,6 +22,8 @@
 #tree .id{font-size:11px;color:inherit;margin:0;opacity:.9}
 #tree .count{font-size:11px;line-height:1.4;margin:0;color:inherit;opacity:.85;font-weight:400}
 .hierarchy-title{display:block;overflow-wrap:anywhere;font-weight:650}
+.hierarchy-identity{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 8px;min-width:0}
+.hierarchy-label{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 #tree .leaf .lesson-icon{display:inline-block;vertical-align:-2px;margin-right:7px}
 #tree .level>summary{background:#172b43;color:#fff}
 #tree .level>summary .hierarchy-title{font-size:24px;font-weight:750}
@@ -95,9 +97,10 @@ const classes=['level','module','topic','subtopic','leaf'];
 const bookIcon=()=>{const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','lesson-icon');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(ns,'path');p.setAttribute('d','M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z');p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','1.6');p.setAttribute('stroke-linejoin','round');svg.append(p);return svg};
 function heading(n,depth,ordinal){
  const box=el('div',undefined,'hierarchy-heading'),meta=el('div',undefined,'hierarchy-meta'),title=el('span',undefined,'hierarchy-title');
- meta.append(el('span',n.id,'id'));
+ const identity=el('span',undefined,'hierarchy-identity');
+ identity.append(el('span',['Nivel','Módulo','Tema','Subtema','Lección'][depth],'hierarchy-label'),el('span',n.id,'id'));meta.append(identity);
  if(depth===4)title.append(bookIcon());
- title.append(document.createTextNode(ordinal+'. '+n.title));box.append(title,meta);
+ title.append(document.createTextNode(ordinal+'. '+n.title));box.append(meta,title);
  if(depth<4){const count=children(n).length;const names=[['módulo','módulos'],['tema','temas'],['subtema','subtemas'],['lección','lecciones']][depth];meta.append(el('span',count+' '+names[count===1?0:1],'count'))}
  return box;
 }
