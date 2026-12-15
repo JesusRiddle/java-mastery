@@ -27,6 +27,10 @@ La versión 1.0 del temario es la primera edición definitiva. La revisión edit
 
 El [registro de progreso](progress.json) contiene únicamente estados y metadatos de aprendizaje. El visor calcula el avance global y por jerarquía, considerando completadas las lecciones understood o mastered. Los enlaces de cada lección abren ChatGPT con una solicitud contextual; la consulta del contenido guardado aparece únicamente cuando existe su archivo de referencia. El clic no registra progreso. Consulta AGENTS.md para el esquema y las reglas de evaluación.
 
+## Biblioteca de referencia
+
+Las fichas se redactan después de estudiar, siguiendo la [guía editorial](lessons/EDITORIAL.md) y la [plantilla Markdown](lessons/_template.md). Cada ficha se almacena en `lessons/<ID>.md`. El visor `lesson.html?id=<ID>` la presenta con la estética Azul ártico, navegación por secciones, código, tablas y referencias. La plantilla no es una lección publicada. Guardar la ficha y el progreso en el mismo commit; no iniciar el estudio ni generar fichas anticipadamente.
+
 ## Versionado independiente
 
 - Temario v1.0: la versión se declara en `curriculum.json`, en el campo `version`. Solo cambia al modificar contenidos, estructura, dependencias o su correspondencia con los objetivos.

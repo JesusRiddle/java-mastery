@@ -185,7 +185,7 @@ function lessonAccess(n){
  const area=el('div',undefined,'lesson-actions');
  const prompt='Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee README.md, AGENTS.md, curriculum.json, exam-objectives.json y progress.json en main. Quiero '+(status==='learning'?'continuar':complete(n)?'repasar':'estudiar')+' la lección '+n.id+' — '+n.title+'. Respeta la metodología, espera mis respuestas antes de revelar soluciones y registra únicamente el progreso evaluado.';
  const link=el('a',action+' →','lesson-action');link.href='https://chatgpt.com/?q='+encodeURIComponent(prompt);link.target='_blank';link.rel='noopener noreferrer';area.append(link);
- if(record?.content===true){const notes=el('a','Consultar contenido','lesson-notes');notes.href='lessons/'+encodeURIComponent(n.id)+'.md';notes.target='_blank';notes.rel='noopener noreferrer';area.append(notes)}
+ if(record?.content===true){const notes=el('a','Consultar contenido','lesson-notes');notes.href='lesson.html?id='+encodeURIComponent(n.id);notes.target='_blank';notes.rel='noopener noreferrer';area.append(notes)}
  return area
 }
 const classes=['level','module','topic','subtopic','leaf'];
@@ -240,11 +240,11 @@ $('stickyExpand').onclick=()=>setExpanded(true);
 $('stickyCollapse').onclick=()=>setExpanded(false);
 $('stickyTop').onclick=()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 function navigateModule(id,updateHash=false){
- if(!modules.some(m=>m.id===id))return;
+ if(!/^N\d+(?:\.M\d+(?:\.T\d+(?:\.S\d+(?:\.L\d+)?)?)?)?$/.test(id))return;
  if($('search').value){$('search').value='';render()}
  const target=$(id);if(!target)return;
  for(let p=target;p&&p!==$('tree');p=p.parentElement){if(p.tagName==='DETAILS')p.open=true}
- const summary=target.querySelector('summary');
+ const summary=target.matches('details')?target.querySelector('summary'):target;if(!target.matches('details'))target.tabIndex=-1;
  rebuildLocation();
  if(updateHash&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
  if(summary)summary.focus({preventScroll:true});
@@ -254,7 +254,7 @@ function navigateModule(id,updateHash=false){
  window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  queueLocation();
 }
-function navigateHash(){const id=location.hash.slice(1);if(/^N\d+\.M\d+$/.test(id))navigateModule(id)}
+function navigateHash(){const id=location.hash.slice(1);if(/^N\d+(?:\.M\d+(?:\.T\d+(?:\.S\d+(?:\.L\d+)?)?)?)?$/.test(id))navigateModule(id)}
 window.addEventListener('hashchange',navigateHash);
 if(examResult){
  const panel=$('objectives');
