@@ -1,19 +1,19 @@
 {
   "exam": "1Z0-830",
   "source": "https://mylearn.oracle.com/ou/exam/java-se-21-developer-professional-1z0-830/105037/139080/220555",
-  "sourceNote": "Resumen propio del temario oficial facilitado por el usuario el 13 de diciembre de 2026. IDs internos, no oficiales. El mapeo es estructural, no certifica la cobertura de microtemas.",
+  "sourceNote": "Resumen propio del temario oficial facilitado por el usuario el 13 de diciembre de 2026. IDs internos, no oficiales. El mapeo es estructural, no certifica la cobertura de lecciones.",
   "objectives": [
     {
       "id": "DT1",
       "kind": "E",
       "description": "Valores primitivos y wrappers, expresiones aritméticas y booleanas, Math, precedencia, conversiones y casting",
       "modules": [
-        "M05",
-        "M06",
-        "M07",
-        "M08",
-        "M09",
-        "M19"
+        "N01.M05",
+        "N01.M06",
+        "N01.M07",
+        "N01.M08",
+        "N01.M09",
+        "N02.M07"
       ]
     },
     {
@@ -21,8 +21,8 @@
       "kind": "E",
       "description": "Manipulación de texto con String, StringBuilder y bloques de texto",
       "modules": [
-        "M10",
-        "M11"
+        "N01.M10",
+        "N01.M11"
       ]
     },
     {
@@ -30,7 +30,7 @@
       "kind": "E",
       "description": "Fechas, horas, Duration, Period, Instant, zonas horarias y horario de verano",
       "modules": [
-        "M34"
+        "N03.M06"
       ]
     },
     {
@@ -38,8 +38,8 @@
       "kind": "E",
       "description": "if/else, switch como sentencia y expresión, ciclos, break y continue",
       "modules": [
-        "M12",
-        "M28"
+        "N01.M12",
+        "N02.M16"
       ]
     },
     {
@@ -47,11 +47,11 @@
       "kind": "E",
       "description": "Instanciación de objetos y clases anidadas; creación, reasignación de referencias y recolección de basura",
       "modules": [
-        "M07",
-        "M13",
-        "M15",
-        "M17",
-        "M22"
+        "N01.M07",
+        "N02.M01",
+        "N02.M03",
+        "N02.M05",
+        "N02.M10"
       ]
     },
     {
@@ -59,10 +59,10 @@
       "kind": "E",
       "description": "Clases y records, campos y métodos de instancia y estáticos, constructores e inicializadores",
       "modules": [
-        "M13",
-        "M14",
-        "M15",
-        "M26"
+        "N02.M01",
+        "N02.M02",
+        "N02.M03",
+        "N02.M14"
       ]
     },
     {
@@ -70,7 +70,7 @@
       "kind": "E",
       "description": "Sobrecarga y varargs",
       "modules": [
-        "M14"
+        "N02.M02"
       ]
     },
     {
@@ -78,18 +78,18 @@
       "kind": "E",
       "description": "Alcance de variables, encapsulamiento, inmutabilidad e inferencia local de tipos",
       "modules": [
-        "M06",
-        "M07",
-        "M10",
-        "M11",
-        "M12",
-        "M16",
-        "M19",
-        "M22",
-        "M25",
-        "M26",
-        "M28",
-        "M43"
+        "N01.M06",
+        "N01.M07",
+        "N01.M10",
+        "N01.M11",
+        "N01.M12",
+        "N02.M04",
+        "N02.M07",
+        "N02.M10",
+        "N02.M13",
+        "N02.M14",
+        "N02.M16",
+        "N05.M01"
       ]
     },
     {
@@ -97,14 +97,14 @@
       "kind": "E",
       "description": "Herencia, tipos abstractos y sellados, records, sobrescritura de Object, polimorfismo, tipos de objeto y referencia, casting, instanceof y patrones en instanceof y switch",
       "modules": [
-        "M18",
-        "M19",
-        "M20",
-        "M24",
-        "M26",
-        "M27",
-        "M28",
-        "M31"
+        "N02.M06",
+        "N02.M07",
+        "N02.M08",
+        "N02.M12",
+        "N02.M14",
+        "N02.M15",
+        "N02.M16",
+        "N03.M03"
       ]
     },
     {
@@ -112,8 +112,8 @@
       "kind": "E",
       "description": "Interfaces, interfaces funcionales y métodos privados, estáticos y default",
       "modules": [
-        "M21",
-        "M43"
+        "N02.M09",
+        "N05.M01"
       ]
     },
     {
@@ -121,7 +121,7 @@
       "kind": "E",
       "description": "Enums con campos, métodos y constructores",
       "modules": [
-        "M23"
+        "N02.M11"
       ]
     },
     {
@@ -129,8 +129,8 @@
       "kind": "E",
       "description": "try/catch/finally, try-with-resources, multi-catch y excepciones personalizadas",
       "modules": [
-        "M19",
-        "M29"
+        "N02.M07",
+        "N03.M01"
       ]
     },
     {
@@ -138,14 +138,14 @@
       "kind": "E",
       "description": "Crear arreglos, List, Set, Map y Deque; agregar, eliminar, actualizar, recuperar y ordenar elementos",
       "modules": [
-        "M11",
-        "M36",
-        "M37",
-        "M38",
-        "M39",
-        "M40",
-        "M41",
-        "M42"
+        "N01.M11",
+        "N04.M01",
+        "N04.M02",
+        "N04.M03",
+        "N04.M04",
+        "N04.M05",
+        "N04.M06",
+        "N04.M07"
       ]
     },
     {
@@ -153,11 +153,11 @@
       "kind": "E",
       "description": "Streams de objetos y primitivos, lambdas e interfaces funcionales para crear, filtrar, transformar, procesar y ordenar datos",
       "modules": [
-        "M43",
-        "M45",
-        "M46",
-        "M47",
-        "M53"
+        "N05.M01",
+        "N05.M03",
+        "N05.M04",
+        "N05.M05",
+        "N06.M06"
       ]
     },
     {
@@ -165,10 +165,10 @@
       "kind": "E",
       "description": "Descomposición, concatenación, reducción, agrupación y particionamiento en streams secuenciales y paralelos",
       "modules": [
-        "M45",
-        "M46",
-        "M47",
-        "M53"
+        "N05.M03",
+        "N05.M04",
+        "N05.M05",
+        "N06.M06"
       ]
     },
     {
@@ -176,8 +176,8 @@
       "kind": "E",
       "description": "Módulos, exposición de contenido y reflexión, dependencias, servicios, proveedores y consumidores",
       "modules": [
-        "M58",
-        "M59"
+        "N08.M02",
+        "N08.M03"
       ]
     },
     {
@@ -185,10 +185,10 @@
       "kind": "E",
       "description": "Compilación, JAR modulares y no modulares, imágenes de ejecución, migración con módulos automáticos y sin nombre",
       "modules": [
-        "M02",
-        "M57",
-        "M58",
-        "M60"
+        "N01.M02",
+        "N08.M01",
+        "N08.M02",
+        "N08.M04"
       ]
     },
     {
@@ -196,9 +196,9 @@
       "kind": "E",
       "description": "Hilos de plataforma y virtuales, Runnable, Callable, ciclo de vida, servicios Executor y API concurrente",
       "modules": [
-        "M48",
-        "M49",
-        "M50"
+        "N06.M01",
+        "N06.M02",
+        "N06.M03"
       ]
     },
     {
@@ -206,9 +206,9 @@
       "kind": "E",
       "description": "Código seguro entre hilos, mecanismos de bloqueo y API concurrente",
       "modules": [
-        "M50",
-        "M51",
-        "M52"
+        "N06.M03",
+        "N06.M04",
+        "N06.M05"
       ]
     },
     {
@@ -216,8 +216,8 @@
       "kind": "E",
       "description": "Procesamiento concurrente de colecciones y streams paralelos",
       "modules": [
-        "M52",
-        "M53"
+        "N06.M05",
+        "N06.M06"
       ]
     },
     {
@@ -225,7 +225,7 @@
       "kind": "E",
       "description": "Lectura y escritura de consola y archivos mediante flujos I/O",
       "modules": [
-        "M54"
+        "N07.M01"
       ]
     },
     {
@@ -233,7 +233,7 @@
       "kind": "E",
       "description": "Serialización y deserialización de objetos",
       "modules": [
-        "M56"
+        "N07.M03"
       ]
     },
     {
@@ -241,7 +241,7 @@
       "kind": "E",
       "description": "Construcción y recorrido de Path, creación, lectura, escritura y propiedades mediante java.nio.file",
       "modules": [
-        "M55"
+        "N07.M02"
       ]
     },
     {
@@ -249,7 +249,7 @@
       "kind": "E",
       "description": "Locales, resource bundles, análisis y formateo de mensajes, fechas, horas, números, monedas y porcentajes",
       "modules": [
-        "M35"
+        "N03.M07"
       ]
     },
     {
@@ -257,7 +257,7 @@
       "kind": "S",
       "description": "Fundamentos de Java Logging API",
       "modules": [
-        "M33"
+        "N03.M05"
       ]
     },
     {
@@ -265,7 +265,7 @@
       "kind": "S",
       "description": "Override, FunctionalInterface, Deprecated, SuppressWarnings y SafeVarargs",
       "modules": [
-        "M32"
+        "N03.M04"
       ]
     },
     {
@@ -273,7 +273,7 @@
       "kind": "S",
       "description": "Genéricos y wildcards",
       "modules": [
-        "M31"
+        "N03.M03"
       ]
     }
   ],
