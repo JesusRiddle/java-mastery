@@ -7,11 +7,11 @@ Dominar Java SE 21 desde los fundamentos y preparar la certificación Oracle 1Z0
 - [Objetivos del examen](exam-objectives.json): resumen y correspondencia con los módulos.
 - [Guía de aprendizaje](AGENTS.md): reglas para desarrollar el índice y generar sesiones bajo demanda.
 
-No se almacenan contenidos de sesiones ni exámenes pregenerados. Para estudiar, indica el identificador o nombre de la lección a ChatGPT y solicita la sesión correspondiente. El temario define los contenidos. El dominio se acredita mediante comprensión y retención demostradas durante el estudio.
+No se almacenan contenidos de sesiones ni exámenes pregenerados. El modelo es híbrido: estudiar en ChatGPT y conservar síntesis de referencia en lessons/ después de cada sesión realizada. Para estudiar, indica el identificador o nombre de la lección a ChatGPT y solicita la sesión correspondiente. El temario define los contenidos. El dominio se acredita mediante comprensión y retención demostradas durante el estudio.
 
 ## Estado del proyecto
 
-La versión 1.0 del temario es la primera edición definitiva. La revisión editorial de las 1,798 lecciones y los 61 alcances de módulos está completada: se revisó cada nivel dos veces y se realizó una auditoría transversal de precisión técnica, claridad, coherencia y formato. Se consultó documentación oficial de Java SE 21 y se comprobaron casos límite en OpenJDK 21. No se ha iniciado el estudio ni existe registro de progreso.
+La versión 1.0 del temario es la primera edición definitiva. La revisión editorial de las 1,798 lecciones y los 61 alcances de módulos está completada: se revisó cada nivel dos veces y se realizó una auditoría transversal de precisión técnica, claridad, coherencia y formato. Se consultó documentación oficial de Java SE 21 y se comprobaron casos límite en OpenJDK 21. No se ha iniciado el estudio; el registro de progreso está inicializado y vacío.
 
 - [x] N01 · Fundamentos del lenguaje (318 lecciones; reescritura y segunda revisión completadas).
 - [x] N02 · Programación orientada a objetos (291 lecciones; reescritura y segunda revisión completadas).
@@ -23,12 +23,16 @@ La versión 1.0 del temario es la primera edición definitiva. La revisión edit
 - [x] N08 · Infraestructura y distribución (127 lecciones; reescritura y segunda revisión completadas).
 - [x] N09 · Certificación profesional (27 lecciones; reescritura y segunda revisión completadas).
 
+## Seguimiento del aprendizaje
+
+El [registro de progreso](progress.json) contiene únicamente estados y metadatos de aprendizaje. El visor calcula el avance global y por jerarquía, considerando completadas las lecciones understood o mastered. Los enlaces de cada lección abren ChatGPT con una solicitud contextual; la consulta del contenido guardado aparece únicamente cuando existe su archivo de referencia. El clic no registra progreso. Consulta AGENTS.md para el esquema y las reglas de evaluación.
+
 ## Versionado independiente
 
 - Temario v1.0: la versión se declara en `curriculum.json`, en el campo `version`. Solo cambia al modificar contenidos, estructura, dependencias o su correspondencia con los objetivos.
 - Visor v1.0: la versión se declara en `index.html`, en la constante `VIEWER_VERSION`. Cambia con los ajustes del HTML, CSS o JavaScript del visor, sin incrementar la versión del temario.
 
-Actualizar la versión correspondiente y su referencia en este README. Usar versiones mayor.menor: incrementar la menor para cambios compatibles y la mayor para cambios incompatibles, reiniciando entonces la menor a cero. Los ajustes documentales sin cambios en los componentes no incrementan sus versiones. Mostrar ambas versiones en el visor.
+Actualizar la versión correspondiente y su referencia en este README. Usar versiones mayor.menor: incrementar la menor para cambios compatibles y la mayor para cambios incompatibles, reiniciando entonces la menor a cero. Los ajustes documentales sin cambios en los componentes no incrementan sus versiones. Mantener las versiones internas, sin mostrarlas en el visor. Durante el refinamiento de la primera edición conservar v1.0.
 
 ## Identificadores del temario
 
@@ -36,7 +40,7 @@ Los objetivos de evaluación se identifican como `E01` a `E24` y los conocimient
 
 Jerarquía: nivel → módulo → tema → subtema → lección. Cada identificador incluye toda su ascendencia: `N01.M01.T01.S01.L01`. Los prefijos N, M, T, S y L corresponden a los cinco nombres en español; el punto separa segmentos y cada número tiene al menos dos dígitos. La numeración comienza en 01 dentro de cada padre, incluidos los módulos de cada nivel. Las clasificaciones E, S, F y P son independientes del ID.
 
-La versión 1.0 establece esta nomenclatura antes de iniciar el estudio. No existe registro de progreso. Los IDs son permanentes una vez asignados: reordenar o renombrar no los altera; los elementos nuevos reciben un segmento no utilizado dentro de su padre. Si un elemento cambia de padre, actualizar su ID y los de sus descendientes mediante una migración explícita y atómica de todas las referencias, incluido el progreso si existe. No reutilizar IDs retirados para conceptos distintos. El orden pedagógico es el de los arreglos JSON.
+La versión 1.0 establece esta nomenclatura antes de iniciar el estudio. El registro de progreso está inicializado sin sesiones. Los IDs son permanentes una vez asignados: reordenar o renombrar no los altera; los elementos nuevos reciben un segmento no utilizado dentro de su padre. Si un elemento cambia de padre, actualizar su ID y los de sus descendientes mediante una migración explícita y atómica de todas las referencias, incluido el progreso si existe. No reutilizar IDs retirados para conceptos distintos. El orden pedagógico es el de los arreglos JSON.
 
 Se verificaron los 2,425 identificadores, las 3,062 dependencias y la correspondencia de los 27 objetivos y conocimientos registrados. Se conservaron el contenido, la jerarquía y el orden pedagógico, actualizando las referencias y la terminología.
 
@@ -52,7 +56,7 @@ La referencia es el resumen del temario aportado el 13 de diciembre de 2026. No 
 
 ### Ajustes visuales del visor (fase actual)
 
-> Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee README.md, AGENTS.md e index.html en main. Aplica únicamente los ajustes visuales que te solicite. Conserva el temario, los objetivos, la nomenclatura, el orden pedagógico y la funcionalidad existente. Actualiza VIEWER_VERSION y su referencia en README.md, integra en main y verifica el resultado. No inicies sesiones de estudio.
+> Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee README.md, AGENTS.md e index.html en main. Aplica únicamente los ajustes visuales que te solicite. Conserva el temario, los objetivos, la nomenclatura, el orden pedagógico y la funcionalidad existente. Conserva v1.0 durante el refinamiento, integra en main y verifica el resultado. No inicies sesiones de estudio.
 
 ### Mantenimiento editorial (fase completada)
 
