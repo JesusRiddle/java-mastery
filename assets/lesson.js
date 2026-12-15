@@ -33,12 +33,15 @@ async function init(){
  const [c,p]=await Promise.all([get('curriculum.json').then(r=>r.json()),get('progress.json').then(r=>r.json()).catch(()=>null)]);
  const path=find(c.levels,id);if(!path||path.length!==5)throw Error('La lección no pertenece al temario vigente.');
  const n=path[4];$('back').href='index.html#'+id;
- const record=p?.lessons?.[id];if(record?.content!==true)throw Error('Esta lección aún no tiene una ficha de referencia publicada.');
+ if(!p?.lessons||typeof p.lessons!=='object'||Array.isArray(p.lessons))throw Error('No se pudo cargar el registro de progreso. Inténtalo de nuevo.');
+ const record=p.lessons[id];if(record?.content!==true)throw Error('Esta lección aún no tiene una ficha de referencia publicada.');
  const md=await get('lessons/'+encodeURIComponent(id)+'.md').then(r=>r.text()).catch(()=>{throw Error('La ficha no está disponible. Vuelve al temario o inténtalo de nuevo.')});
  if(!md.trim())throw Error('La ficha está vacía.');
+ if(!/^##\s+\S/m.test(md))throw Error('La ficha no contiene secciones de referencia.');
  document.title=n.title+' · Java Mastery';$('identity').textContent='LECCIÓN · '+id;$('title').textContent=n.title;$('trail').textContent=path.slice(0,4).map(x=>x.title).join(' › ');inline($('description'),n.description||'');
- const labels={learning:'En aprendizaje',understood:'Completada',mastered:'Dominada'};$('state').textContent=labels[record.status]||'Pendiente';$('state').classList.add(record.status==='learning'?'learning':['understood','mastered'].includes(record.status)?'done':'pending');
+ const labels={learning:'En aprendizaje',understood:'Completada',mastered:'Dominada'};$('state').textContent=labels[record.status]||'Sin datos';$('state').classList.add(record.status==='learning'?'learning':['understood','mastered'].includes(record.status)?'done':'pending');
  $('review').href='https://chatgpt.com/?q='+encodeURIComponent('Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee README.md, AGENTS.md, curriculum.json, exam-objectives.json, progress.json y lessons/'+id+'.md en main. Quiero repasar '+id+' — '+n.title+'. Sigue AGENTS.md, espera mis respuestas antes de revelar soluciones y, al cerrar la sesión evaluada, guarda el progreso real y la ficha según lessons/EDITORIAL.md y lessons/_template.md en un mismo commit de main; verifica los cambios.');
  renderMarkdown(md,$('article'),$('toc'));$('notice').hidden=true;$('content').hidden=false;
+ const anchor=location.hash.slice(1);if(/^section-\d+$/.test(anchor))requestAnimationFrame(()=>$(anchor)?.scrollIntoView());
 }
 init().catch(e=>{$('notice').textContent=e.message||'No se pudo cargar la ficha.'});

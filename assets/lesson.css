@@ -32,7 +32,7 @@ code { font: .9em var(--mono); background:var(--subtopic); color:#214f78; paddin
 pre { background:var(--navy); color:#e6effa; border-radius:6px; padding:14px; overflow:auto; line-height:1.5; font-size:13px; tab-size:4; }
 pre code { background:none; color:inherit; padding:0; white-space:pre; overflow-wrap:normal; }
 blockquote { border-left:3px solid #8fb2d2; background:var(--bg); margin:10px 0; padding:8px 12px; color:#365b80; }
-.table-wrap { overflow:auto; }
+.table-wrap { overflow:auto; max-width:100%; }
 table { border-collapse:collapse; width:100%; font-size:14px; }
 th,td { border:1px solid var(--line); text-align:left; padding:7px 9px; vertical-align:top; }
 th { background:var(--topic); color:var(--navy); }
@@ -42,7 +42,7 @@ footer { font-size:13px; color:var(--muted); margin-top:20px; }
 @media(max-width:700px) {
   header { padding:14px 12px; }
   main { padding:12px; }
-  .layout { grid-template-columns:1fr; }
+  .layout { grid-template-columns:minmax(0,1fr); }
   nav { position:static; }
   article section,.hero { padding:14px; }
   header strong { font-size:22px; }
