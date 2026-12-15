@@ -32,6 +32,8 @@ Actualizar la versión correspondiente y su referencia en este README. Usar vers
 
 ## Identificadores del temario
 
+Los objetivos de evaluación se identifican como `O01` a `O24` y los conocimientos suplementarios como `C01` a `C03`. Son identificadores internos, no códigos oficiales de Oracle; se asignan de forma consecutiva dentro de cada categoría y se mantienen estables.
+
 Jerarquía: nivel → módulo → tema → subtema → lección. Cada identificador incluye toda su ascendencia: `N01.M01.T01.S01.L01`. Los prefijos N, M, T, S y L corresponden a los cinco nombres en español; el punto separa segmentos y cada número tiene al menos dos dígitos. La numeración comienza en 01 dentro de cada padre, incluidos los módulos de cada nivel. Las clasificaciones E, S, F y P son independientes del ID.
 
 La versión 1.0 establece esta nomenclatura antes de iniciar el estudio. No existe registro de progreso. Los IDs son permanentes una vez asignados: reordenar o renombrar no los altera; los elementos nuevos reciben un segmento no utilizado dentro de su padre. Si un elemento cambia de padre, actualizar su ID y los de sus descendientes mediante una migración explícita y atómica de todas las referencias, incluido el progreso si existe. No reutilizar IDs retirados para conceptos distintos. El orden pedagógico es el de los arreglos JSON.

@@ -4,7 +4,7 @@
   "sourceNote": "Resumen propio del temario oficial facilitado por el usuario el 13 de diciembre de 2026. IDs internos, no oficiales. El mapeo es estructural, no certifica la cobertura de lecciones.",
   "objectives": [
     {
-      "id": "DT1",
+      "id": "O01",
       "kind": "E",
       "description": "Valores primitivos y wrappers, expresiones aritméticas y booleanas, Math, precedencia, conversiones y casting",
       "modules": [
@@ -17,7 +17,7 @@
       ]
     },
     {
-      "id": "DT2",
+      "id": "O02",
       "kind": "E",
       "description": "Manipulación de texto con String, StringBuilder y bloques de texto",
       "modules": [
@@ -26,7 +26,7 @@
       ]
     },
     {
-      "id": "DT3",
+      "id": "O03",
       "kind": "E",
       "description": "Fechas, horas, Duration, Period, Instant, zonas horarias y horario de verano",
       "modules": [
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "id": "CF1",
+      "id": "O04",
       "kind": "E",
       "description": "if/else, switch como sentencia y expresión, ciclos, break y continue",
       "modules": [
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "OO1",
+      "id": "O05",
       "kind": "E",
       "description": "Instanciación de objetos y clases anidadas; creación, reasignación de referencias y recolección de basura",
       "modules": [
@@ -55,7 +55,7 @@
       ]
     },
     {
-      "id": "OO2",
+      "id": "O06",
       "kind": "E",
       "description": "Clases y records, campos y métodos de instancia y estáticos, constructores e inicializadores",
       "modules": [
@@ -66,7 +66,7 @@
       ]
     },
     {
-      "id": "OO3",
+      "id": "O07",
       "kind": "E",
       "description": "Sobrecarga y varargs",
       "modules": [
@@ -74,7 +74,7 @@
       ]
     },
     {
-      "id": "OO4",
+      "id": "O08",
       "kind": "E",
       "description": "Alcance de variables, encapsulamiento, inmutabilidad e inferencia local de tipos",
       "modules": [
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "id": "OO5",
+      "id": "O09",
       "kind": "E",
       "description": "Herencia, tipos abstractos y sellados, records, sobrescritura de Object, polimorfismo, tipos de objeto y referencia, casting, instanceof y patrones en instanceof y switch",
       "modules": [
@@ -108,7 +108,7 @@
       ]
     },
     {
-      "id": "OO6",
+      "id": "O10",
       "kind": "E",
       "description": "Interfaces, interfaces funcionales y métodos privados, estáticos y default",
       "modules": [
@@ -117,7 +117,7 @@
       ]
     },
     {
-      "id": "OO7",
+      "id": "O11",
       "kind": "E",
       "description": "Enums con campos, métodos y constructores",
       "modules": [
@@ -125,7 +125,7 @@
       ]
     },
     {
-      "id": "EX1",
+      "id": "O12",
       "kind": "E",
       "description": "try/catch/finally, try-with-resources, multi-catch y excepciones personalizadas",
       "modules": [
@@ -134,7 +134,7 @@
       ]
     },
     {
-      "id": "AC1",
+      "id": "O13",
       "kind": "E",
       "description": "Crear arreglos, List, Set, Map y Deque; agregar, eliminar, actualizar, recuperar y ordenar elementos",
       "modules": [
@@ -149,7 +149,7 @@
       ]
     },
     {
-      "id": "ST1",
+      "id": "O14",
       "kind": "E",
       "description": "Streams de objetos y primitivos, lambdas e interfaces funcionales para crear, filtrar, transformar, procesar y ordenar datos",
       "modules": [
@@ -161,7 +161,7 @@
       ]
     },
     {
-      "id": "ST2",
+      "id": "O15",
       "kind": "E",
       "description": "Descomposición, concatenación, reducción, agrupación y particionamiento en streams secuenciales y paralelos",
       "modules": [
@@ -172,7 +172,7 @@
       ]
     },
     {
-      "id": "PD1",
+      "id": "O16",
       "kind": "E",
       "description": "Módulos, exposición de contenido y reflexión, dependencias, servicios, proveedores y consumidores",
       "modules": [
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "id": "PD2",
+      "id": "O17",
       "kind": "E",
       "description": "Compilación, JAR modulares y no modulares, imágenes de ejecución, migración con módulos automáticos y sin nombre",
       "modules": [
@@ -192,7 +192,7 @@
       ]
     },
     {
-      "id": "CC1",
+      "id": "O18",
       "kind": "E",
       "description": "Hilos de plataforma y virtuales, Runnable, Callable, ciclo de vida, servicios Executor y API concurrente",
       "modules": [
@@ -202,7 +202,7 @@
       ]
     },
     {
-      "id": "CC2",
+      "id": "O19",
       "kind": "E",
       "description": "Código seguro entre hilos, mecanismos de bloqueo y API concurrente",
       "modules": [
@@ -212,7 +212,7 @@
       ]
     },
     {
-      "id": "CC3",
+      "id": "O20",
       "kind": "E",
       "description": "Procesamiento concurrente de colecciones y streams paralelos",
       "modules": [
@@ -221,7 +221,7 @@
       ]
     },
     {
-      "id": "IO1",
+      "id": "O21",
       "kind": "E",
       "description": "Lectura y escritura de consola y archivos mediante flujos I/O",
       "modules": [
@@ -229,7 +229,7 @@
       ]
     },
     {
-      "id": "IO2",
+      "id": "O22",
       "kind": "E",
       "description": "Serialización y deserialización de objetos",
       "modules": [
@@ -237,7 +237,7 @@
       ]
     },
     {
-      "id": "IO3",
+      "id": "O23",
       "kind": "E",
       "description": "Construcción y recorrido de Path, creación, lectura, escritura y propiedades mediante java.nio.file",
       "modules": [
@@ -245,7 +245,7 @@
       ]
     },
     {
-      "id": "LO1",
+      "id": "O24",
       "kind": "E",
       "description": "Locales, resource bundles, análisis y formateo de mensajes, fechas, horas, números, monedas y porcentajes",
       "modules": [
@@ -253,7 +253,7 @@
       ]
     },
     {
-      "id": "S1",
+      "id": "C01",
       "kind": "S",
       "description": "Fundamentos de Java Logging API",
       "modules": [
@@ -261,7 +261,7 @@
       ]
     },
     {
-      "id": "S2",
+      "id": "C02",
       "kind": "S",
       "description": "Override, FunctionalInterface, Deprecated, SuppressWarnings y SafeVarargs",
       "modules": [
@@ -269,7 +269,7 @@
       ]
     },
     {
-      "id": "S3",
+      "id": "C03",
       "kind": "S",
       "description": "Genéricos y wildcards",
       "modules": [
