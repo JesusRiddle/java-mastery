@@ -83,13 +83,12 @@ for(const l of levels){const o=el('option','Nivel '+Number(l.id.slice(1))+' — 
 const labels=['Nivel','Módulo','Tema','Subtema','Lección'];
 const classes=['level','module','topic','subtopic','leaf'];
 const bookIcon=()=>{const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','lesson-icon');svg.setAttribute('aria-hidden','true');const p=document.createElementNS(ns,'path');p.setAttribute('d','M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z');p.setAttribute('fill','none');p.setAttribute('stroke','currentColor');p.setAttribute('stroke-width','1.6');p.setAttribute('stroke-linejoin','round');svg.append(p);return svg};
-function heading(n,depth){
+function heading(n,depth,ordinal){
  const box=el('div',undefined,'hierarchy-heading'),meta=el('div',undefined,'hierarchy-meta'),title=el('span',undefined,'hierarchy-title');
  meta.append(el('span',labels[depth],'hierarchy-label'),el('span',n.id,'id'));
  if(depth===4)title.append(bookIcon());
- title.append(document.createTextNode(n.title));box.append(meta,title);
- if(depth===0)meta.append(el('span','— '+n.modules.length+' '+(n.modules.length===1?'módulo':'módulos'),'count'));
- else if(depth<4){const count=countLessons(n);meta.append(el('span','— '+count+' '+(count===1?'lección':'lecciones'),'count'))}
+ title.append(document.createTextNode(ordinal+'. '+n.title));box.append(title,meta);
+ if(depth<4){const count=children(n).length;const names=[['módulo','módulos'],['tema','temas'],['subtema','subtemas'],['lección','lecciones']][depth];meta.append(el('span','— '+count+' '+names[count===1?0:1],'count'))}
  return box;
 }
 let visibleHeadings=[],locationFrame=0,lastLocation='';
@@ -116,18 +115,18 @@ function rebuildLocation(){
 window.addEventListener('scroll',queueLocation,{passive:true});
 window.addEventListener('resize',rebuildLocation);
 $('tree').addEventListener('toggle',rebuildLocation,true);
-function node(n,depth,q,ancestorMatch=false){
+function node(n,depth,q,ancestorMatch=false,ordinal=1){
  const kids=children(n), own=ancestorMatch||!q||normalize([n.id,n.title,n.description,n.scope].join(' ')).includes(q);
- if(depth>=4){const leaf=el('div',undefined,'leaf');leaf.id=n.id;leaf.append(heading(n,depth));if(n.description)leaf.append(inline('p',n.description,'muted'));return leaf}
+ if(depth>=4){const leaf=el('div',undefined,'leaf');leaf.id=n.id;leaf.append(heading(n,depth,ordinal));if(n.description)leaf.append(inline('p',n.description,'muted'));return leaf}
  const d=el('details',undefined,classes[depth]);d.id=n.id;
- const s=el('summary');s.append(heading(n,depth));
+ const s=el('summary');s.append(heading(n,depth,ordinal));
  d.append(s);const b=el('div',undefined,depth===0?'level-body':'body');
  if(n.scope||n.description)b.append(inline('p',n.scope||n.description,'muted'));
  if(depth===1){const linked=objectives.filter(o=>o.modules.includes(n.id));if(linked.length){const p=el('p',undefined,'muted');p.append(document.createTextNode('Objetivos vinculados: '));for(const o of linked){const span=el('span',o.id,'tag');span.title=o.description;p.append(span)}b.append(p)}}
- for(const k of kids)if(own||matches(k,q))b.append(node(k,depth+1,q,own));
+ for(const [i,k] of kids.entries())if(own||matches(k,q))b.append(node(k,depth+1,q,own,i+1));
  if(!kids.length)b.append(el('p','Desglose pendiente.','muted'));d.append(b);d.open=depth===0||Boolean(q);return d
 }
-function render(){const q=normalize($('search').value.trim()), filter=$('levelFilter').value;const tree=$('tree');tree.replaceChildren();let shown=0;for(const l of levels){if(filter&&filter!==l.id)continue;if(q&&!matches(l,q))continue;shown+=l.modules.filter(m=>!q||normalize(l.title+' '+l.id).includes(q)||matches(m,q)).length;tree.append(node(l,0,q))}$('results').textContent=shown+' de '+modules.length+' módulos';if(!shown)tree.append(el('p','No hay coincidencias.','muted'));rebuildLocation()}
+function render(){const q=normalize($('search').value.trim()), filter=$('levelFilter').value;const tree=$('tree');tree.replaceChildren();let shown=0;for(const l of levels){if(filter&&filter!==l.id)continue;if(q&&!matches(l,q))continue;shown+=l.modules.filter(m=>!q||normalize(l.title+' '+l.id).includes(q)||matches(m,q)).length;tree.append(node(l,0,q,false,levels.indexOf(l)+1))}$('results').textContent=shown+' de '+modules.length+' módulos';if(!shown)tree.append(el('p','No hay coincidencias.','muted'));rebuildLocation()}
 $('search').addEventListener('input',render);$('levelFilter').addEventListener('change',render);$('expand').onclick=()=>{$('tree').querySelectorAll('details').forEach(d=>d.open=true)};$('collapse').onclick=()=>{$('tree').querySelectorAll('details').forEach(d=>d.open=false)};
 if(examResult){$('objectives').append(el('p',objectives.filter(o=>o.kind==='E').length+' objetivos de evaluación · '+objectives.filter(o=>o.kind==='S').length+' conocimientos suplementarios','muted'));for(const o of objectives){const p=el('p',undefined,'objective');p.append(el('span',o.id,'tag'),document.createTextNode(o.description+' · '+o.modules.join(', ')));$('objectives').append(p)}$('objectives').append(el('p','Correspondencia estructural; no equivale a cobertura granular ni a dominio.','muted'))}else{$('objectives').append(el('p','No fue posible cargar los objetivos. El temario sigue disponible.','muted'))}
 render();$('status').hidden=true;$('content').hidden=false;rebuildLocation();
