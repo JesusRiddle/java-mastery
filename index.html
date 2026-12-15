@@ -10,11 +10,15 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="brand"><svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 12 5l10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v7"/></svg>
-      <h1>Java Mastery</h1>
+    <div class="header-layout">
+      <div>
+        <div class="brand"><svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10 12 5l10 5-10 5-10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5M22 10v7"/></svg>
+          <h1>Java Mastery</h1>
+        </div>
+        <p id="subtitle">Java SE 21 · Certificación Oracle 1Z0-830</p>
+      </div>
+      <div class="stats" id="stats" aria-label="Resumen del temario" hidden></div>
     </div>
-    <p id="subtitle">Java SE 21 · Certificación Oracle 1Z0-830</p>
-    <div class="stats" id="stats" aria-label="Resumen del temario" hidden></div>
     <div id="globalProgress" hidden></div>
   </div>
 </header>
@@ -36,7 +40,15 @@
 </nav>
 <div id="tree"></div>
 <details id="examPanel"><summary><span class="exam-heading"><span class="exam-eyebrow">Oracle 1Z0-830</span><span class="exam-title">Objetivos de certificación</span></span></summary><div class="body" id="objectives"></div></details>
-<footer><a href="https://github.com/JesusRiddle/java-mastery">Repositorio en GitHub</a> · <a href="curriculum.json">Temario JSON</a> · <a href="exam-objectives.json">Objetivos JSON</a> · <a href="https://github.com/JesusRiddle/java-mastery/blob/main/AGENTS.md">Metodología</a></footer>
+<footer class="site-footer">
+  <div><strong>Java Mastery</strong><p>Java SE 21 · Preparación para Oracle 1Z0-830</p></div>
+  <nav aria-label="Recursos del proyecto">
+    <a href="https://github.com/JesusRiddle/java-mastery">Repositorio en GitHub</a>
+    <a href="curriculum.json">Temario JSON</a>
+    <a href="exam-objectives.json">Objetivos JSON</a>
+    <a href="https://github.com/JesusRiddle/java-mastery/blob/main/AGENTS.md">Metodología</a>
+  </nav>
+</footer>
 </div>
 </main>
 <script src="assets/index.js" defer></script>
