@@ -1,5 +1,5 @@
 {
-  "version": "3.34",
+  "version": "3.35",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -533,7 +533,7 @@
                     {
                       "id": "U320",
                       "title": "Salida estándar",
-                      "description": "Predice cómo se verá la salida de varias llamadas a `System.out.print` y `System.out.println`, teniendo en cuenta cuáles agregan un salto de línea.",
+                      "description": "Predice cómo se verá la salida de varias llamadas a `System.out.print()` y `System.out.println()`, teniendo en cuenta cuáles agregan un salto de línea.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -1049,7 +1049,7 @@
                     {
                       "id": "U603",
                       "title": "Asignación simple",
-                      "description": "Sigue cómo el operador `=` sustituye el valor de una variable por otro compatible del mismo tipo.",
+                      "description": "Sigue cómo el operador `=` almacena un nuevo valor en una variable primitiva cuando es compatible con su tipo, incluidas las conversiones implícitas que permite una asignación.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -1840,7 +1840,7 @@
                     {
                       "id": "U819",
                       "title": "Identidad con ==",
-                      "description": "Comprende que `==` entre referencias del mismo tipo comprueba si apuntan al mismo objeto o si ambas valen `null`, sin comparar el contenido.",
+                      "description": "Comprende que `==` entre referencias de tipos compatibles comprueba si apuntan al mismo objeto o arreglo, o si ambas valen `null`. No exige tipos declarados idénticos ni compara el contenido.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT1"
@@ -3075,7 +3075,7 @@
                     {
                       "id": "U1029",
                       "title": "Cambio de longitud",
-                      "description": "Predice cómo `setLength()` recorta o rellena con unidades UTF-16 nulas un `StringBuilder` y qué ocurre si recibe una longitud negativa.",
+                      "description": "Predice cómo `setLength()` recorta el contenido de un `StringBuilder` o lo amplía rellenándolo con caracteres de valor cero (`\\u0000`). Reconoce qué ocurre si recibe una longitud negativa.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -3601,7 +3601,7 @@
                     {
                       "id": "U1115",
                       "title": "Separadores conservados",
-                      "description": "Utiliza `String.splitWithDelimiters()` de Java 21 para separar texto y conservar las coincidencias no vacías del delimitador, y predice su posición con un límite negativo.",
+                      "description": "Utiliza `String.splitWithDelimiters()` de Java 21 para obtener los fragmentos y los delimitadores coincidentes en el orden original. Con un límite negativo, conserva los elementos vacíos, salvo la coincidencia de anchura cero al inicio.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT2"
@@ -5117,7 +5117,7 @@
                     {
                       "id": "U1425",
                       "title": "Sobrecargas de append con null",
-                      "description": "Reconoce por qué `append(null)` es ambiguo en `StringBuilder`: un argumento `null` de tipo `String` u `Object` agrega el texto `\"null\"`, mientras uno de tipo `char[]` provoca `NullPointerException`.",
+                      "description": "Descubre por qué `StringBuilder.append(null)` es ambiguo al usar el literal sin tipo explícito como argumento. Una referencia `null` de tipo `String` u `Object` agrega el texto `\"null\"`, mientras una de tipo `char[]` provoca `NullPointerException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO3"
@@ -5996,7 +5996,7 @@
                     {
                       "id": "U1814",
                       "title": "Paso de argumentos a super",
-                      "description": "Sigue las llamadas explícitas a `this` y `super` con sus argumentos para identificar qué constructor se ejecuta en cada clase.",
+                      "description": "Sigue las invocaciones explícitas a constructores con `this(...)` y `super(...)` para identificar qué constructor se ejecuta en cada clase.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO5"
@@ -10002,7 +10002,7 @@
                     {
                       "id": "U3118",
                       "title": "Productor y consumidor",
-                      "description": "Aplica la regla PECS: utiliza `extends` para un productor y `super` para un consumidor, y reconoce cuándo conviene relacionarlos mediante un parámetro de tipo común.",
+                      "description": "Aplica la regla PECS (el productor usa `? extends T` y el consumidor, `? super T`) para elegir un comodín. Reconoce cuándo conviene relacionar ambos mediante un parámetro de tipo común.",
                       "kind": "S",
                       "objectiveIds": [
                         "S3"
@@ -11363,7 +11363,7 @@
                     {
                       "id": "U3427",
                       "title": "Compatibilidad de cantidades",
-                      "description": "Identifica por qué un `Period` con componentes no nulos no puede aplicarse a `LocalTime`, y una `Duration` con unidades incompatibles no puede aplicarse a `LocalDate`.",
+                      "description": "Comprueba cuándo `LocalTime` rechaza un `Period` que intenta sumar años, meses o días y cuándo `LocalDate` rechaza una `Duration` que intenta sumar segundos o nanosegundos. Distingue estos casos de una suma efectiva de cero.",
                       "kind": "E",
                       "objectiveIds": [
                         "DT3"
@@ -12841,7 +12841,7 @@
                     {
                       "id": "U3620",
                       "title": "Eliminación con Iterator.remove",
-                      "description": "Aprende a utilizar `Iterator.remove()` para eliminar el último elemento devuelto por `next()` cuando el iterador lo permite. Reconoce el `IllegalStateException` al eliminar antes de avanzar o dos veces sin otro avance.",
+                      "description": "Aprende a utilizar `Iterator.remove()` para eliminar el último elemento devuelto por `next()` cuando el iterador lo permite. Reconoce la excepción `IllegalStateException` al eliminar antes de avanzar o dos veces sin otro avance.",
                       "kind": "E",
                       "objectiveIds": [
                         "AC1"
@@ -15558,7 +15558,7 @@
                     {
                       "id": "U4301",
                       "title": "Descriptor funcional concreto",
-                      "description": "Deduce la firma del contrato funcional después de sustituir sus argumentos de tipo: parámetros y retorno. Excluye las declaraciones equivalentes a métodos públicos de instancia de `Object` al identificar el contrato.",
+                      "description": "Deduce el tipo del contrato funcional tras sustituir sus argumentos de tipo, identificando los parámetros y el retorno. Excluye las declaraciones equivalentes a métodos públicos de instancia de `Object` al determinar el contrato.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -15906,7 +15906,7 @@
                     {
                       "id": "U4325",
                       "title": "Predicate y BiPredicate",
-                      "description": "Utiliza `Predicate.test()` y `BiPredicate.test()` para evaluar condiciones de una o dos entradas que devuelven `boolean`. Reconoce el `NullPointerException` que puede producir el unboxing de un `Boolean` nulo.",
+                      "description": "Utiliza `Predicate.test()` y `BiPredicate.test()` para evaluar condiciones de una o dos entradas que devuelven `boolean`. Reconoce la excepción `NullPointerException` que puede producir el unboxing de un `Boolean` nulo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16753,7 +16753,7 @@
                     {
                       "id": "U4506",
                       "title": "Construcción con Stream.Builder",
-                      "description": "Utiliza `Stream.Builder` para incorporar elementos mediante `accept()` o `add()` y finalizar con `build()`. Reconoce el `IllegalStateException` al intentar añadir elementos o construir otra vez tras finalizar.",
+                      "description": "Utiliza `Stream.Builder` para incorporar elementos mediante `accept()` o `add()` y finalizar con `build()`. Reconoce la excepción `IllegalStateException` al intentar añadir elementos o construir otra vez tras finalizar.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17341,7 +17341,7 @@
                     {
                       "id": "U4547",
                       "title": "Arreglo de salida",
-                      "description": "Compara `toArray()`, que devuelve `Object[]`, con `toArray(String[]::new)`, que genera un arreglo tipado. Reconoce el `ArrayStoreException` si algún elemento no es compatible con el componente.",
+                      "description": "Compara `toArray()`, que devuelve `Object[]`, con `toArray(String[]::new)`, que genera un arreglo tipado. Reconoce la excepción `ArrayStoreException` si algún elemento no es compatible con el componente.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -18767,7 +18767,7 @@
                     {
                       "id": "U4809",
                       "title": "Nombres de hilos",
-                      "description": "Consulta el nombre de un hilo con `getName()` y comprende cómo la configuración `name(prefijo, inicio)` numera los hilos de un mismo constructor fluido, sin garantizar nombres únicos.",
+                      "description": "Consulta el nombre de un hilo con `getName()` y descubre cómo `name(prefijo, inicio)` en un `Thread.Builder` numera los hilos creados con ese mismo objeto, sin garantizar nombres únicos.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19101,7 +19101,7 @@
                     {
                       "id": "U4901",
                       "title": "Callable frente a Runnable",
-                      "description": "Distingue `Callable<V>.call()`, que puede devolver un valor y lanzar excepciones comprobadas, de `Runnable.run()`, que devuelve `void` y no las declara.",
+                      "description": "Distingue el método `call()` de `Callable<V>`, que puede devolver un valor y lanzar excepciones comprobadas, de `run()` de `Runnable`, que devuelve `void` y no las declara.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19287,7 +19287,7 @@
                     {
                       "id": "U4914",
                       "title": "Consulta de finalización",
-                      "description": "Distingue una tarea completada, fallida o cancelada mediante `isDone()` e `isCancelled()`. En una cancelación, `get()` lanza `CancellationException`.",
+                      "description": "Comprende que `isDone()` devuelve `true` si la tarea terminó normalmente, falló o fue cancelada, mientras `isCancelled()` identifica una cancelación exitosa. En ese caso, `get()` lanza `CancellationException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -20790,7 +20790,7 @@
                     {
                       "id": "U5212",
                       "title": "Actualización recursiva de ConcurrentHashMap",
-                      "description": "Reconoce la restricción de no modificar el mismo `ConcurrentHashMap` desde una función de cálculo y el `IllegalStateException` que puede producir una actualización recursiva detectable que impediría completar el cálculo.",
+                      "description": "Reconoce la restricción de no modificar el mismo `ConcurrentHashMap` desde una función de cálculo y la excepción `IllegalStateException` que puede producir una actualización recursiva detectable que impediría completar el cálculo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -22101,7 +22101,7 @@
                     {
                       "id": "U5430",
                       "title": "Charset predeterminado en Java 21",
-                      "description": "Distingue el charset predeterminado UTF-8 de Java 21, salvo configuración específica, de un charset elegido explícitamente y de la codificación propia de la consola. Identifica qué API utiliza cada uno.",
+                      "description": "Distingue la codificación de caracteres (charset) predeterminada de Java 21, UTF-8 salvo configuración específica, de una elegida explícitamente y de la codificación de la consola. Identifica qué API utiliza cada una.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22892,7 +22892,7 @@
                     {
                       "id": "U5528",
                       "title": "Modificación de tiempo",
-                      "description": "Consulta y modifica la última fecha de modificación con `getLastModifiedTime()` y `setLastModifiedTime()`, teniendo en cuenta la posible pérdida de precisión al convertir desde `Instant`.",
+                      "description": "Consulta y modifica la fecha y hora de la última modificación con `getLastModifiedTime()` y `setLastModifiedTime()`, teniendo en cuenta la precisión de `FileTime` y del sistema de archivos al convertir desde `Instant`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -24250,7 +24250,7 @@
                     {
                       "id": "U5709",
                       "title": "Opciones de versión incompatibles",
-                      "description": "Reconoce que `--release` no puede combinarse con `--source` ni `--target`. Utilizar únicamente `--target` controla la versión del bytecode, pero no impide compilar contra API que faltan en la JVM de destino.",
+                      "description": "Reconoce que `--release` no puede combinarse con `--source` ni `--target`. El destino de `--target` debe ser igual o posterior a la versión fuente; configurar ambas opciones no basta para impedir el uso de API de una versión posterior.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -25204,7 +25204,7 @@
                     {
                       "id": "U5909",
                       "title": "Fábrica provider",
-                      "description": "Reconoce la alternativa de declarar un método `public static provider()` sin argumentos cuyo retorno sea asignable al servicio, aunque la clase que lo declara no implemente directamente ese contrato.",
+                      "description": "Reconoce la alternativa de declarar un método de fábrica sin argumentos, como `public static Servicio provider()`, cuyo retorno sea compatible con el servicio, aunque la clase que lo declara no implemente directamente ese contrato.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25217,7 +25217,7 @@
                     {
                       "id": "U5910",
                       "title": "Prioridad de la fábrica",
-                      "description": "Reconoce que el mecanismo de un módulo explícito prioriza un método de fábrica `public static provider()` sin argumentos cuando existe. Su tipo de retorno debe ser un subtipo del servicio; un constructor válido no corrige una fábrica incompatible.",
+                      "description": "Descubre por qué un módulo explícito utiliza el método de fábrica público y estático `provider()` sin argumentos cuando existe. Su retorno debe ser compatible con el servicio; un constructor válido no corrige una fábrica incompatible.",
                       "kind": "E",
                       "objectiveIds": [
                         "PD1"
@@ -25510,7 +25510,7 @@
                     {
                       "id": "U6004",
                       "title": "Nombre deducido del archivo",
-                      "description": "Deduce el nombre automático desde el archivo JAR: elimina `.jar`, separa la versión en el primer guion seguido de dígitos y un punto o el fin del nombre, convierte caracteres no alfanuméricos en puntos y elimina puntos repetidos o de los extremos. Por ejemplo, `mi-lib-2.0.jar` produce `mi.lib`.",
+                      "description": "Deduce el nombre automático de un JAR: elimina `.jar` y separa la versión desde el primer guion seguido de dígitos y un punto o el fin del nombre. Sustituye los caracteres no alfanuméricos por puntos y elimina los puntos repetidos o de los extremos (por ejemplo, `mi-lib-2.0.jar` produce `mi.lib`).",
                       "kind": "E",
                       "objectiveIds": [
                         "PD2"
@@ -26281,7 +26281,7 @@
                     {
                       "id": "U6124",
                       "title": "Control final de selección",
-                      "description": "Comprueba que tu selección responda a la polaridad del enunciado (por ejemplo, opciones correctas o incorrectas) y a la cantidad solicitada. Si el recuento no coincide, vuelve a evaluar las opciones con evidencia, sin forzar una respuesta.",
+                      "description": "Comprueba si el enunciado pide seleccionar opciones correctas o incorrectas y cuántas debes elegir. Si el recuento no coincide, vuelve a evaluar las opciones con evidencia, sin forzar una respuesta.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
