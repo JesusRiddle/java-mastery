@@ -25,5 +25,10 @@ a { color: var(--accent); }
 header { background: var(--navy); color: var(--paper); }
 header p { color: var(--header-text); }
 .wrap { max-width: 1080px; margin: auto; }
-footer { border-top: 1px solid var(--line); padding-top: 16px; }
+.site-footer { border-top:1px solid var(--line); padding:20px 0 0; margin-top:28px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 24px; font-size:13px; color:var(--muted); }
+.site-footer strong { color:var(--navy); font-size:15px; }
+.site-footer p { margin:2px 0 0; }
+.site-footer nav { display:flex; flex-wrap:wrap; gap:8px 16px; }
+.site-footer a { text-decoration:none; font-weight:600; }
+.site-footer a:hover { text-decoration:underline; }
 [hidden] { display: none !important; }
