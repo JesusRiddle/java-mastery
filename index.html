@@ -183,7 +183,7 @@ function lessonStatus(n){
 function lessonAccess(n){
  const status=state(n), record=records[n.id], action=({pending:'Iniciar lección',learning:'Continuar lección',understood:'Repasar lección',mastered:'Repasar lección',unknown:'Abrir lección'})[status];
  const area=el('div',undefined,'lesson-actions');
- const prompt='Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee README.md, AGENTS.md, curriculum.json, exam-objectives.json y progress.json en main. Quiero '+(status==='learning'?'continuar':complete(n)?'repasar':'estudiar')+' la lección '+n.id+' — '+n.title+'. Respeta la metodología, espera mis respuestas antes de revelar soluciones y registra únicamente el progreso evaluado.';
+ const prompt='Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee README.md, AGENTS.md, curriculum.json, exam-objectives.json y progress.json en main. Quiero '+(status==='learning'?'continuar':complete(n)?'repasar':'estudiar')+' la lección '+n.id+' — '+n.title+'. Sigue AGENTS.md, espera mis respuestas antes de revelar soluciones y, al cerrar la sesión evaluada, guarda el progreso real y la ficha según lessons/EDITORIAL.md y lessons/_template.md en un mismo commit de main; verifica los cambios.';
  const link=el('a',action+' →','lesson-action');link.href='https://chatgpt.com/?q='+encodeURIComponent(prompt);link.target='_blank';link.rel='noopener noreferrer';area.append(link);
  if(record?.content===true){const notes=el('a','Consultar contenido','lesson-notes');notes.href='lesson.html?id='+encodeURIComponent(n.id);notes.target='_blank';notes.rel='noopener noreferrer';area.append(notes)}
  return area

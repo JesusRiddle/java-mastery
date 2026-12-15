@@ -1,7 +1,7 @@
 {
   "exam": "1Z0-830",
   "source": "https://mylearn.oracle.com/ou/exam/java-se-21-developer-professional-1z0-830/105037/139080/220555",
-  "sourceNote": "Resumen propio del temario oficial facilitado por el usuario el 13 de diciembre de 2026. IDs internos, no oficiales. El mapeo es estructural, no certifica la cobertura de lecciones.",
+  "sourceNote": "Resumen en español del temario aportado el 13 de diciembre de 2026; edición vigente de Oracle MyLearn no verificada directamente. Los IDs y la vinculación con módulos son internos.",
   "objectives": [
     {
       "id": "E01",

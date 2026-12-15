@@ -53,7 +53,7 @@ async function init(){
  if(!md.trim())throw Error('La ficha está vacía.');
  document.title=n.title+' · Java Mastery';$('identity').textContent='LECCIÓN · '+id;$('title').textContent=n.title;$('trail').textContent=path.slice(0,4).map(x=>x.title).join(' › ');inline($('description'),n.description||'');
  const labels={learning:'En aprendizaje',understood:'Completada',mastered:'Dominada'};$('state').textContent=labels[record.status]||'Pendiente';$('state').classList.add(record.status==='learning'?'learning':['understood','mastered'].includes(record.status)?'done':'pending');
- $('review').href='https://chatgpt.com/?q='+encodeURIComponent('Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee README.md, AGENTS.md, curriculum.json, progress.json y lessons/'+id+'.md en main. Quiero repasar '+id+' — '+n.title+'. Respeta la metodología y registra únicamente el progreso realmente evaluado.');
+ $('review').href='https://chatgpt.com/?q='+encodeURIComponent('Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee README.md, AGENTS.md, curriculum.json, exam-objectives.json, progress.json y lessons/'+id+'.md en main. Quiero repasar '+id+' — '+n.title+'. Sigue AGENTS.md, espera mis respuestas antes de revelar soluciones y, al cerrar la sesión evaluada, guarda el progreso real y la ficha según lessons/EDITORIAL.md y lessons/_template.md en un mismo commit de main; verifica los cambios.');
  renderMarkdown(md,$('article'),$('toc'));$('notice').hidden=true;$('content').hidden=false;
 }
 init().catch(e=>{$('notice').textContent=e.message||'No se pudo cargar la ficha.'});
