@@ -1,0 +1,29 @@
+/* Azul ártico · fundamentos compartidos */
+:root {
+  color-scheme: light;
+  --bg: #f4f8fb;
+  --paper: #fff;
+  --navy: #162D4D;
+  --ink: #172335;
+  --muted: #5f7184;
+  --line: #d6e0e8;
+  --accent: #2f6fa3;
+  --module: #C3D6ED;
+  --topic: #DCE8F5;
+  --subtopic: #EAF0F8;
+  --soft: #eaf3fb;
+  --header-text: #d7e6f2;
+  --header-line: #486581;
+  --success: #23734e;
+  --warning: #89621d;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+a { color: var(--accent); }
+:focus-visible { outline: 3px solid #528ac7; outline-offset: 2px; }
+header { background: var(--navy); color: var(--paper); }
+header p { color: var(--header-text); }
+.wrap { max-width: 1080px; margin: auto; }
+footer { border-top: 1px solid var(--line); padding-top: 16px; }
+[hidden] { display: none !important; }

@@ -23,7 +23,9 @@ Si prefieres empezar o continuar desde un chat nuevo:
 | [exam-objectives.json](exam-objectives.json) | Objetivos, conocimientos suplementarios y convenciones del examen. |
 | [progress.json](progress.json) | Registro de aprendizaje, separado del temario. |
 | [lessons/EDITORIAL.md](lessons/EDITORIAL.md) y [plantilla](lessons/_template.md) | Normas y estructura de fichas. |
-| index.html y lesson.html | Visores del índice y de las fichas. |
+| index.html y lesson.html | Estructura de los visores. |
+| assets/base.css, index.css, lesson.css | Estilos compartidos y específicos. |
+| assets/index.js y lesson.js | Comportamiento de los visores. |
 
 ## Alcance y mantenimiento
 

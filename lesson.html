@@ -4,58 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Java Mastery · Ficha de referencia</title>
-<style>
-:root{color-scheme:light;--bg:#f4f8fb;--navy:#162D4D;--ink:#172335;--muted:#5f7184;--line:#d6e0e8;--accent:#2f6fa3;--soft:#EAF0F8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}a{color:var(--accent)}a:focus-visible,button:focus-visible{outline:3px solid #528ac7;outline-offset:3px}header{background:var(--navy);color:white;padding:18px 20px}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.wrap{max-width:1080px;margin:auto}header strong{font-size:26px;letter-spacing:-.025em}header p{font-size:13px;color:#d7e6f2;margin:0}header a{color:#fff;text-decoration:none;font-size:13px;border:1px solid #486581;padding:6px 10px;border-radius:5px}main{padding:20px 20px 40px}.hero{background:#DCE8F5;border:1px solid #C3D6ED;border-radius:7px;padding:20px;margin-bottom:16px}.eyebrow{color:#365b80;font:600 12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.hero h1{font-size:clamp(24px,4vw,34px);line-height:1.25;color:var(--navy);margin:8px 0}.trail{color:#365b80;font-size:13px;overflow-wrap:anywhere}.hero p{margin:10px 0 0;color:#2f4254}.meta{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-top:14px;font-size:13px}.status{color:#5f7184;font-weight:650}.status.done{color:#23734e}.status.learning{color:#89621d}.meta a{text-decoration:none;font-weight:650}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}nav{position:sticky;top:16px;background:white;border:1px solid var(--line);border-radius:6px;padding:14px}nav strong{display:block;color:var(--navy);font-size:14px;margin-bottom:8px}nav a{display:block;text-decoration:none;font-size:13px;padding:5px 0;line-height:1.4}nav a:hover,.meta a:hover{text-decoration:underline}article{min-width:0}article section{background:#fff;border:1px solid var(--line);border-radius:7px;padding:16px 20px;margin-bottom:12px;scroll-margin-top:16px}article h2{font-size:19px;color:var(--navy);line-height:1.3;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #DCE8F5}article h3{font-size:16px;color:#27496b;margin:16px 0 6px}article p{margin:8px 0}article ul,article ol{padding-left:22px;margin:8px 0}article li{margin:4px 0}code{font: .9em ui-monospace,SFMono-Regular,Consolas,monospace;background:#EAF0F8;color:#214f78;padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}pre{background:#162D4D;color:#e6effa;border-radius:6px;padding:14px;overflow:auto;line-height:1.5;font-size:13px;tab-size:4}pre code{background:none;color:inherit;padding:0;white-space:pre;overflow-wrap:normal}blockquote{border-left:3px solid #8fb2d2;background:#f4f8fb;margin:10px 0;padding:8px 12px;color:#365b80}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);text-align:left;padding:7px 9px;vertical-align:top}th{background:#DCE8F5;color:var(--navy)}.notice{padding:16px;background:#fff;border:1px solid var(--line);border-radius:6px}footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin-top:20px}[hidden]{display:none!important}@media(max-width:700px){header{padding:14px 12px}main{padding:12px}.layout{grid-template-columns:1fr}nav{position:static}article section,.hero{padding:14px}header strong{font-size:22px}}
-</style>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/lesson.css">
 </head>
 <body>
-<header><div class="wrap"><div><strong>Java Mastery</strong><p>Java SE 21 · Certificación Oracle 1Z0-830</p></div><a id="back" href="index.html">← Volver al temario</a></div></header>
-<main class="wrap"><p id="notice" class="notice" role="status">Cargando ficha…</p><div id="content" hidden><div class="hero"><div class="eyebrow" id="identity"></div><h1 id="title"></h1><div id="trail" class="trail"></div><p id="description"></p><div class="meta"><span id="state" class="status"></span><a id="review" target="_blank" rel="noopener noreferrer">Repasar en ChatGPT →</a></div></div><div class="layout"><nav aria-label="Contenido de la ficha" id="toc"><strong>En esta ficha</strong></nav><article id="article"></article></div></div><footer>Java Mastery · Biblioteca de referencia Java SE 21</footer></main>
-<script>
-'use strict';
-const $=id=>document.getElementById(id);
-const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
-const kids=n=>n.modules||n.topics||n.subtopics||n.lessons||[];
-const find=(nodes,id,trail=[])=>{for(const n of nodes){const path=[...trail,n];if(n.id===id)return path;const found=find(kids(n),id,path);if(found)return found}return null};
-async function get(path){const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r}
-function inline(parent,text){
- const re=/(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*|\[[^\]\n]+\]\(https:\/\/[^\s)]+\))/g;
- let last=0;for(const m of text.matchAll(re)){parent.append(document.createTextNode(text.slice(last,m.index)));const v=m[0];if(v.startsWith('`'))parent.append(el('code',v.slice(1,-1)));else if(v.startsWith('**'))parent.append(el('strong',v.slice(2,-2)));else if(v.startsWith('*'))parent.append(el('em',v.slice(1,-1)));else{const split=v.lastIndexOf(']('),link=el('a',v.slice(1,split));try{const url=new URL(v.slice(split+2,-1));if(url.protocol!=='https:')throw Error();link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';parent.append(link)}catch{parent.append(document.createTextNode(v))}}last=m.index+v.length}parent.append(document.createTextNode(text.slice(last)));return parent
-}
-function renderMarkdown(md,article,toc){
- const lines=md.replace(/\r\n?/g,'\n').split('\n');let section=null,seq=0,i=0;
- function target(){if(!section){section=el('section');article.append(section)}return section}
- function cells(line){return line.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim())}
- function tableSeparator(line){return /^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line||'')}
- function special(line){return /^\s*(?:#{1,3}\s|\x60{3}|[-*]\s|\d+\.\s|>\s)/.test(line)||!line.trim()}
- while(i<lines.length){
-  const line=lines[i];if(!line.trim()){i++;continue}
-  if(/^#\s+/.test(line)){i++;continue}
-  const heading=line.match(/^(#{2,3})\s+(.+)$/);
-  if(heading){if(heading[1].length===2){section=el('section');section.id='section-'+(++seq);const title=inline(el('h2'),heading[2]);section.append(title);article.append(section);const link=el('a',title.textContent);link.href='#'+section.id;toc.append(link)}else target().append(inline(el('h3'),heading[2]));i++;continue}
-  if(/^\s*\x60{3}/.test(line)){const lang=line.trim().slice(3).trim(),code=[];i++;while(i<lines.length&&!/^\s*\x60{3}\s*$/.test(lines[i]))code.push(lines[i++]);if(i<lines.length)i++;const pre=el('pre'),body=el('code',code.join('\n'));if(lang)body.setAttribute('aria-label','Código '+lang);pre.append(body);target().append(pre);continue}
-  if(line.includes('|')&&tableSeparator(lines[i+1])){const wrap=el('div',undefined,'table-wrap'),table=el('table'),head=el('thead'),row=el('tr');for(const cell of cells(line))row.append(inline(el('th'),cell));head.append(row);table.append(head);const body=el('tbody');i+=2;while(i<lines.length&&lines[i].includes('|')&&lines[i].trim()&&!special(lines[i])){const tr=el('tr');for(const cell of cells(lines[i++]))tr.append(inline(el('td'),cell));body.append(tr)}table.append(body);wrap.append(table);target().append(wrap);continue}
-  const item=line.match(/^\s*([-*]|\d+\.)\s+(.+)$/);
-  if(item){const ordered=/\d/.test(item[1]),list=el(ordered?'ol':'ul'),pattern=ordered?/^\s*\d+\.\s+(.+)$/:/^\s*[-*]\s+(.+)$/;while(i<lines.length){const m=lines[i].match(pattern);if(!m)break;list.append(inline(el('li'),m[1]));i++}target().append(list);continue}
-  if(/^>\s/.test(line)){const parts=[];while(i<lines.length&&/^>\s/.test(lines[i]))parts.push(lines[i++].replace(/^>\s/,''));target().append(inline(el('blockquote'),parts.join(' ')));continue}
-  const parts=[line.trim()];i++;while(i<lines.length&&!special(lines[i])&&!(lines[i].includes('|')&&tableSeparator(lines[i+1])))parts.push(lines[i++].trim());target().append(inline(el('p'),parts.join(' ')));
- }
-}
-async function init(){
- const id=new URLSearchParams(location.search).get('id')||'';
- if(!/^N\d{2,}\.M\d{2,}\.T\d{2,}\.S\d{2,}\.L\d{2,}$/.test(id))throw Error('Selecciona una lección válida desde el temario.');
- const [c,p]=await Promise.all([get('curriculum.json').then(r=>r.json()),get('progress.json').then(r=>r.json()).catch(()=>null)]);
- const path=find(c.levels,id);if(!path||path.length!==5)throw Error('La lección no pertenece al temario vigente.');
- const n=path[4];$('back').href='index.html#'+id;
- const record=p?.lessons?.[id];if(record?.content!==true)throw Error('Esta lección aún no tiene una ficha de referencia publicada.');
- const md=await get('lessons/'+encodeURIComponent(id)+'.md').then(r=>r.text()).catch(()=>{throw Error('La ficha no está disponible. Vuelve al temario o inténtalo de nuevo.')});
- if(!md.trim())throw Error('La ficha está vacía.');
- document.title=n.title+' · Java Mastery';$('identity').textContent='LECCIÓN · '+id;$('title').textContent=n.title;$('trail').textContent=path.slice(0,4).map(x=>x.title).join(' › ');inline($('description'),n.description||'');
- const labels={learning:'En aprendizaje',understood:'Completada',mastered:'Dominada'};$('state').textContent=labels[record.status]||'Pendiente';$('state').classList.add(record.status==='learning'?'learning':['understood','mastered'].includes(record.status)?'done':'pending');
- $('review').href='https://chatgpt.com/?q='+encodeURIComponent('Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee README.md, AGENTS.md, curriculum.json, exam-objectives.json, progress.json y lessons/'+id+'.md en main. Quiero repasar '+id+' — '+n.title+'. Sigue AGENTS.md, espera mis respuestas antes de revelar soluciones y, al cerrar la sesión evaluada, guarda el progreso real y la ficha según lessons/EDITORIAL.md y lessons/_template.md en un mismo commit de main; verifica los cambios.');
- renderMarkdown(md,$('article'),$('toc'));$('notice').hidden=true;$('content').hidden=false;
-}
-init().catch(e=>{$('notice').textContent=e.message||'No se pudo cargar la ficha.'});
-</script>
-</body></html>
+<header>
+  <div class="wrap">
+    <div><strong>Java Mastery</strong><p>Java SE 21 · Certificación Oracle 1Z0-830</p></div><a id="back" href="index.html">← Volver al temario</a>
+  </div>
+</header>
+<main class="wrap">
+  <p id="notice" class="notice" role="status">Cargando ficha…</p>
+  <div id="content" hidden>
+    <div class="hero">
+      <div class="eyebrow" id="identity"></div><h1 id="title"></h1><div id="trail" class="trail"></div><p id="description"></p>
+      <div class="meta"><span id="state" class="status"></span><a id="review" target="_blank" rel="noopener noreferrer">Repasar en ChatGPT →</a></div></div>
+    <div class="layout">
+      <nav aria-label="Contenido de la ficha" id="toc"><strong>En esta ficha</strong></nav>
+      <article id="article"></article>
+    </div>
+  </div>
+  <footer>Java Mastery · Biblioteca de referencia Java SE 21</footer>
+</main>
+<script src="assets/lesson.js" defer></script>
+</body>
+</html>
