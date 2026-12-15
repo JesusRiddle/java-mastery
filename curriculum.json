@@ -1,5 +1,5 @@
 {
-  "version": "3.30",
+  "version": "3.31",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -18663,7 +18663,7 @@
                     {
                       "id": "U4801",
                       "title": "Concurrencia y paralelismo",
-                      "description": "Distinguir progreso intercalado de ejecución simultánea sin deducir el número de procesadores a partir de la salida.",
+                      "description": "Comprende cómo varias tareas pueden progresar de manera intercalada (concurrencia) o ejecutarse simultáneamente (paralelismo). No deduzcas la cantidad de procesadores a partir del orden de la salida.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18675,7 +18675,7 @@
                     {
                       "id": "U4802",
                       "title": "Contrato de Runnable",
-                      "description": "Distinguir una instancia Runnable de un Thread: reutilizar el contrato run ya estudiado para representar una tarea que puede ejecutarse en el hilo actual o ser entregada a un hilo nuevo.",
+                      "description": "Utiliza `Runnable` para representar una tarea y distingue invocar su método `run()` en el hilo actual de entregar la tarea a un `Thread` nuevo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18689,7 +18689,7 @@
                     {
                       "id": "U4803",
                       "title": "Construcción con Thread",
-                      "description": "Identificar la tarea asociada por el constructor y distinguir la instancia Thread del Runnable reutilizable.",
+                      "description": "Crea un hilo con `new Thread(tarea)` y distingue el objeto que representa al hilo de la tarea `Runnable` que puedes reutilizar.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18701,7 +18701,7 @@
                     {
                       "id": "U4804",
                       "title": "Redefinición de run",
-                      "description": "Determinar qué código ejecuta una subclase de Thread que redefine run y cuándo se alcanza el Runnable entregado al constructor.",
+                      "description": "Descubre qué ocurre al sobrescribir `Thread.run()`: el hilo ejecuta la implementación de la subclase, y una tarea `Runnable` pasada al constructor solo se ejecuta si se llega a la implementación que la invoca.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18713,7 +18713,7 @@
                     {
                       "id": "U4805",
                       "title": "Constructor fluido de plataforma",
-                      "description": "Comparar Thread.ofPlatform().unstarted y start según el estado inicial del hilo devuelto.",
+                      "description": "Compara `Thread.ofPlatform().unstarted(tarea)` con `Thread.ofPlatform().start(tarea)` para crear un hilo de plataforma sin iniciarlo o iniciarlo inmediatamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18731,7 +18731,7 @@
                     {
                       "id": "U4806",
                       "title": "Llamada directa y arranque",
-                      "description": "Identificar con Thread.currentThread qué hilo ejecuta run al invocarlo directamente o mediante start en un hilo de plataforma.",
+                      "description": "Utiliza `Thread.currentThread()` para distinguir llamar directamente a `run()`, que en un hilo de plataforma ejecuta el código en el hilo llamador, de `start()`, que inicia otro hilo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18743,7 +18743,7 @@
                     {
                       "id": "U4807",
                       "title": "Arranque único",
-                      "description": "Detectar IllegalThreadStateException al volver a iniciar la misma instancia incluso después de terminar.",
+                      "description": "Comprende por qué solo puedes iniciar una instancia de `Thread` una vez: repetir `start()` incluso después de terminar provoca `IllegalThreadStateException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18755,7 +18755,7 @@
                     {
                       "id": "U4808",
                       "title": "Intercalaciones posibles",
-                      "description": "Separar el orden interno de las acciones de cada hilo del orden no garantizado entre tareas iniciadas consecutivamente.",
+                      "description": "Distingue el orden de las instrucciones de cada hilo del orden en que pueden intercalarse las acciones de dos hilos iniciados consecutivamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18767,7 +18767,7 @@
                     {
                       "id": "U4809",
                       "title": "Nombres de hilos",
-                      "description": "Interpretar getName y la numeración de name con un mismo constructor fluido sin presuponer nombres únicos.",
+                      "description": "Consulta el nombre de un hilo con `getName()` y comprende cómo la configuración `name(prefijo, inicio)` numera los hilos de un mismo constructor fluido, sin garantizar nombres únicos.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18780,7 +18780,7 @@
                     {
                       "id": "U4829",
                       "title": "Valor asociado al hilo con ThreadLocal",
-                      "description": "Determinar qué valor obtiene cada hilo con ThreadLocal.get después de set y reconocer el efecto de remove; una copia por hilo no implica una copia profunda de un objeto compartido.",
+                      "description": "Utiliza `ThreadLocal.set()`, `get()` y `remove()` para mantener y consultar un valor independiente por hilo, y reconoce que una consulta posterior a `remove()` puede inicializarlo otra vez. Compartir referencias no implica copiar sus objetos.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -18803,7 +18803,7 @@
                     {
                       "id": "U4810",
                       "title": "Condición daemon",
-                      "description": "Determinar el carácter daemon heredado de quien crea el hilo de plataforma y cuándo puede modificarse antes del arranque.",
+                      "description": "Descubre cómo un hilo de plataforma hereda la condición daemon del hilo que lo crea y cuándo puedes modificarla mediante `setDaemon()` antes de iniciarlo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18815,7 +18815,7 @@
                     {
                       "id": "U4811",
                       "title": "Terminación normal de la JVM",
-                      "description": "Decidir si quedan hilos no daemon iniciados y vivos tras retornar main y reconocer que el trabajo daemon puede quedar incompleto.",
+                      "description": "Determina si la JVM puede comenzar su cierre normal después de que termine `main`: los hilos no daemon iniciados que sigan vivos impiden ese cierre; los daemon pueden dejar trabajo incompleto.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18827,7 +18827,7 @@
                     {
                       "id": "U4812",
                       "title": "Prioridad de plataforma",
-                      "description": "Validar el rango de setPriority y distinguir una preferencia de planificación de una garantía de ejecución.",
+                      "description": "Comprueba que `setPriority()` admite valores de `Thread.MIN_PRIORITY` a `Thread.MAX_PRIORITY` y comprende por qué una prioridad no garantiza un orden de ejecución.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18845,7 +18845,7 @@
                     {
                       "id": "U4813",
                       "title": "Inicio y fin observables",
-                      "description": "Relacionar NEW y TERMINATED con isAlive y distinguirlos de una tarea aún activa.",
+                      "description": "Relaciona los estados `NEW` y `TERMINATED` con `isAlive()` y distingue un hilo que aún no se inicia de uno que ya finalizó.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18857,7 +18857,7 @@
                     {
                       "id": "U4814",
                       "title": "Estado RUNNABLE",
-                      "description": "Reconocer que un hilo listo para usar procesador y uno en ejecución pueden compartir el estado RUNNABLE.",
+                      "description": "Comprende por qué `RUNNABLE` abarca tanto un hilo que está ejecutándose como uno que está listo para obtener tiempo de procesador.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18869,7 +18869,7 @@
                     {
                       "id": "U4830",
                       "title": "Entrada a una región synchronized",
-                      "description": "Reconocer la sintaxis básica synchronized(objeto) y distinguir adquirir, esperar por y liberar el monitor al salir del bloque; reservar las garantías de memoria para M51.",
+                      "description": "Utiliza un bloque `synchronized (objeto)` para adquirir el monitor asociado a un objeto, esperar si está ocupado y liberarlo al abandonar el bloque. Las garantías de memoria se estudian en M51.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18883,7 +18883,7 @@
                     {
                       "id": "U4815",
                       "title": "Estado BLOCKED",
-                      "description": "Relacionar BLOCKED con la espera para entrar en una región synchronized protegida por un monitor ocupado y distinguirla de una espera genérica.",
+                      "description": "Identifica el estado `BLOCKED` cuando un hilo espera adquirir un monitor para entrar en una región `synchronized`, sin confundirlo con otras formas de espera.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18896,7 +18896,7 @@
                     {
                       "id": "U4816",
                       "title": "Espera indefinida y acotada",
-                      "description": "Distinguir WAITING de TIMED_WAITING y tratar getState como una observación transitoria.",
+                      "description": "Distingue `WAITING` de `TIMED_WAITING` según exista un plazo de espera y recuerda que `getState()` solo ofrece una observación momentánea.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18914,7 +18914,7 @@
                     {
                       "id": "U4817",
                       "title": "Suspensión con sleep",
-                      "description": "Determinar qué hilo se suspende, por qué la duración no fija el instante de reanudación y qué excepción debe tratar.",
+                      "description": "Utiliza `Thread.sleep()` para suspender temporalmente al hilo actual, sin exigir un instante exacto de reanudación. Si se interrumpe la espera, se lanza `InterruptedException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18926,7 +18926,7 @@
                     {
                       "id": "U4818",
                       "title": "Espera con join",
-                      "description": "Identificar al hilo que espera y el efecto de join sin límite sobre un hilo vivo, terminado o aún sin iniciar.",
+                      "description": "Utiliza `join()` para esperar a otro hilo y determina qué ocurre si el hilo esperado está vivo, ya terminó o todavía no se ha iniciado.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18938,7 +18938,7 @@
                     {
                       "id": "U4819",
                       "title": "Dependencia entre arranques y esperas",
-                      "description": "Determinar qué secuencias de salida siguen siendo posibles al iniciar dos hilos antes de esperar o al esperar al primero antes de iniciar el segundo.",
+                      "description": "Compara las intercalaciones posibles al iniciar dos hilos antes de invocar `join()` con las que surgen al esperar que el primero termine antes de iniciar el segundo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18951,7 +18951,7 @@
                     {
                       "id": "U4820",
                       "title": "Espera limitada con join",
-                      "description": "Contrastar join(0) con join(Duration.ZERO) sobre un hilo vivo y detectar IllegalThreadStateException al usar la variante Duration antes del arranque.",
+                      "description": "Compara `join(0)`, que espera sin plazo, con `join(Duration.ZERO)`, que sobre un hilo vivo comprueba su terminación sin esperar. La variante con `Duration` lanza `IllegalThreadStateException` si el hilo no se ha iniciado.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18964,7 +18964,7 @@
                     {
                       "id": "U4821",
                       "title": "Sugerencia con yield",
-                      "description": "Reconocer que Thread.yield puede ignorarse y no obliga a ejecutar otra tarea.",
+                      "description": "Comprende que `Thread.yield()` solo sugiere ceder tiempo de procesador y que el planificador puede ignorar esa sugerencia.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -18988,7 +18988,7 @@
                     {
                       "id": "U4822",
                       "title": "Solicitud de interrupción",
-                      "description": "Distinguir establecer el indicador mediante interrupt de terminar forzosamente el código que se ejecuta.",
+                      "description": "Utiliza `interrupt()` para solicitar una interrupción cooperativa y distingue establecer el indicador de interrupción de detener forzosamente una tarea.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19000,7 +19000,7 @@
                     {
                       "id": "U4823",
                       "title": "Lectura del indicador",
-                      "description": "Contrastar isInterrupted sobre un hilo concreto con Thread.interrupted sobre el actual y localizar cuándo se borra el indicador.",
+                      "description": "Distingue `hilo.isInterrupted()`, que consulta el indicador del hilo especificado sin borrarlo, de `Thread.interrupted()`, que consulta y borra el del hilo actual.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19012,7 +19012,7 @@
                     {
                       "id": "U4824",
                       "title": "Interrupción de una espera",
-                      "description": "Determinar quién recibe InterruptedException durante sleep o join y qué ocurre con su estado de interrupción.",
+                      "description": "Descubre que `InterruptedException` se lanza en el hilo que está ejecutando `sleep()` o esperando en `join()` cuando ese hilo es interrumpido; su indicador se borra al lanzar la excepción.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19026,7 +19026,7 @@
                     {
                       "id": "U4825",
                       "title": "Conservación de la interrupción",
-                      "description": "Distinguir propagación de InterruptedException de restauración del indicador y salida cooperativa cuando run no permite propagarla.",
+                      "description": "Aprende a propagar `InterruptedException` cuando el contrato lo permite o a restaurar el indicador con `Thread.currentThread().interrupt()` y salir cooperativamente de una tarea `Runnable`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19038,7 +19038,7 @@
                     {
                       "id": "U4826",
                       "title": "Interrupción pendiente antes de dormir",
-                      "description": "Predecir el efecto de entrar en sleep con el indicador ya activo y distinguirlo de comprobar y borrar antes el estado.",
+                      "description": "Predice qué ocurre al llamar a `sleep()` con una interrupción pendiente y distingue ese caso de consultar y borrar previamente el indicador.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19056,7 +19056,7 @@
                     {
                       "id": "U4827",
                       "title": "Fallo sin captura",
-                      "description": "Determinar qué hilo termina por una excepción no capturada y por qué un catch alrededor de start no la recibe.",
+                      "description": "Comprende por qué una excepción no capturada durante `run()` de un hilo iniciado mediante `start()` pertenece a ese hilo y no puede capturarse con un `catch` alrededor de `start()` en el hilo llamador.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19069,7 +19069,7 @@
                     {
                       "id": "U4828",
                       "title": "Manejador de terminación excepcional",
-                      "description": "Identificar el hilo y la excepción que recibe un UncaughtExceptionHandler y distinguirlo de una recuperación dentro de run.",
+                      "description": "Utiliza un `Thread.UncaughtExceptionHandler` para identificar el hilo y la excepción que provocó su terminación, sin confundir el manejador con una recuperación dentro de `run()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19083,12 +19083,12 @@
               ]
             }
           ],
-          "scope": "Concurrencia frente a paralelismo, Thread y Runnable, creación mediante constructores y Thread.ofPlatform, start frente a run, currentThread, nombres, daemon, prioridades, estados NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING y TERMINATED, isAlive, join, sleep, yield, interrupción cooperativa, InterruptedException y estado de interrupción; excepciones no capturadas y terminación de la JVM. No garantizar orden de ejecución. Coordinación de memoria en M51. Introducir el monitor y la entrada a synchronized antes de BLOCKED, sin adelantar happens-before; presentar el contrato básico de ThreadLocal antes de sus costes en hilos virtuales."
+          "scope": "Comprende la concurrencia y el paralelismo mediante hilos de plataforma y tareas `Runnable`. Aprende a crear, iniciar y observar hilos, utilizar `ThreadLocal`, distinguir estados, esperar con `join()`, suspender con `sleep()` y responder cooperativamente a interrupciones. Introduce los monitores y `synchronized` antes del estado `BLOCKED`; las garantías de memoria se estudian en M51."
         },
         {
           "id": "M49",
           "title": "Tareas concurrentes, Executor Framework y Future",
-          "scope": "Executor, ExecutorService, ScheduledExecutorService, Runnable y Callable; execute frente a submit, Future, get con y sin timeout, cancel, isDone, isCancelled y estados de Future y métodos state, resultNow y exceptionNow en Java 21; ExecutionException, InterruptedException y TimeoutException; invokeAll e invokeAny. Fábricas de executors de un hilo, tamaño fijo, caché, programados y work-stealing; planificación única, a tasa fija y con demora fija. shutdown, shutdownNow, awaitTermination, close y try-with-resources; rechazo de tareas y límites de recursos. ThreadFactory, ThreadPoolExecutor, ForkJoinPool y CompletableFuture como profundización delimitada; executor de hilos virtuales en M50.",
+          "scope": "Aprende a delegar tareas con `Executor`, `ExecutorService` y `ScheduledExecutorService`, y a obtener resultados de `Callable` mediante `Future`. Comprende cancelación, plazos, excepciones, ejecución por lotes, grupos de trabajadores, tareas periódicas y cierre seguro. Explora `ThreadFactory`, `ThreadPoolExecutor`, `ForkJoinPool` y `CompletableFuture` como profundización; los ejecutores virtuales continúan en M50.",
           "topics": [
             {
               "id": "M49T1",
@@ -19101,7 +19101,7 @@
                     {
                       "id": "U4901",
                       "title": "Callable frente a Runnable",
-                      "description": "Determinar si call puede producir un resultado tipado y propagar una excepción comprobada frente al contrato de run.",
+                      "description": "Distingue `Callable<V>.call()`, que puede devolver un valor y lanzar excepciones comprobadas, de `Runnable.run()`, que devuelve `void` y no las declara.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19113,7 +19113,7 @@
                     {
                       "id": "U4902",
                       "title": "Delegación con Executor",
-                      "description": "Distinguir el envío mediante execute de la creación explícita de un hilo sin exigir ejecución asíncrona al contrato.",
+                      "description": "Utiliza `Executor.execute()` para delegar una tarea sin crear explícitamente un hilo. Comprende que el contrato no exige ejecutarla de manera asíncrona.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19125,7 +19125,7 @@
                     {
                       "id": "U4903",
                       "title": "Envío mediante ExecutorService",
-                      "description": "Seleccionar submit para Callable, Runnable o Runnable con resultado explícito y deducir el tipo y valor normal del Future.",
+                      "description": "Selecciona `submit(Callable<V>)`, `submit(Runnable)` o `submit(Runnable, V)` y deduce el `Future` correspondiente: el resultado de `call()`, `null` o el valor explícito si la tarea termina normalmente.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19138,7 +19138,7 @@
                     {
                       "id": "U4904",
                       "title": "Sobrecargas de submit con lambdas",
-                      "description": "Determinar cuándo un cuerpo permite seleccionar Callable o Runnable y cómo forzar el contrato deseado.",
+                      "description": "Reconoce cuándo la forma del cuerpo de una lambda permite elegir entre `Callable` y `Runnable` al utilizar `submit()` y cómo un cast puede aclarar el contrato deseado.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19157,7 +19157,7 @@
                     {
                       "id": "U4905",
                       "title": "Ejecutor de un hilo",
-                      "description": "Identificar la ejecución secuencial de tareas aceptadas por newSingleThreadExecutor sin exigir que sobreviva el mismo trabajador.",
+                      "description": "Comprende cómo `Executors.newSingleThreadExecutor()` ejecuta las tareas de una en una, aunque el hilo trabajador pueda sustituirse si falla.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19170,7 +19170,7 @@
                     {
                       "id": "U4906",
                       "title": "Grupo de tamaño fijo",
-                      "description": "Relacionar el máximo de tareas activas de newFixedThreadPool con la acumulación de pendientes en una cola sin límite prefijado.",
+                      "description": "Relaciona `Executors.newFixedThreadPool()` con un máximo fijo de trabajadores activos y una cola compartida de tareas pendientes sin límite de capacidad prefijado.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19182,7 +19182,7 @@
                     {
                       "id": "U4907",
                       "title": "Grupo con caché",
-                      "description": "Deducir cuándo newCachedThreadPool reutiliza hilos o crea otros y reconocer el riesgo de crecimiento bajo carga.",
+                      "description": "Descubre cuándo `Executors.newCachedThreadPool()` reutiliza trabajadores disponibles o crea otros y por qué puede crecer mucho si llegan demasiadas tareas simultáneas.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19194,7 +19194,7 @@
                     {
                       "id": "U4908",
                       "title": "Robo de trabajo",
-                      "description": "Interpretar el paralelismo objetivo de newWorkStealingPool sin atribuirle un orden de ejecución garantizado.",
+                      "description": "Comprende qué representa el paralelismo objetivo de `Executors.newWorkStealingPool()` y por qué no garantiza el orden de ejecución de las tareas.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19218,7 +19218,7 @@
                     {
                       "id": "U4909",
                       "title": "Espera con Future.get",
-                      "description": "Determinar cuándo se bloquea el consumidor y distinguir interrumpir al que espera de cancelar la tarea.",
+                      "description": "Utiliza `Future.get()` para esperar el resultado de una tarea y distingue interrumpir al hilo que espera de cancelar la tarea que está ejecutándose.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19231,7 +19231,7 @@
                     {
                       "id": "U4910",
                       "title": "Fallo de una tarea enviada",
-                      "description": "Recuperar la causa de ExecutionException mediante get y distinguirla de un fallo no capturado al usar execute en un grupo de hilos.",
+                      "description": "Recupera la causa de una `ExecutionException` mediante `getCause()` cuando falla una tarea enviada con `submit()` y contrástala con una excepción no capturada al usar `execute()` en un grupo de hilos.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19245,7 +19245,7 @@
                     {
                       "id": "U4911",
                       "title": "Tiempo límite de get",
-                      "description": "Interpretar el tiempo máximo de espera con TimeUnit y distinguir TimeoutException de InterruptedException y ExecutionException.",
+                      "description": "Limita la espera mediante `get(tiempo, unidad)` y distingue `TimeoutException` de `InterruptedException` y `ExecutionException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19257,7 +19257,7 @@
                     {
                       "id": "U4912",
                       "title": "Plazo del consumidor frente al de la tarea",
-                      "description": "Seguir un segundo get tras TimeoutException y determinar si la tarea puede entregar su resultado sin enviarse de nuevo.",
+                      "description": "Descubre por qué un `TimeoutException` de `Future.get()` no cancela la tarea: una segunda llamada puede obtener su resultado sin volver a enviarla.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19275,7 +19275,7 @@
                     {
                       "id": "U4913",
                       "title": "Intento de cancelación",
-                      "description": "Determinar si cancel puede impedir el inicio o solicitar interrupción según mayInterruptIfRunning sin interpretar su retorno como prueba de que el código se detuvo.",
+                      "description": "Utiliza `cancel(false)` para intentar impedir el inicio sin interrumpir una tarea ya activa, o `cancel(true)` para permitir una solicitud de interrupción. La cancelación exitosa no demuestra que el código se haya detenido.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19287,7 +19287,7 @@
                     {
                       "id": "U4914",
                       "title": "Consulta de finalización",
-                      "description": "Usar isCancelled para confirmar la cancelación y distinguir el get que falla con CancellationException de un resultado normal o excepcional ya terminado.",
+                      "description": "Distingue una tarea completada, fallida o cancelada mediante `isDone()` e `isCancelled()`. En una cancelación, `get()` lanza `CancellationException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19300,7 +19300,7 @@
                     {
                       "id": "U4915",
                       "title": "Estados de Future",
-                      "description": "Clasificar la observación de state entre RUNNING, SUCCESS, FAILED y CANCELLED sin confundir RUNNING con estar usando un procesador.",
+                      "description": "Interpreta `Future.state()` y sus valores `RUNNING`, `SUCCESS`, `FAILED` y `CANCELLED`; `RUNNING` significa que la tarea todavía no ha completado, incluso si está pendiente de ejecución.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19312,7 +19312,7 @@
                     {
                       "id": "U4916",
                       "title": "Resultado inmediato",
-                      "description": "Determinar cuándo resultNow devuelve el resultado incluso si es null y cuándo lanza IllegalStateException sin esperar.",
+                      "description": "Utiliza `resultNow()` para recuperar el resultado de una tarea completada exitosamente sin esperar, incluso si es `null`. En otros estados lanza `IllegalStateException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19324,7 +19324,7 @@
                     {
                       "id": "U4917",
                       "title": "Excepción inmediata",
-                      "description": "Distinguir el fallo original obtenido con exceptionNow de ExecutionException y detectar estados incompatibles.",
+                      "description": "Utiliza `exceptionNow()` para recuperar la excepción original de una tarea fallida, sin la envoltura `ExecutionException`, y reconoce cuándo el estado no permite consultarla.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19342,7 +19342,7 @@
                     {
                       "id": "U4918",
                       "title": "Lote con invokeAll",
-                      "description": "Relacionar el orden de los Future devueltos con el de entrada aunque cambie el orden de finalización y alguna tarea falle.",
+                      "description": "Envía varias tareas con `invokeAll()` y comprende por qué la lista de objetos `Future` conserva el orden de entrada, aunque las tareas terminen en otro orden o alguna falle.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19355,7 +19355,7 @@
                     {
                       "id": "U4919",
                       "title": "Límite de invokeAll",
-                      "description": "Determinar qué tareas se cancelan al expirar el plazo o interrumpirse la espera y cuándo se devuelve la lista.",
+                      "description": "Utiliza `invokeAll()` con plazo: al retornar, las tareas no finalizadas se cancelan; si se interrumpe la espera, también se cancelan las pendientes de completar y se lanza `InterruptedException` en lugar de devolver la lista.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19368,7 +19368,7 @@
                     {
                       "id": "U4920",
                       "title": "Primer éxito con invokeAny",
-                      "description": "Determinar qué resultado puede devolverse y qué ocurre con tareas pendientes, un lote vacío o un lote sin éxitos.",
+                      "description": "Utiliza `invokeAny()` para recuperar el resultado de una tarea que termine exitosamente; las demás que no han finalizado se cancelan al retornar. Reconoce el rechazo de un lote vacío y el fallo si ninguna tarea tiene éxito.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19381,7 +19381,7 @@
                     {
                       "id": "U4921",
                       "title": "Límite de invokeAny",
-                      "description": "Distinguir la expiración sin éxito de la finalización excepcional de todas las tareas antes del límite.",
+                      "description": "Distingue `TimeoutException` al vencer el plazo de `invokeAny()` sin resultado de `ExecutionException` cuando todas las tareas fallan antes de vencerlo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19406,7 +19406,7 @@
                     {
                       "id": "U4922",
                       "title": "Programación única",
-                      "description": "Elegir un ejecutor programado y deducir el resultado de schedule con Runnable o Callable a partir de una demora relativa.",
+                      "description": "Programa una tarea una sola vez mediante `ScheduledExecutorService.schedule()` y deduce el resultado futuro según reciba un `Runnable` o un `Callable`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19419,7 +19419,7 @@
                     {
                       "id": "U4923",
                       "title": "Demora relativa de programación",
-                      "description": "Distinguir el momento en que una tarea pasa a ser elegible de su inicio efectivo y el tratamiento de demoras únicas iguales a cero o negativas.",
+                      "description": "Comprende que una demora de programación indica cuándo una tarea puede comenzar, no cuándo comenzará exactamente. Las demoras únicas de cero o negativas permiten ejecución inmediata.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19431,7 +19431,7 @@
                     {
                       "id": "U4924",
                       "title": "Tasa fija",
-                      "description": "Calcular los instantes previstos de scheduleAtFixedRate y distinguir retraso de solapamiento cuando una ejecución supera el periodo.",
+                      "description": "Calcula los instantes previstos de `scheduleAtFixedRate()` desde la demora inicial y el periodo, que debe ser positivo. Una ejecución lenta puede retrasar la siguiente, pero las ejecuciones de la misma tarea no se solapan.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19443,7 +19443,7 @@
                     {
                       "id": "U4925",
                       "title": "Demora fija",
-                      "description": "Calcular el siguiente inicio posible de scheduleWithFixedDelay desde el fin anterior y detectar intervalos no positivos.",
+                      "description": "Calcula el próximo inicio de `scheduleWithFixedDelay()` a partir de la finalización anterior y reconoce por qué la demora entre ejecuciones debe ser positiva.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19455,7 +19455,7 @@
                     {
                       "id": "U4926",
                       "title": "Fin de una tarea periódica",
-                      "description": "Predecir la supresión de ejecuciones posteriores por fallo o cancelación y el comportamiento del Future periódico.",
+                      "description": "Identifica por qué una excepción durante una ejecución periódica o la cancelación de su `ScheduledFuture` suprime las siguientes ejecuciones. Distingue la espera de `get()` del resultado excepcional o cancelado.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19475,7 +19475,7 @@
                     {
                       "id": "U4927",
                       "title": "Cierre ordenado",
-                      "description": "Distinguir shutdown de la espera por terminación y reconocer el rechazo de nuevos envíos mediante RejectedExecutionException.",
+                      "description": "Utiliza `shutdown()` para dejar de aceptar tareas nuevas sin descartar las ya aceptadas. Distingue solicitar el cierre de esperar su terminación y reconoce `RejectedExecutionException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19487,7 +19487,7 @@
                     {
                       "id": "U4928",
                       "title": "Cierre de un ejecutor programado",
-                      "description": "Predecir el destino de tareas periódicas y de una ejecución única ya diferida bajo las políticas predeterminadas de ScheduledThreadPoolExecutor tras shutdown.",
+                      "description": "Predice el efecto predeterminado de `shutdown()` en `ScheduledThreadPoolExecutor`: se cancelan las futuras ejecuciones periódicas, pero se permite ejecutar las tareas únicas diferidas ya aceptadas.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19500,7 +19500,7 @@
                     {
                       "id": "U4929",
                       "title": "Cierre inmediato solicitado",
-                      "description": "Identificar qué tareas devuelve shutdownNow y por qué interrumpir a los trabajadores no garantiza que terminen.",
+                      "description": "Utiliza `shutdownNow()` para solicitar la detención de las tareas activas y recuperar las pendientes que no comenzaron. Comprende por qué interrumpir no garantiza que los trabajadores terminen.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19513,7 +19513,7 @@
                     {
                       "id": "U4930",
                       "title": "Observación de la terminación",
-                      "description": "Distinguir isShutdown de isTerminated y el resultado de awaitTermination sin atribuirle el inicio del cierre.",
+                      "description": "Distingue `isShutdown()` de `isTerminated()` y utiliza `awaitTermination()` para esperar un plazo determinado sin confundirlo con una solicitud de cierre.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19526,7 +19526,7 @@
                     {
                       "id": "U4931",
                       "title": "Cierre automático del servicio",
-                      "description": "Determinar en qué momento el cierre implícito inicia shutdown y por qué salir de try con recursos puede esperar a tareas pendientes sin recuperar sus resultados.",
+                      "description": "Comprende que `ExecutorService.close()` inicia un cierre ordenado y espera la terminación del servicio. Al salir de un `try` con recursos, no recupera los resultados ni propaga por sí mismo los fallos de cada tarea.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19540,7 +19540,7 @@
                     {
                       "id": "U4932",
                       "title": "Interrupción durante ExecutorService.close",
-                      "description": "Trazar el intento de detener las tareas, la espera por las activas y la restauración del indicador antes del retorno de close.",
+                      "description": "Sigue cómo `ExecutorService.close()` responde a una interrupción durante la espera: solicita detener las tareas, espera la terminación y restaura el indicador antes de retornar.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19552,7 +19552,7 @@
                     {
                       "id": "U4933",
                       "title": "Agotamiento de trabajadores",
-                      "description": "Detectar esperas sin progreso cuando todos los trabajadores esperan mediante get tareas pendientes del mismo grupo.",
+                      "description": "Detecta una espera sin progreso cuando todos los trabajadores de un grupo esperan mediante `Future.get()` tareas que siguen pendientes en ese mismo grupo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19577,7 +19577,7 @@
                     {
                       "id": "U4934",
                       "title": "Creación por ThreadFactory",
-                      "description": "Distinguir la producción de hilos sin iniciar mediante una fábrica de la política de asignación de tareas del ejecutor.",
+                      "description": "Utiliza `ThreadFactory.newThread()` para crear hilos sin iniciar con una configuración común y distingue esa fábrica de la política de asignación de tareas.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -19588,7 +19588,7 @@
                     {
                       "id": "U4935",
                       "title": "Admisión en ThreadPoolExecutor",
-                      "description": "Seguir la decisión entre crear un trabajador básico, encolar, crecer hasta el máximo o aplicar rechazo ante saturación.",
+                      "description": "Sigue la política de `ThreadPoolExecutor`: intenta crear trabajadores hasta el tamaño básico, después encola, y si no puede encolar intenta crecer hasta el máximo antes de aplicar la política de rechazo.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -19599,7 +19599,7 @@
                     {
                       "id": "U4936",
                       "title": "Descomposición en ForkJoinPool",
-                      "description": "Relacionar fork y join de subtareas con reparto de trabajo sin confundir ForkJoinTask.join con Thread.join.",
+                      "description": "Relaciona `ForkJoinPool` con la división de trabajo en subtareas mediante `fork()` y `ForkJoinTask.join()`, sin confundir este último con la espera de `Thread.join()`.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -19609,7 +19609,7 @@
                     {
                       "id": "U4937",
                       "title": "Etapas de CompletableFuture",
-                      "description": "Deducir el tipo resultante de supplyAsync seguido de thenApply y distinguir una etapa dependiente de la espera con get.",
+                      "description": "Combina `CompletableFuture.supplyAsync()` con `thenApply()` para transformar un resultado y deduce el tipo de la etapa dependiente sin bloquear explícitamente con `get()`.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -19620,7 +19620,7 @@
                     {
                       "id": "U4938",
                       "title": "Fallo de una etapa",
-                      "description": "Distinguir la propagación de un fallo a etapas dependientes y las envolturas de join y get en una finalización excepcional no cancelada.",
+                      "description": "Sigue la propagación de un fallo hacia etapas dependientes de `CompletableFuture` y distingue las envolturas `CompletionException` de `join()` y `ExecutionException` de `get()` en una finalización excepcional no cancelada.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -19648,7 +19648,7 @@
                     {
                       "id": "U5001",
                       "title": "Arranque de un hilo virtual",
-                      "description": "Distinguir los hilos iniciados por Thread.startVirtualThread o Thread.ofVirtual().start de los creados con unstarted.",
+                      "description": "Crea hilos virtuales iniciados mediante `Thread.startVirtualThread()` o `Thread.ofVirtual().start()` y distínguelos de los que devuelve `unstarted()` sin iniciar.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19661,7 +19661,7 @@
                     {
                       "id": "U5002",
                       "title": "Invocación directa de run en un hilo virtual",
-                      "description": "Reconocer que llamar directamente a run sobre un hilo virtual no ejecuta su tarea ni lo inicia.",
+                      "description": "Descubre una particularidad de `Thread` en Java 21: llamar directamente a `run()` de un hilo virtual no ejecuta su tarea, a diferencia de iniciarlo mediante `start()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19673,7 +19673,7 @@
                     {
                       "id": "U5003",
                       "title": "Identificación de hilos virtuales",
-                      "description": "Determinar el resultado de currentThread().isVirtual y distinguir un nombre vacío predeterminado de una prueba de virtualidad.",
+                      "description": "Utiliza `Thread.currentThread().isVirtual()` para identificar si el hilo actual es virtual; un nombre vacío por defecto no demuestra que lo sea.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19686,7 +19686,7 @@
                     {
                       "id": "U5004",
                       "title": "Daemon y prioridad virtual",
-                      "description": "Predecir el rechazo de setDaemon(false) antes del inicio y el efecto de solicitar una prioridad válida distinta de NORM_PRIORITY.",
+                      "description": "Comprende por qué los hilos virtuales son daemon y `setDaemon(false)` no está permitido antes del inicio. Su prioridad permanece en `Thread.NORM_PRIORITY` aunque solicites otra prioridad válida.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19700,7 +19700,7 @@
                     {
                       "id": "U5005",
                       "title": "Coordinación del fin virtual",
-                      "description": "Trazar una interrupción cooperativa y la espera mediante join sin asumir que el hilo virtual mantiene viva la JVM.",
+                      "description": "Coordina la interrupción cooperativa y la finalización de hilos virtuales mediante `interrupt()` y `join()`, sin asumir que mantienen viva la JVM por sí mismos.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19719,7 +19719,7 @@
                     {
                       "id": "U5006",
                       "title": "Fábrica de hilos virtuales",
-                      "description": "Deducir qué crea Thread.ofVirtual().factory().newThread y separar la configuración común del inicio de cada instancia.",
+                      "description": "Crea una fábrica con `Thread.ofVirtual().factory()` y distingue configurar sus hilos, obtenerlos sin iniciar con `newThread()` e iniciarlos después.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19731,7 +19731,7 @@
                     {
                       "id": "U5007",
                       "title": "Ejecutor virtual por tarea",
-                      "description": "Determinar cuántos hilos virtuales nuevos se crean para tareas aceptadas por newVirtualThreadPerTaskExecutor y distinguirlo de un grupo fijo.",
+                      "description": "Utiliza `Executors.newVirtualThreadPerTaskExecutor()` para crear un hilo virtual nuevo por tarea aceptada, en lugar de reutilizar un grupo fijo de trabajadores.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19744,7 +19744,7 @@
                     {
                       "id": "U5008",
                       "title": "Ejecutor por tarea con fábrica explícita",
-                      "description": "Determinar qué tipo de hilo crea newThreadPerTaskExecutor según la fábrica recibida y reconocer su equivalencia con la fábrica virtual dedicada.",
+                      "description": "Descubre cómo `Executors.newThreadPerTaskExecutor(fabrica)` utiliza la `ThreadFactory` recibida y cuándo equivale a un ejecutor de hilos virtuales por tarea.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19756,7 +19756,7 @@
                     {
                       "id": "U5009",
                       "title": "Espera de tareas virtuales",
-                      "description": "Distinguir esperar la terminación mediante close de recuperar resultados y fallos mediante los Future devueltos.",
+                      "description": "Distingue esperar la terminación de un ejecutor virtual mediante `close()` de obtener los resultados y las excepciones de cada tarea mediante sus objetos `Future`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19781,7 +19781,7 @@
                     {
                       "id": "U5010",
                       "title": "Planificación M:N",
-                      "description": "Relacionar múltiples hilos virtuales con un conjunto de hilos portadores sin exigir afinidad permanente ni confundir sus identidades.",
+                      "description": "Comprende el modelo M:N: varios hilos virtuales pueden compartir un conjunto de hilos de plataforma portadores, sin permanecer unidos a uno ni compartir su identidad.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19793,7 +19793,7 @@
                     {
                       "id": "U5011",
                       "title": "Desmontaje al esperar",
-                      "description": "Explicar cómo una espera compatible libera al portador para otro hilo virtual y permite reanudar en un portador distinto.",
+                      "description": "Descubre cómo una espera compatible permite desmontar un hilo virtual de su portador para que este ejecute otro, y cómo puede reanudarse posteriormente en un portador distinto.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19806,7 +19806,7 @@
                     {
                       "id": "U5012",
                       "title": "Fijación al portador en Java 21",
-                      "description": "Identificar las condiciones de fijación de un hilo virtual en Java 21 (ejecución dentro de synchronized o de código nativo) y distinguir estar fijado de bloquear al portador cuando sobreviene una espera.",
+                      "description": "Identifica las condiciones de fijación (pinning) de un hilo virtual en Java 21: ejecutar dentro de `synchronized` o en código nativo o una función extranjera. Distingue la fijación de una espera bloqueante que ocupa efectivamente el portador.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -19820,7 +19820,7 @@
                     {
                       "id": "U5013",
                       "title": "Impacto de la fijación prolongada",
-                      "description": "Distinguir una sección breve en memoria de una espera frecuente y prolongada que reduce la disponibilidad de portadores.",
+                      "description": "Comprende por qué una fijación breve durante trabajo en memoria suele tener un impacto menor que fijaciones frecuentes y prolongadas mientras se espera por operaciones bloqueantes.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -19832,7 +19832,7 @@
                     {
                       "id": "U5014",
                       "title": "Bloqueo y fijación en el JDK 21",
-                      "description": "Distinguir una espera que desmonta el hilo virtual de una operación que retiene al portador sin implicar necesariamente fijación por monitor.",
+                      "description": "Compara una espera que desmonta el hilo virtual de su portador con operaciones del JDK 21 que pueden retenerlo, como ciertas operaciones de E/S o `Object.wait()`. No toda retención del portador implica fijación por un monitor.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -19850,7 +19850,7 @@
                     {
                       "id": "U5015",
                       "title": "Cargas de espera y de cálculo",
-                      "description": "Distinguir mejora de capacidad para muchas tareas de E/S de la velocidad de una tarea limitada por CPU.",
+                      "description": "Descubre por qué los hilos virtuales pueden aumentar la capacidad para atender muchas tareas que esperan por E/S, pero no aceleran por sí mismos una tarea limitada por CPU.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC1"
@@ -19862,7 +19862,7 @@
                     {
                       "id": "U5016",
                       "title": "Límite del recurso escaso",
-                      "description": "Separar la cantidad de tareas virtuales del cupo de acceso simultáneo a un servicio sin reutilizar hilos virtuales en un pool.",
+                      "description": "Distingue crear un hilo virtual por tarea de limitar cuántas tareas pueden acceder simultáneamente a un recurso escaso. Reconoce por qué no necesitas un pool de hilos virtuales para imponer ese límite.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -19875,7 +19875,7 @@
                     {
                       "id": "U5017",
                       "title": "Coste de ThreadLocal virtual",
-                      "description": "Estimar el coste de multiplicar valores costosos de ThreadLocal por cada hilo virtual; evitar usarlos como caché de recursos compartidos para un gran número de tareas.",
+                      "description": "Evalúa el coste de almacenar un valor de `ThreadLocal` por cada hilo virtual y comprende por qué no conviene utilizarlo como caché de recursos costosos destinados a compartirse entre muchas tareas.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -19889,12 +19889,12 @@
               ]
             }
           ],
-          "scope": "Thread.ofVirtual, Thread.startVirtualThread, isVirtual, creación y ejecución con newVirtualThreadPerTaskExecutor y ThreadFactory; mismas reglas de ciclo de vida e interrupción de Thread, daemon y prioridad fija; planificación M:N, carrier threads, montaje y desmontaje, bloqueo y pinning específico de Java 21, diferencias entre tareas I/O-bound y CPU-bound, escalabilidad frente a velocidad individual. No agrupar hilos virtuales en pools; limitar acceso a recursos mediante mecanismos apropiados de M51. ThreadLocal como profundización y coste por hilo; excluir Structured Concurrency y Scoped Values preview de Java 21."
+          "scope": "Aprende a crear y gestionar hilos virtuales de Java 21, tanto individualmente como mediante un ejecutor por tarea. Comprende su ciclo de vida, hilos portadores, montaje y desmontaje, fijación y efectos del bloqueo. Distingue escalabilidad de velocidad de cálculo, evita agrupar hilos virtuales en pools y considera el coste de `ThreadLocal`; los mecanismos de limitación se estudian en M51. No se incluyen características preview."
         },
         {
           "id": "M51",
           "title": "Modelo de memoria de Java, sincronización y seguridad de hilos",
-          "scope": "Estado compartido, condiciones de carrera y data races, atomicidad, visibilidad, orden y happens-before (start, join, monitores, volatile envío de tareas a Executor y recuperación mediante Future.get); publicación segura, inmutabilidad y confinamiento. synchronized de instancia y estático, bloques, monitores, reentrancia, wait/notify/notifyAll y espera en bucle; volatile y límites en operaciones compuestas. Lock y ReentrantLock, lock/tryLock/lockInterruptibly/unlock con finally, Condition; tipos atómicos y operaciones CAS, diferencias frente a bloqueo. Deadlock, livelock y starvation; Semaphore, CountDownLatch y CyclicBarrier como profundización, sin confundir exclusión con coordinación. Colecciones concurrentes en M52.",
+          "scope": "Aprende a coordinar el acceso a estado compartido mediante el modelo de memoria de Java: atomicidad, visibilidad, orden y happens-before. Comprende monitores, `synchronized`, `wait()`, `notify()`, `volatile`, bloqueos explícitos y operaciones atómicas CAS. Reconoce interbloqueos, livelock e inanición y explora `Semaphore`, `CountDownLatch` y `CyclicBarrier` como mecanismos de coordinación. Las colecciones concurrentes continúan en M52.",
           "topics": [
             {
               "id": "M51T1",
@@ -19907,7 +19907,7 @@
                     {
                       "id": "U5101",
                       "title": "Estado accesible desde varios hilos",
-                      "description": "Distinguir variables locales independientes de campos y componentes de arreglo compartidos mediante referencias copiadas.",
+                      "description": "Distingue las variables locales propias de cada hilo de los campos y elementos de arreglos compartidos cuando varios hilos tienen referencias al mismo objeto.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -19920,7 +19920,7 @@
                     {
                       "id": "U5102",
                       "title": "Pérdida de actualizaciones",
-                      "description": "Descomponer un incremento en lectura, cálculo y escritura y localizar una intercalación que pierda un cambio.",
+                      "description": "Descompón un incremento como `contador++` en lectura, cálculo y escritura, y encuentra una intercalación de dos hilos que provoca una actualización perdida.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -19932,7 +19932,7 @@
                     {
                       "id": "U5103",
                       "title": "Visibilidad entre hilos",
-                      "description": "Determinar por qué la escritura de un indicador ordinario puede no ser observada por un hilo que espera.",
+                      "description": "Comprende por qué un hilo que lee repetidamente un campo ordinario puede no observar una escritura de otro hilo sin una relación happens-before que garantice su visibilidad.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -19944,7 +19944,7 @@
                     {
                       "id": "U5104",
                       "title": "Orden de programa y observación",
-                      "description": "Distinguir el orden exigido dentro de un hilo de lo que otro puede observar sin sincronización aunque se use sleep o yield.",
+                      "description": "Distingue el orden que un hilo debe respetar dentro de su ejecución de lo que otros pueden observar sin sincronización; `sleep()` y `yield()` no aportan garantías de visibilidad.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -19957,7 +19957,7 @@
                     {
                       "id": "U5105",
                       "title": "Relación happens-before",
-                      "description": "Construir una cadena transitiva de orden de programa y sincronización sin inferirla del tiempo de reloj.",
+                      "description": "Comprende la relación happens-before como una garantía de orden y visibilidad del modelo de memoria. Construye cadenas transitivas mediante el orden del programa y las reglas de sincronización, no por el reloj.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -19969,7 +19969,7 @@
                     {
                       "id": "U5106",
                       "title": "Carrera de datos y condición de carrera",
-                      "description": "Detectar accesos conflictivos sin orden happens-before y distinguirlos de una decisión compuesta vulnerable aun con pasos individuales seguros.",
+                      "description": "Distingue una carrera de datos, que exige dos accesos conflictivos a la misma variable (al menos una escritura) sin orden happens-before, de una condición de carrera que también puede ocurrir con operaciones individualmente seguras.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -19988,7 +19988,7 @@
                     {
                       "id": "U5107",
                       "title": "Publicación al iniciar",
-                      "description": "Determinar qué escrituras anteriores a start quedan visibles para las acciones del nuevo hilo.",
+                      "description": "Identifica qué acciones realizadas antes de `Thread.start()` quedan ordenadas antes de las acciones ejecutadas por el hilo iniciado.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20000,7 +20000,7 @@
                     {
                       "id": "U5108",
                       "title": "Visibilidad tras la terminación del hilo",
-                      "description": "Identificar los efectos visibles tras detectar la terminación mediante join y distinguir una espera que solo agotó su plazo.",
+                      "description": "Comprende qué efectos de un hilo se hacen visibles al confirmar su terminación mediante `join()`, y distingue ese caso de una espera que solamente agotó su plazo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20013,7 +20013,7 @@
                     {
                       "id": "U5109",
                       "title": "Detección de interrupción y visibilidad",
-                      "description": "Determinar qué acciones del hilo que llama a interrupt preceden a la detección de la interrupción por otro hilo.",
+                      "description": "Comprende la garantía happens-before entre la acción de llamar a `interrupt()` y el punto en que otro hilo detecta esa interrupción, así como los efectos de las escrituras anteriores a la llamada.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20026,7 +20026,7 @@
                     {
                       "id": "U5110",
                       "title": "Envío al ejecutor",
-                      "description": "Delimitar qué escrituras anteriores al envío quedan ordenadas antes de la ejecución de la tarea sin extenderlo a cambios posteriores.",
+                      "description": "Comprende qué escrituras previas al envío de una tarea a un `Executor` se hacen visibles durante su ejecución, sin extender esa garantía a modificaciones posteriores al envío.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20039,7 +20039,7 @@
                     {
                       "id": "U5111",
                       "title": "Recuperación mediante Future.get",
-                      "description": "Trazar la visibilidad de los efectos de la tarea tras obtener su resultado y distinguirla de una espera vencida.",
+                      "description": "Sigue las garantías de visibilidad entre las acciones de una tarea y las que siguen a recuperar su resultado mediante `Future.get()`, a diferencia de una espera que vence.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20058,7 +20058,7 @@
                     {
                       "id": "U5112",
                       "title": "Confinamiento por hilo",
-                      "description": "Detectar cuándo un objeto inicialmente local deja de estar confinado al escapar hacia otra tarea.",
+                      "description": "Detecta cuándo un objeto deja de estar confinado a un hilo porque su referencia escapa hacia otra tarea que puede acceder a él.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20071,7 +20071,7 @@
                     {
                       "id": "U5113",
                       "title": "Construcción segura de valores inmutables",
-                      "description": "Reconocer la garantía de inicialización de campos final de un objeto correctamente construido y el riesgo de publicar this antes de terminar.",
+                      "description": "Comprende la garantía especial de los campos `final` de un objeto correctamente construido, que no equivale a publicar con seguridad todos sus campos mutables. Evita que `this` escape antes de finalizar la construcción.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20096,7 +20096,7 @@
                     {
                       "id": "U5114",
                       "title": "Identidad del monitor",
-                      "description": "Aplicar la exclusión por identidad del monitor a dos bloques synchronized con referencias alias o distintas y detectar el intento de bloquear null.",
+                      "description": "Identifica cuándo dos bloques `synchronized` compiten por el mismo monitor según la identidad de sus objetos, no su igualdad lógica. Una referencia `null` como monitor provoca `NullPointerException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20110,7 +20110,7 @@
                     {
                       "id": "U5115",
                       "title": "Objetos basados en valores como monitores",
-                      "description": "Identificar por qué un Optional o un wrapper compartido no proporciona una identidad estable para coordinar acceso y elegir un monitor dedicado.",
+                      "description": "Descubre por qué los objetos basados en valores, como `Optional` y las clases envolventes, no son monitores adecuados y cuándo utilizar un objeto de bloqueo dedicado.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20124,7 +20124,7 @@
                     {
                       "id": "U5116",
                       "title": "Método sincronizado de instancia",
-                      "description": "Relacionar el monitor de this con llamadas simultáneas sobre receptores iguales o distintos.",
+                      "description": "Comprende cómo un método de instancia `synchronized` adquiere el monitor de `this` y qué ocurre con llamadas simultáneas sobre el mismo objeto o sobre objetos distintos.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20136,7 +20136,7 @@
                     {
                       "id": "U5117",
                       "title": "Método sincronizado estático",
-                      "description": "Identificar el objeto Class de la clase declarante y distinguirlo de los monitores de sus instancias.",
+                      "description": "Identifica el monitor de un método `static synchronized`: el objeto `Class` de la clase que declara el método, que es distinto de los monitores de sus instancias.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20148,7 +20148,7 @@
                     {
                       "id": "U5118",
                       "title": "Visibilidad mediante el mismo monitor",
-                      "description": "Deducir qué escrituras preceden a una adquisición posterior tras liberar el monitor y por qué proteger solo un lado no basta.",
+                      "description": "Comprueba cómo liberar un monitor establece happens-before con una adquisición posterior de ese mismo monitor, haciendo visibles las escrituras previas. Usar monitores distintos o proteger solo un lado no establece esa relación.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20160,7 +20160,7 @@
                     {
                       "id": "U5119",
                       "title": "Reentrancia intrínseca",
-                      "description": "Seguir adquisiciones anidadas por el mismo hilo y la liberación automática al salir normal o excepcionalmente de cada bloque.",
+                      "description": "Descubre cómo un hilo puede adquirir repetidamente el mismo monitor y cómo cada salida normal o excepcional libera automáticamente la adquisición correspondiente.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20173,7 +20173,7 @@
                     {
                       "id": "U5120",
                       "title": "Sección crítica compuesta",
-                      "description": "Delimitar una única exclusión para comprobar y actualizar un invariante sin dejar ventanas entre pasos.",
+                      "description": "Protege con una única sección crítica una secuencia de comprobar y actualizar un invariante, evitando que otro hilo intervenga entre esos pasos.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20191,7 +20191,7 @@
                     {
                       "id": "U5121",
                       "title": "Espera con Object.wait",
-                      "description": "Verificar la posesión del monitor y determinar cuál libera wait y cuál debe recuperar antes de regresar o lanzar InterruptedException.",
+                      "description": "Comprende que `wait()` exige poseer el monitor del receptor y libera todas las adquisiciones reentrantes de ese monitor durante la espera. Antes de retornar o lanzar `InterruptedException`, debe recuperarlas.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20204,7 +20204,7 @@
                     {
                       "id": "U5122",
                       "title": "Posesión del monitor al señalizar",
-                      "description": "Identificar IllegalMonitorStateException al invocar wait, notify o notifyAll sin poseer el monitor del receptor aunque se posea otro.",
+                      "description": "Reconoce cuándo `wait()`, `notify()` y `notifyAll()` lanzan `IllegalMonitorStateException` por invocarse sin poseer el monitor del receptor, aunque el hilo posea otro.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20216,7 +20216,7 @@
                     {
                       "id": "U5123",
                       "title": "Sleep frente a wait",
-                      "description": "Identificar qué monitor conserva el hilo durante sleep y cuáles permanecen adquiridos al esperar sobre otro objeto con wait.",
+                      "description": "Compara `Thread.sleep()`, que no libera monitores, con `Object.wait()`, que libera el monitor del receptor pero conserva los demás monitores adquiridos.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20228,7 +20228,7 @@
                     {
                       "id": "U5124",
                       "title": "Interrupción y conservación del monitor",
-                      "description": "Determinar por qué interrumpir una tarea virtual que duerme dentro de synchronized no transfiere el monitor antes de abandonar la sección.",
+                      "description": "Comprende por qué interrumpir un hilo virtual que ejecuta `sleep()` dentro de `synchronized` no libera su monitor por sí mismo; debe abandonar la sección crítica.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20241,7 +20241,7 @@
                     {
                       "id": "U5125",
                       "title": "Notificación individual",
-                      "description": "Determinar qué hilo puede seleccionar notify y por qué el notificador conserva el monitor hasta liberarlo.",
+                      "description": "Utiliza `notify()` para despertar a uno de los hilos en espera, sin controlar cuál se selecciona ni entregar inmediatamente el monitor al notificado.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20253,7 +20253,7 @@
                     {
                       "id": "U5126",
                       "title": "Notificación colectiva",
-                      "description": "Distinguir despertar a todos con notifyAll de garantizar el orden de readquisición o el cumplimiento de cada condición.",
+                      "description": "Distingue despertar a todos los hilos en espera con `notifyAll()` de garantizar el orden de readquisición del monitor o que todas sus condiciones se cumplan.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20265,7 +20265,7 @@
                     {
                       "id": "U5127",
                       "title": "Espera protegida por un bucle",
-                      "description": "Determinar por qué se vuelve a comprobar la condición bajo el monitor tras despertares espurios o cambios realizados por otros hilos.",
+                      "description": "Utiliza un bucle `while` para comprobar la condición protegida antes y después de `wait()`, porque puede haber despertares espurios o cambios de estado antes de recuperar el monitor.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20289,7 +20289,7 @@
                     {
                       "id": "U5128",
                       "title": "Publicación con volatile",
-                      "description": "Trazar la relación entre escritura y lectura posterior del mismo campo volatile y las escrituras ordinarias que quedan visibles.",
+                      "description": "Sigue la relación happens-before entre una escritura en un campo `volatile` y toda lectura posterior del mismo campo, e identifica cómo se propaga la visibilidad de las escrituras ordinarias previas.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20301,7 +20301,7 @@
                     {
                       "id": "U5129",
                       "title": "Límites de volatile",
-                      "description": "Demostrar por intercalación por qué volatile no hace atómicos el incremento ni una secuencia de comprobar y actuar.",
+                      "description": "Comprueba mediante una intercalación por qué `volatile` no convierte un incremento ni una secuencia de comprobar y actuar en una operación atómica.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20314,7 +20314,7 @@
                     {
                       "id": "U5130",
                       "title": "Terminación por indicador compartido",
-                      "description": "Distinguir la visibilidad de una solicitud de parada mediante volatile de la necesidad de despertar un hilo detenido en una espera interrumpible.",
+                      "description": "Utiliza un indicador `volatile` para comunicar una solicitud de parada y distingue esa garantía de visibilidad de la necesidad de interrumpir una espera que impide consultar el indicador.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20327,7 +20327,7 @@
                     {
                       "id": "U5131",
                       "title": "Referencia volatile",
-                      "description": "Distinguir la publicación de una referencia de la sincronización de cambios posteriores en sus campos o elementos.",
+                      "description": "Comprende por qué publicar una referencia `volatile` no vuelve automáticamente seguros los cambios posteriores en los campos o elementos del objeto referenciado.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20339,7 +20339,7 @@
                     {
                       "id": "U5132",
                       "title": "Publicación segura de objetos",
-                      "description": "Evaluar la transferencia de un objeto completamente inicializado mediante referencia volatile o acceso protegido por el mismo monitor.",
+                      "description": "Evalúa cómo publicar un objeto completamente inicializado mediante una referencia `volatile` o mediante accesos protegidos por el mismo monitor.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20353,7 +20353,7 @@
                     {
                       "id": "U5133",
                       "title": "Atomicidad de valores de 64 bits",
-                      "description": "Distinguir las garantías de lectura y escritura de long y double ordinarios de las exigidas para volatile por el modelo de memoria.",
+                      "description": "Comprende que la especificación permite dividir lecturas y escrituras ordinarias de `long` y `double` en dos mitades de 32 bits, mientras las de estos campos `volatile` deben ser atómicas. No asumas que una JVM concreta necesariamente divide las operaciones.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -20369,7 +20369,7 @@
                     {
                       "id": "U5134",
                       "title": "Liberación explícita del bloqueo",
-                      "description": "Situar lock antes de try y unlock en finally para liberar solo una adquisición efectiva con garantías de memoria equivalentes al monitor.",
+                      "description": "Adquiere el `Lock` con `lock()` antes del `try` y libéralo con `unlock()` en `finally`. Comprende las garantías de memoria de una adquisición y liberación exitosas, equivalentes a las de un monitor.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20382,7 +20382,7 @@
                     {
                       "id": "U5135",
                       "title": "Propiedad de ReentrantLock",
-                      "description": "Determinar cuántas liberaciones necesita el propietario tras reentrar y reconocer un unlock sin posesión.",
+                      "description": "Sigue las adquisiciones reentrantes de `ReentrantLock` y sus correspondientes llamadas a `unlock()`. Reconoce `IllegalMonitorStateException` si intenta liberarlo un hilo que no lo posee.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20395,7 +20395,7 @@
                     {
                       "id": "U5136",
                       "title": "Adquisición inmediata",
-                      "description": "Seguir las ramas de tryLock sin espera y detectar una liberación indebida si devuelve false.",
+                      "description": "Utiliza `tryLock()` para intentar adquirir un bloqueo sin esperar y ejecuta `unlock()` únicamente si la llamada tuvo éxito.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20407,7 +20407,7 @@
                     {
                       "id": "U5137",
                       "title": "Adquisición con plazo",
-                      "description": "Distinguir éxito, expiración e interrupción de tryLock con tiempo máximo.",
+                      "description": "Utiliza `tryLock(tiempo, unidad)` para esperar un bloqueo durante un plazo limitado y distingue adquisición exitosa, expiración e interrupción.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20420,7 +20420,7 @@
                     {
                       "id": "U5138",
                       "title": "Espera interrumpible de un bloqueo",
-                      "description": "Comparar la respuesta a interrupt de lockInterruptibly y lock durante la contención.",
+                      "description": "Compara `lockInterruptibly()`, que permite abandonar la espera lanzando `InterruptedException`, con `ReentrantLock.lock()`, que no cancela la adquisición por una interrupción.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20433,7 +20433,7 @@
                     {
                       "id": "U5139",
                       "title": "Condiciones explícitas",
-                      "description": "Relacionar newCondition con su ReentrantLock y seguir la liberación y readquisición de await en un bucle.",
+                      "description": "Crea una `Condition` mediante `newCondition()` y comprende cómo `await()` libera y recupera su `ReentrantLock` mientras compruebas una condición en un bucle.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20446,7 +20446,7 @@
                     {
                       "id": "U5140",
                       "title": "Señalización selectiva",
-                      "description": "Determinar qué conjunto de espera recibe signal o signalAll cuando varias condiciones comparten un bloqueo.",
+                      "description": "Comprende que `signal()` y `signalAll()` actúan sobre los hilos que esperan en una `Condition` concreta, no en todas las condiciones del mismo bloqueo. La señal no libera el bloqueo del hilo que la emite.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20470,7 +20470,7 @@
                     {
                       "id": "U5141",
                       "title": "Contador atómico",
-                      "description": "Distinguir el resultado anterior o posterior de getAndIncrement, incrementAndGet y sus variantes de suma en AtomicInteger y AtomicLong.",
+                      "description": "Distingue el valor anterior del posterior al utilizar `getAndIncrement()`, `incrementAndGet()` y sus variantes de suma en `AtomicInteger` y `AtomicLong`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20482,7 +20482,7 @@
                     {
                       "id": "U5142",
                       "title": "Comparación e intercambio",
-                      "description": "Predecir el cambio y el booleano de compareAndSet en AtomicBoolean, AtomicInteger y AtomicReference usando identidad para referencias.",
+                      "description": "Utiliza `compareAndSet()` en `AtomicBoolean`, `AtomicInteger` y `AtomicReference` para realizar una actualización condicional y predecir su resultado booleano; en referencias se compara identidad.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20494,7 +20494,7 @@
                     {
                       "id": "U5143",
                       "title": "Transición condicional con CAS",
-                      "description": "Trazar el reintento tras compareAndSet fallido recalculando el valor propuesto desde una lectura actualizada.",
+                      "description": "Sigue un bucle de comparación e intercambio (CAS) que vuelve a leer el valor y recalcula la actualización propuesta cuando falla `compareAndSet()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20506,7 +20506,7 @@
                     {
                       "id": "U5144",
                       "title": "Reintento de una actualización",
-                      "description": "Identificar por qué updateAndGet o getAndUpdate pueden evaluar varias veces una función y exigir que no produzca efectos laterales.",
+                      "description": "Comprende por qué `updateAndGet()` y `getAndUpdate()` pueden volver a evaluar una función tras una actualización competidora, y evita funciones con efectos secundarios.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20519,7 +20519,7 @@
                     {
                       "id": "U5145",
                       "title": "Elección entre CAS y bloqueo",
-                      "description": "Determinar cuándo una transición atómica de una variable basta y cuándo varias actualizaciones independientes dejan un invariante expuesto.",
+                      "description": "Distingue una transición atómica sobre una variable que puede resolverse mediante CAS de un invariante entre varias variables que necesita coordinación adicional.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20538,7 +20538,7 @@
                     {
                       "id": "U5146",
                       "title": "Interbloqueo",
-                      "description": "Reconstruir un ciclo de espera por dos recursos y comprobar si un orden global de adquisición rompe el ciclo.",
+                      "description": "Reconstruye un interbloqueo (deadlock) entre dos hilos que esperan recursos mutuamente y comprueba cómo un orden global de adquisición puede evitar ese ciclo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20550,7 +20550,7 @@
                     {
                       "id": "U5147",
                       "title": "Livelock",
-                      "description": "Detectar reintentos activos en los que los participantes ceden repetidamente sin completar la operación.",
+                      "description": "Reconoce un livelock cuando varios hilos siguen activos y ceden o reintentan repetidamente sin lograr completar su operación.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20562,7 +20562,7 @@
                     {
                       "id": "U5148",
                       "title": "Inanición",
-                      "description": "Reconocer la falta prolongada de acceso de un participante y los límites de la equidad de ReentrantLock ante tryLock sin plazo.",
+                      "description": "Reconoce la inanición cuando un hilo carece de acceso durante un tiempo prolongado. Incluso un `ReentrantLock` equitativo permite que `tryLock()` sin plazo adquiera el bloqueo sin respetar a los hilos que esperan.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20580,7 +20580,7 @@
                     {
                       "id": "U5149",
                       "title": "Permisos de Semaphore",
-                      "description": "Limitar operaciones simultáneas con acquire y release y evitar liberar permisos no adquiridos tras una interrupción.",
+                      "description": "Utiliza `Semaphore.acquire()` y `release()` para limitar operaciones simultáneas y evita devolver un permiso que no adquiriste si se interrumpe la espera.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -20591,7 +20591,7 @@
                     {
                       "id": "U5150",
                       "title": "Cuenta regresiva con CountDownLatch",
-                      "description": "Identificar qué acciones desbloquea alcanzar cero con countDown y por qué el contador no se reinicia.",
+                      "description": "Coordina la finalización de varias tareas con `CountDownLatch` mediante `countDown()` y `await()`. Comprende por qué alcanzar cero libera las esperas y el contador no puede reiniciarse.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -20602,7 +20602,7 @@
                     {
                       "id": "U5151",
                       "title": "Rondas de CyclicBarrier",
-                      "description": "Determinar cuándo se completa una generación de await y cómo afecta una interrupción a los otros participantes de la barrera.",
+                      "description": "Comprende cómo `CyclicBarrier.await()` coordina generaciones reutilizables de participantes y por qué, si una interrupción rompe la generación, los demás que esperan pueden recibir `BrokenBarrierException`.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -20630,7 +20630,7 @@
                     {
                       "id": "U5201",
                       "title": "Seguridad de métodos y secuencias",
-                      "description": "Determinar si una secuencia de comprobación y actualización se puede intercalar con otra llamada aunque cada operación individual sea segura.",
+                      "description": "Comprende por qué dos operaciones individualmente seguras para varios hilos pueden formar una secuencia insegura si otro hilo interviene entre la comprobación y la actualización.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -20643,7 +20643,7 @@
                     {
                       "id": "U5202",
                       "title": "Transferencia mediante una colección concurrente",
-                      "description": "Determinar qué acciones anteriores a insertar un objeto preceden a su acceso o retirada posterior desde otro hilo.",
+                      "description": "Identifica qué acciones previas a insertar un objeto en una colección concurrente se hacen visibles para el hilo que accede posteriormente a ese objeto o lo retira.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20655,7 +20655,7 @@
                     {
                       "id": "U5203",
                       "title": "Recorrido débilmente consistente",
-                      "description": "Distinguir la tolerancia a cambios durante el recorrido de una instantánea fija y de un iterador fail-fast.",
+                      "description": "Distingue una iteración débilmente consistente, que puede reflejar algunos cambios concurrentes sin lanzar `ConcurrentModificationException`, de una instantánea fija y de un iterador fail-fast.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -20673,7 +20673,7 @@
                     {
                       "id": "U5204",
                       "title": "Envoltorios sincronizados de Collections",
-                      "description": "Identificar el monitor y la vía de acceso que deben compartir los usuarios de synchronizedList, synchronizedSet y synchronizedMap.",
+                      "description": "Utiliza `Collections.synchronizedList()`, `synchronizedSet()` y `synchronizedMap()` y reconoce por qué todos los usuarios deben acceder mediante el envoltorio sincronizado y utilizar el monitor correspondiente.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20686,7 +20686,7 @@
                     {
                       "id": "U5205",
                       "title": "Iteración con bloqueo externo",
-                      "description": "Delimitar el bloqueo que cubre la creación y el consumo del iterador de una colección envuelta incluso en for-each.",
+                      "description": "Protege todo el recorrido de una colección sincronizada mediante `synchronized` sobre el envoltorio: obtén y consume el iterador dentro de la misma sección, también si utilizas for-each.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20699,7 +20699,7 @@
                     {
                       "id": "U5206",
                       "title": "Vistas de mapas sincronizados",
-                      "description": "Elegir el envoltorio del mapa como monitor al recorrer keySet, values o entrySet en lugar de bloquear la vista.",
+                      "description": "Recorre `keySet()`, `values()` o `entrySet()` de un mapa sincronizado utilizando como monitor el envoltorio del mapa, no la vista individual.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20724,7 +20724,7 @@
                     {
                       "id": "U5207",
                       "title": "Contrato de ConcurrentHashMap",
-                      "description": "Relacionar la prohibición de claves y valores null con la detección de ausencia sin asumir orden de recorrido.",
+                      "description": "Comprende por qué `ConcurrentHashMap` no admite claves ni valores `null`, lo que permite distinguir una asociación presente de la ausencia sin garantizar un orden de recorrido.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -20737,7 +20737,7 @@
                     {
                       "id": "U5208",
                       "title": "Inserción atómica por clave",
-                      "description": "Deducir qué hilo instala el valor con putIfAbsent y qué reciben los demás al competir por la misma clave inicialmente ausente.",
+                      "description": "Utiliza `putIfAbsent()` para competir por una misma clave inicialmente ausente y determina qué valor se instala y qué resultado recibe cada hilo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20750,7 +20750,7 @@
                     {
                       "id": "U5209",
                       "title": "Cambios condicionales de ConcurrentMap",
-                      "description": "Validar la asociación esperada y el resultado de remove o replace condicional sin separar la comprobación de la escritura.",
+                      "description": "Utiliza `ConcurrentMap.remove(clave, valor)` y `replace()` condicional para comprobar y modificar una asociación de forma atómica en lugar de separar las operaciones.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20764,7 +20764,7 @@
                     {
                       "id": "U5210",
                       "title": "Inicialización en ConcurrentHashMap",
-                      "description": "Determinar cuándo se ejecuta la función de computeIfAbsent y por qué un resultado null o un fallo permite otro intento posterior.",
+                      "description": "Comprende que `ConcurrentHashMap.computeIfAbsent()` ejecuta la función una vez por invocación si la clave está ausente, y que devolver `null` o lanzar una excepción deja abierta la posibilidad de otro intento posterior.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20777,7 +20777,7 @@
                     {
                       "id": "U5211",
                       "title": "Recomputación atómica por clave",
-                      "description": "Determinar cuándo compute y computeIfPresent de ConcurrentHashMap invocan la función exactamente una vez por llamada según la presencia de la clave.",
+                      "description": "Compara `ConcurrentHashMap.compute()`, cuya función se invoca exactamente una vez por llamada, con `computeIfPresent()`, que la invoca una vez si existe la clave y no la invoca si está ausente. La actualización es atómica por clave.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20790,7 +20790,7 @@
                     {
                       "id": "U5212",
                       "title": "Actualización recursiva de ConcurrentHashMap",
-                      "description": "Reconocer la prohibición de modificar el mismo mapa desde la función de cálculo y cuándo una recursión detectable provoca IllegalStateException.",
+                      "description": "Reconoce la restricción de no modificar el mismo `ConcurrentHashMap` desde una función de cálculo y el `IllegalStateException` que puede producir una actualización recursiva detectable que impediría completar el cálculo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20802,7 +20802,7 @@
                     {
                       "id": "U5213",
                       "title": "Fusión concurrente",
-                      "description": "Seguir merge como actualización atómica de una asociación y determinar el efecto de un resultado de fusión nulo.",
+                      "description": "Utiliza `ConcurrentHashMap.merge()` para actualizar atómicamente una asociación y reconoce cuándo un resultado de fusión `null` elimina la clave.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20815,7 +20815,7 @@
                     {
                       "id": "U5214",
                       "title": "Estado global de ConcurrentHashMap",
-                      "description": "Distinguir la garantía por clave de size, isEmpty, putAll o una iteración sin instantánea global durante actualizaciones.",
+                      "description": "Distingue la atomicidad de operaciones por clave de los resultados transitorios de `size()` e `isEmpty()`, y de operaciones como `putAll()` o recorridos que no proporcionan una instantánea global durante actualizaciones.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -20828,7 +20828,7 @@
                     {
                       "id": "U5215",
                       "title": "Lectura de una clave publicada",
-                      "description": "Relacionar un resultado no nulo de get en ConcurrentHashMap con la actualización de esa clave que produjo el valor sin extender la garantía a otras entradas.",
+                      "description": "Comprende cómo una consulta `get()` no nula de `ConcurrentHashMap` queda relacionada mediante happens-before con la actualización de esa clave que produjo el valor, sin extenderlo a otras asociaciones.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -20841,7 +20841,7 @@
                     {
                       "id": "U5216",
                       "title": "Valores mutables compartidos",
-                      "description": "Separar la publicación segura del valor en un mapa concurrente de las mutaciones posteriores que requieren coordinación propia.",
+                      "description": "Distingue publicar con seguridad un objeto mutable en un mapa concurrente de modificar después su estado interno, que puede necesitar sincronización propia.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20854,7 +20854,7 @@
                     {
                       "id": "U5217",
                       "title": "Suma concurrente por clave",
-                      "description": "Contrastar get seguido de put con una única llamada a merge para acumular contadores sin perder actualizaciones concurrentes de la misma clave.",
+                      "description": "Compara acumular un contador mediante `get()` seguido de `put()` con hacerlo mediante una sola llamada atómica a `merge()`, evitando perder incrementos de la misma clave.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20872,7 +20872,7 @@
                     {
                       "id": "U5218",
                       "title": "ConcurrentSkipListMap",
-                      "description": "Resolver consultas por orden natural o comparador con claves y valores no nulos y reconocer el carácter débilmente consistente de sus recorridos.",
+                      "description": "Utiliza `ConcurrentSkipListMap` para mantener asociaciones ordenadas por clave y comprende el rechazo de `null` y la consistencia débil de sus recorridos.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -20885,7 +20885,7 @@
                     {
                       "id": "U5219",
                       "title": "Reintentos en mapas ordenados concurrentes",
-                      "description": "Distinguir la garantía por invocación de las funciones de compute y merge en ConcurrentHashMap de su posible reevaluación en ConcurrentSkipListMap.",
+                      "description": "Contrasta la garantía por invocación de las funciones de cálculo de `ConcurrentHashMap` con las funciones de `compute()` y `merge()` de `ConcurrentSkipListMap`, que pueden volver a evaluarse ante modificaciones concurrentes.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20899,7 +20899,7 @@
                     {
                       "id": "U5220",
                       "title": "ConcurrentSkipListSet",
-                      "description": "Determinar unicidad por comparación, navegación y rechazo de null aun con un comparador tolerante.",
+                      "description": "Utiliza `ConcurrentSkipListSet` para mantener elementos únicos según su comparación, realizar consultas de navegación y reconocer que rechaza `null` aunque su comparador lo acepte.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -20923,7 +20923,7 @@
                     {
                       "id": "U5221",
                       "title": "Instantánea de CopyOnWriteArrayList",
-                      "description": "Determinar qué referencias conserva un iterador creado antes de una escritura y por qué puede observar cambios internos en objetos mutables.",
+                      "description": "Comprende que el iterador de `CopyOnWriteArrayList` conserva las referencias presentes al crearse, sin reflejar posteriores sustituciones en la lista, pero puede observar cambios internos en los objetos compartidos.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -20936,7 +20936,7 @@
                     {
                       "id": "U5222",
                       "title": "Iterador de solo lectura",
-                      "description": "Identificar remove, set y add no admitidos por los iteradores de copia en escritura aunque se pueda modificar la lista directamente.",
+                      "description": "Identifica por qué los iteradores de copia en escritura rechazan `remove()`, `set()` y `add()`, aunque la lista permita modificaciones directas.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -20949,7 +20949,7 @@
                     {
                       "id": "U5223",
                       "title": "Inserción sin duplicar en una lista compartida",
-                      "description": "Contrastar addIfAbsent con la secuencia contains y add ante dos inserciones concurrentes.",
+                      "description": "Compara `CopyOnWriteArrayList.addIfAbsent()` con la secuencia `contains()` seguida de `add()` cuando dos hilos intentan insertar el mismo elemento.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -20961,7 +20961,7 @@
                     {
                       "id": "U5224",
                       "title": "CopyOnWriteArraySet",
-                      "description": "Relacionar unicidad, orden de adición, admisión de null y recorrido por instantánea con el coste de copiar en cada cambio efectivo.",
+                      "description": "Descubre cómo `CopyOnWriteArraySet` combina unicidad, orden de adición, admisión de `null` y recorridos por instantánea, a cambio de copiar el almacenamiento en cada modificación efectiva.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -20974,7 +20974,7 @@
                     {
                       "id": "U5225",
                       "title": "Selección por frecuencia de escritura",
-                      "description": "Elegir entre iteración por instantánea y recorrido débilmente consistente según la frecuencia de escritura y el coste de conservar referencias antiguas.",
+                      "description": "Elige una colección concurrente según la frecuencia de escrituras y la necesidad de recorrer instantáneas, considerando el coste de copiar y conservar referencias anteriores.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -20992,7 +20992,7 @@
                     {
                       "id": "U5226",
                       "title": "ConcurrentLinkedQueue",
-                      "description": "Seguir la extracción FIFO con poll y distinguir su null de un elemento almacenado sin usar size para reservar una retirada.",
+                      "description": "Utiliza `ConcurrentLinkedQueue.poll()` para retirar elementos en orden FIFO y reconoce que un resultado `null` significa ausencia, sin utilizar `size()` como reserva de una retirada futura.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21005,7 +21005,7 @@
                     {
                       "id": "U5227",
                       "title": "ConcurrentLinkedDeque",
-                      "description": "Resolver operaciones concurrentes en ambos extremos sin suponer capacidad fija, elementos nulos ni espera por disponibilidad.",
+                      "description": "Utiliza `ConcurrentLinkedDeque` para insertar y extraer elementos concurrentemente desde ambos extremos, sin asumir capacidad fija, admisión de `null` ni espera por disponibilidad.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21030,7 +21030,7 @@
                     {
                       "id": "U5228",
                       "title": "Inserción con BlockingQueue",
-                      "description": "Distinguir excepción, false y espera de add, offer y put cuando se agota la capacidad y reconocer el rechazo de null.",
+                      "description": "Compara `add()`, que puede lanzar `IllegalStateException` si no hay espacio, `offer()`, que devuelve `false`, y `put()`, que espera espacio disponible en una `BlockingQueue` acotada. Ninguna admite `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -21043,7 +21043,7 @@
                     {
                       "id": "U5229",
                       "title": "Consumo con take",
-                      "description": "Determinar cuándo take espera por un elemento o responde a interrupción frente a remove y poll inmediatos.",
+                      "description": "Utiliza `take()` para esperar un elemento disponible y distingue su respuesta a una interrupción de las extracciones inmediatas con `remove()` y `poll()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -21056,7 +21056,7 @@
                     {
                       "id": "U5230",
                       "title": "Operaciones con tiempo máximo",
-                      "description": "Interpretar false de offer y null de poll con plazo sin confundir expiración con InterruptedException.",
+                      "description": "Utiliza las variantes de `offer()` y `poll()` con plazo para esperar espacio o elementos durante un tiempo limitado, distinguiendo expiración de `InterruptedException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -21069,7 +21069,7 @@
                     {
                       "id": "U5231",
                       "title": "Capacidad de implementaciones FIFO",
-                      "description": "Comparar la capacidad obligatoria de ArrayBlockingQueue con la explícita o predeterminada de LinkedBlockingQueue sin tratar remainingCapacity como reserva.",
+                      "description": "Compara la capacidad obligatoria de `ArrayBlockingQueue` con la capacidad explícita o predeterminada de `LinkedBlockingQueue`, sin considerar `remainingCapacity()` una reserva garantizada.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21081,7 +21081,7 @@
                     {
                       "id": "U5232",
                       "title": "Prioridad en una cola bloqueante",
-                      "description": "Distinguir la espera de consumidores en PriorityBlockingQueue de la presión por capacidad de una cola acotada y separar prioridad de orden de iteración.",
+                      "description": "Comprende cómo `PriorityBlockingQueue` permite esperar por elementos según su prioridad sin imponer un límite fijo de capacidad y sin garantizar que su iterador recorra en orden de prioridad.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21094,7 +21094,7 @@
                     {
                       "id": "U5233",
                       "title": "Entrega directa en SynchronousQueue",
-                      "description": "Determinar cuándo pueden completarse put y take sin espacio interno para almacenar elementos.",
+                      "description": "Comprende por qué `SynchronousQueue` no tiene capacidad interna: `put()` y `take()` realizan una entrega directa cuando se encuentran un productor y un consumidor.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21106,7 +21106,7 @@
                     {
                       "id": "U5234",
                       "title": "Operaciones de BlockingDeque",
-                      "description": "Traducir put, take, offer y poll a extremos de LinkedBlockingDeque y elegir las variantes First o Last adecuadas.",
+                      "description": "Utiliza `LinkedBlockingDeque` para insertar o retirar elementos con espera en cualquiera de sus extremos y relaciona las operaciones heredadas de cola con las variantes `First` y `Last`.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21125,7 +21125,7 @@
                     {
                       "id": "U5235",
                       "title": "Presión por capacidad limitada",
-                      "description": "Trazar cuándo progresa o espera cada participante al intercambiar elementos mediante una cola acotada sin mantener un bloqueo externo.",
+                      "description": "Sigue el progreso de productores y consumidores que comparten una cola acotada y reconoce cuándo deben esperar por espacio o elementos sin mantener un bloqueo externo.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -21138,7 +21138,7 @@
                     {
                       "id": "U5236",
                       "title": "Terminación de consumidores",
-                      "description": "Verificar si una política de interrupción o de marcadores no nulos permite terminar a todos los consumidores sin abandonar tareas previstas.",
+                      "description": "Evalúa cómo terminar todos los consumidores mediante interrupciones o marcadores de finalización no nulos, sin abandonar trabajo que todavía deba procesarse.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC2"
@@ -21153,7 +21153,7 @@
               ]
             }
           ],
-          "scope": "ConcurrentHashMap, ConcurrentSkipListMap/Set, CopyOnWriteArrayList/Set, ConcurrentLinkedQueue/Deque y BlockingQueue/BlockingDeque con implementaciones representativas; contratos de null, orden, iteración débilmente consistente o instantánea, operaciones atómicas por clave, putIfAbsent, compute y merge según implementación. put/take, offer/poll con timeout, productor-consumidor; Collections.synchronized* y sincronización externa al iterar según contrato. Diferenciar seguridad individual de operaciones compuestas y garantías de consistencia de memoria; elegir implementación según patrón de acceso. Contratos generales en M36–M42."
+          "scope": "Elige colecciones seguras para varios hilos según sus garantías de orden, valores nulos, consistencia de iteración y operaciones atómicas. Explora mapas concurrentes, colecciones de copia en escritura, colas concurrentes y bloqueantes, envoltorios sincronizados y el patrón productor-consumidor. Distingue publicar referencias de proteger mutaciones posteriores y operaciones individuales de secuencias compuestas. Aplica los contratos de M36–M42."
         },
         {
           "id": "M53",
@@ -21170,7 +21170,7 @@
                     {
                       "id": "U5301",
                       "title": "Fuente potencialmente paralela",
-                      "description": "Distinguir Collection.parallelStream de stream y comprobar el modo con isParallel sin inferir cuántos hilos intervendrán.",
+                      "description": "Compara `Collection.parallelStream()` con `stream()` y consulta `isParallel()` para conocer el modo del pipeline, sin deducir cuántos hilos participarán.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -21183,7 +21183,7 @@
                     {
                       "id": "U5302",
                       "title": "Modo efectivo del pipeline",
-                      "description": "Determinar qué modo rige la evaluación completa tras encadenar parallel y sequential antes de la terminal.",
+                      "description": "Determina qué modo utiliza todo el pipeline según la última llamada a `parallel()` o `sequential()` realizada antes de la operación terminal.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -21196,7 +21196,7 @@
                     {
                       "id": "U5303",
                       "title": "Relajación del orden con unordered",
-                      "description": "Distinguir quitar una restricción de encuentro de mezclar elementos o cambiar el modo de procesamiento.",
+                      "description": "Comprende por qué `unordered()` elimina la obligación de respetar el orden de encuentro, pero no mezcla deliberadamente los elementos ni cambia por sí solo el modo de procesamiento.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -21215,7 +21215,7 @@
                     {
                       "id": "U5304",
                       "title": "División con Spliterator",
-                      "description": "Interpretar trySplit, estimateSize y el reparto de prefijos de una fuente ORDERED sin asumir divisiones iguales.",
+                      "description": "Comprende cómo `Spliterator.trySplit()` devuelve una partición o `null` si no puede dividirla, y cómo `estimateSize()` estima el tamaño restante. Para una fuente `ORDERED`, la partición devuelta es un prefijo estricto.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -21225,7 +21225,7 @@
                     {
                       "id": "U5305",
                       "title": "Características de la fuente",
-                      "description": "Distinguir SIZED de SUBSIZED al evaluar qué tamaños de las particiones se conocen exactamente.",
+                      "description": "Distingue `SIZED`, que indica un tamaño exacto bajo las condiciones del contrato, de `SUBSIZED`, que garantiza que las particiones obtenidas también son `SIZED` y `SUBSIZED`.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -21235,7 +21235,7 @@
                     {
                       "id": "U5306",
                       "title": "Relación con ForkJoinPool",
-                      "description": "Separar el mecanismo habitual de reparto del JDK de una garantía contractual de grupo, hilo o grado de paralelismo.",
+                      "description": "Relaciona el procesamiento paralelo habitual del JDK con `ForkJoinPool`, sin asumir que la API de streams garantiza un grupo, hilo o grado de paralelismo concreto.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -21258,7 +21258,7 @@
                     {
                       "id": "U5307",
                       "title": "Orden de las acciones terminales",
-                      "description": "Determinar la precedencia entre acciones de forEachOrdered sin exigir que compartan hilo ni que las etapas previas se ejecuten en orden.",
+                      "description": "Comprende que `forEachOrdered()` ejecuta las acciones terminales en el orden de encuentro, si existe, y establece happens-before entre una acción y la siguiente, sin exigir el mismo hilo ni ordenar la ejecución de etapas previas.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21272,7 +21272,7 @@
                     {
                       "id": "U5308",
                       "title": "Selección paralela de un elemento",
-                      "description": "Distinguir el primer resultado disponible de una partición del primer elemento global exigido por findFirst y evaluar el efecto de unordered.",
+                      "description": "Compara `findAny()`, que puede devolver cualquier elemento disponible, con `findFirst()`, que respeta el primer elemento del orden de encuentro si está definido. Reconoce el efecto de `unordered()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -21285,7 +21285,7 @@
                     {
                       "id": "U5309",
                       "title": "Trabajo en curso al cortocircuitar",
-                      "description": "Distinguir el resultado lógico de anyMatch o allMatch del número no garantizado de evaluaciones ya iniciadas.",
+                      "description": "Distingue el resultado lógico de `anyMatch()` y `allMatch()` de la cantidad de evaluaciones que pueden haberse iniciado en otras particiones antes del cortocircuito.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -21304,7 +21304,7 @@
                     {
                       "id": "U5310",
                       "title": "Estabilidad de distinct paralelo",
-                      "description": "Determinar qué representante debe sobrevivir a un empate por igualdad y el coste de conservar el primero al particionar.",
+                      "description": "Comprende que `distinct()` en un stream ordenado conserva el primer representante de cada grupo de elementos iguales. En paralelo, mantener esa estabilidad puede exigir una barrera de sincronización y memoria adicional.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -21317,7 +21317,7 @@
                     {
                       "id": "U5311",
                       "title": "Recorte de particiones",
-                      "description": "Identificar cuándo skip y limit deben respetar posiciones globales y qué elementos pueden elegirse sin orden de encuentro.",
+                      "description": "Identifica cuándo `skip()` y `limit()` deben respetar posiciones globales de una fuente ordenada y qué libertad de selección tienen en una fuente sin orden.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -21331,7 +21331,7 @@
                     {
                       "id": "U5312",
                       "title": "Prefijos y coordinación",
-                      "description": "Explicar por qué takeWhile y dropWhile sobre una fuente ordenada no pueden decidir un prefijo independiente por partición.",
+                      "description": "Descubre por qué `takeWhile()` y `dropWhile()` no pueden calcular prefijos independientes en cada partición cuando deben respetar el orden global del stream.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -21344,7 +21344,7 @@
                     {
                       "id": "U5313",
                       "title": "Restablecimiento de orden por sorted",
-                      "description": "Determinar qué orden introduce sorted tras unordered y qué se garantiza entre elementos empatados.",
+                      "description": "Comprende cómo `sorted()` establece un orden de comparación después de `unordered()`. Si la entrada ya no tiene orden de encuentro, no garantiza la estabilidad entre elementos que empatan.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -21357,7 +21357,7 @@
                     {
                       "id": "U5314",
                       "title": "Descomposición paralela y orden",
-                      "description": "Distinguir el orden de finalización de las particiones del orden preservado por flatMap y toList al consumir una fuente paralela ordenada.",
+                      "description": "Distingue el orden en que terminan las particiones del orden de encuentro que conservan `flatMap()` y `toList()` en un stream paralelo ordenado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -21377,7 +21377,7 @@
                     {
                       "id": "U5315",
                       "title": "Interferencia con la fuente paralela",
-                      "description": "Distinguir una fuente diseñada para modificación concurrente de una fuente ordinaria modificada desde el pipeline.",
+                      "description": "Comprueba por qué una fuente diseñada para modificaciones concurrentes tiene un contrato diferente del de una colección ordinaria modificada mientras el pipeline la procesa.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21391,7 +21391,7 @@
                     {
                       "id": "U5316",
                       "title": "Estado seguro y resultado variable",
-                      "description": "Detectar asignaciones no deterministas de índices mediante un contador atómico aunque no se pierdan incrementos.",
+                      "description": "Descubre por qué asignar índices mediante un `AtomicInteger` en un stream paralelo evita perder incrementos, pero no garantiza que cada elemento reciba siempre el mismo índice.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21405,7 +21405,7 @@
                     {
                       "id": "U5317",
                       "title": "Estado seguro frente a orden de encuentro",
-                      "description": "Distinguir inserciones seguras en una cola concurrente de la conservación del orden de la fuente al publicar desde forEach paralelo.",
+                      "description": "Distingue publicar elementos de forma segura en una cola concurrente mediante `forEach()` paralelo de conservar el orden de encuentro de la fuente.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21418,7 +21418,7 @@
                     {
                       "id": "U5318",
                       "title": "Acumulación externa insegura",
-                      "description": "Localizar una carrera al escribir desde forEach en un ArrayList compartido y distinguirla del orden final deseado.",
+                      "description": "Detecta la carrera de datos al añadir elementos desde `forEach()` paralelo a un `ArrayList` compartido y distingue la seguridad de escritura del orden del resultado.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21444,7 +21444,7 @@
                     {
                       "id": "U5319",
                       "title": "Identidad repetida por partición",
-                      "description": "Calcular la desviación al aplicar una semilla no neutra en varios resultados parciales.",
+                      "description": "Calcula cómo una identidad no neutra de `reduce()` puede introducir un sesgo cada vez que se utiliza para iniciar una reducción parcial.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -21457,7 +21457,7 @@
                     {
                       "id": "U5320",
                       "title": "Reagrupación en reduce paralelo",
-                      "description": "Comparar árboles de combinación y detectar cuándo una operación no asociativa permite resultados distintos.",
+                      "description": "Compara distintas agrupaciones de operandos durante `reduce()` paralelo y descubre por qué una operación no asociativa puede producir resultados diferentes.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -21470,7 +21470,7 @@
                     {
                       "id": "U5321",
                       "title": "Concatenación ordenada de parciales",
-                      "description": "Reconstruir el orden de segmentos al combinar una reducción asociativa no conmutativa sobre entradas concatenadas.",
+                      "description": "Sigue cómo combinar parciales de una concatenación ordenada conserva el orden de sus segmentos, aunque la operación sea asociativa y no conmutativa.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -21483,7 +21483,7 @@
                     {
                       "id": "U5322",
                       "title": "Compatibilidad al combinar parciales",
-                      "description": "Comparar una acumulación directa con la unión de resultados de otro tipo y revelar un combinador incorrecto que una ejecución secuencial podría no usar.",
+                      "description": "Comprueba la compatibilidad del acumulador y el combinador de una reducción paralela con tipos distintos, y detecta errores que una ejecución secuencial podría ocultar.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -21496,7 +21496,7 @@
                     {
                       "id": "U5323",
                       "title": "Alias de la identidad en paralelo",
-                      "description": "Detectar por qué compartir una identidad mutable entre particiones de reduce puede duplicar resultados aun con operaciones sincronizadas.",
+                      "description": "Descubre por qué compartir una identidad mutable entre particiones de `reduce()` puede duplicar o alterar resultados aunque las modificaciones estén sincronizadas.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -21515,7 +21515,7 @@
                     {
                       "id": "U5324",
                       "title": "Acumulación local con collect",
-                      "description": "Seguir la creación de contenedores independientes y la unión de parciales sin compartir una lista externa.",
+                      "description": "Sigue cómo `collect()` crea contenedores independientes para distintas particiones y combina sus resultados sin escribir en una lista externa compartida.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -21528,7 +21528,7 @@
                     {
                       "id": "U5325",
                       "title": "Confinamiento del colector ordinario",
-                      "description": "Justificar la seguridad de contenedores mutables no sincronizados cuando cada parcial queda confinado hasta combinarse.",
+                      "description": "Comprende por qué un `Collector` no concurrente puede utilizar contenedores mutables no sincronizados durante la reducción paralela: los parciales permanecen confinados por hilo durante la acumulación y se combinan después.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -21541,7 +21541,7 @@
                     {
                       "id": "U5326",
                       "title": "Condiciones de reducción concurrente",
-                      "description": "Determinar cuándo CONCURRENT permite acumular sobre un contenedor compartido según UNORDERED o la ausencia de orden de encuentro.",
+                      "description": "Identifica las condiciones de una reducción concurrente con `Stream.collect()`: stream paralelo, colector `CONCURRENT` y, además, colector `UNORDERED` o stream sin orden de encuentro.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21554,7 +21554,7 @@
                     {
                       "id": "U5327",
                       "title": "Finalización de parciales combinados",
-                      "description": "Determinar cuándo IDENTITY_FINISH permite omitir el finalizador sin otorgar seguridad concurrente ni alterar la exigencia de orden.",
+                      "description": "Comprende cómo `IDENTITY_FINISH` permite omitir el finalizador de un colector sin implicar que sea concurrente ni que pueda ignorar el orden.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -21566,7 +21566,7 @@
                     {
                       "id": "U5328",
                       "title": "Agrupación concurrente",
-                      "description": "Contrastar groupingByConcurrent y groupingBy en tipo de mapa, orden de valores y coste de combinar mapas parciales.",
+                      "description": "Compara `groupingByConcurrent()`, que produce un `ConcurrentMap` y no garantiza el orden de los valores agrupados, con `groupingBy()`, que puede necesitar fusionar mapas parciales y no garantiza el tipo de mapa.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21579,7 +21579,7 @@
                     {
                       "id": "U5329",
                       "title": "Agrupación concurrente con reducción posterior",
-                      "description": "Determinar cuándo se puede usar groupingByConcurrent con un colector posterior no concurrente y deducir el tipo de los valores agregados.",
+                      "description": "Utiliza `groupingByConcurrent()` con un colector posterior no concurrente, como `counting()` o `toList()`, y deduce el tipo de los valores agregados.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21591,7 +21591,7 @@
                     {
                       "id": "U5330",
                       "title": "Seguridad del valor agrupado",
-                      "description": "Distinguir la seguridad de la recolección con un colector posterior ordinario de la seguridad de modificar las listas resultantes desde varios hilos.",
+                      "description": "Distingue la seguridad durante la recolección con `groupingByConcurrent()` de la seguridad de modificar posteriormente las listas almacenadas desde varios hilos.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21604,7 +21604,7 @@
                     {
                       "id": "U5331",
                       "title": "Particiones booleanas en paralelo",
-                      "description": "Determinar cómo se combinan particiones parciales vacías y por qué partitioningBy conserva ambas claves sin requerir un mapa compartido concurrente.",
+                      "description": "Sigue cómo `partitioningBy()` combina particiones parciales, incluso vacías, y conserva las dos claves booleanas sin requerir un mapa concurrente compartido.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -21617,7 +21617,7 @@
                     {
                       "id": "U5332",
                       "title": "Mapa concurrente de resultados",
-                      "description": "Determinar el efecto de claves repetidas en toConcurrentMap y reconocer cuándo una fusión dependiente del orden produce resultados variables.",
+                      "description": "Utiliza `toConcurrentMap()` con una función de fusión para resolver claves duplicadas y comprende por qué un criterio dependiente del orden puede generar resultados variables en una reducción concurrente sin orden.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21643,7 +21643,7 @@
                     {
                       "id": "U5333",
                       "title": "Paralelismo de datos frente a espera",
-                      "description": "Distinguir el reparto de cálculo entre particiones del uso de hilos virtuales para muchas tareas bloqueantes independientes.",
+                      "description": "Distingue dividir cálculos entre particiones de un stream paralelo de utilizar hilos virtuales para atender muchas tareas independientes que pasan tiempo bloqueadas.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21656,7 +21656,7 @@
                     {
                       "id": "U5334",
                       "title": "Coste del procesamiento paralelo",
-                      "description": "Evaluar tamaño, facilidad de partición, reparto desigual del trabajo y coste de combinación sin garantizar aceleración.",
+                      "description": "Evalúa si conviene procesar en paralelo considerando el tamaño de la fuente, la facilidad de dividirla, el reparto desigual de trabajo y el coste de combinar resultados, sin asumir que siempre será más rápido.",
                       "kind": "E",
                       "objectiveIds": [
                         "CC3"
@@ -21670,7 +21670,7 @@
               ]
             }
           ],
-          "scope": "parallelStream, parallel, sequential, isParallel, orden de encuentro y unordered, forEach frente a forEachOrdered, findAny frente a findFirst, operaciones con estado y cortocircuito, partición del trabajo y Spliterator como profundización. Reutilizar contratos de reduce y collect de M47: identidad, asociatividad, compatibilidad, acumulación mutable y combinación. Colectores CONCURRENT, UNORDERED e IDENTITY_FINISH, groupingByConcurrent y toConcurrentMap; distinguir colectores concurrentes de reducción paralela no concurrente. No interferencia, funciones sin estado, efectos secundarios, seguridad de hilos, resultados no deterministas y límites de rendimiento; relación con ForkJoinPool sin asumir garantías de selección de pool por la API Stream. No confundir hilos virtuales con paralelismo de streams."
+          "scope": "Aprende a utilizar streams paralelos, controlar el modo de ejecución y el orden de encuentro y comprender cómo se divide el trabajo. Aplica los contratos de `reduce()` y `collect()` de M47, distingue colectores concurrentes y no concurrentes y evita interferencias, carreras y efectos secundarios problemáticos. Evalúa las garantías de resultados y el coste del paralelismo sin confundirlo con los hilos virtuales."
         }
       ]
     },
