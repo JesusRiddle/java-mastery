@@ -45,4 +45,7 @@ Evaluar las respuestas, explicar errores y proponer refuerzo si el usuario no de
 
 ## Mantenimiento
 
+- El temario y el visor se versionan de forma independiente con mayor.menor. La versión del temario está en curriculum.json (version) y solo cambia por modificaciones de contenidos, estructura, dependencias o correspondencia con objetivos. La versión del visor está en index.html (VIEWER_VERSION) y cambia con modificaciones del HTML, CSS o JavaScript del visor. Incrementar la menor para cambios compatibles y la mayor para incompatibles, reiniciando la menor a cero. Actualizar la referencia correspondiente en README.md; los cambios exclusivamente documentales no incrementan versiones.
+- La fase actual comprende ajustes visuales del visor. No modificar el temario ni los objetivos por ajustes de presentación; conservar la funcionalidad existente y no iniciar el estudio sin autorización.
+
 Mantener los cambios pequeños y revisables. No añadir infraestructura, aplicación web, dependencias ni registro de resultados personales fuera del esquema acordado. No almacenar secretos ni datos personales en este repositorio público.
