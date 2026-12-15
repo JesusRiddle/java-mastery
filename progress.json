@@ -1,5 +1,16 @@
 {
-  "lessons": {},
+  "lessons": {
+    "N01.M01.T01.S01.L01": {
+      "status": "understood",
+      "firstStudied": "2026-12-15",
+      "lastReviewed": "2026-12-15",
+      "nextReview": "2026-12-16",
+      "successfulReviews": 0,
+      "content": true
+    }
+  },
   "reviewHistory": [],
-  "firstStudyOrder": []
+  "firstStudyOrder": [
+    "N01.M01.T01.S01.L01"
+  ]
 }
