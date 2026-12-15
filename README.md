@@ -3,7 +3,7 @@
 Dominar Java SE 21 desde los fundamentos y preparar la certificación Oracle 1Z0-830 mediante sesiones diarias de aproximadamente 10 minutos.
 
 - [Visor del temario](https://jesusriddle.github.io/java-mastery/) (requiere activar GitHub Pages en Settings → Pages, rama main, carpeta /root).
-- [Temario maestro v3.34](curriculum.json): Los 9 niveles y 61 módulos cuentan con 1,798 microtemas tras la auditoría transversal posterior a la renumeración del 14 de diciembre de 2026.
+- [Temario maestro v3.35](curriculum.json): Los 9 niveles y 61 módulos cuentan con 1,798 microtemas tras la auditoría transversal posterior a la renumeración del 14 de diciembre de 2026.
 - [Objetivos del examen](exam-objectives.json): resumen y correspondencia con los módulos.
 - [Guía de aprendizaje](AGENTS.md): reglas para desarrollar el índice y generar sesiones bajo demanda.
 
@@ -13,7 +13,9 @@ No se almacenan lecciones ni exámenes pregenerados. Para estudiar, indica el id
 
 En v3.25 se reescribieron las 318 descripciones de microtemas y los 12 alcances de módulos del nivel 1. En v3.26 se realizó una segunda revisión integral del mismo nivel, recuperando matices técnicos y mejorando la claridad y el formato. En v3.27 se reescribieron y revisaron por segunda vez los 291 microtemas y los 16 alcances de módulos del nivel 2. En v3.28 se reescribieron y revisaron por segunda vez los 239 microtemas y los 7 alcances de módulos del nivel 3. En v3.29 se reescribieron y revisaron por segunda vez los 203 microtemas y los 7 alcances de módulos del nivel 4. En v3.30 se reescribieron y revisaron por segunda vez los 214 microtemas y los 5 alcances de módulos del nivel 5. En v3.31 se reescribieron y revisaron por segunda vez los 206 microtemas y los 6 alcances de módulos del nivel 6. En v3.32 se reescribieron y revisaron por segunda vez los 173 microtemas y los 3 alcances de módulos del nivel 7. En v3.33 se reescribieron y revisaron por segunda vez los 127 microtemas y los 4 alcances de módulos del nivel 8. En v3.34 se reescribieron y revisaron por segunda vez los 27 microtemas y el alcance del módulo del nivel 9, completando la revisión editorial de los 1,798 microtemas y los 61 alcances de módulos. El visor admite código en línea delimitado por acentos graves. La revisión editorial se realizó por nivel, con una segunda lectura integral antes de avanzar, sin modificar la estructura ni los identificadores del índice aprobado. La fase editorial está completada; esto no implica que se haya iniciado el estudio ni que el usuario haya acreditado dominio.
 
-**Estado editorial: completado (9 de 9 niveles).**
+En v3.35 se realizó la auditoría editorial transversal de las 1,798 descripciones de microtemas y los 61 alcances de módulos. Se ajustaron 25 descripciones en los nueve niveles para mejorar precisión técnica, claridad, terminología y formato, con consultas puntuales a la documentación de Java SE 21 y pruebas de casos límite en OpenJDK 21. Se conservaron íntegramente títulos, identificadores, orden, estructura, tipos, objetivos y prerrequisitos. Se verificaron nuevamente los 2,425 identificadores únicos, las 3,062 referencias de prerrequisitos anteriores a su uso, la correspondencia con los 27 objetivos y conocimientos registrados, la ausencia de títulos o descripciones exactamente duplicados y el formato de código en línea. Esta revisión no equivale a un cotejo exhaustivo de cada afirmación con la especificación ni a una verificación independiente del temario oficial vigente.
+
+**Estado editorial: completado (9 de 9 niveles; auditoría transversal v3.35 completada).**
 
 - [x] L01 · Fundamentos del lenguaje (318 microtemas; reescritura y segunda revisión completadas).
 - [x] L02 · Programación orientada a objetos (291 microtemas; reescritura y segunda revisión completadas).
@@ -41,7 +43,7 @@ La referencia es el resumen del temario aportado el 13 de diciembre de 2026. No 
 
 ### Mantenimiento editorial (fase completada)
 
-La revisión de los nueve niveles terminó en v3.34. Usa el siguiente prompt únicamente si deseas una auditoría editorial adicional o revisar descripciones específicas; no inicia sesiones de estudio.
+La revisión de los nueve niveles terminó en v3.34 y la auditoría editorial transversal en v3.35. Usa el siguiente prompt únicamente si deseas una auditoría editorial adicional o revisar descripciones específicas; no inicia sesiones de estudio.
 
 > Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee README.md, AGENTS.md, curriculum.json, exam-objectives.json e index.html en main. La revisión editorial de L01–L09 está completada. Audita o mejora únicamente el alcance que te solicite, usando L01 como referencia de estilo. Mantén español natural, cercano y preciso, una o dos frases por microtema y código en línea entre acentos graves, sin bloques ni saltos de línea. Contrasta los detalles técnicos con Java SE 21 sin preview y las fuentes oficiales pertinentes; conserva IDs, títulos, estructura, orden, tipos, objetivos y prerrequisitos. Haz una segunda lectura de las descripciones modificadas y valida el JSON, su formato y la ausencia de cambios ajenos al alcance. Informa antes de modificar metadatos o estructura. Actualiza README.md y la versión según los cambios reales, integra en main y verifica el resultado. No comiences sesiones de estudio sin mi autorización.
 
