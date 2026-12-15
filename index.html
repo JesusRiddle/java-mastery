@@ -102,6 +102,9 @@
 .exam-module{font:11px/1.4 ui-monospace,monospace;padding:3px 6px;background:#EAF0F8;border-radius:4px;color:#27496b;overflow-wrap:anywhere}
 .exam-note{font-size:12px;color:#53677c;border-top:1px solid #d6e0e8;margin:16px 0 0;padding:10px 0 0}
 @media(max-width:600px){#objectives{padding:10px}.exam-grid{grid-template-columns:1fr}.exam-stat{padding:8px;gap:6px}.exam-stat strong{font-size:20px}.exam-stat span{font-size:12px}.exam-title{font-size:18px}}
+a.exam-module{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+a.exam-module:hover{background:#C3D6ED;color:#162D4D}
+a.exam-module:focus-visible{outline-offset:2px}
 </style>
 </head>
 <body>
@@ -184,6 +187,23 @@ $('search').addEventListener('input',render);function setExpanded(open){$('tree'
 $('stickyExpand').onclick=()=>setExpanded(true);
 $('stickyCollapse').onclick=()=>setExpanded(false);
 $('stickyTop').onclick=()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+function navigateModule(id,updateHash=false){
+ if(!modules.some(m=>m.id===id))return;
+ if($('search').value){$('search').value='';render()}
+ const target=$(id);if(!target)return;
+ for(let p=target;p&&p!==$('tree');p=p.parentElement){if(p.tagName==='DETAILS')p.open=true}
+ const summary=target.querySelector('summary');
+ rebuildLocation();
+ if(updateHash&&location.hash!=='#'+id)history.pushState(null,'','#'+id);
+ if(summary)summary.focus({preventScroll:true});
+ const bar=$('location');
+ bar.hidden=false;
+ const offset=bar.getBoundingClientRect().height+12;
+ window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ queueLocation();
+}
+function navigateHash(){const id=location.hash.slice(1);if(/^N\d+\.M\d+$/.test(id))navigateModule(id)}
+window.addEventListener('hashchange',navigateHash);
 if(examResult){
  const panel=$('objectives');
  const groups=[['E','Objetivos de evaluación'],['S','Conocimientos suplementarios']];
@@ -201,13 +221,13 @@ if(examResult){
    const head=el('div',undefined,'exam-card-head');head.append(el('span',o.id,'exam-code'),el('span',kind==='E'?'Evaluación':'Suplementario','exam-kind'));card.append(head);
    card.append(inline('p',o.description,'exam-description'));
    const references=el('div',undefined,'exam-references');references.append(el('div',o.modules.length===1?'Módulo vinculado':'Módulos vinculados','exam-reference-label'));
-   const chips=el('div',undefined,'exam-chips');for(const id of o.modules){const chip=el('span',id,'exam-module');const module=modules.find(m=>m.id===id);if(module)chip.title=module.title;chips.append(chip)}references.append(chips);card.append(references);grid.append(card);
+   const chips=el('div',undefined,'exam-chips');for(const id of o.modules){const module=modules.find(m=>m.id===id);const chip=el(module?'a':'span',id,'exam-module');if(module){chip.href='#'+id;chip.title=module.title;chip.setAttribute('aria-label','Ir a '+id+': '+module.title);chip.addEventListener('click',event=>{if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;event.preventDefault();navigateModule(id,true)})}chips.append(chip)}references.append(chips);card.append(references);grid.append(card);
   }
   section.append(grid);panel.append(section);
  }
  panel.append(el('p','Correspondencia estructural; no equivale a cobertura granular ni a dominio.','exam-note'));
 }else{$('objectives').append(el('p','No fue posible cargar los objetivos. El temario sigue disponible.','muted'))}
-render();$('status').hidden=true;$('content').hidden=false;rebuildLocation();
+render();$('status').hidden=true;$('content').hidden=false;rebuildLocation();if(location.hash)requestAnimationFrame(navigateHash);
 }
 init().catch(e=>{$('status').textContent='No se pudo cargar el temario. Abre la página desde un servidor HTTP o GitHub Pages y vuelve a intentar. '+e.message});
 </script>
