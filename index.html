@@ -90,21 +90,21 @@
 .exam-group{margin:18px 0}
 .exam-group h3{display:flex;align-items:center;gap:8px;font-size:16px;color:#162D4D;margin:0 0 10px;font-weight:700}
 .exam-group-count{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#C3D6ED;color:#27496b}
-.exam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.exam-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #d6e0e8;border-radius:6px;padding:12px 14px}
-.exam-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.exam-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.exam-card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto;align-items:start;column-gap:16px;row-gap:6px;min-width:0;background:#fff;border:1px solid #d6e0e8;border-radius:6px;padding:10px 14px}
+.exam-card-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .exam-code{font:600 12px/1.4 ui-monospace,monospace;color:#162D4D;background:#C3D6ED;border-radius:4px;padding:3px 8px}
 .exam-kind{font-size:11px;color:#53677c}
-.exam-description{font-size:14px;line-height:1.55;color:#172335;margin:9px 0 12px;overflow-wrap:anywhere}
-.exam-references{margin-top:auto;padding-top:9px;border-top:1px solid #dce5ef}
+.exam-description{font-size:14px;line-height:1.55;color:#172335;margin:0;overflow-wrap:anywhere}
+.exam-references{min-width:0;margin:0;padding:0 0 0 14px;border-left:1px solid #dce5ef}
 .exam-reference-label{font-size:11px;font-weight:650;color:#53677c;margin-bottom:6px}
 .exam-chips{display:flex;flex-wrap:wrap;gap:5px}
 .exam-module{font:11px/1.4 ui-monospace,monospace;padding:3px 6px;background:#EAF0F8;border-radius:4px;color:#27496b;overflow-wrap:anywhere}
-.exam-note{font-size:12px;color:#53677c;border-top:1px solid #d6e0e8;margin:16px 0 0;padding:10px 0 0}
 @media(max-width:600px){#objectives{padding:10px}.exam-grid{grid-template-columns:1fr}.exam-stat{padding:8px;gap:6px}.exam-stat strong{font-size:20px}.exam-stat span{font-size:12px}.exam-title{font-size:18px}}
 a.exam-module{text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 a.exam-module:hover{background:#C3D6ED;color:#162D4D}
 a.exam-module:focus-visible{outline-offset:2px}
+@media(max-width:600px){.exam-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;row-gap:8px;padding:10px 12px}.exam-references{padding:8px 0 0;border-left:0;border-top:1px solid #dce5ef}}
 </style>
 </head>
 <body>
@@ -225,7 +225,6 @@ if(examResult){
   }
   section.append(grid);panel.append(section);
  }
- panel.append(el('p','Correspondencia estructural; no equivale a cobertura granular ni a dominio.','exam-note'));
 }else{$('objectives').append(el('p','No fue posible cargar los objetivos. El temario sigue disponible.','muted'))}
 render();$('status').hidden=true;$('content').hidden=false;rebuildLocation();if(location.hash)requestAnimationFrame(navigateHash);
 }
