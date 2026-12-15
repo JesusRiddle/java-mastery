@@ -1,5 +1,5 @@
 {
-  "version": "3.31",
+  "version": "3.32",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -21693,7 +21693,7 @@
                     {
                       "id": "U5401",
                       "title": "Flujo de E/S frente a Stream",
-                      "description": "Distinguir la transferencia de datos mediante java.io del procesamiento de elementos con java.util.stream.",
+                      "description": "Distingue los flujos de `java.io`, que transfieren datos entre una fuente y un destino, de los streams de `java.util.stream`, que procesan secuencias de elementos.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21705,7 +21705,7 @@
                     {
                       "id": "U5402",
                       "title": "Dirección y unidad del flujo",
-                      "description": "Elegir InputStream, OutputStream, Reader o Writer según la dirección y si se transfieren bytes o unidades UTF-16.",
+                      "description": "Elige entre `InputStream` y `OutputStream` para leer o escribir bytes, y entre `Reader` y `Writer` para leer o escribir unidades de código UTF-16.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21718,7 +21718,7 @@
                     {
                       "id": "U5403",
                       "title": "Capas de un flujo",
-                      "description": "Validar la composición de una fuente o destino con envoltorios por los tipos que aceptan sus constructores.",
+                      "description": "Aprende a combinar flujos de bajo nivel con envoltorios que añaden funcionalidades, comprobando qué tipo de fuente o destino acepta cada constructor.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21731,7 +21731,7 @@
                     {
                       "id": "U5404",
                       "title": "Propiedad y cierre de las capas",
-                      "description": "Determinar cuándo cerrar la capa externa cierra el archivo subyacente y proteger la apertura parcial con try con recursos.",
+                      "description": "Comprende cómo los envoltorios de archivo habituales propagan `close()` a su flujo subyacente. Declara las capas en un `try` con recursos cuando necesites proteger una apertura parcial si un constructor posterior falla.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21744,7 +21744,7 @@
                     {
                       "id": "U5405",
                       "title": "Cierre repetido con Closeable",
-                      "description": "Distinguir la idempotencia exigida por Closeable de la garantía general de AutoCloseable cuando varias capas cierran el mismo recurso.",
+                      "description": "Distingue la garantía de `Closeable`, cuyo cierre repetido no tiene efecto, del contrato más general de `AutoCloseable`, que no exige esa propiedad.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21756,7 +21756,7 @@
                     {
                       "id": "U5406",
                       "title": "Errores de E/S al cerrar",
-                      "description": "Localizar la IOException primaria y las suprimidas cuando fallan la transferencia y el cierre de un flujo de archivo.",
+                      "description": "Identifica la `IOException` principal cuando fallan tanto la transferencia de datos como el cierre automático de un recurso, y recupera los fallos de cierre suprimidos mediante `getSuppressed()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21775,7 +21775,7 @@
                     {
                       "id": "U5407",
                       "title": "Representación mediante File",
-                      "description": "Construir un nombre abstracto desde padre e hijo y distinguirlo de la creación física del archivo.",
+                      "description": "Utiliza `File` para representar una ruta mediante un nombre o una combinación de padre e hijo, sin confundir crear el objeto con crear físicamente el archivo.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21787,7 +21787,7 @@
                     {
                       "id": "U5408",
                       "title": "Consultas básicas de File",
-                      "description": "Distinguir exists, isFile e isDirectory y detectar por qué length igual a cero no demuestra que el archivo esté vacío.",
+                      "description": "Distingue `exists()`, `isFile()` e `isDirectory()` al consultar una ruta con `File`. Un resultado de cero en `length()` no demuestra que el archivo esté vacío: también puede indicar que no existe.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21799,7 +21799,7 @@
                     {
                       "id": "U5409",
                       "title": "Creación mediante File",
-                      "description": "Interpretar el booleano de createNewFile ante una ruta existente y distinguirlo de una IOException.",
+                      "description": "Utiliza `File.createNewFile()` para crear un archivo vacío de forma exclusiva: devuelve `false` si ya existe y puede lanzar `IOException` ante un fallo de E/S.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21812,7 +21812,7 @@
                     {
                       "id": "U5410",
                       "title": "Directorios con File",
-                      "description": "Predecir el efecto de mkdir y mkdirs al faltar directorios intermedios y reconocer la posibilidad de creación parcial.",
+                      "description": "Compara `mkdir()` con `mkdirs()` cuando faltan directorios intermedios y comprende por qué una creación fallida puede haber dejado algunos directorios creados.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21824,7 +21824,7 @@
                     {
                       "id": "U5411",
                       "title": "Listado mediante File",
-                      "description": "Distinguir los nombres de list de los objetos de listFiles y un arreglo vacío de un resultado null.",
+                      "description": "Compara `File.list()`, que devuelve nombres, con `listFiles()`, que devuelve objetos `File`. Distingue un directorio vacío de `null`, que puede indicar que la ruta no es un directorio o que ocurrió un error de E/S.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21836,7 +21836,7 @@
                     {
                       "id": "U5412",
                       "title": "Borrado mediante File",
-                      "description": "Interpretar el resultado de delete ante un archivo ausente o directorio no vacío sin asumir borrado recursivo.",
+                      "description": "Utiliza `File.delete()` para eliminar un archivo o directorio vacío y reconoce qué significa un resultado `false` cuando la ruta no existe o el directorio contiene archivos.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21860,7 +21860,7 @@
                     {
                       "id": "U5413",
                       "title": "Entrada con FileInputStream",
-                      "description": "Determinar cuándo se abre un archivo existente y qué fallos de apertura pueden producir FileNotFoundException.",
+                      "description": "Abre un archivo para lectura binaria con `FileInputStream` e identifica qué problemas de apertura pueden provocar `FileNotFoundException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21874,7 +21874,7 @@
                     {
                       "id": "U5414",
                       "title": "Salida con FileOutputStream",
-                      "description": "Predecir creación, truncamiento o escritura al final según el constructor y la existencia del archivo.",
+                      "description": "Compara los constructores de `FileOutputStream` para crear un archivo si falta, truncar uno existente o añadir bytes al final cuando se activa el modo append.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21888,7 +21888,7 @@
                     {
                       "id": "U5415",
                       "title": "Lectura de un byte",
-                      "description": "Distinguir los valores de 0 a 255 del indicador de fin −1 antes de convertir el resultado de read a byte.",
+                      "description": "Interpreta el valor `int` de `InputStream.read()`: los resultados de 0 a 255 representan bytes y -1 indica el final del flujo, antes de convertirlos a `byte`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21900,7 +21900,7 @@
                     {
                       "id": "U5416",
                       "title": "Escritura de un byte",
-                      "description": "Deducir qué ocho bits utiliza OutputStream.write(int) incluso con un argumento negativo.",
+                      "description": "Comprende que `OutputStream.write(int)` escribe únicamente los ocho bits menos significativos del argumento, incluso si su valor es negativo.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21912,7 +21912,7 @@
                     {
                       "id": "U5417",
                       "title": "Lectura parcial en un arreglo",
-                      "description": "Determinar qué posiciones del arreglo se actualizan al leer menos bytes que la longitud positiva solicitada con read y desplazamiento.",
+                      "description": "Interpreta `read(arreglo, desplazamiento, longitud)` con longitud positiva: si devuelve `n` bytes, solo se actualiza el intervalo de índices desde `desplazamiento` hasta `desplazamiento + n - 1`; -1 indica fin de entrada.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21925,7 +21925,7 @@
                     {
                       "id": "U5418",
                       "title": "Lectura sin espacio disponible",
-                      "description": "Distinguir el retorno cero de read con longitud cero del fin de flujo y detectar el riesgo de un ciclo que nunca avanza.",
+                      "description": "Distingue el cero que devuelve una lectura de longitud cero del indicador -1 de fin de flujo, y reconoce cuándo un ciclo puede quedarse sin avanzar.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21938,7 +21938,7 @@
                     {
                       "id": "U5419",
                       "title": "Copia de bloques válidos",
-                      "description": "Seleccionar el intervalo de write que evita copiar residuos de una lectura anterior en el último bloque.",
+                      "description": "Copia únicamente los bytes válidos que devuelve cada lectura mediante `write(arreglo, 0, cantidad)`, evitando escribir residuos de bloques anteriores.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21958,7 +21958,7 @@
                     {
                       "id": "U5420",
                       "title": "Lectura acotada con readNBytes",
-                      "description": "Contrastar el arreglo devuelto por readNBytes(int) con la cantidad de la variante sobre arreglo al alcanzar el fin antes del límite.",
+                      "description": "Compara `readNBytes(int)`, que devuelve un arreglo de hasta la longitud solicitada, con `readNBytes(byte[], int, int)`, que devuelve la cantidad realmente leída. Ambas permiten llegar al fin antes del límite.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21970,7 +21970,7 @@
                     {
                       "id": "U5421",
                       "title": "Lectura completa con readAllBytes",
-                      "description": "Identificar qué bytes restantes se materializan, el resultado al agotar la entrada y el riesgo de memoria en archivos grandes.",
+                      "description": "Utiliza `readAllBytes()` para recuperar todos los bytes restantes, reconoce el arreglo vacío al llegar al final y considera el consumo de memoria de archivos grandes.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21982,7 +21982,7 @@
                     {
                       "id": "U5422",
                       "title": "Transferencia con transferTo",
-                      "description": "Deducir el número de bytes transferidos desde la posición actual sin atribuir a transferTo el cierre de los extremos.",
+                      "description": "Utiliza `InputStream.transferTo()` para copiar los bytes restantes y obtener la cantidad transferida, sin asumir que el método cierra los flujos de origen o destino.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -21995,7 +21995,7 @@
                     {
                       "id": "U5423",
                       "title": "Disponibilidad sin bloqueo",
-                      "description": "Interpretar available como estimación para lectura sin bloqueo y descartar su uso como tamaño total o prueba de fin.",
+                      "description": "Comprende que `InputStream.available()` estima cuántos bytes pueden leerse u omitirse sin bloquearse. Un resultado de cero no garantiza que la entrada se haya agotado.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22007,7 +22007,7 @@
                     {
                       "id": "U5424",
                       "title": "Salto de bytes",
-                      "description": "Distinguir la cantidad realmente omitida por skip de la exigencia de skipNBytes y su posible EOFException.",
+                      "description": "Compara `skip()`, que devuelve la cantidad realmente omitida, con `skipNBytes()`, que intenta omitir exactamente la cantidad solicitada y lanza `EOFException` si encuentra el fin antes de completarla.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22025,7 +22025,7 @@
                     {
                       "id": "U5425",
                       "title": "Entrada binaria con búfer",
-                      "description": "Explicar cómo BufferedInputStream adelanta lecturas y por qué alternarlo con la fuente directa altera la posición observada.",
+                      "description": "Comprende cómo `BufferedInputStream` puede leer bytes por adelantado y por qué alternar sus lecturas con las de la fuente subyacente puede producir resultados inesperados.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22038,7 +22038,7 @@
                     {
                       "id": "U5426",
                       "title": "Marca y reposición binarias",
-                      "description": "Validar markSupported y determinar cuándo reset puede fallar al faltar una marca válida o superar el límite de lectura.",
+                      "description": "Comprueba `markSupported()` antes de depender de `mark()` y `reset()`. En un flujo como `BufferedInputStream`, superar el límite de lectura o no tener una marca válida puede hacer fallar la reposición.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22050,7 +22050,7 @@
                     {
                       "id": "U5427",
                       "title": "Salida binaria con búfer",
-                      "description": "Distinguir datos pendientes en BufferedOutputStream de los ya enviados al destino al llenar el búfer.",
+                      "description": "Descubre cómo `BufferedOutputStream` almacena temporalmente bytes y distingue los datos pendientes de aquellos que ya se enviaron al flujo subyacente.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22063,7 +22063,7 @@
                     {
                       "id": "U5428",
                       "title": "Vaciado frente a cierre",
-                      "description": "Determinar qué hace flush con los datos pendientes sin cerrar el flujo ni garantizar persistencia física en disco.",
+                      "description": "Utiliza `flush()` para enviar datos pendientes sin cerrar el flujo y comprende por qué esta operación no garantiza que hayan quedado físicamente almacenados en disco.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22088,7 +22088,7 @@
                     {
                       "id": "U5429",
                       "title": "Codificación de texto",
-                      "description": "Calcular bytes UTF-8 frente a unidades UTF-16 para un punto de código a partir de su intervalo y explicar una diferencia de longitud.",
+                      "description": "Compara la cantidad de bytes UTF-8 y unidades UTF-16 que necesita un punto de código Unicode según su intervalo, y explica por qué ambas longitudes pueden diferir.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22101,7 +22101,7 @@
                     {
                       "id": "U5430",
                       "title": "Charset predeterminado en Java 21",
-                      "description": "Distinguir UTF-8 como charset predeterminado de las API que lo emplean en Java 21, salvo configuración específica, de un charset explícito y de la codificación propia de la consola.",
+                      "description": "Distingue el charset predeterminado UTF-8 de Java 21, salvo configuración específica, de un charset elegido explícitamente y de la codificación propia de la consola. Identifica qué API utiliza cada uno.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22113,7 +22113,7 @@
                     {
                       "id": "U5431",
                       "title": "Decodificación con InputStreamReader",
-                      "description": "Identificar qué charset interpreta la entrada y por qué una lectura de caracteres puede consumir varios bytes anticipadamente.",
+                      "description": "Utiliza `InputStreamReader` como puente entre bytes y caracteres: selecciona el charset de decodificación y reconoce que puede leer bytes por adelantado para producir las unidades UTF-16 solicitadas.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22126,7 +22126,7 @@
                     {
                       "id": "U5432",
                       "title": "Codificación con OutputStreamWriter",
-                      "description": "Determinar cómo se convierten caracteres en bytes y el efecto de elegir una codificación distinta para la lectura posterior.",
+                      "description": "Utiliza `OutputStreamWriter` para convertir caracteres en bytes y reconoce qué puede ocurrir si después interpretas esos bytes con un charset diferente.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22139,7 +22139,7 @@
                     {
                       "id": "U5433",
                       "title": "Caracteres no representables",
-                      "description": "Identificar la sustitución predeterminada de secuencias mal formadas o caracteres no representables al escribir con OutputStreamWriter.",
+                      "description": "Comprende que `OutputStreamWriter` sustituye por defecto pares sustitutos mal formados y secuencias no representables con el charset elegido; un `CharsetEncoder` configurado explícitamente permite controlar ese tratamiento.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22151,7 +22151,7 @@
                     {
                       "id": "U5434",
                       "title": "Apertura con FileReader",
-                      "description": "Comparar constructores con charset predeterminado o explícito y reconocer su equivalencia como lector de archivo decodificado.",
+                      "description": "Abre archivos de texto con `FileReader` y elige entre sus constructores con charset predeterminado o explícito, reconociendo que decodifica los bytes del archivo.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22164,7 +22164,7 @@
                     {
                       "id": "U5435",
                       "title": "Apertura con FileWriter",
-                      "description": "Seleccionar el constructor que combina una codificación concreta con anexado o sustitución del contenido.",
+                      "description": "Utiliza `FileWriter` para escribir texto con una codificación determinada y elige si quieres sustituir el contenido existente o añadir datos al final.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22183,7 +22183,7 @@
                     {
                       "id": "U5436",
                       "title": "Lectura con Reader",
-                      "description": "Interpretar el int devuelto por read como unidad UTF-16 o fin y reconocer cuándo un punto suplementario requiere dos lecturas.",
+                      "description": "Interpreta el resultado `int` de `Reader.read()` como una unidad UTF-16 o -1 al llegar al final; un punto de código suplementario puede requerir dos lecturas.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22196,7 +22196,7 @@
                     {
                       "id": "U5437",
                       "title": "Bloques de caracteres",
-                      "description": "Relacionar el número de unidades leídas en char[] con la porción válida que se entrega a Writer.write.",
+                      "description": "Relaciona la cantidad que devuelve una lectura sobre `char[]` con el intervalo válido que debes entregar a `Writer.write()` para copiar caracteres sin residuos.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22209,7 +22209,7 @@
                     {
                       "id": "U5438",
                       "title": "Posición en lectores de texto",
-                      "description": "Distinguir el soporte propio de mark y reset de BufferedReader del que ofrece el lector envuelto y contar el límite en caracteres.",
+                      "description": "Utiliza `BufferedReader.mark()` y `reset()` incluso si el lector subyacente no admite marcas. Su límite se expresa en caracteres (unidades UTF-16), no en bytes.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22223,7 +22223,7 @@
                     {
                       "id": "U5439",
                       "title": "Desplazamiento de un Reader",
-                      "description": "Interpretar el número de caracteres realmente omitidos por skip y distinguirlo de un desplazamiento medido en bytes.",
+                      "description": "Utiliza `Reader.skip()` para omitir caracteres y comprueba cuántas unidades UTF-16 se saltaron realmente, sin confundirlas con bytes.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22236,7 +22236,7 @@
                     {
                       "id": "U5440",
                       "title": "Disponibilidad de Reader",
-                      "description": "Interpretar ready sin confundir una respuesta negativa con fin de entrada ni con garantía de bloqueo.",
+                      "description": "Comprende que `Reader.ready()` indica si la próxima lectura está garantizada sin bloqueo cuando devuelve `true`. Un resultado `false` no prueba que se haya alcanzado el fin ni que la próxima lectura necesariamente se bloquee.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22248,7 +22248,7 @@
                     {
                       "id": "U5441",
                       "title": "Copia de texto hasta fin de entrada",
-                      "description": "Determinar si una copia de texto que usa ready como condición puede perder datos aunque ya haya leído varios bloques.",
+                      "description": "Detecta por qué utilizar `ready()` como condición de un ciclo de copia puede dejar texto sin leer y distingue esa consulta del indicador real de fin de flujo.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22261,7 +22261,7 @@
                     {
                       "id": "U5442",
                       "title": "Líneas de BufferedReader",
-                      "description": "Predecir readLine ante LF, CR, CRLF, líneas vacías y una última línea sin terminador distinguiendo null del texto vacío.",
+                      "description": "Interpreta `BufferedReader.readLine()` ante LF, CR y CRLF, que no se incluyen en el resultado. Una línea vacía devuelve `\"\"`; una última línea sin terminador todavía se lee, y `null` indica que no quedan caracteres.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22273,7 +22273,7 @@
                     {
                       "id": "U5443",
                       "title": "Recorrido con BufferedReader.lines",
-                      "description": "Reconocer el consumo diferido y UncheckedIOException y mantener abierto el lector hasta finalizar la terminal cerrándolo explícitamente.",
+                      "description": "Utiliza `BufferedReader.lines()` para recorrer líneas de forma diferida y reconoce `UncheckedIOException` si una lectura falla. Mantén el lector abierto durante el procesamiento y ciérralo explícitamente; cerrar el stream no sustituye esa responsabilidad.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22287,7 +22287,7 @@
                     {
                       "id": "U5444",
                       "title": "Salida con BufferedWriter",
-                      "description": "Distinguir write de newLine y determinar cuándo el separador de plataforma llega al escritor subyacente.",
+                      "description": "Utiliza `BufferedWriter.write()` para escribir caracteres y `newLine()` para insertar el separador de línea de la plataforma, teniendo en cuenta el búfer.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22300,7 +22300,7 @@
                     {
                       "id": "U5445",
                       "title": "Transferencia entre Reader y Writer",
-                      "description": "Interpretar la unidad del resultado de Reader.transferTo y distinguir una copia de texto recodificada de una copia binaria.",
+                      "description": "Utiliza `Reader.transferTo(Writer)` para copiar las unidades de código restantes y obtener su cantidad como `long`. Distingue una transferencia de texto, que puede recodificarse, de copiar bytes sin interpretarlos; no cierra los extremos.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22325,7 +22325,7 @@
                     {
                       "id": "U5446",
                       "title": "Tipos de System.in, out y err",
-                      "description": "Diferenciar la entrada binaria estándar de las dos salidas PrintStream independientes y potencialmente redirigidas.",
+                      "description": "Identifica `System.in` como entrada binaria y `System.out` y `System.err` como salidas de tipo `PrintStream` que pueden redirigirse independientemente.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22338,7 +22338,7 @@
                     {
                       "id": "U5447",
                       "title": "Cierre de flujos compartidos",
-                      "description": "Detectar cuándo cerrar un envoltorio de System.in o System.out impide usos posteriores del mismo flujo.",
+                      "description": "Comprende cómo cerrar un envoltorio que propaga el cierre a `System.in` o `System.out` puede impedir usos posteriores de ese flujo compartido.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22351,7 +22351,7 @@
                     {
                       "id": "U5448",
                       "title": "PrintStream y PrintWriter",
-                      "description": "Distinguir la salida de bytes de PrintStream de la escritura de caracteres de PrintWriter y elegir una capa de impresión.",
+                      "description": "Compara `PrintStream` y `PrintWriter` para imprimir datos con métodos similares, distinguiendo sus contratos de salida binaria y de caracteres.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22364,7 +22364,7 @@
                     {
                       "id": "U5449",
                       "title": "Impresión con formato",
-                      "description": "Predecir los saltos de print, println y printf con %n y detectar incompatibilidades básicas de conversión de argumentos.",
+                      "description": "Compara `print()`, `println()` y `printf()`, utilizando `%n` para un salto de línea de plataforma y reconociendo errores como `IllegalFormatConversionException` ante argumentos incompatibles.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22377,7 +22377,7 @@
                     {
                       "id": "U5450",
                       "title": "Vaciado automático de impresión",
-                      "description": "Comparar los desencadenantes de autoFlush en PrintStream y PrintWriter para println, printf y escritura de un salto de línea.",
+                      "description": "Compara el vaciado automático: `PrintStream` puede activarlo al escribir un arreglo de bytes, un salto de línea o utilizar `println()`; `PrintWriter` lo activa con `println()`, `printf()` o `format()`, no solo por escribir un carácter de salto de línea.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22390,7 +22390,7 @@
                     {
                       "id": "U5451",
                       "title": "Estado de error de impresión",
-                      "description": "Distinguir fallos de apertura de errores de escritura registrados internamente y consultables mediante checkError.",
+                      "description": "Distingue los fallos de apertura de un destino de los errores de E/S que `PrintStream` y `PrintWriter` registran internamente durante la impresión. Utiliza `checkError()` para consultar ese estado.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22409,7 +22409,7 @@
                     {
                       "id": "U5452",
                       "title": "Disponibilidad de Console",
-                      "description": "Detectar cuándo System.console puede devolver null y distinguir Console.charset del charset predeterminado para archivos.",
+                      "description": "Comprueba cuándo `System.console()` puede devolver `null` y distingue el charset que informa `Console.charset()` de la codificación predeterminada de archivos.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22422,7 +22422,7 @@
                     {
                       "id": "U5453",
                       "title": "Lector y escritor de Console",
-                      "description": "Distinguir los objetos que exponen reader y writer de los flujos binarios estándar y reconocer el comportamiento especial de su cierre.",
+                      "description": "Utiliza `Console.reader()` y `Console.writer()` para obtener el lector y escritor de la consola; cerrar esos objetos no cierra la consola subyacente.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22436,7 +22436,7 @@
                     {
                       "id": "U5454",
                       "title": "Entrada con Console.readLine",
-                      "description": "Interpretar el mensaje de solicitud y distinguir una respuesta vacía del fin de entrada.",
+                      "description": "Utiliza `Console.readLine()` con un mensaje de solicitud y distingue una respuesta vacía del resultado `null` cuando se alcanza el final de entrada.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22449,7 +22449,7 @@
                     {
                       "id": "U5455",
                       "title": "Contraseñas en consola",
-                      "description": "Reconocer la lectura sin eco de readPassword, el posible null y la limpieza del char[] después de usarlo.",
+                      "description": "Utiliza `Console.readPassword()` para obtener una contraseña sin eco como `char[]`, o `null` al agotar la entrada. Borra después el arreglo, por ejemplo con `Arrays.fill()`, en lugar de conservar la contraseña innecesariamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22462,7 +22462,7 @@
                     {
                       "id": "U5456",
                       "title": "Lectura mediante System.in sin Console",
-                      "description": "Construir la cadena de conversión a líneas cuando System.console devuelve null, seleccionando el charset del origen redirigido sin cerrar un flujo compartido.",
+                      "description": "Cuando `System.console()` devuelve `null`, aprende a combinar `System.in`, `InputStreamReader` y `BufferedReader` con el charset apropiado para la fuente, sin cerrar innecesariamente la entrada compartida.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO1"
@@ -22482,7 +22482,7 @@
                     {
                       "id": "U5457",
                       "title": "Entrada con Scanner",
-                      "description": "Determinar cómo el delimitador separa tokens y distinguir la consulta hasNext del consumo de next.",
+                      "description": "Utiliza `Scanner` para dividir la entrada en tokens mediante un delimitador y distingue comprobar su disponibilidad con `hasNext()` de consumirlos con `next()`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -22493,7 +22493,7 @@
                     {
                       "id": "U5458",
                       "title": "Mezcla de tokens y líneas",
-                      "description": "Determinar qué resto consume nextLine después de nextInt cuando el separador de línea sigue pendiente.",
+                      "description": "Descubre por qué `nextLine()` después de `nextInt()` lee el resto de la línea actual, que puede ser una cadena vacía si el número iba seguido inmediatamente por el terminador.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -22503,7 +22503,7 @@
                     {
                       "id": "U5459",
                       "title": "Lectura numérica con Scanner",
-                      "description": "Distinguir el efecto del locale y de un token incompatible en hasNextInt y nextInt sin suponer que se descarta el token.",
+                      "description": "Comprende cómo `Scanner.useLocale()` afecta el reconocimiento de números. Si un token no es un entero válido, `hasNextInt()` devuelve `false` y `nextInt()` puede lanzar `InputMismatchException` sin consumirlo.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -22516,12 +22516,12 @@
               ]
             }
           ],
-          "scope": "Jerarquías InputStream/OutputStream y Reader/Writer, flujos de bajo y alto nivel, File y operaciones básicas de archivos como puente a NIO.2; FileInputStream/FileOutputStream, FileReader/FileWriter, BufferedInputStream/BufferedOutputStream, BufferedReader/BufferedWriter, InputStreamReader/OutputStreamWriter y codificaciones (UTF-8 como charset predeterminado en Java 21 salvo configuración específica; distinguir codificación de consola y charset explícito). Lectura y escritura, fin de flujo, lecturas parciales, readNBytes, readAllBytes, transferTo, skip, mark/reset según soporte, buffering, flush y close; PrintStream, PrintWriter, System.in/out/err, Console (incluida ausencia de consola), lectura de líneas y contraseñas, Scanner como complemento. Composición de flujos, excepciones y cierre con M29, sin confundir flujos I/O con Stream API de M45. Operaciones de rutas y archivos mediante Files en M55; ObjectInputStream/ObjectOutputStream en M56."
+          "scope": "Aprende a leer y escribir bytes y caracteres con `java.io`, utilizando archivos, flujos con búfer, conversiones de charset y capas de impresión. Comprende lecturas parciales, fin de flujo, transferencia, marcas, vaciado y cierre seguro; distingue UTF-8 predeterminado en Java 21 de la codificación explícita y la consola. Explora `File`, `System.in`, `System.out`, `System.err`, `Console` y `Scanner`. Aplica el manejo de recursos de M29, sin confundir estos flujos con la Stream API de M45; NIO.2 y serialización continúan en M55 y M56."
         },
         {
           "id": "M55",
           "title": "Sistema de archivos, Path y API NIO.2",
-          "scope": "Path.of y Paths.get, rutas absolutas y relativas, componentes, getRoot/getParent/getFileName/getName/subpath, resolve/resolveSibling, relativize, normalize, toAbsolutePath y toRealPath; igualdad léxica frente a identidad de archivo, proveedor, separadores y enlaces simbólicos. Files: exists/notExists, isSameFile, isRegularFile/isDirectory/isSymbolicLink, permisos básicos, creación de archivos y directorios, copy, move, delete/deleteIfExists, opciones de reemplazo, seguimiento de enlaces y movimiento atómico según soporte. Lectura y escritura mediante readString/writeString, readAllLines, readAllBytes, write, newBufferedReader/newBufferedWriter y flujos de bytes; opciones de apertura, charset y excepciones. Atributos básicos, tamaño, tiempos, BasicFileAttributes y vistas de atributos según plataforma. list, walk, find y lines con Stream API (M45), profundidad, recorrido, filtros, cierre explícito y errores diferidos; diferencias entre comprobaciones de existencia y operaciones reales. FileVisitor y sistemas de archivos alternativos como profundización; canales, buffers y networking NIO fuera del núcleo del examen. Java I/O en M54.",
+          "scope": "Aprende a representar y combinar rutas mediante `Path`, distinguir rutas léxicas y reales, y comprender enlaces simbólicos y proveedores. Utiliza `Files` para consultar atributos y permisos, crear, copiar, mover, eliminar, leer y escribir archivos y directorios con las opciones apropiadas. Recorre rutas y líneas con streams que debes cerrar, distingue errores inmediatos de diferidos y explora `FileVisitor` y sistemas de archivos alternativos como profundización. Los canales, buffers y networking NIO quedan fuera del núcleo del examen.",
           "topics": [
             {
               "id": "M55T1",
@@ -22534,7 +22534,7 @@
                     {
                       "id": "U5501",
                       "title": "Creación de Path",
-                      "description": "Construir rutas con Path.of y Paths.get a partir de cadenas sin exigir existencia ni confundir InvalidPathException con un fallo de acceso.",
+                      "description": "Construye rutas con `Path.of()` o `Paths.get()` sin exigir que existan. Una cadena no válida para el proveedor puede provocar `InvalidPathException`, algo distinto de un error de acceso posterior.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22546,7 +22546,7 @@
                     {
                       "id": "U5502",
                       "title": "Ruta a partir de una URI",
-                      "description": "Distinguir una cadena literal de una URI ya proporcionada por el enunciado al elegir Path.of(URI) o Paths.get(URI), y reconocer que el esquema determina el proveedor.",
+                      "description": "Utiliza `Path.of(URI)` o `Paths.get(URI)` cuando dispones de una URI y comprende por qué su esquema determina el proveedor de sistema de archivos que interpreta la ruta.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22558,7 +22558,7 @@
                     {
                       "id": "U5503",
                       "title": "Proveedor y separadores",
-                      "description": "Determinar qué sistema de archivos interpreta los componentes y por qué una forma absoluta o un separador no es universal.",
+                      "description": "Identifica qué proveedor interpreta una ruta y por qué los separadores y las formas de rutas absolutas pueden variar entre sistemas de archivos.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22570,7 +22570,7 @@
                     {
                       "id": "U5504",
                       "title": "Puente entre File y Path",
-                      "description": "Relacionar File.toPath y Path.toFile e identificar la restricción del sistema de archivos predeterminado.",
+                      "description": "Convierte entre `File` y `Path` con `toPath()` y `toFile()`, reconociendo la restricción de este último al sistema de archivos predeterminado.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22582,7 +22582,7 @@
                     {
                       "id": "U5505",
                       "title": "Raíz y ruta absoluta",
-                      "description": "Distinguir isAbsolute y getRoot según el proveedor y reconocer una ruta relativa sin raíz.",
+                      "description": "Utiliza `isAbsolute()` y `getRoot()` para distinguir rutas absolutas de relativas y reconocer cuándo una ruta no tiene raíz, según las reglas del proveedor.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22594,7 +22594,7 @@
                     {
                       "id": "U5506",
                       "title": "Componentes terminales",
-                      "description": "Calcular getFileName y getParent para una raíz, una ruta de un nombre y una ruta de varios niveles.",
+                      "description": "Obtén el nombre final con `getFileName()` y el padre con `getParent()`, considerando una raíz, un único nombre y una ruta de varios niveles.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22606,7 +22606,7 @@
                     {
                       "id": "U5507",
                       "title": "Índices de nombres",
-                      "description": "Relacionar getNameCount, getName y el recorrido de Path sin contar la raíz y reconocer la particularidad de la ruta vacía.",
+                      "description": "Utiliza `getNameCount()`, `getName()` y el iterador de `Path` para examinar sus componentes sin contar la raíz. Distingue una raíz sin nombres de la ruta vacía, que tiene un componente de nombre vacío.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22619,7 +22619,7 @@
                     {
                       "id": "U5508",
                       "title": "Extracción con subpath",
-                      "description": "Validar los extremos del intervalo no vacío y deducir la ruta relativa obtenida sin raíz.",
+                      "description": "Extrae un intervalo de componentes con `subpath()`, validando sus índices y reconociendo que el resultado es una ruta relativa sin raíz.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22631,7 +22631,7 @@
                     {
                       "id": "U5509",
                       "title": "Prefijos y sufijos de ruta",
-                      "description": "Resolver startsWith y endsWith por componentes completos teniendo en cuenta la presencia de raíz.",
+                      "description": "Compara prefijos y sufijos mediante `startsWith()` y `endsWith()`, considerando componentes completos y la presencia o ausencia de raíz.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22649,7 +22649,7 @@
                     {
                       "id": "U5510",
                       "title": "Resolución con resolve",
-                      "description": "Determinar el resultado al resolver una ruta relativa, absoluta o vacía contra otra del mismo proveedor.",
+                      "description": "Combina rutas con `resolve()` y predice qué devuelve cuando la ruta añadida es relativa, absoluta o vacía, dentro del mismo sistema de archivos.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22661,7 +22661,7 @@
                     {
                       "id": "U5511",
                       "title": "Resolución de hermanos",
-                      "description": "Predecir resolveSibling cuando la base tiene padre y cuando carece de él.",
+                      "description": "Utiliza `resolveSibling()` para resolver una ruta respecto al padre de otra y reconoce qué sucede si la ruta de partida no tiene padre.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22674,7 +22674,7 @@
                     {
                       "id": "U5512",
                       "title": "Ruta relativa entre ubicaciones",
-                      "description": "Deducir los pasos de relativize desde la base hasta el destino, distinguir rutas absolutas y relativas incompatibles, raíces incompatibles y el caso de rutas iguales.",
+                      "description": "Utiliza `relativize()` para construir la ruta relativa desde una base hasta otra ruta compatible. Las rutas iguales producen una ruta vacía; combinar rutas absolutas y relativas es incompatible, y las raíces distintas dependen de las reglas del proveedor.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22686,7 +22686,7 @@
                     {
                       "id": "U5513",
                       "title": "Normalización léxica",
-                      "description": "Simplificar puntos y pares de nombre con doble punto mediante normalize sin consultar archivos ni borrar ascensos relativos necesarios.",
+                      "description": "Utiliza `normalize()` para eliminar componentes redundantes como `.` o pares de nombre y `..`, conservando los ascensos relativos que no puedan cancelarse. Esta operación no consulta archivos reales.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22698,7 +22698,7 @@
                     {
                       "id": "U5514",
                       "title": "Rutas vacías tras normalizar",
-                      "description": "Distinguir la ruta vacía de la raíz tras cancelar todos los nombres de una ruta relativa o absoluta y deducir el efecto sobre getNameCount.",
+                      "description": "Distingue una ruta relativa que queda vacía después de `normalize()` de una ruta absoluta que se reduce a su raíz, e interpreta `getNameCount()` en ambos casos.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22710,7 +22710,7 @@
                     {
                       "id": "U5515",
                       "title": "Composición y normalización",
-                      "description": "Determinar cuándo resolve y relativize se comportan como inversas sobre rutas normalizadas compatibles.",
+                      "description": "Relaciona `resolve()` con `relativize()` en rutas normalizadas compatibles: sin componentes ambiguos ni enlaces que alteren el destino, resolver la ruta relativa obtenida permite reconstruir el destino léxico.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22723,7 +22723,7 @@
                     {
                       "id": "U5516",
                       "title": "Conversión a ruta absoluta",
-                      "description": "Deducir el efecto del directorio predeterminado sobre toAbsolutePath sin exigir existencia ni normalización.",
+                      "description": "Convierte una ruta relativa en absoluta mediante `toAbsolutePath()` y reconoce el papel del directorio predeterminado, sin asumir que la ruta existe o queda normalizada.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22747,7 +22747,7 @@
                     {
                       "id": "U5517",
                       "title": "Destino de un enlace simbólico",
-                      "description": "Interpretar el destino de readSymbolicLink respecto al padre del enlace cuando es relativo y reconocer un enlace roto.",
+                      "description": "Utiliza `Files.readSymbolicLink()` para consultar el destino de un enlace simbólico y comprende cómo interpretar un destino relativo desde el directorio que contiene el enlace, incluso si está roto.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22760,7 +22760,7 @@
                     {
                       "id": "U5518",
                       "title": "Ruta real",
-                      "description": "Contrastar toRealPath con normalize y toAbsolutePath considerando existencia, enlaces y NOFOLLOW_LINKS.",
+                      "description": "Compara `toRealPath()`, que exige una ruta existente y normalmente resuelve enlaces simbólicos, con `normalize()` y `toAbsolutePath()`. Aprende cómo `NOFOLLOW_LINKS` altera el tratamiento de enlaces al obtener la ruta real.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22774,7 +22774,7 @@
                     {
                       "id": "U5519",
                       "title": "Normalización en presencia de enlaces",
-                      "description": "Determinar cuándo eliminar léxicamente un nombre seguido de doble punto puede cambiar el destino real si el nombre es un enlace simbólico.",
+                      "description": "Comprende por qué eliminar un componente seguido de `..` mediante normalización léxica puede cambiar el destino efectivo cuando ese componente es un enlace simbólico.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22786,7 +22786,7 @@
                     {
                       "id": "U5520",
                       "title": "Identidad de archivo",
-                      "description": "Distinguir Path.equals de Files.isSameFile, incluido el atajo para rutas iguales y las consultas que pueden fallar.",
+                      "description": "Distingue `Path.equals()` de `Files.isSameFile()`: dos rutas léxicamente distintas pueden identificar el mismo archivo. `isSameFile()` devuelve `true` para rutas iguales sin comprobar su existencia; en otros casos puede consultar el sistema de archivos y fallar.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22799,7 +22799,7 @@
                     {
                       "id": "U5521",
                       "title": "Existencia indeterminada",
-                      "description": "Distinguir exists y notExists cuando no se puede verificar la existencia y aplicar NOFOLLOW_LINKS a enlaces rotos.",
+                      "description": "Comprende que `exists()` y `notExists()` pueden devolver ambos `false` si no es posible determinar la existencia. Con `NOFOLLOW_LINKS`, se examina el propio enlace simbólico, incluso cuando su destino no existe.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22811,7 +22811,7 @@
                     {
                       "id": "U5522",
                       "title": "Clasificación de una ruta",
-                      "description": "Interpretar isRegularFile, isDirectory e isSymbolicLink según se examine el enlace o su destino.",
+                      "description": "Compara `Files.isRegularFile()` e `isDirectory()`, que normalmente siguen enlaces y aceptan `NOFOLLOW_LINKS`, con `isSymbolicLink()`, que identifica el enlace mismo.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22823,7 +22823,7 @@
                     {
                       "id": "U5523",
                       "title": "Permisos efectivos",
-                      "description": "Interpretar isReadable, isWritable e isExecutable como comprobaciones puntuales sin garantizar el éxito posterior.",
+                      "description": "Comprueba permisos mediante `isReadable()`, `isWritable()` e `isExecutable()` sin asumir que una comprobación favorable garantiza el éxito de una operación posterior.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22835,7 +22835,7 @@
                     {
                       "id": "U5524",
                       "title": "Comprobación y uso posterior",
-                      "description": "Detectar el intervalo de carrera entre comprobar una ruta y utilizarla y tratar la IOException de la operación real.",
+                      "description": "Detecta cuándo una ruta puede cambiar entre una comprobación y su uso, y aprende por qué debes gestionar la `IOException` de la operación real.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22855,7 +22855,7 @@
                     {
                       "id": "U5525",
                       "title": "Tamaño en bytes",
-                      "description": "Interpretar Files.size en archivos regulares sin deducir caracteres, ocupación física ni tamaño recursivo de directorios.",
+                      "description": "Utiliza `Files.size()` para consultar el tamaño en bytes de un archivo regular, sin confundirlo con cantidad de caracteres, espacio físico ocupado o tamaño recursivo de un directorio.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22867,7 +22867,7 @@
                     {
                       "id": "U5526",
                       "title": "Lectura conjunta de atributos",
-                      "description": "Usar Files.readAttributes con BasicFileAttributes para distinguir tipos y reconocer que fileKey puede faltar.",
+                      "description": "Utiliza `Files.readAttributes(ruta, BasicFileAttributes.class)` para obtener atributos conjuntamente, incluidos indicadores de tipo de archivo. El valor de `fileKey()` puede ser `null` si el proveedor no ofrece un identificador.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22879,7 +22879,7 @@
                     {
                       "id": "U5527",
                       "title": "Tiempos del archivo",
-                      "description": "Distinguir creationTime, lastAccessTime y lastModifiedTime como FileTime con soporte y precisión dependientes del proveedor.",
+                      "description": "Distingue `creationTime()`, `lastAccessTime()` y `lastModifiedTime()`, que devuelven `FileTime`, considerando la precisión y el soporte del proveedor.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22892,7 +22892,7 @@
                     {
                       "id": "U5528",
                       "title": "Modificación de tiempo",
-                      "description": "Relacionar getLastModifiedTime y setLastModifiedTime y reconocer pérdidas de precisión al convertir desde Instant.",
+                      "description": "Consulta y modifica la última fecha de modificación con `getLastModifiedTime()` y `setLastModifiedTime()`, teniendo en cuenta la posible pérdida de precisión al convertir desde `Instant`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22904,7 +22904,7 @@
                     {
                       "id": "U5529",
                       "title": "Acceso por nombre de atributo",
-                      "description": "Distinguir el resultado de getAttribute de la selección por nombres de readAttributes y detectar atributos o vistas no admitidos.",
+                      "description": "Compara `getAttribute()`, que consulta un atributo concreto, con `readAttributes()` por nombres, y reconoce qué sucede si solicitas atributos o vistas no admitidos.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22916,7 +22916,7 @@
                     {
                       "id": "U5530",
                       "title": "Vistas de atributos por plataforma",
-                      "description": "Comprobar soporte de vistas básica, POSIX o DOS y reconocer cuándo getFileAttributeView devuelve null.",
+                      "description": "Identifica las vistas básica, POSIX y DOS según el sistema de archivos, y reconoce cuándo `getFileAttributeView()` devuelve `null` por falta de soporte.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22941,7 +22941,7 @@
                     {
                       "id": "U5531",
                       "title": "Creación exclusiva de archivo",
-                      "description": "Identificar la comprobación y creación atómicas de createFile y distinguir destino ocupado de padre inexistente.",
+                      "description": "Utiliza `Files.createFile()` para realizar de forma atómica la comprobación de ausencia y la creación de un archivo vacío. Distingue una ruta ya ocupada de un padre inexistente.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22953,7 +22953,7 @@
                     {
                       "id": "U5532",
                       "title": "Creación de directorios",
-                      "description": "Contrastar createDirectory y createDirectories ante ancestros ausentes, directorios existentes y creación parcial.",
+                      "description": "Compara `createDirectory()` con `createDirectories()` cuando faltan ancestros o los directorios ya existen, y considera que un fallo puede dejar una creación parcial.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22965,7 +22965,7 @@
                     {
                       "id": "U5533",
                       "title": "Archivos y directorios temporales",
-                      "description": "Determinar dónde crean recursos createTempFile y createTempDirectory y por qué la creación no garantiza eliminación automática.",
+                      "description": "Utiliza `createTempFile()` y `createTempDirectory()` para crear recursos temporales en el directorio predeterminado o uno elegido, sin asumir que se eliminarán automáticamente.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22977,7 +22977,7 @@
                     {
                       "id": "U5534",
                       "title": "Creación de enlaces",
-                      "description": "Distinguir createSymbolicLink de createLink por el requisito de destino existente y las limitaciones del proveedor.",
+                      "description": "Distingue `createSymbolicLink()`, que puede apuntar a un destino inexistente, de `createLink()`, que crea un enlace a un archivo existente, considerando las restricciones del proveedor.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -22989,7 +22989,7 @@
                     {
                       "id": "U5535",
                       "title": "Eliminación por ruta",
-                      "description": "Contrastar delete y deleteIfExists ante ausencia, directorio no vacío o enlace cuyo destino debe conservarse.",
+                      "description": "Compara `Files.delete()`, que falla si la ruta no existe, con `deleteIfExists()`, que devuelve `false` en ese caso. Ninguno elimina recursivamente directorios no vacíos; al borrar un enlace simbólico, se elimina el enlace y no su destino.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23007,7 +23007,7 @@
                     {
                       "id": "U5536",
                       "title": "Destino de Files.copy",
-                      "description": "Deducir la ruta exacta creada por copy y el efecto de REPLACE_EXISTING sin asumir creación de padres ni copia atómica.",
+                      "description": "Utiliza `Files.copy()` para copiar a una ruta de destino concreta y comprende el efecto de `REPLACE_EXISTING`, sin asumir que crea directorios padres o que la copia es atómica.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23019,7 +23019,7 @@
                     {
                       "id": "U5537",
                       "title": "Copia de un directorio",
-                      "description": "Determinar qué se crea al copiar el directorio mismo sin recorrer sus descendientes.",
+                      "description": "Descubre por qué copiar un directorio con `Files.copy()` no copia automáticamente sus descendientes y distingue esa operación de una copia recursiva.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23032,7 +23032,7 @@
                     {
                       "id": "U5538",
                       "title": "Copia de enlaces",
-                      "description": "Distinguir la copia del destino de la del enlace con NOFOLLOW_LINKS y el efecto de reemplazar un enlace de destino.",
+                      "description": "Compara copiar el destino de un enlace simbólico con copiar el propio enlace mediante `NOFOLLOW_LINKS`. Con `REPLACE_EXISTING`, un enlace en la ruta de destino se reemplaza sin escribir sobre el archivo al que apuntaba.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23044,7 +23044,7 @@
                     {
                       "id": "U5539",
                       "title": "Conservación de atributos",
-                      "description": "Delimitar qué intenta transferir COPY_ATTRIBUTES y qué puede variar por sistema de archivos.",
+                      "description": "Comprende qué pretende conservar `COPY_ATTRIBUTES` al copiar archivos y por qué los atributos transferidos y su precisión pueden variar entre sistemas de archivos.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23057,7 +23057,7 @@
                     {
                       "id": "U5540",
                       "title": "Copia entre rutas y flujos",
-                      "description": "Identificar el extremo que aporta el llamador, la cuenta de bytes y la responsabilidad de cierre en las dos sobrecargas con flujos.",
+                      "description": "Utiliza `Files.copy(InputStream, Path)` o `Files.copy(Path, OutputStream)` según el extremo que ya tengas abierto. Ambas devuelven la cantidad de bytes copiados; el llamador conserva la responsabilidad de cerrar el flujo aportado.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23070,7 +23070,7 @@
                     {
                       "id": "U5541",
                       "title": "Traslado con move",
-                      "description": "Determinar qué ocurre con el origen al mover un archivo o enlace y cuándo puede fallar trasladar un directorio no vacío entre sistemas.",
+                      "description": "Utiliza `Files.move()` para trasladar archivos o enlaces y comprende qué ocurre con la ruta de origen y cuándo puede fallar el traslado de un directorio no vacío entre sistemas.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23083,7 +23083,7 @@
                     {
                       "id": "U5542",
                       "title": "Movimiento atómico",
-                      "description": "Interpretar ATOMIC_MOVE, las opciones ignoradas y el posible AtomicMoveNotSupportedException sin asumir reemplazo portable.",
+                      "description": "Solicita `ATOMIC_MOVE` para que el traslado sea atómico; las demás opciones de movimiento se ignoran y el comportamiento si existe el destino depende de la implementación. Si no se admite el movimiento atómico, puede lanzarse `AtomicMoveNotSupportedException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23107,7 +23107,7 @@
                     {
                       "id": "U5543",
                       "title": "Opciones de apertura",
-                      "description": "Distinguir CREATE de CREATE_NEW y TRUNCATE_EXISTING de APPEND con acceso de escritura y detectar combinaciones incompatibles.",
+                      "description": "Distingue `CREATE`, que crea el archivo si falta, de `CREATE_NEW`, que exige un destino inexistente. Compara `TRUNCATE_EXISTING` con `APPEND` y reconoce combinaciones incompatibles como anexar y truncar.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23120,7 +23120,7 @@
                     {
                       "id": "U5544",
                       "title": "Apertura con opciones explícitas",
-                      "description": "Calcular qué parte de un archivo existente permanece al escribir desde el inicio sin TRUNCATE_EXISTING y distinguirlo del modo predeterminado.",
+                      "description": "Predice qué ocurre al abrir un archivo con `WRITE` sin `TRUNCATE_EXISTING` ni `APPEND`: la escritura comienza al principio y puede dejar intacto el contenido posterior. Contrástalo con las opciones de escritura predeterminadas.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23132,7 +23132,7 @@
                     {
                       "id": "U5545",
                       "title": "Flujos binarios de Files",
-                      "description": "Determinar las opciones predeterminadas de newInputStream y newOutputStream y cerrar el flujo obtenido.",
+                      "description": "Utiliza `Files.newInputStream()` para lectura y `newOutputStream()` para escritura; por defecto, el segundo utiliza `CREATE`, `TRUNCATE_EXISTING` y `WRITE`. Cierra el flujo que recibas al terminar.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23145,7 +23145,7 @@
                     {
                       "id": "U5546",
                       "title": "Lectores y escritores de Files",
-                      "description": "Elegir charset y opciones para newBufferedReader y newBufferedWriter y reconocer UTF-8 al omitir charset.",
+                      "description": "Abre archivos de texto mediante `newBufferedReader()` y `newBufferedWriter()`, seleccionando charset y opciones cuando corresponda y reconociendo que omitir el charset utiliza UTF-8.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23165,7 +23165,7 @@
                     {
                       "id": "U5547",
                       "title": "Contenido binario completo",
-                      "description": "Predecir el resultado de Files.readAllBytes y distinguir sus requisitos de memoria de una copia incremental.",
+                      "description": "Utiliza `Files.readAllBytes()` para materializar el contenido de un archivo y distingue sus requisitos de memoria de los de una transferencia incremental.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23178,7 +23178,7 @@
                     {
                       "id": "U5548",
                       "title": "Primera diferencia entre archivos",
-                      "description": "Interpretar Files.mismatch en bytes para contenidos iguales, prefijos de distinta longitud o una diferencia interna sin confundirlo con isSameFile.",
+                      "description": "Utiliza `Files.mismatch()` para obtener la posición en bytes de la primera diferencia, la longitud del archivo más corto si es prefijo del otro, o -1 si los contenidos coinciden. Esto no comprueba identidad física de archivo.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23191,7 +23191,7 @@
                     {
                       "id": "U5549",
                       "title": "Texto completo con readString",
-                      "description": "Determinar si se conservan terminadores y cuándo una secuencia de bytes inválida para el charset provoca IOException.",
+                      "description": "Utiliza `Files.readString()` para leer texto completo conservando sus terminadores y reconoce cuándo una secuencia de bytes no válida para el charset produce `IOException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23204,7 +23204,7 @@
                     {
                       "id": "U5550",
                       "title": "Lista con readAllLines",
-                      "description": "Deducir el contenido de las líneas sin terminadores y reconocer que no se garantiza una lista modificable.",
+                      "description": "Utiliza `Files.readAllLines()` para obtener una lista de líneas sin terminadores, sin asumir que la lista devuelta admite modificaciones.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23217,7 +23217,7 @@
                     {
                       "id": "U5551",
                       "title": "Escritura con writeString",
-                      "description": "Predecir truncamiento o anexado y conservación del texto sin insertar un salto final automático.",
+                      "description": "Utiliza `Files.writeString()` para guardar texto sin añadir un salto de línea automático. Distingue la escritura predeterminada, que trunca un archivo existente, de la apertura con `APPEND`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23230,7 +23230,7 @@
                     {
                       "id": "U5552",
                       "title": "Sobrecargas de Files.write",
-                      "description": "Distinguir la escritura exacta de bytes de la escritura de líneas con terminador de plataforma para cada elemento.",
+                      "description": "Compara las sobrecargas de `Files.write()` para escribir bytes exactos o una secuencia de líneas, donde cada línea recibe el separador de la plataforma.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23255,7 +23255,7 @@
                     {
                       "id": "U5553",
                       "title": "Listado con Files.list",
-                      "description": "Delimitar los hijos inmediatos sin incluir el directorio inicial ni exigir un orden de enumeración y cerrar el stream.",
+                      "description": "Utiliza `Files.list()` para recorrer únicamente los hijos inmediatos de un directorio, sin incluir la ruta inicial ni asumir un orden determinado, y cierra el stream resultante.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23268,7 +23268,7 @@
                     {
                       "id": "U5554",
                       "title": "Profundidad de Files.walk",
-                      "description": "Determinar qué rutas se visitan en profundidad desde la raíz de nivel cero, incluido un inicio que sea archivo y el límite negativo inválido.",
+                      "description": "Utiliza `Files.walk(ruta, profundidad)` para recorrer en profundidad e incluir la ruta inicial en el nivel cero, incluso si es un archivo. Un límite negativo no es válido; cierra el stream al terminar.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23280,7 +23280,7 @@
                     {
                       "id": "U5555",
                       "title": "Seguimiento de enlaces al recorrer",
-                      "description": "Distinguir FOLLOW_LINKS de la política predeterminada de walk y reconocer la detección de ciclos mediante FileSystemLoopException.",
+                      "description": "Comprende que `Files.walk()` no sigue enlaces simbólicos por defecto y que `FOLLOW_LINKS` habilita ese recorrido. Un ciclo detectado puede manifestarse como `FileSystemLoopException` envuelta en `UncheckedIOException` durante el consumo diferido.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23292,7 +23292,7 @@
                     {
                       "id": "U5556",
                       "title": "Filtro de rutas y enlaces",
-                      "description": "Distinguir el seguimiento de enlaces durante walk de la política independiente de Files.isRegularFile usada como predicado del recorrido.",
+                      "description": "Distingue decidir si `walk()` sigue enlaces simbólicos de decidir si un predicado como `Files.isRegularFile()` examina un enlace o su destino.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23305,7 +23305,7 @@
                     {
                       "id": "U5557",
                       "title": "Selección con Files.find",
-                      "description": "Aplicar el BiPredicate a la ruta y sus atributos en Files.find y distinguir la selección de resultados de la exclusión de subárboles.",
+                      "description": "Utiliza `Files.find()` con `BiPredicate<Path, BasicFileAttributes>` para seleccionar rutas mediante sus atributos ya obtenidos durante el recorrido. Devolver `false` excluye esa ruta del resultado, no impide visitar sus descendientes.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23319,7 +23319,7 @@
                     {
                       "id": "U5558",
                       "title": "Líneas diferidas de Files.lines",
-                      "description": "Contrastar la evaluación diferida de Files.lines con la materialización de readAllLines y determinar qué parte puede consumir una operación de cortocircuito.",
+                      "description": "Compara el recorrido diferido de `Files.lines()` con la lista materializada por `readAllLines()` y reconoce cómo el cortocircuito puede evitar procesar todas las líneas.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23332,7 +23332,7 @@
                     {
                       "id": "U5559",
                       "title": "Cierre de streams de líneas",
-                      "description": "Distinguir quién debe cerrarse al usar Files.lines y BufferedReader.lines y por qué la terminal no libera automáticamente el recurso subyacente.",
+                      "description": "Cierra el stream devuelto por `Files.lines()` para liberar el archivo. En cambio, con `BufferedReader.lines()`, cierra el lector explícitamente; ejecutar una operación terminal no cierra automáticamente ninguno de esos recursos.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23345,7 +23345,7 @@
                     {
                       "id": "U5560",
                       "title": "Fallos diferidos de E/S",
-                      "description": "Separar IOException al abrir de UncheckedIOException durante el consumo posterior e identificar la causa original.",
+                      "description": "Distingue la `IOException` que puede ocurrir al abrir un stream de archivos de `UncheckedIOException` durante su recorrido diferido. Recupera la excepción de E/S original con `getCause()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23358,7 +23358,7 @@
                     {
                       "id": "U5561",
                       "title": "Ciclo de vida del recorrido",
-                      "description": "Detectar la devolución de un stream cerrado por try con recursos y delimitar el consumo dentro del alcance propietario.",
+                      "description": "Detecta por qué devolver un stream desde un `try` con recursos que ya lo cerró impide consumirlo posteriormente, y delimita el alcance en que debe realizarse el recorrido.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO3"
@@ -23376,7 +23376,7 @@
                     {
                       "id": "U5562",
                       "title": "Eventos de FileVisitor",
-                      "description": "Relacionar walkFileTree con preVisitDirectory, visitFile, visitFileFailed y postVisitDirectory según el evento observado.",
+                      "description": "Utiliza `Files.walkFileTree()` y relaciona los métodos `preVisitDirectory()`, `visitFile()`, `visitFileFailed()` y `postVisitDirectory()` de `FileVisitor` con cada evento.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -23386,7 +23386,7 @@
                     {
                       "id": "U5563",
                       "title": "Control de la visita",
-                      "description": "Determinar cuándo FileVisitResult permite omitir un subárbol, saltar hermanos o terminar el recorrido.",
+                      "description": "Interpreta `FileVisitResult.CONTINUE`, `SKIP_SUBTREE`, `SKIP_SIBLINGS` y `TERMINATE` al recorrer un árbol. Comprueba cómo cambia el efecto de omitir subárboles o hermanos según el método de visita que devuelve el resultado.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -23396,7 +23396,7 @@
                     {
                       "id": "U5564",
                       "title": "Sistemas de archivos alternativos",
-                      "description": "Vincular una ruta al FileSystem obtenido con FileSystems.newFileSystem y detectar uso tras cierre o mezcla de proveedores incompatibles.",
+                      "description": "Obtén un sistema de archivos alternativo mediante `FileSystems.newFileSystem()`, reconoce que cada ruta pertenece a un `FileSystem` y evita utilizarlo tras cerrarlo o combinar proveedores incompatibles.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -23425,7 +23425,7 @@
                     {
                       "id": "U5601",
                       "title": "Interfaz marcadora Serializable",
-                      "description": "Determinar si una clase ordinaria participa en la serialización por declaración o herencia sin implementar métodos adicionales.",
+                      "description": "Reconoce que una clase ordinaria implementa `Serializable` por declaración o herencia sin implementar métodos adicionales de esa interfaz marcadora. Esto no garantiza por sí solo que todos sus objetos referenciados puedan serializarse.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23437,7 +23437,7 @@
                     {
                       "id": "U5602",
                       "title": "Capas de entrada y salida de objetos",
-                      "description": "Validar los flujos binarios que reciben ObjectOutputStream y ObjectInputStream y delimitar el cierre del conjunto.",
+                      "description": "Combina `ObjectOutputStream` y `ObjectInputStream` con flujos de bytes adecuados y comprende cómo delimitar la vida y el cierre de toda la cadena.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23449,7 +23449,7 @@
                     {
                       "id": "U5603",
                       "title": "Cabecera de serialización",
-                      "description": "Relacionar la escritura de la cabecera al construir la salida con la lectura al abrir la entrada y detectar cabeceras repetidas al anexar.",
+                      "description": "Comprende que el constructor de `ObjectOutputStream` escribe una cabecera y el de `ObjectInputStream` espera leerla. Crear varias salidas ordinarias al anexar a un mismo flujo puede introducir cabeceras repetidas e invalidar su lectura.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23462,7 +23462,7 @@
                     {
                       "id": "U5604",
                       "title": "Contrato de writeObject",
-                      "description": "Distinguir la aceptación estática de Object del requisito en ejecución sobre la instancia real y reconocer la representación de null.",
+                      "description": "Distingue la firma `writeObject(Object)` de los requisitos de la instancia real y de su grafo persistente en ejecución. El valor `null` también tiene una representación válida en el protocolo.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23475,7 +23475,7 @@
                     {
                       "id": "U5605",
                       "title": "Recuperación con readObject",
-                      "description": "Determinar el tipo de retorno Object y las obligaciones ante IOException y ClassNotFoundException.",
+                      "description": "Recupera objetos con `readObject()`, cuyo retorno declarado es `Object`, y aprende a tratar `IOException` y `ClassNotFoundException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23487,7 +23487,7 @@
                     {
                       "id": "U5606",
                       "title": "Conversión del objeto recuperado",
-                      "description": "Distinguir una clase no localizable de un cast incompatible después de una lectura válida y del retorno null.",
+                      "description": "Distingue un fallo al localizar la clase durante `readObject()` de un `ClassCastException` al convertir una instancia ya recuperada, y considera un resultado `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23500,7 +23500,7 @@
                     {
                       "id": "U5607",
                       "title": "Secuencia de escritura y lectura",
-                      "description": "Emparejar objetos y primitivos con los métodos de lectura correspondientes y detectar EOFException al pedir otro objeto tras agotar un flujo válido.",
+                      "description": "Empareja `writeObject()` y las escrituras de primitivos con sus lecturas correspondientes en el mismo orden. Intentar leer otro objeto después de agotar un flujo válido puede producir `EOFException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23513,7 +23513,7 @@
                     {
                       "id": "U5608",
                       "title": "Datos primitivos pendientes",
-                      "description": "Distinguir OptionalDataException al solicitar un objeto frente a datos primitivos pendientes de EOFException al agotar el flujo.",
+                      "description": "Distingue `OptionalDataException` al intentar leer un objeto mientras quedan datos primitivos pendientes de `EOFException` al alcanzar el final del flujo.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23531,7 +23531,7 @@
                     {
                       "id": "U5609",
                       "title": "Confianza en el origen",
-                      "description": "Reconocer que comprobar el tipo después de readObject no impide la ejecución de código durante la reconstrucción y limitar la lectura a fuentes confiables.",
+                      "description": "Comprende que deserializar mediante `readObject()` puede ejecutar código antes de que puedas comprobar el tipo devuelto. Utiliza únicamente datos de origen confiable y no consideres un cast posterior una medida de seguridad.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -23541,7 +23541,7 @@
                     {
                       "id": "U5610",
                       "title": "Alcance de ObjectInputFilter",
-                      "description": "Distinguir decisiones ALLOWED, REJECTED y UNDECIDED al filtrar clases o límites de profundidad sin asumir validación integral del contenido.",
+                      "description": "Reconoce cómo `ObjectInputFilter` puede evaluar clases, profundidad y otros límites mediante `ALLOWED`, `REJECTED` y `UNDECIDED`. Un filtro no garantiza que el contenido sea válido ni que una fuente no confiable sea segura.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -23563,7 +23563,7 @@
                     {
                       "id": "U5611",
                       "title": "Campos de instancia persistentes",
-                      "description": "Identificar los campos de instancia no transient incluidos por defecto sin excluirlos por ser private o final y separar el estado static.",
+                      "description": "Identifica los campos persistentes predeterminados de una clase serializable ordinaria: campos de instancia que no son `transient`, incluidos `private` y `final`. Los campos `static` no forman parte del estado serializado por defecto.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23576,7 +23576,7 @@
                     {
                       "id": "U5612",
                       "title": "Campos transient",
-                      "description": "Deducir el valor predeterminado de un campo excluido al restaurar una clase ordinaria sin personalización.",
+                      "description": "Predice qué valor recibe un campo `transient` declarado en una clase serializable ordinaria sin personalización al deserializar: el valor predeterminado de su tipo, no su anterior valor ni el de su inicializador.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23588,7 +23588,7 @@
                     {
                       "id": "U5613",
                       "title": "Grafo alcanzable",
-                      "description": "Seguir las referencias persistentes desde la raíz y detectar objetos todavía alcanzables por otra ruta aunque una referencia sea transient.",
+                      "description": "Sigue las referencias persistentes desde el objeto raíz para identificar qué otros objetos se incluyen, incluso si alguno también es accesible mediante un campo `transient`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23601,7 +23601,7 @@
                     {
                       "id": "U5614",
                       "title": "Requisito transitivo",
-                      "description": "Localizar el objeto no serializable que provoca NotSerializableException incluso dentro de un arreglo o contenedor serializable.",
+                      "description": "Identifica qué instancia no serializable de un grafo provoca `NotSerializableException`, aunque esté dentro de un arreglo o de un contenedor que sí pueda serializarse.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23613,7 +23613,7 @@
                     {
                       "id": "U5615",
                       "title": "Serialización de contenedores y componentes",
-                      "description": "Determinar si un campo de tipo interfaz contiene en ejecución una implementación serializable y distinguirla de la serializabilidad de sus elementos.",
+                      "description": "Distingue el tipo declarado de un campo del tipo real del contenedor que almacena y comprueba por separado si sus elementos también cumplen los requisitos de serialización.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23626,7 +23626,7 @@
                     {
                       "id": "U5616",
                       "title": "Referencia envolvente de una clase interna",
-                      "description": "Reconocer por qué una referencia sintética a la instancia exterior puede ampliar el grafo persistido de una clase interna.",
+                      "description": "Reconoce que una clase interna puede contener una referencia sintética a la instancia exterior, según el compilador y la clase concreta. Si esa referencia es persistente, puede ampliar el grafo serializado.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -23643,7 +23643,7 @@
                     {
                       "id": "U5617",
                       "title": "Referencias compartidas",
-                      "description": "Determinar qué alias se conservan en el grafo reconstruido mediante referencias a objetos ya escritos sin confundirlos con las instancias originales.",
+                      "description": "Comprende cómo el protocolo conserva las referencias compartidas entre objetos reconstruidos, sin confundirlas con las instancias originales de la memoria.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23655,7 +23655,7 @@
                     {
                       "id": "U5618",
                       "title": "Ciclos de clases ordinarias",
-                      "description": "Seguir una referencia de retorno a una instancia ya registrada y determinar cuándo se restablece un ciclo ordinario.",
+                      "description": "Sigue un ciclo de referencias entre clases ordinarias serializables y descubre cómo el protocolo puede restaurar referencias a objetos que ya ha registrado.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23667,7 +23667,7 @@
                     {
                       "id": "U5619",
                       "title": "Escritura reiterada de la misma instancia",
-                      "description": "Predecir el estado y la identidad al escribir dos veces el mismo objeto mutable después de cambiarlo sin reiniciar el flujo.",
+                      "description": "Comprende por qué escribir nuevamente una instancia ya registrada mediante `writeObject()` puede emitir una referencia al objeto anterior en lugar de guardar su estado modificado. En la lectura se conserva el alias.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23679,7 +23679,7 @@
                     {
                       "id": "U5620",
                       "title": "Reinicio de la tabla de referencias",
-                      "description": "Deducir cómo ObjectOutputStream.reset permite registrar de nuevo el estado actualizado y qué identidades deja de compartir la lectura.",
+                      "description": "Utiliza `ObjectOutputStream.reset()` para descartar la tabla de referencias del flujo y permitir que objetos ya escritos vuelvan a serializarse. En lecturas ordinarias, las instancias reconstruidas antes y después ya no comparten identidad por esa tabla.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23703,7 +23703,7 @@
                     {
                       "id": "U5621",
                       "title": "Frontera de herencia serializable",
-                      "description": "Determinar desde qué clase de la cadena dejan de guardarse los campos heredados cuando una superclase no implementa Serializable.",
+                      "description": "Identifica la primera superclase no serializable de una jerarquía y distingue qué campos heredados deja de guardar el mecanismo predeterminado de serialización.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23716,7 +23716,7 @@
                     {
                       "id": "U5622",
                       "title": "Constructor superior requerido",
-                      "description": "Localizar el constructor sin argumentos accesible de la primera superclase no serializable y detectar InvalidClassException si falta.",
+                      "description": "Identifica el constructor sin argumentos de la primera superclase no serializable, que debe ser accesible desde la subclase serializable correspondiente. Si no existe un constructor adecuado, la deserialización puede lanzar `InvalidClassException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23728,7 +23728,7 @@
                     {
                       "id": "U5623",
                       "title": "Inicialización al deserializar",
-                      "description": "Ordenar la construcción de la parte no serializable y la restauración de campos sin ejecutar constructores ni inicializadores de instancia de las clases serializables.",
+                      "description": "Sigue la inicialización de una clase serializable ordinaria: se ejecuta el constructor sin argumentos de su primera superclase no serializable y se restauran campos persistentes, sin ejecutar constructores ni inicializadores de instancia de las clases serializables.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23741,7 +23741,7 @@
                     {
                       "id": "U5624",
                       "title": "Invariantes tras la lectura",
-                      "description": "Detectar qué validaciones del constructor ordinario quedan omitidas al restaurar campos persistidos.",
+                      "description": "Detecta qué validaciones realizadas únicamente en un constructor ordinario pueden omitirse al restaurar directamente los campos desde un flujo.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23760,7 +23760,7 @@
                     {
                       "id": "U5625",
                       "title": "Declaración de serialVersionUID",
-                      "description": "Reconocer el campo static final long usado para identificar la versión serial de una clase ordinaria y distinguirlo de los datos de instancia.",
+                      "description": "Reconoce una declaración como `private static final long serialVersionUID = 1L;`, que identifica la versión serial de una clase ordinaria. `private` es la visibilidad recomendada, no un requisito del campo.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23772,7 +23772,7 @@
                     {
                       "id": "U5626",
                       "title": "Identificador calculado",
-                      "description": "Explicar por qué cambios de declaración pueden alterar el identificador predeterminado y reconocer el valor que informa serialver.",
+                      "description": "Comprende por qué cambios en la declaración de una clase pueden alterar su identificador serial calculado y utiliza `serialver` para consultar ese valor.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23784,7 +23784,7 @@
                     {
                       "id": "U5627",
                       "title": "Incompatibilidad de versión",
-                      "description": "Determinar cuándo identificadores distintos provocan InvalidClassException y por qué igualarlos no garantiza una evolución válida.",
+                      "description": "Identifica cuándo una diferencia de `serialVersionUID` provoca `InvalidClassException` y por qué conservar el mismo identificador no garantiza que todos los cambios sean compatibles.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23797,7 +23797,7 @@
                     {
                       "id": "U5628",
                       "title": "Evolución del conjunto de campos",
-                      "description": "Identificar por nombre qué campos de una versión anterior se restauran o se descartan al leer una clase local compatible.",
+                      "description": "Comprende cómo una clase local compatible recupera los campos persistentes correspondientes a los datos almacenados, descarta los que ya no existen y asigna valores predeterminados a los nuevos, considerando nombres y compatibilidad de tipos.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23810,7 +23810,7 @@
                     {
                       "id": "U5629",
                       "title": "Campo ausente frente a inicializador",
-                      "description": "Determinar por qué el inicializador de un campo de instancia nuevo no reemplaza el valor predeterminado al leer una versión anterior compatible.",
+                      "description": "Descubre por qué un campo de instancia añadido a una clase serializable recibe su valor predeterminado al leer una versión anterior compatible, aunque tenga un inicializador en el código.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23822,7 +23822,7 @@
                     {
                       "id": "U5630",
                       "title": "Cambio incompatible de tipo",
-                      "description": "Identificar la incompatibilidad de cambiar el tipo primitivo de un campo persistido aunque se mantenga el identificador.",
+                      "description": "Reconoce por qué cambiar el tipo primitivo de un campo persistente puede ser incompatible con los datos guardados, aunque mantengas el mismo `serialVersionUID`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23834,7 +23834,7 @@
                     {
                       "id": "U5631",
                       "title": "Cambio de campo persistente a transient",
-                      "description": "Predecir la restauración de una clase ordinaria compatible al cambiar un campo de instancia entre persistente y transient sin métodos personalizados.",
+                      "description": "Predice cómo cambia la restauración al convertir un campo persistente en `transient` o viceversa: los datos antiguos del campo excluido se descartan, y un campo ahora persistente que no estaba en el flujo recibe su valor predeterminado.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23858,7 +23858,7 @@
                     {
                       "id": "U5632",
                       "title": "Forma serial de una constante",
-                      "description": "Identificar el nombre declarado como dato de la constante sin usar ordinal, toString ni estado mutable de sus campos.",
+                      "description": "Comprende que la representación serial de una constante `enum` se basa en su nombre declarado, no en `ordinal()`, `toString()` ni sus campos de instancia.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23871,7 +23871,7 @@
                     {
                       "id": "U5633",
                       "title": "Resolución de una constante",
-                      "description": "Determinar la identidad obtenida mediante Enum.valueOf y el fallo de lectura si desaparece el nombre persistido.",
+                      "description": "Comprende cómo el protocolo recupera la constante original mediante `Enum.valueOf()` a partir de su nombre. Si ese nombre ya no existe, la lectura puede fallar con `InvalidObjectException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23885,7 +23885,7 @@
                     {
                       "id": "U5634",
                       "title": "Reglas fijas de enum",
-                      "description": "Reconocer el identificador fijo cero y la imposibilidad de personalizar el protocolo por constante o mediante métodos de la enumeración.",
+                      "description": "Reconoce que un `enum` tiene `serialVersionUID` fijo de cero y que los métodos de personalización como `writeObject()`, `readObject()`, `writeReplace()` y `readResolve()` no modifican su protocolo especial.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23904,7 +23904,7 @@
                     {
                       "id": "U5635",
                       "title": "Componentes persistentes de un record",
-                      "description": "Verificar la declaración de Serializable y el requisito transitivo para los valores de los componentes.",
+                      "description": "Comprueba que un `record` implemente `Serializable` y que los valores de sus componentes satisfagan los requisitos transitivos de serialización.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23917,7 +23917,7 @@
                     {
                       "id": "U5636",
                       "title": "Reconstrucción canónica",
-                      "description": "Relacionar campos del flujo con componentes por nombre y aplicar el constructor canónico con valores predeterminados para componentes ausentes.",
+                      "description": "Comprende cómo el protocolo relaciona los campos almacenados con los componentes de un `record` por nombre y tipo, suministra valores predeterminados para los ausentes e invoca el constructor canónico.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23931,7 +23931,7 @@
                     {
                       "id": "U5637",
                       "title": "Validación canónica al leer",
-                      "description": "Distinguir un rechazo del constructor canónico envuelto en InvalidObjectException del fallo de conversión posterior a readObject.",
+                      "description": "Distingue un fallo durante la validación del constructor canónico de un record, que se comunica mediante `InvalidObjectException`, de un cast incompatible después de leer un objeto.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23944,7 +23944,7 @@
                     {
                       "id": "U5638",
                       "title": "Versión serial de un record",
-                      "description": "Reconocer el valor cero predeterminado y la exención de coincidencia de serialVersionUID aunque se haya declarado explícitamente.",
+                      "description": "Reconoce que un record tiene `serialVersionUID` predeterminado de `0L`, pero puede declararlo explícitamente. El protocolo exime a los records del requisito de coincidencia del identificador al deserializar.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23957,7 +23957,7 @@
                     {
                       "id": "U5639",
                       "title": "Ciclo dirigido a un record",
-                      "description": "Determinar por qué una referencia al record desde sus componentes todavía puede resolverse a null antes de completar su construcción.",
+                      "description": "Sigue un ciclo que vuelve desde un componente al record durante la deserialización. Como se reconstruyen los componentes antes de invocar el constructor canónico, esa referencia al record todavía puede resolverse a `null`.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -23980,7 +23980,7 @@
                     {
                       "id": "U5640",
                       "title": "Firma de escritura personalizada",
-                      "description": "Identificar el método privado de instancia void writeObject(ObjectOutputStream) invocado por el protocolo y distinguirlo de una sobrecarga ordinaria.",
+                      "description": "Reconoce la firma de personalización `private void writeObject(ObjectOutputStream out) throws IOException`. El protocolo invoca el método de instancia correspondiente de la clase; una sobrecarga con otros parámetros no lo sustituye.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -23992,7 +23992,7 @@
                     {
                       "id": "U5641",
                       "title": "Escritura predeterminada dentro del método",
-                      "description": "Determinar qué estado guarda defaultWriteObject para la clase actual antes de escribir datos complementarios.",
+                      "description": "Utiliza `defaultWriteObject()` dentro de la escritura personalizada para guardar los campos persistentes de la clase actual antes de añadir datos complementarios.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -24004,7 +24004,7 @@
                     {
                       "id": "U5642",
                       "title": "Firma de lectura personalizada",
-                      "description": "Reconocer el método privado de instancia void readObject(ObjectInputStream) y las excepciones comprobadas propias de la lectura.",
+                      "description": "Reconoce la firma de personalización `private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException` y distingue esta operación de una llamada ordinaria a `ObjectInputStream.readObject()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -24016,7 +24016,7 @@
                     {
                       "id": "U5643",
                       "title": "Restauración personalizada",
-                      "description": "Emparejar defaultReadObject y lecturas adicionales con el orden escrito para reconstruir estado transient.",
+                      "description": "Utiliza `defaultReadObject()` y las lecturas adicionales en el orden correspondiente a la escritura, para restaurar también el estado `transient` que hayas decidido guardar.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -24030,7 +24030,7 @@
                     {
                       "id": "U5644",
                       "title": "Anotación @Serial",
-                      "description": "Reconocer qué declaraciones del protocolo puede comprobar el compilador mediante @Serial y distinguir la anotación de la interfaz marcadora.",
+                      "description": "Utiliza `@Serial` para identificar métodos y campos especiales del protocolo, como `serialVersionUID` o `writeObject()`, y facilitar que el compilador detecte declaraciones incorrectas. No convierte una clase en `Serializable`.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -24042,7 +24042,7 @@
                     {
                       "id": "U5645",
                       "title": "Validación del estado restaurado",
-                      "description": "Identificar cuándo rechazar datos incoherentes con InvalidObjectException después de recuperar los campos.",
+                      "description": "Comprueba las restricciones de estado después de recuperar los campos y utiliza `InvalidObjectException` para rechazar un objeto restaurado con datos incoherentes.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -24055,7 +24055,7 @@
                     {
                       "id": "U5646",
                       "title": "Límites de personalización en records",
-                      "description": "Distinguir los métodos privados writeObject y readObject ignorados en un record de la restauración por su constructor canónico.",
+                      "description": "Distingue la personalización de clases ordinarias de la de un `record`: sus métodos privados `writeObject()` y `readObject()` se ignoran y su constructor canónico participa en la reconstrucción. Los mecanismos de sustitución tienen reglas propias.",
                       "kind": "E",
                       "objectiveIds": [
                         "IO2"
@@ -24074,7 +24074,7 @@
                     {
                       "id": "U5647",
                       "title": "Sustitución con writeReplace",
-                      "description": "Identificar el objeto sustituto que entra al protocolo antes de escribir la representación de la instancia original.",
+                      "description": "Identifica cómo `writeReplace()` permite sustituir el objeto que entra al protocolo de escritura por otro que representa su forma serial.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -24084,7 +24084,7 @@
                     {
                       "id": "U5648",
                       "title": "Sustitución con readResolve",
-                      "description": "Distinguir la instancia reconstruida de la referencia finalmente entregada al llamador tras aplicar la sustitución.",
+                      "description": "Distingue el objeto reconstruido por el protocolo de la referencia que finalmente devuelve `readObject()` cuando se aplica `readResolve()`.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -24095,7 +24095,7 @@
                     {
                       "id": "U5649",
                       "title": "Construcción con Externalizable",
-                      "description": "Contrastar el constructor público sin argumentos de la clase externalizable con el requisito de la superclase en Serializable.",
+                      "description": "Compara `Externalizable`, que exige un constructor público sin argumentos de la propia clase para reconstruir la instancia, con `Serializable`, que requiere uno accesible en la primera superclase no serializable.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -24105,7 +24105,7 @@
                     {
                       "id": "U5650",
                       "title": "Estado bajo control de Externalizable",
-                      "description": "Determinar qué datos propios y heredados deben coordinar writeExternal y readExternal sin restauración automática de campos.",
+                      "description": "Aprende a coordinar `writeExternal()` y `readExternal()` para guardar y recuperar el estado propio y heredado de una clase `Externalizable`, sin depender de la restauración automática de campos.",
                       "kind": "P",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -24118,7 +24118,7 @@
               ]
             }
           ],
-          "scope": "Serializable como interfaz marcadora, ObjectOutputStream.writeObject y ObjectInputStream.readObject, conversión de tipos y excepciones; grafo de objetos, referencias compartidas y ciclos, requisitos de serialización transitiva, campos de instancia frente a static y transient, serialVersionUID y compatibilidad de clases, NotSerializableException e InvalidClassException. Reconstrucción de objetos, constructor sin argumentos accesible a la subclase serializable en la primera superclase no serializable, campos restaurados y valores por defecto; distinguir serialización de clases ordinarias, enums y records (constructor canónico). Personalización básica con writeObject/readObject y defaultWriteObject/defaultReadObject, readResolve/writeReplace y Externalizable como profundización; riesgos de deserializar datos no confiables y filtros ObjectInputFilter como complemento. Composición y cierre de flujos en M54/M29; evitar formatos externos y no usar datos reales no confiables en ejemplos."
+          "scope": "Aprende a guardar y reconstruir grafos de objetos con `Serializable`, `ObjectOutputStream` y `ObjectInputStream`, considerando referencias compartidas, ciclos, campos `static` y `transient`, herencia y compatibilidad de `serialVersionUID`. Distingue las reglas de clases ordinarias, enums y records y explora la personalización con `writeObject()`, `readObject()`, sustitución y `Externalizable`. Reconoce los riesgos de deserializar datos no confiables y el alcance limitado de `ObjectInputFilter`. Aplica la composición y el cierre de flujos de M29 y M54, sin introducir formatos externos."
         }
       ]
     },
