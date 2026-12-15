@@ -10,7 +10,7 @@
 
 ## Ejemplos prácticos
 
-<!-- Ejemplos originales mínimos. Usar bloques de código cercados con triple acento grave y lenguaje java, bash o text. Explicar el resultado o error de compilación. -->
+<!-- Ejemplos originales mínimos. Usar bloques de código cercados con triple acento grave y lenguaje java, bash o text. Explicar el resultado o error de compilación. Conservar diagramas pertinentes mediante bloques diagram según EDITORIAL.md. -->
 
 ## Casos límite
 

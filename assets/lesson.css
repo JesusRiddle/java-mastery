@@ -46,3 +46,16 @@ th { background:var(--topic); color:var(--navy); }
   article section,.hero { padding:14px; }
   header strong { font-size:22px; }
 }
+
+/* Diagramas didácticos */
+.diagram { display:grid; gap:10px; padding:12px; margin:12px 0; border:1px solid var(--line); border-radius:14px; background:var(--bg); }
+.diagram-row { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.diagram-node { flex:1 1 130px; min-width:0; display:grid; justify-items:center; align-content:center; gap:4px; padding:12px 8px; border:1px solid var(--line); border-radius:9px; background:var(--paper); text-align:center; overflow-wrap:anywhere; }
+.diagram-node strong { font-size:15px; }
+.diagram-node small { font-size:13px; color:var(--muted); }
+.diagram-icon { font:600 21px/1.2 var(--mono); color:var(--accent); }
+.diagram-row.primary .diagram-node { background:var(--navy); color:var(--paper); border-color:var(--navy); }
+.diagram-row.primary small,.diagram-row.primary .diagram-icon { color:var(--header-text); }
+.diagram-row.step .diagram-node { max-width:85%; }
+.diagram-arrow { display:flex; justify-content:center; align-items:center; gap:8px; color:var(--muted); font-size:13px; text-align:center; }
+.diagram-arrow span { font-size:19px; line-height:1; }

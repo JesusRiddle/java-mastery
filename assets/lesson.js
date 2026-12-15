@@ -8,6 +8,17 @@ function inline(parent,text){
  const re=/(`[^`\n]+`|\*\*[^*\n]+\*\*|\*[^*\n]+\*|\[[^\]\n]+\]\(https:\/\/[^\s)]+\))/g;
  let last=0;for(const m of text.matchAll(re)){parent.append(document.createTextNode(text.slice(last,m.index)));const v=m[0];if(v.startsWith('`'))parent.append(el('code',v.slice(1,-1)));else if(v.startsWith('**'))parent.append(el('strong',v.slice(2,-2)));else if(v.startsWith('*'))parent.append(el('em',v.slice(1,-1)));else{const split=v.lastIndexOf(']('),link=el('a',v.slice(1,split));try{const url=new URL(v.slice(split+2,-1));if(url.protocol!=='https:')throw Error();link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';parent.append(link)}catch{parent.append(document.createTextNode(v))}}last=m.index+v.length}parent.append(document.createTextNode(text.slice(last)));return parent
 }
+function renderDiagram(lines){
+ const rows=lines.filter(l=>l.trim()).map(l=>l.split('|').map(s=>s.trim()));
+ if(!rows.length||rows.some(([kind,...items])=>!['primary','row','step','arrow'].includes(kind)||!items.length||items.some(s=>!s)||(kind!=='row'&&items.length!==1)))return null;
+ const diagram=el('div',undefined,'diagram');diagram.setAttribute('role','group');diagram.setAttribute('aria-label','Diagrama conceptual');
+ for(const [kind,...items] of rows){
+  if(kind==='arrow'){const arrow=el('div',undefined,'diagram-arrow');const mark=el('span','↓');mark.setAttribute('aria-hidden','true');arrow.append(mark);if(items[0]!=='-')arrow.append(document.createTextNode(items[0]));diagram.append(arrow);continue}
+  const row=el('div',undefined,'diagram-row '+kind);
+  for(const item of items){const [symbol,title,detail]=item.split('~').map(s=>s.trim());if(!title)return null;const card=el('div',undefined,'diagram-node');if(symbol){const icon=el('span',symbol,'diagram-icon');icon.setAttribute('aria-hidden','true');card.append(icon)}card.append(el('strong',title));if(detail)card.append(el('small',detail));row.append(card)}diagram.append(row);
+ }
+ return diagram;
+}
 function renderMarkdown(md,article,toc){
  const lines=md.replace(/\r\n?/g,'\n').split('\n');let section=null,seq=0,i=0;
  function target(){if(!section){section=el('section');article.append(section)}return section}
@@ -19,7 +30,7 @@ function renderMarkdown(md,article,toc){
   if(/^#\s+/.test(line)){i++;continue}
   const heading=line.match(/^(#{2,3})\s+(.+)$/);
   if(heading){if(heading[1].length===2){section=el('section');section.id='section-'+(++seq);const title=inline(el('h2'),heading[2]);section.append(title);article.append(section);const link=el('a',title.textContent);link.href='#'+section.id;toc.append(link)}else target().append(inline(el('h3'),heading[2]));i++;continue}
-  if(/^\s*\x60{3}/.test(line)){const lang=line.trim().slice(3).trim(),code=[];i++;while(i<lines.length&&!/^\s*\x60{3}\s*$/.test(lines[i]))code.push(lines[i++]);if(i<lines.length)i++;const pre=el('pre'),body=el('code',code.join('\n'));if(lang)body.setAttribute('aria-label','Código '+lang);pre.append(body);target().append(pre);continue}
+  if(/^\s*\x60{3}/.test(line)){const lang=line.trim().slice(3).trim(),code=[];i++;while(i<lines.length&&!/^\s*\x60{3}\s*$/.test(lines[i]))code.push(lines[i++]);if(i<lines.length)i++;if(lang==='diagram'){const diagram=renderDiagram(code);if(diagram){target().append(diagram);continue}}const pre=el('pre'),body=el('code',code.join('\n'));if(lang)body.setAttribute('aria-label','Código '+lang);pre.append(body);target().append(pre);continue}
   if(line.includes('|')&&tableSeparator(lines[i+1])){const wrap=el('div',undefined,'table-wrap'),table=el('table'),head=el('thead'),row=el('tr');for(const cell of cells(line))row.append(inline(el('th'),cell));head.append(row);table.append(head);const body=el('tbody');i+=2;while(i<lines.length&&lines[i].includes('|')&&lines[i].trim()&&!special(lines[i])){const tr=el('tr');for(const cell of cells(lines[i++]))tr.append(inline(el('td'),cell));body.append(tr)}table.append(body);wrap.append(table);target().append(wrap);continue}
   const item=line.match(/^\s*([-*]|\d+\.)\s+(.+)$/);
   if(item){const ordered=/\d/.test(item[1]),list=el(ordered?'ol':'ul'),pattern=ordered?/^\s*\d+\.\s+(.+)$/:/^\s*[-*]\s+(.+)$/;while(i<lines.length){const m=lines[i].match(pattern);if(!m)break;list.append(inline(el('li'),m[1]));i++}target().append(list);continue}
