@@ -19,13 +19,12 @@
 
 Presupuesto orientativo de 10 minutos:
 
-1. 1 min: recuperación activa de conocimiento previo (o diagnóstico breve en la primera sesión).
-2. 3 min: explicación clara del concepto, regla y motivación.
-3. 2 min: ejemplo mínimo y caso límite pertinente.
-4. 2 min: ejercicio de aplicación.
-5. 2 min: mini evaluación original.
+1. 3 min: explicación clara del concepto, regla y motivación.
+2. 2 min: ejemplo mínimo y caso límite pertinente.
+3. 2 min: ejercicio de aplicación.
+4. 3 min: mini evaluación original, incluyendo recuperación activa cuando proceda.
 
-Adaptar tiempos y ejemplos al concepto. Presentar ejercicios y preguntas sin soluciones anticipadas; esperar las respuestas del usuario, corregirlas, explicar errores y proponer refuerzo. No afirmar que se ejecutó código si no se comprobó. No usar preguntas reales protegidas. Las cinco convenciones de exam-objectives.json aplican a simulaciones, no sustituyen las reglas de Java en ejemplos reales.
+Adaptar tiempos y ejemplos al concepto. En lecciones nuevas, comenzar directamente con la explicación, sin preguntas diagnósticas iniciales; reservar todas las preguntas y ejercicios para después de la exposición. En sesiones de repaso, aplicar la recuperación activa según su objetivo. Presentar ejercicios y preguntas sin soluciones anticipadas; esperar las respuestas del usuario, corregirlas, explicar errores y proponer refuerzo. No afirmar que se ejecutó código si no se comprobó. No usar preguntas reales protegidas. Las cinco convenciones de exam-objectives.json aplican a simulaciones, no sustituyen las reglas de Java en ejemplos reales.
 
 Considerar comprendida una lección cuando el usuario explica y aplica su regla esencial sin errores materiales; dominio requiere retención demostrada en repasos posteriores. No registrar comprensión por tiempo invertido. Si falta evaluación, no inventar resultados; continuar la sesión más adelante.
 

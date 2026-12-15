@@ -2,17 +2,17 @@
 
 Estudio de Java SE 21, sin características preview, y preparación para la certificación Oracle 1Z0-830 mediante sesiones de aproximadamente 10 minutos.
 
-**Edición 1.0 lista para estudiar:** 9 niveles, 61 módulos y 1,798 lecciones. El índice y el visor están implementados; todavía no se ha iniciado ninguna sesión.
+**Edición 1.0 lista para estudiar:** 9 niveles, 61 módulos y 1,798 lecciones. El índice y el visor están implementados; el avance se consulta en el visor.
 
 ## Empezar
 
 Abre [Java Mastery](https://jesusriddle.github.io/java-mastery/) y selecciona **Iniciar lección**. Se abrirá ChatGPT con el ID y el contexto de estudio. Para la primera sesión, elige N01.M01.T01.S01.L01 (Java SE).
 
-Estudia una lección por sesión, responde la evaluación y solicita que se guarden el resultado y la ficha de referencia. El avance solo se registra tras evaluar la comprensión. Al volver al índice, podrás continuar, repasar o consultar las fichas publicadas.
+Estudia una lección por sesión: primero la explicación y los ejemplos, después los ejercicios y la evaluación. Responde la evaluación y solicita que se guarden el resultado y la ficha de referencia. El avance solo se registra tras evaluar la comprensión. Al volver al índice, podrás continuar, repasar o consultar las fichas publicadas.
 
 Si prefieres empezar o continuar desde un chat nuevo:
 
-> Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee README.md, AGENTS.md, curriculum.json, exam-objectives.json, progress.json y la guía editorial de fichas en main. Selecciona la siguiente sesión según AGENTS.md: si no tengo progreso, empieza por N01.M01.T01.S01.L01. Enseña en español, con Java SE 21 sin preview, durante unos diez minutos. Espera mis respuestas antes de revelar soluciones. Al cerrar la sesión evaluada, guarda el progreso real y la ficha técnica correspondiente en un mismo commit de main y verifica los cambios.
+> Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee README.md, AGENTS.md, curriculum.json, exam-objectives.json, progress.json y la guía editorial de fichas en main. Selecciona la siguiente sesión según AGENTS.md: si no tengo progreso, empieza por N01.M01.T01.S01.L01. Enseña en español, con Java SE 21 sin preview, durante unos diez minutos. Comienza con la explicación y ejemplos; reserva preguntas y ejercicios para el final. Espera mis respuestas antes de revelar soluciones. Al cerrar la sesión evaluada, guarda el progreso real y la ficha técnica correspondiente en un mismo commit de main y verifica los cambios.
 
 ## Archivos
 

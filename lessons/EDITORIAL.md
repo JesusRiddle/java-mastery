@@ -9,6 +9,7 @@ Usar [la plantilla Markdown](_template.md) como punto de partida, nunca como una
 - Mantener el orden de las ocho secciones de la plantilla; omitir las que no aporten valor al concepto, especialmente ejemplos, casos límite o claves de examen cuando no procedan. Concepto, puntos para recordar y referencias oficiales son obligatorios.
 - Distinguir reglas del lenguaje, comportamiento de implementación y recomendaciones. Indicar si un ejemplo compila, falla o produce una salida determinada; no afirmar haber ejecutado código sin comprobarlo.
 - Usar Markdown acotado: un título H1, secciones H2, subsecciones H3, párrafos, listas con guion o número, negritas, cursivas, código en línea, bloques cercados de código, citas, tablas simples y enlaces HTTPS. No usar HTML, imágenes, scripts, comentarios en fichas publicadas ni enlaces relativos. Evitar anidar listas y formato complejo.
+- Conservar los diagramas didácticos útiles de la sesión como bloques cercados `text`, compatibles con el visor y sin dependencias adicionales.
 - Referencias: enlazar documentación oficial concreta (JLS, JVMS, API, herramientas JDK o Dev.java). No usar preguntas protegidas ni prometer cobertura del examen.
 - Al repasar, actualizar el mismo archivo, corregir imprecisiones y consolidar aportaciones; no duplicar secciones.
 - Leer el registro vigente antes de escribir. Guardar la ficha y su indicador `content: true` en progress.json en un único commit, preservando registros ajenos y el estado realmente evaluado. No marcar dominio por crear una ficha. El repositorio es público.
