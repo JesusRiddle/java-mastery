@@ -1,5 +1,5 @@
 {
-  "version": "3.33",
+  "version": "3.34",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -25979,7 +25979,7 @@
         {
           "id": "M61",
           "title": "Integración de conocimientos, razonamiento de código y preparación del examen",
-          "scope": "Aplicar las cinco convenciones oficiales registradas en exam-objectives.json: imports y paquetes omitidos, organización de archivos, saltos de línea accidentales, fragmentos sin contexto y comentarios descriptivos; no presumir correcciones de errores que sí son objeto de la pregunta. Desarrollar estrategias de análisis de código: distinguir errores de compilación, excepciones en ejecución, resultados válidos y resultados no deterministas; rastrear tipos, alcance, estado, orden de evaluación e interacciones entre conceptos. Interpretar preguntas de respuesta única o múltiple según sus instrucciones, gestionar tiempo y revisar respuestas justificando cada opción. Integrar los 24 objetivos de evaluación y los tres conocimientos suplementarios mediante ejercicios originales, diagnósticos mixtos y simulaciones generadas bajo demanda a partir de los niveles 1–8, con distribución basada en cobertura y lagunas reales, sin inventar ponderaciones oficiales. Registrar el dominio únicamente tras evidencia de comprensión y retención; usar errores para orientar refuerzos en los microtemas existentes. Distinguir los microtemas de técnica de examen de las evaluaciones dinámicas: no duplicar contenidos técnicos ni insertar repasos artificiales en el currículo. Mantener sesiones habituales de aproximadamente diez minutos; dividir simulaciones y ejercicios extensos en bloques cuando sea necesario. Ofrecer simulaciones completas cronometradas solo como actividad específica, verificando previamente formato, duración y condiciones vigentes en Oracle MyLearn. No utilizar preguntas reales protegidas ni garantizar aprobación a partir de una sola evaluación.",
+          "scope": "Integra los conocimientos de los niveles 1–8 y desarrolla técnicas de razonamiento para la certificación Oracle 1Z0-830. Aplica las cinco convenciones registradas en `exam-objectives.json` sobre `import`, `package`, organización de archivos, saltos de presentación, contexto de fragmentos y comentarios descriptivos, sin corregir los errores que la pregunta evalúa. Aprende a distinguir fallos de compilación, carga, enlace y ejecución; sigue tipos, alcance, estado, efectos secundarios y resultados posibles o garantizados, y justifica las opciones de respuesta y la gestión del tiempo. Trabaja los 24 objetivos evaluados y los tres conocimientos suplementarios mediante ejercicios originales, diagnósticos y simulaciones generados bajo demanda, con distribución basada en cobertura y lagunas reales, sin inventar ponderaciones oficiales. Registra el dominio solo cuando exista evidencia de comprensión y retención, y utiliza los errores para orientar refuerzos en los microtemas existentes. Separa las técnicas de examen de las evaluaciones dinámicas: no dupliques contenidos técnicos ni añadas repasos artificiales al currículo. Mantén sesiones de aproximadamente diez minutos y divide las actividades extensas cuando sea necesario. Ofrece simulaciones completas cronometradas solo como actividad específica, tras verificar el formato, la duración y las condiciones vigentes en Oracle MyLearn. No utilices preguntas reales protegidas ni garantices la aprobación a partir de una evaluación aislada.",
           "topics": [
             {
               "id": "M61T1",
@@ -25992,7 +25992,7 @@
                     {
                       "id": "U6101",
                       "title": "Imports y paquetes omitidos",
-                      "description": "Presuponer las declaraciones necesarias solo cuando la resolución de nombres no sea objeto de evaluación y respetar cualquier conflicto explícito.",
+                      "description": "Aplica la convención del examen sobre `import` y `package` omitidos: presume las declaraciones necesarias solo cuando la resolución de nombres no sea objeto de evaluación. Respeta cualquier ambigüedad o conflicto explícito.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26002,7 +26002,7 @@
                     {
                       "id": "U6102",
                       "title": "Organización implícita de archivos",
-                      "description": "Admitir una distribución válida de tipos entre archivos cuando se omita y conservar las restricciones de nombres y ubicaciones que sí se indiquen.",
+                      "description": "Cuando el enunciado omita la distribución de los tipos entre archivos, considera una organización que permita compilarlos. Respeta los nombres de archivos, paquetes y ubicaciones que se indiquen expresamente.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26012,7 +26012,7 @@
                     {
                       "id": "U6103",
                       "title": "Saltos de presentación",
-                      "description": "Reconstruir una línea partida por la maquetación sin eliminar terminadores significativos de comentarios o bloques de texto.",
+                      "description": "Reconstruye una línea partida accidentalmente por la maquetación del examen sin alterar los saltos de línea que tienen significado en Java, como el final de un comentario `//` o los que forman parte de un bloque de texto.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26022,7 +26022,7 @@
                     {
                       "id": "U6104",
                       "title": "Contexto mínimo de un fragmento",
-                      "description": "Presuponer soporte válido solo para partes omitidas sin corregir conversiones, inicializaciones o capturas que el enunciado evalúe.",
+                      "description": "Interpreta un fragmento suponiendo que el contexto y el código de soporte omitidos son válidos. No utilices esa convención para corregir conversiones, inicializaciones o capturas de variables que el ejercicio pretende evaluar.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26032,7 +26032,7 @@
                     {
                       "id": "U6105",
                       "title": "Comentarios que sustituyen código",
-                      "description": "Aceptar la función descrita de un bloque omitido sin atribuirle efectos adicionales ni usar un comentario para invalidar instrucciones visibles.",
+                      "description": "Cuando un comentario sustituya código omitido, considera que ese código cumple correctamente la función descrita. No le atribuyas efectos adicionales ni lo utilices para invalidar instrucciones visibles.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26048,7 +26048,7 @@
                     {
                       "id": "U6106",
                       "title": "Objeto de la pregunta",
-                      "description": "Identificar si se pide una propiedad del código dado, una modificación admisible o una afirmación incorrecta antes de evaluar las opciones.",
+                      "description": "Identifica exactamente qué te pide el enunciado antes de analizar las opciones: determinar el comportamiento del código, elegir una modificación válida o localizar una afirmación incorrecta. Presta especial atención a las preguntas formuladas en negativo.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": []
@@ -26056,7 +26056,7 @@
                     {
                       "id": "U6107",
                       "title": "Modalidad de selección",
-                      "description": "Determinar si se requiere una respuesta, varias o todas las aplicables según las instrucciones expresas sin inferir la cantidad por el formato.",
+                      "description": "Comprueba si las instrucciones solicitan una sola respuesta, una cantidad concreta de opciones o todas las aplicables. No deduzcas cuántas debes elegir únicamente por el aspecto visual de la pregunta.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26078,7 +26078,7 @@
                     {
                       "id": "U6108",
                       "title": "Inventario de nombres visibles",
-                      "description": "Asociar cada uso con su declaración y localizar el primer punto donde el análisis exige un nombre fuera de alcance.",
+                      "description": "Relaciona cada uso de un nombre con su declaración, teniendo en cuenta el alcance y las reglas de visibilidad. Localiza el primer uso que no puede resolverse por estar fuera de su alcance.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26089,7 +26089,7 @@
                     {
                       "id": "U6109",
                       "title": "Rastreo de tipos estáticos",
-                      "description": "Anotar el tipo de cada resultado intermedio de una expresión encadenada para determinar dónde deja de ser válida la operación siguiente.",
+                      "description": "Sigue el tipo estático de cada resultado intermedio de una expresión encadenada para identificar qué operaciones están disponibles en cada paso. Localiza el punto en que una llamada o conversión deja de ser válida.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26100,7 +26100,7 @@
                     {
                       "id": "U6110",
                       "title": "Clasificación de diagnósticos",
-                      "description": "Separar una advertencia de un impedimento de compilación y descartar predicciones de ejecución del código que no compila en las condiciones indicadas.",
+                      "description": "Distingue una advertencia del compilador de un error que impide compilar. Si el código no compila en las condiciones del enunciado, descarta las opciones que predicen su ejecución sin corregirlo.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26111,7 +26111,7 @@
                     {
                       "id": "U6111",
                       "title": "Localización de la fase de fallo",
-                      "description": "Distinguir un problema de compilación de un fallo de carga, enlace o ejecución a partir de las dependencias y la operación que lo desencadena.",
+                      "description": "Identifica si un fallo corresponde a compilación, carga, enlace o ejecución, considerando las dependencias y la operación que lo desencadena. No clasifiques automáticamente todo fallo posterior a compilar como una excepción ordinaria de ejecución.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26122,7 +26122,7 @@
                     {
                       "id": "U6112",
                       "title": "Interacción entre fragmentos",
-                      "description": "Determinar qué errores afectan al fragmento consultado según el enunciado presente una sola unidad de compilación o alternativas independientes.",
+                      "description": "Comprueba si el enunciado presenta varios fragmentos como parte de una misma unidad de compilación o como alternativas independientes. Decide qué errores afectan al código analizado sin trasladar fallos entre opciones que deben evaluarse por separado.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26139,7 +26139,7 @@
                     {
                       "id": "U6113",
                       "title": "Traza de evaluación",
-                      "description": "Ordenar únicamente las subexpresiones que llegan a evaluarse y registrar cada efecto lateral antes de calcular el valor siguiente.",
+                      "description": "Construye una traza de las subexpresiones que realmente se evalúan, respetando su orden y el cortocircuito cuando corresponda. Registra cada efecto secundario antes de determinar el siguiente resultado.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26150,7 +26150,7 @@
                     {
                       "id": "U6114",
                       "title": "Registro de estado por objeto",
-                      "description": "Separar los valores de las variables de los cambios del objeto compartido para reconstruir el estado observable tras una secuencia de llamadas.",
+                      "description": "Separa en tu traza los valores de las variables y el estado de los objetos a los que apuntan. Sigue las referencias compartidas para determinar qué cambios son observables después de cada llamada.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26161,7 +26161,7 @@
                     {
                       "id": "U6115",
                       "title": "Trayectoria de salida abrupta",
-                      "description": "Seguir una excepción o un retorno por los bloques de limpieza e identificar la transferencia que finalmente prevalece.",
+                      "description": "Sigue cómo un `return` o una excepción atraviesa un bloque `finally` o el cierre de un `try` con recursos. Determina qué transferencia de control prevalece y qué excepción, si existe, termina propagándose.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26172,7 +26172,7 @@
                     {
                       "id": "U6116",
                       "title": "Salida observable antes de un fallo",
-                      "description": "Delimitar qué llamadas de impresión se completaron y separar su salida del diagnóstico producido por una excepción no capturada.",
+                      "description": "Distingue las llamadas de impresión que se completan antes de un fallo de las que no llegan a ejecutarse o terminar. Separa la salida del programa del diagnóstico que puede producir una excepción no capturada.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26183,7 +26183,7 @@
                     {
                       "id": "U6117",
                       "title": "Punto de interacción entre reglas",
-                      "description": "Localizar en un caso integrado dónde una decisión estática condiciona el comportamiento dinámico y justificar las fases con reglas de los módulos ya estudiados, sin añadir conceptos técnicos nuevos.",
+                      "description": "Integra reglas de los módulos anteriores para explicar cómo una decisión estática condiciona el comportamiento dinámico, por ejemplo al seleccionar una sobrecarga antes del despacho de un método de instancia. Justifica cada fase con conceptos ya estudiados.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26201,7 +26201,7 @@
                     {
                       "id": "U6118",
                       "title": "Posibilidad frente a garantía",
-                      "description": "Distinguir lo que ocurre siempre de lo que puede ocurrir y usar una ejecución admisible como contraejemplo de una afirmación universal.",
+                      "description": "Distingue un resultado garantizado de uno meramente posible. Para refutar una afirmación que debe cumplirse siempre, identifica una ejecución válida en la que no se cumpla.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26212,7 +26212,7 @@
                     {
                       "id": "U6119",
                       "title": "Límites de un contrato de API",
-                      "description": "Descartar conclusiones basadas en un orden observado cuando el contrato permite otros resultados sin atribuirle aleatoriedad obligatoria.",
+                      "description": "Consulta las garantías del contrato de una API en lugar de convertir un comportamiento observado en una regla. Por ejemplo, que `HashSet` no garantice un orden de recorrido no implica que ese orden sea aleatorio ni que deba cambiar.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26223,7 +26223,7 @@
                     {
                       "id": "U6120",
                       "title": "Restricciones de una traza concurrente",
-                      "description": "Descartar intercalaciones que violen relaciones de precedencia explícitas y mantener las alternativas que no quedan determinadas.",
+                      "description": "Analiza las intercalaciones de una ejecución concurrente respetando las relaciones de precedencia garantizadas, como el orden de programa y happens-before. Descarta las trazas incompatibles sin asumir que las restantes son necesariamente realizables si existen otras restricciones.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26234,7 +26234,7 @@
                     {
                       "id": "U6121",
                       "title": "Resultado dependiente del entorno",
-                      "description": "Identificar qué conclusiones siguen siendo válidas al variar un dato de entorno no especificado, como zona horaria, locale o sistema de archivos.",
+                      "description": "Identifica qué conclusiones dependen de datos del entorno no especificados, como la zona horaria, el `Locale` o el proveedor del sistema de archivos. Distingue los resultados que se mantienen al cambiar esas condiciones de los que requieren una suposición explícita.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26259,7 +26259,7 @@
                     {
                       "id": "U6122",
                       "title": "Evaluación independiente de opciones",
-                      "description": "Contrastar cada alternativa con el mismo estado inicial y evitar acumular modificaciones cuando el enunciado las propone por separado.",
+                      "description": "Evalúa cada alternativa de respuesta a partir del mismo código y estado inicial. Si el enunciado propone modificaciones independientes, no acumules los cambios de una opción al analizar la siguiente.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26270,7 +26270,7 @@
                     {
                       "id": "U6123",
                       "title": "Justificación por evidencia",
-                      "description": "Vincular cada opción aceptada o descartada con una regla decisiva, una traza válida o un contraejemplo y señalar los supuestos sin respaldo.",
+                      "description": "Justifica cada opción aceptada o descartada mediante una regla de Java, una traza válida o un contraejemplo. Identifica las conclusiones que dependen de suposiciones no respaldadas por el enunciado.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26281,7 +26281,7 @@
                     {
                       "id": "U6124",
                       "title": "Control final de selección",
-                      "description": "Comprobar que las opciones elegidas respondan a la polaridad del enunciado y a la cantidad solicitada sin alterar el análisis para forzar un recuento.",
+                      "description": "Comprueba que tu selección responda a la polaridad del enunciado (por ejemplo, opciones correctas o incorrectas) y a la cantidad solicitada. Si el recuento no coincide, vuelve a evaluar las opciones con evidencia, sin forzar una respuesta.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26291,7 +26291,7 @@
                     {
                       "id": "U6125",
                       "title": "Localización del primer error de razonamiento",
-                      "description": "Comparar la justificación propia con la regla aplicable y asociar la primera inferencia incorrecta al microtema que requiere refuerzo.",
+                      "description": "Compara tu explicación con la regla o traza válida y localiza la primera inferencia incorrecta, no solo la opción equivocada. Relaciona ese error con el microtema existente que necesitas reforzar.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26307,7 +26307,7 @@
                     {
                       "id": "U6126",
                       "title": "Presupuesto de tiempo por bloque",
-                      "description": "Calcular el tiempo medio disponible a partir del plazo y las preguntas restantes reservando un margen de revisión solo cuando el formato lo permita.",
+                      "description": "Calcula el tiempo medio disponible por pregunta a partir del tiempo y las preguntas restantes. Reserva margen para revisar únicamente si las reglas y la navegación del examen lo permiten.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -26317,7 +26317,7 @@
                     {
                       "id": "U6127",
                       "title": "Priorización de la revisión",
-                      "description": "Identificar la duda concreta que justificaría volver a una opción y decidir cuándo continuar o revisar según el tiempo y la navegación permitida.",
+                      "description": "Decide si vale la pena revisar una pregunta según el tiempo restante y las reglas de navegación permitidas. Antes de cambiar una respuesta, identifica qué duda concreta o evidencia justifica hacerlo.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [

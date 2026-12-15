@@ -3,7 +3,7 @@
 Dominar Java SE 21 desde los fundamentos y preparar la certificación Oracle 1Z0-830 mediante sesiones diarias de aproximadamente 10 minutos.
 
 - [Visor del temario](https://jesusriddle.github.io/java-mastery/) (requiere activar GitHub Pages en Settings → Pages, rama main, carpeta /root).
-- [Temario maestro v3.33](curriculum.json): Los 9 niveles y 61 módulos cuentan con 1,798 microtemas tras la auditoría transversal posterior a la renumeración del 14 de diciembre de 2026.
+- [Temario maestro v3.34](curriculum.json): Los 9 niveles y 61 módulos cuentan con 1,798 microtemas tras la auditoría transversal posterior a la renumeración del 14 de diciembre de 2026.
 - [Objetivos del examen](exam-objectives.json): resumen y correspondencia con los módulos.
 - [Guía de aprendizaje](AGENTS.md): reglas para desarrollar el índice y generar sesiones bajo demanda.
 
@@ -11,9 +11,9 @@ No se almacenan lecciones ni exámenes pregenerados. Para estudiar, indica el id
 
 ## Revisión editorial de las descripciones
 
-En v3.25 se reescribieron las 318 descripciones de microtemas y los 12 alcances de módulos del nivel 1. En v3.26 se realizó una segunda revisión integral del mismo nivel, recuperando matices técnicos y mejorando la claridad y el formato. En v3.27 se reescribieron y revisaron por segunda vez los 291 microtemas y los 16 alcances de módulos del nivel 2. En v3.28 se reescribieron y revisaron por segunda vez los 239 microtemas y los 7 alcances de módulos del nivel 3. En v3.29 se reescribieron y revisaron por segunda vez los 203 microtemas y los 7 alcances de módulos del nivel 4. En v3.30 se reescribieron y revisaron por segunda vez los 214 microtemas y los 5 alcances de módulos del nivel 5. En v3.31 se reescribieron y revisaron por segunda vez los 206 microtemas y los 6 alcances de módulos del nivel 6. En v3.32 se reescribieron y revisaron por segunda vez los 173 microtemas y los 3 alcances de módulos del nivel 7. En v3.33 se reescribieron y revisaron por segunda vez los 127 microtemas y los 4 alcances de módulos del nivel 8. El visor admite código en línea delimitado por acentos graves. La revisión editorial se realiza por nivel, con una segunda lectura integral antes de avanzar. No modifica la estructura ni los identificadores del índice aprobado.
+En v3.25 se reescribieron las 318 descripciones de microtemas y los 12 alcances de módulos del nivel 1. En v3.26 se realizó una segunda revisión integral del mismo nivel, recuperando matices técnicos y mejorando la claridad y el formato. En v3.27 se reescribieron y revisaron por segunda vez los 291 microtemas y los 16 alcances de módulos del nivel 2. En v3.28 se reescribieron y revisaron por segunda vez los 239 microtemas y los 7 alcances de módulos del nivel 3. En v3.29 se reescribieron y revisaron por segunda vez los 203 microtemas y los 7 alcances de módulos del nivel 4. En v3.30 se reescribieron y revisaron por segunda vez los 214 microtemas y los 5 alcances de módulos del nivel 5. En v3.31 se reescribieron y revisaron por segunda vez los 206 microtemas y los 6 alcances de módulos del nivel 6. En v3.32 se reescribieron y revisaron por segunda vez los 173 microtemas y los 3 alcances de módulos del nivel 7. En v3.33 se reescribieron y revisaron por segunda vez los 127 microtemas y los 4 alcances de módulos del nivel 8. En v3.34 se reescribieron y revisaron por segunda vez los 27 microtemas y el alcance del módulo del nivel 9, completando la revisión editorial de los 1,798 microtemas y los 61 alcances de módulos. El visor admite código en línea delimitado por acentos graves. La revisión editorial se realizó por nivel, con una segunda lectura integral antes de avanzar, sin modificar la estructura ni los identificadores del índice aprobado. La fase editorial está completada; esto no implica que se haya iniciado el estudio ni que el usuario haya acreditado dominio.
 
-**Estado editorial (actualizar después de cada avance):**
+**Estado editorial: completado (9 de 9 niveles).**
 
 - [x] L01 · Fundamentos del lenguaje (318 microtemas; reescritura y segunda revisión completadas).
 - [x] L02 · Programación orientada a objetos (291 microtemas; reescritura y segunda revisión completadas).
@@ -23,7 +23,7 @@ En v3.25 se reescribieron las 318 descripciones de microtemas y los 12 alcances 
 - [x] L06 · Concurrencia y paralelismo (206 microtemas; reescritura y segunda revisión completadas).
 - [x] L07 · Entrada y salida de datos (173 microtemas; reescritura y segunda revisión completadas).
 - [x] L08 · Infraestructura y distribución (127 microtemas; reescritura y segunda revisión completadas).
-- [ ] L09 · Certificación profesional (siguiente nivel).
+- [x] L09 · Certificación profesional (27 microtemas; reescritura y segunda revisión completadas).
 
 ## Identificadores del temario
 
@@ -39,11 +39,13 @@ La referencia es el resumen del temario aportado el 13 de diciembre de 2026. No 
 
 ## Retomar el proyecto en un chat nuevo
 
-### Continuar la revisión editorial del temario (fase actual)
+### Mantenimiento editorial (fase completada)
 
-> Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee las versiones vigentes de README.md, AGENTS.md, curriculum.json, exam-objectives.json e index.html en main. Consulta la lista de estado editorial del README y continúa únicamente con el primer nivel pendiente (actualmente L09), salvo que te pida revisar otro. Revisa individualmente todos los microtemas y alcances de los módulos de ese nivel, tomando L01 como referencia editorial. Reescribe en español natural, cercano, preciso y didáctico, con una o dos frases claras por microtema que expliquen qué aprenderé y, cuando aporte valor, para qué sirve o qué caso límite debo reconocer. Evita descripciones telegráficas, fórmulas repetitivas, tecnicismos innecesarios y explicaciones que adelanten una lección completa. Delimita con acentos graves de Markdown el código en línea: comandos, opciones, clases, métodos, campos, variables, objetos expresados como código, palabras clave, operadores y ejemplos breves; nunca bloques ni saltos de línea. Mantén Java SE 21 sin preview. Contrasta cada redacción con el alcance original y las fuentes oficiales cuando exista una duda técnica; no pierdas detalles ni introduzcas errores al simplificar. Haz una segunda revisión integral del mismo nivel antes de considerarlo terminado, verificando claridad, precisión, consistencia de términos y formato, y corrige las deficiencias. Conserva IDs, títulos, estructura, orden, tipos, objetivos y prerrequisitos, así como los niveles ajenos a esta iteración; si detectas un problema estructural o técnico que requiera cambiar esos metadatos, informa de él antes de modificar el alcance de esta fase. Valida que el JSON sea válido, que todas las descripciones sean de una sola línea con delimitadores de código balanceados y que no se haya alterado el resto del temario. Actualiza la versión, el estado editorial y este prompt del README según el avance real; integra los cambios en main, verifica el resultado y dame un resumen breve con el siguiente nivel pendiente. No avances a otro nivel sin mi autorización ni comiences todavía las sesiones de estudio.
+La revisión de los nueve niveles terminó en v3.34. Usa el siguiente prompt únicamente si deseas una auditoría editorial adicional o revisar descripciones específicas; no inicia sesiones de estudio.
 
-### Comenzar el estudio (fase posterior)
+> Retomemos Java Mastery en https://github.com/JesusRiddle/java-mastery. Lee README.md, AGENTS.md, curriculum.json, exam-objectives.json e index.html en main. La revisión editorial de L01–L09 está completada. Audita o mejora únicamente el alcance que te solicite, usando L01 como referencia de estilo. Mantén español natural, cercano y preciso, una o dos frases por microtema y código en línea entre acentos graves, sin bloques ni saltos de línea. Contrasta los detalles técnicos con Java SE 21 sin preview y las fuentes oficiales pertinentes; conserva IDs, títulos, estructura, orden, tipos, objetivos y prerrequisitos. Haz una segunda lectura de las descripciones modificadas y valida el JSON, su formato y la ausencia de cambios ajenos al alcance. Informa antes de modificar metadatos o estructura. Actualiza README.md y la versión según los cambios reales, integra en main y verifica el resultado. No comiences sesiones de estudio sin mi autorización.
+
+### Comenzar el estudio (siguiente fase, previa autorización del usuario)
 
 Para comenzar el estudio, copia este prompt. Si ya hay sesiones registradas, se aplicará el calendario de repasos.
 
