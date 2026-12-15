@@ -1,5 +1,5 @@
 {
-  "version": "3.29",
+  "version": "3.30",
   "javaVersion": 21,
   "exam": "1Z0-830",
   "language": "es",
@@ -15558,7 +15558,7 @@
                     {
                       "id": "U4301",
                       "title": "Descriptor funcional concreto",
-                      "description": "Deducir parámetros y resultado tras sustituir argumentos de tipo en el único contrato abstracto, excluidos los métodos públicos de Object.",
+                      "description": "Deduce la firma del contrato funcional después de sustituir sus argumentos de tipo: parámetros y retorno. Excluye las declaraciones equivalentes a métodos públicos de instancia de `Object` al identificar el contrato.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -15571,7 +15571,7 @@
                     {
                       "id": "U4302",
                       "title": "Excepciones del descriptor",
-                      "description": "Determinar las excepciones comprobadas admitidas al combinar declaraciones abstractas compatibles heredadas.",
+                      "description": "Comprueba qué excepciones comprobadas permite lanzar el contrato funcional cuando la interfaz hereda varias declaraciones abstractas compatibles.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO6"
@@ -15583,7 +15583,7 @@
                     {
                       "id": "U4303",
                       "title": "Contexto de conversión de una lambda",
-                      "description": "Identificar qué interfaz aporta el tipo objetivo en asignación, argumento, retorno o cast y detectar su ausencia con var u Object.",
+                      "description": "Identifica cómo una asignación, un argumento, un retorno o un cast proporcionan a una lambda su interfaz funcional objetivo. Descubre por qué `var tarea = () -> hacerAlgo();` y una asignación directa a `Object` no proporcionan ese contrato.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15596,7 +15596,7 @@
                     {
                       "id": "U4304",
                       "title": "Creación frente a invocación",
-                      "description": "Distinguir evaluar la expresión lambda de ejecutar su cuerpo al invocar el método funcional.",
+                      "description": "Distingue crear una lambda de ejecutar las instrucciones de su cuerpo: el código se ejecuta al invocar el método funcional correspondiente.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15608,7 +15608,7 @@
                     {
                       "id": "U4305",
                       "title": "Retorno de una lambda como valor",
-                      "description": "Determinar cómo el tipo de retorno de un método proporciona el descriptor a una lambda devuelta y cuándo se ejecuta su cuerpo.",
+                      "description": "Comprende cómo el tipo de retorno de un método permite devolver una lambda y cuándo se ejecuta el comportamiento que esta representa.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15626,7 +15626,7 @@
                     {
                       "id": "U4306",
                       "title": "Parámetros implícitos",
-                      "description": "Deducir tipos de parámetros implícitos según el descriptor y reconocer la omisión de paréntesis solo para un identificador sin tipo.",
+                      "description": "Deduce los tipos de los parámetros de una lambda a partir del contrato funcional y reconoce cuándo puedes omitir los paréntesis de un único identificador sin tipo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15638,7 +15638,7 @@
                     {
                       "id": "U4307",
                       "title": "Lista vacía de parámetros",
-                      "description": "Validar la sintaxis de una lambda de aridad cero y distinguir los paréntesis de parámetros de los que invocan una operación en el cuerpo.",
+                      "description": "Aprende a escribir una lambda sin parámetros, como `() -> obtenerValor()`, y distingue sus paréntesis de los de la llamada que aparece en el cuerpo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15651,7 +15651,7 @@
                     {
                       "id": "U4308",
                       "title": "Parámetros explícitos",
-                      "description": "Verificar correspondencia exacta con el descriptor sin sustituir el tipo declarado por un supertipo o un wrapper.",
+                      "description": "Comprueba que los parámetros explícitamente tipados de una lambda coincidan con los tipos de parámetros del descriptor funcional, sin sustituirlos por supertipos ni intercambiar primitivos y envolventes.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15663,7 +15663,7 @@
                     {
                       "id": "U4309",
                       "title": "Var en parámetros de lambda",
-                      "description": "Validar el uso uniforme de var con paréntesis y modificadores sin mezclar estilos de declaración.",
+                      "description": "Utiliza `var` en parámetros de lambdas para permitir la inferencia y aplicar modificadores o anotaciones. Reconoce por qué debes usar paréntesis y mantener el mismo estilo en todos los parámetros.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1",
@@ -15684,7 +15684,7 @@
                     {
                       "id": "U4310",
                       "title": "Expresión para resultado void",
-                      "description": "Reconocer qué expresiones pueden actuar como sentencias descartando un resultado y cuáles exigen un descriptor con valor.",
+                      "description": "Distingue una expresión que puede utilizarse como sentencia, como una llamada a método, de una que solo produce un valor, como `x + 1`. Comprende cuándo puede adaptarse a un descriptor con retorno `void`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15697,7 +15697,7 @@
                     {
                       "id": "U4311",
                       "title": "Conversión del resultado de expresión",
-                      "description": "Comprobar la conversión por asignación al retorno del descriptor, incluido boxing o unboxing.",
+                      "description": "Comprueba si el resultado de una lambda con cuerpo de expresión puede convertirse al tipo de retorno del contrato funcional, incluyendo boxing y unboxing.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15709,7 +15709,7 @@
                     {
                       "id": "U4312",
                       "title": "Retornos en un bloque lambda",
-                      "description": "Clasificar bloques compatibles con void o con valor según sus return y la posibilidad de terminar normalmente.",
+                      "description": "Examina los cuerpos de lambda con llaves: son compatibles con `void` si todos sus `return` carecen de valor, y con un resultado si no pueden terminar normalmente y todos sus `return` incluyen un valor.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15723,7 +15723,7 @@
                     {
                       "id": "U4313",
                       "title": "Salida local del cuerpo lambda",
-                      "description": "Identificar a qué invocación devuelve el control return y rechazar saltos a ciclos externos desde la lambda.",
+                      "description": "Comprende por qué `return` dentro de una lambda devuelve el control a quien invocó su método funcional, y por qué no puedes saltar con `break` o `continue` a un ciclo externo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15736,7 +15736,7 @@
                     {
                       "id": "U4314",
                       "title": "Cuerpo que siempre lanza",
-                      "description": "Determinar por qué un bloque que solo lanza una excepción puede satisfacer descriptores con y sin resultado.",
+                      "description": "Descubre por qué un bloque que siempre lanza una excepción, sin completar normalmente ni ejecutar `return`, puede satisfacer un contrato con o sin resultado, siempre que la excepción esté permitida.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15749,7 +15749,7 @@
                     {
                       "id": "U4315",
                       "title": "Excepciones del cuerpo lambda",
-                      "description": "Localizar qué fallos comprobados debe capturar el cuerpo cuando el descriptor no permite propagarlos.",
+                      "description": "Identifica qué excepciones comprobadas debes capturar dentro de una lambda si su contrato funcional no permite propagarlas.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15775,7 +15775,7 @@
                     {
                       "id": "U4316",
                       "title": "Nombres locales en lambdas",
-                      "description": "Detectar conflictos entre parámetros, declaraciones del bloque y nombres locales del contexto envolvente.",
+                      "description": "Detecta conflictos entre los nombres de parámetros y variables locales de una lambda y los nombres ya declarados en su contexto envolvente.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -15787,7 +15787,7 @@
                     {
                       "id": "U4317",
                       "title": "Captura desde una lambda",
-                      "description": "Localizar el punto de creación de la lambda en el que cada local capturada debe estar definitivamente asignada, aun si la invocación se difiere.",
+                      "description": "Comprueba que cada variable local capturada por una lambda sea `final` o efectivamente final y esté definitivamente asignada cuando se crea la lambda, aunque su ejecución se difiera.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -15800,7 +15800,7 @@
                     {
                       "id": "U4318",
                       "title": "Captura de la variable de iteración",
-                      "description": "Deducir qué valor observa cada lambda de un for-each al ejecutarse después del recorrido y distinguir una variable nueva por vuelta de un mismo objeto compartido.",
+                      "description": "Sigue los valores capturados por lambdas creadas dentro de un for-each: cada vuelta tiene su propia variable de iteración, aunque varias referencias puedan apuntar al mismo objeto.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -15813,7 +15813,7 @@
                     {
                       "id": "U4319",
                       "title": "Estado mutable capturado",
-                      "description": "Distinguir reasignar una local capturada de modificar el objeto alcanzable a través de ella al evaluar la lambda.",
+                      "description": "Distingue reasignar una variable local capturada, lo cual no está permitido, de modificar el estado del objeto al que apunta.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -15825,7 +15825,7 @@
                     {
                       "id": "U4320",
                       "title": "This y super léxicos",
-                      "description": "Resolver el receptor y los miembros del entorno envolvente sin introducir el this propio de una clase anónima.",
+                      "description": "Identifica cómo `this` y `super` dentro de una lambda conservan su significado en el contexto envolvente. A diferencia de una clase anónima, la lambda no introduce un receptor propio.",
                       "kind": "E",
                       "objectiveIds": [
                         "OO4"
@@ -15844,7 +15844,7 @@
                     {
                       "id": "U4321",
                       "title": "Filtrado de sobrecargas funcionales",
-                      "description": "Descartar candidatos por aridad y forma del cuerpo antes de inferir tipos de parámetros implícitos.",
+                      "description": "Descarta sobrecargas incompatibles con una lambda según su cantidad de parámetros y la forma de su cuerpo antes de inferir sus tipos implícitos.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15856,7 +15856,7 @@
                     {
                       "id": "U4322",
                       "title": "Ambigüedad entre interfaces funcionales",
-                      "description": "Determinar cuándo las firmas siguen siendo indistinguibles y cómo un cast al contrato deseado selecciona la sobrecarga.",
+                      "description": "Reconoce cuándo dos sobrecargas con interfaces funcionales resultan ambiguas y cómo un cast al contrato deseado permite seleccionar una de ellas.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15869,7 +15869,7 @@
                     {
                       "id": "U4323",
                       "title": "Preferencia por retorno primitivo o de referencia",
-                      "description": "Analizar la selección entre descriptores de parámetros idénticos según la forma del resultado de una lambda explícitamente tipada.",
+                      "description": "Compara la selección de sobrecargas con descriptores de parámetros idénticos y retornos primitivos o de referencia, considerando si el resultado de una lambda explícitamente tipada es una expresión primitiva o de referencia.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15882,7 +15882,7 @@
                     {
                       "id": "U4324",
                       "title": "Inferencia de una invocación funcional genérica",
-                      "description": "Relacionar argumentos ordinarios y destino de la llamada con los tipos inferidos para una lambda recibida por un método genérico.",
+                      "description": "Descubre cómo los argumentos ordinarios y el tipo objetivo de una llamada genérica ayudan a inferir los tipos de una lambda que recibe el método.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15906,7 +15906,7 @@
                     {
                       "id": "U4325",
                       "title": "Predicate y BiPredicate",
-                      "description": "Elegir test de una o dos entradas para un resultado booleano y detectar el desempaquetado de Boolean nulo.",
+                      "description": "Utiliza `Predicate.test()` y `BiPredicate.test()` para evaluar condiciones de una o dos entradas que devuelven `boolean`. Reconoce el `NullPointerException` que puede producir el unboxing de un `Boolean` nulo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15918,7 +15918,7 @@
                     {
                       "id": "U4326",
                       "title": "Consumer y BiConsumer",
-                      "description": "Construir lambdas para accept en Consumer y BiConsumer y distinguir acciones de una o dos entradas sin resultado aprovechable.",
+                      "description": "Crea acciones con `Consumer.accept()` y `BiConsumer.accept()` para procesar una o dos entradas sin devolver un resultado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15931,7 +15931,7 @@
                     {
                       "id": "U4361",
                       "title": "Acción sin argumentos con Runnable",
-                      "description": "Usar una lambda para implementar java.lang.Runnable.run(): descriptor sin parámetros ni resultado y sin excepciones comprobadas declaradas; todavía sin iniciar hilos.",
+                      "description": "Implementa `Runnable` mediante una lambda cuyo descriptor `run()` no recibe parámetros, devuelve `void` y no declara excepciones comprobadas. Invoca `run()` directamente, sin iniciar hilos todavía.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -15943,7 +15943,7 @@
                     {
                       "id": "U4327",
                       "title": "Producción con Supplier",
-                      "description": "Identificar el resultado de get sin argumentos y distinguir invocaciones repetidas de una garantía de instancia nueva.",
+                      "description": "Utiliza `Supplier.get()` para obtener un valor sin proporcionar argumentos y comprende por qué invocarlo varias veces no garantiza instancias distintas.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15955,7 +15955,7 @@
                     {
                       "id": "U4328",
                       "title": "Function y BiFunction",
-                      "description": "Construir lambdas para apply en Function y BiFunction respetando el orden de tipos de entrada y resultado, y generalizar los contratos de cálculo introducidos en M41.",
+                      "description": "Crea transformaciones con `Function.apply()` y `BiFunction.apply()`, identificando el orden de los tipos de entrada y resultado y recuperando los contratos utilizados con mapas en M41.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15969,7 +15969,7 @@
                     {
                       "id": "U4329",
                       "title": "Operadores unarios y binarios",
-                      "description": "Reconocer UnaryOperator y BinaryOperator como especializaciones con el mismo tipo de entrada y salida.",
+                      "description": "Descubre cómo `UnaryOperator` y `BinaryOperator` especializan las funciones de una o dos entradas para devolver un resultado del mismo tipo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -15981,7 +15981,7 @@
                     {
                       "id": "U4330",
                       "title": "Selección binaria por comparador",
-                      "description": "Deducir el operando seleccionado por BinaryOperator.minBy o maxBy cuando el comparador establece un orden estricto.",
+                      "description": "Utiliza `BinaryOperator.minBy()` y `BinaryOperator.maxBy()` para seleccionar el menor o mayor de dos operandos cuando un comparador establece un orden estricto.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16000,7 +16000,7 @@
                     {
                       "id": "U4331",
                       "title": "Contratos con primitivos",
-                      "description": "Seleccionar predicados, consumidores y proveedores para int, long o double y distinguir BooleanSupplier por su método de extracción.",
+                      "description": "Elige interfaces como `IntPredicate`, `LongConsumer` y `DoubleSupplier` para trabajar con primitivos sin boxing. Reconoce que `BooleanSupplier` obtiene su resultado mediante `getAsBoolean()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16014,7 +16014,7 @@
                     {
                       "id": "U4332",
                       "title": "Funciones entre objetos y primitivos",
-                      "description": "Interpretar la dirección de IntFunction, ToIntFunction y ToIntBiFunction y trasladarla a long y double.",
+                      "description": "Interpreta la dirección de `IntFunction<R>` (de `int` a objeto), `ToIntFunction<T>` (de objeto a `int`) y `ToIntBiFunction<T, U>` (de dos objetos a `int`), y traslada la misma lógica a `long` y `double`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16026,7 +16026,7 @@
                     {
                       "id": "U4333",
                       "title": "Operadores y conversiones primitivas",
-                      "description": "Distinguir IntUnaryOperator e IntBinaryOperator de una conversión entre primitivos distintos como IntToLongFunction.",
+                      "description": "Compara `IntUnaryOperator` e `IntBinaryOperator`, que conservan la familia primitiva, con funciones de conversión como `IntToLongFunction`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16039,7 +16039,7 @@
                     {
                       "id": "U4334",
                       "title": "Consumidores mixtos",
-                      "description": "Identificar el orden de parámetros de ObjIntConsumer, ObjLongConsumer y ObjDoubleConsumer sin empaquetar el segundo.",
+                      "description": "Reconoce qué argumentos reciben `ObjIntConsumer`, `ObjLongConsumer` y `ObjDoubleConsumer`, sin necesidad de empaquetar el segundo argumento.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16057,7 +16057,7 @@
                     {
                       "id": "U4335",
                       "title": "Combinación de predicados",
-                      "description": "Determinar qué pruebas se omiten al componer and y or y cómo cambia la condición con negate.",
+                      "description": "Combina predicados con `and()`, `or()` y `negate()` y predice qué pruebas se omiten gracias al cortocircuito.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16069,7 +16069,7 @@
                     {
                       "id": "U4336",
                       "title": "Composición de predicados binarios",
-                      "description": "Seguir las dos entradas en BiPredicate.and, or y negate sin confundir composición de pruebas con transformación de parámetros.",
+                      "description": "Sigue cómo `BiPredicate.and()`, `or()` y `negate()` reutilizan las dos entradas al combinar o invertir condiciones.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16081,7 +16081,7 @@
                     {
                       "id": "U4337",
                       "title": "Fábricas de Predicate",
-                      "description": "Distinguir la comparación tolerante a null de isEqual de la inversión de un predicado con Predicate.not.",
+                      "description": "Distingue `Predicate.isEqual()`, que compara mediante `Objects.equals()`, de `Predicate.not()`, que crea un predicado con la condición inversa a la proporcionada.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16094,7 +16094,7 @@
                     {
                       "id": "U4338",
                       "title": "Orden de composición de Function",
-                      "description": "Seguir tipos y valores intermedios de compose y andThen y detectar conexiones incompatibles.",
+                      "description": "Combina funciones con `compose()`, que ejecuta primero la función recibida, y `andThen()`, que la ejecuta después. Comprueba que los tipos de los resultados intermedios sean compatibles.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16106,7 +16106,7 @@
                     {
                       "id": "U4339",
                       "title": "Función identidad",
-                      "description": "Determinar el tipo inferido por Function.identity y reconocer que devuelve el mismo argumento sin copiarlo.",
+                      "description": "Utiliza `Function.identity()` para devolver exactamente el argumento recibido, sin copiarlo, y deduce el tipo que se infiere en cada contexto.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16118,7 +16118,7 @@
                     {
                       "id": "U4340",
                       "title": "Resultado de componer operadores unarios",
-                      "description": "Distinguir UnaryOperator.identity de Function.identity y determinar el tipo estático devuelto por andThen heredado de Function.",
+                      "description": "Distingue `UnaryOperator.identity()` de `Function.identity()` y descubre por qué `andThen()` heredado puede devolver una `Function` en lugar de un `UnaryOperator`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16132,7 +16132,7 @@
                     {
                       "id": "U4341",
                       "title": "Secuencia de consumidores",
-                      "description": "Determinar el orden de accept al usar andThen y qué sucede si la primera acción falla.",
+                      "description": "Sigue el orden de dos acciones combinadas con `Consumer.andThen()` o `BiConsumer.andThen()` y comprueba qué sucede si la primera lanza una excepción.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16145,7 +16145,7 @@
                     {
                       "id": "U4342",
                       "title": "Composición de BiFunction",
-                      "description": "Determinar el tipo de la función posterior que recibe el único resultado de la aplicación binaria.",
+                      "description": "Comprende cómo `BiFunction.andThen()` aplica una función adicional al único resultado producido por la función de dos entradas.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16169,7 +16169,7 @@
                     {
                       "id": "U4343",
                       "title": "Referencia a método estático",
-                      "description": "Relacionar Tipo::metodo con los argumentos del descriptor sin ejecutar la llamada al crear la referencia.",
+                      "description": "Utiliza una referencia como `Tipo::metodo` para representar un método estático y relaciona sus argumentos con los parámetros del contrato funcional, sin ejecutarlo al crearla.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16181,7 +16181,7 @@
                     {
                       "id": "U4344",
                       "title": "Referencia ligada a una instancia",
-                      "description": "Determinar cuándo se evalúa el receptor de objeto::metodo y cuándo falla si es null.",
+                      "description": "Comprende que una referencia ligada como `objeto::metodo` evalúa y conserva el receptor al crearse; si ese receptor es `null`, lanza `NullPointerException` en ese momento.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16193,7 +16193,7 @@
                     {
                       "id": "U4345",
                       "title": "Vinculación frente a lectura diferida",
-                      "description": "Predecir qué objeto recibe la llamada al reasignar un campo después de crear una referencia ligada o una lambda que consulta ese campo.",
+                      "description": "Compara una referencia ligada a un objeto con una lambda que consulta un campo cada vez que se ejecuta, y predice qué objeto utilizan si el campo cambia después.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16206,7 +16206,7 @@
                     {
                       "id": "U4346",
                       "title": "Referencia de instancia no ligada",
-                      "description": "Identificar el primer parámetro del descriptor como receptor en Tipo::metodo de instancia.",
+                      "description": "Utiliza `Tipo::metodo` para representar un método de instancia no ligado e identifica cómo el primer parámetro del contrato aporta el receptor.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16218,7 +16218,7 @@
                     {
                       "id": "U4347",
                       "title": "Resolución de referencias sobrecargadas",
-                      "description": "Distinguir las búsquedas estática y de instancia por aridad y detectar ambigüedad cuando ambas son aplicables.",
+                      "description": "Distingue las búsquedas de una referencia como `Tipo::metodo` para métodos estáticos y métodos de instancia no ligados: una utiliza todos los parámetros como argumentos y la otra reserva el primero para el receptor. Reconoce cuándo la referencia es ambigua.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16231,7 +16231,7 @@
                     {
                       "id": "U4348",
                       "title": "Referencia a constructor",
-                      "description": "Elegir el constructor de Tipo::new según los parámetros del descriptor y validar su resultado.",
+                      "description": "Selecciona un constructor con `Tipo::new` según los parámetros del contrato funcional y comprueba si el objeto creado es compatible con su retorno.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16243,7 +16243,7 @@
                     {
                       "id": "U4349",
                       "title": "Referencia a constructor de arreglo",
-                      "description": "Relacionar T[]::new con una longitud int y el tipo de arreglo resultante.",
+                      "description": "Utiliza una referencia como `String[]::new` para crear arreglos a partir de una longitud de tipo `int` e identifica el tipo de arreglo devuelto.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16255,7 +16255,7 @@
                     {
                       "id": "U4350",
                       "title": "Excepciones de una referencia a método",
-                      "description": "Contrastar la cláusula throws del método seleccionado con las excepciones permitidas por el descriptor.",
+                      "description": "Comprueba que las excepciones comprobadas del método seleccionado por una referencia estén permitidas por su contrato funcional.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16280,7 +16280,7 @@
                     {
                       "id": "U4351",
                       "title": "Extracción de claves de orden",
-                      "description": "Construir el criterio de Comparator.comparing con una clave comparable o un comparador explícito.",
+                      "description": "Crea comparadores con `Comparator.comparing()` a partir de una propiedad del objeto, utilizando su orden natural o un comparador explícito para esa clave.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16293,7 +16293,7 @@
                     {
                       "id": "U4352",
                       "title": "Comparación por clave primitiva",
-                      "description": "Seleccionar comparingInt, comparingLong o comparingDouble según el resultado del extractor.",
+                      "description": "Selecciona `comparingInt()`, `comparingLong()` o `comparingDouble()` según el tipo primitivo que devuelve el extractor de claves.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16306,7 +16306,7 @@
                     {
                       "id": "U4353",
                       "title": "Desempate e inversión",
-                      "description": "Determinar cuándo se consulta thenComparing y qué parte del criterio invierte reversed según su posición.",
+                      "description": "Encadena criterios con `thenComparing()` para resolver empates y compara `c1.reversed().thenComparing(c2)` con `c1.thenComparing(c2).reversed()` para identificar qué parte del criterio se invierte.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16325,7 +16325,7 @@
                     {
                       "id": "U4354",
                       "title": "Filtrado destructivo con removeIf",
-                      "description": "Identificar elementos eliminados y resultado booleano según el predicado y la capacidad de modificación.",
+                      "description": "Utiliza `removeIf()` para eliminar los elementos que cumplen un predicado, interpretar su retorno booleano y reconocer cuándo la colección no admite la eliminación.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16338,7 +16338,7 @@
                     {
                       "id": "U4355",
                       "title": "Recorrido con Iterable.forEach",
-                      "description": "Determinar la acción ejecutada por elemento y el orden exigible cuando existe orden de iteración definido.",
+                      "description": "Procesa los elementos de un `Iterable` con `forEach()` y comprende qué orden sigue la acción cuando el recorrido de la fuente está definido.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16351,7 +16351,7 @@
                     {
                       "id": "U4356",
                       "title": "Conversión tipada de colecciones con generador",
-                      "description": "Deducir el componente de Collection.toArray con una referencia a constructor de arreglo y distinguir esta sobrecarga de la que recibe un arreglo ya creado.",
+                      "description": "Convierte una colección de cadenas en `String[]` mediante `toArray(String[]::new)`. Distingue pasar un generador de arreglos de proporcionar un arreglo ya creado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16364,7 +16364,7 @@
                     {
                       "id": "U4357",
                       "title": "Transformación con List.replaceAll",
-                      "description": "Verificar el operador unario y determinar si la lista admite reemplazos aunque tenga tamaño fijo.",
+                      "description": "Utiliza un `UnaryOperator` con `List.replaceAll()` para transformar cada elemento y comprueba si la lista permite reemplazos, aunque tenga tamaño fijo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16377,7 +16377,7 @@
                     {
                       "id": "U4358",
                       "title": "Parámetros funcionales de Map",
-                      "description": "Deducir cuándo una lambda recibe solo la clave en computeIfAbsent o la clave y el valor anterior en compute, incluida la ausencia.",
+                      "description": "Distingue los parámetros que reciben las lambdas de `Map.computeIfAbsent()` y `compute()`, considerando el valor anterior y la ausencia de una asociación.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16390,7 +16390,7 @@
                     {
                       "id": "U4359",
                       "title": "Combinación de valores con lambdas",
-                      "description": "Distinguir los argumentos de computeIfPresent de los de merge y predecir el efecto de retornar null desde la función de combinación.",
+                      "description": "Compara los argumentos de las lambdas utilizadas en `computeIfPresent()` y `merge()` y predice qué sucede cuando la función devuelve `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16402,7 +16402,7 @@
                     {
                       "id": "U4360",
                       "title": "Acción frente a reemplazo en Map",
-                      "description": "Elegir BiConsumer o BiFunction según se observe cada par o se produzca un nuevo valor para la clave.",
+                      "description": "Elige un `BiConsumer` para realizar acciones sobre las asociaciones de un mapa o una `BiFunction` para calcular valores de reemplazo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16419,7 +16419,7 @@
               ]
             }
           ],
-          "scope": "Tipo objetivo, contrato de interfaz funcional y método abstracto único, exclusión de métodos abstractos que coinciden con métodos públicos de Object al determinar el método funcional, sintaxis de lambdas con parámetros implícitos, explícitos y var, cuerpos de expresión y bloque, retorno, captura de variables final o efectivamente final, this y alcance, inferencia y ambigüedad de sobrecarga, compatibilidad de excepciones. Predicate, Consumer, Supplier, Function, UnaryOperator, BinaryOperator y variantes Bi y primitivas de java.util.function; composición, negación, identidad y evaluación. Referencias a métodos estáticos, de instancia ligada y no ligada, constructores y arreglos. Aplicar a Comparator y operaciones funcionales de Collection, List y Map introducidas en M36–M41; contratos de interfaces en M21. Introducir Runnable como contrato funcional de aridad cero antes de Optional.ifPresentOrElse; su ejecución concurrente se desarrolla en M48."
+          "scope": "Aprende a representar comportamientos con interfaces funcionales, expresiones lambda y referencias a métodos o constructores. Comprende el tipo objetivo, los parámetros, retornos, excepciones, captura y resolución de sobrecargas. Explora los contratos de `java.util.function`, sus variantes primitivas y su composición, además de `Runnable` sin concurrencia. Aplica estas herramientas a `Comparator` y las operaciones de colecciones y mapas de M36–M41; los contratos de interfaz se introdujeron en M21 y los hilos continúan en M48."
         },
         {
           "id": "M44",
@@ -16436,7 +16436,7 @@
                     {
                       "id": "U4401",
                       "title": "Retorno con Optional",
-                      "description": "Distinguir un resultado ausente de una referencia null al contenedor y elegir un contrato de retorno sin doble ausencia.",
+                      "description": "Utiliza `Optional<T>` para expresar que un método puede no encontrar un resultado, sin introducir una segunda forma de ausencia al devolver una referencia `null` al contenedor.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16446,7 +16446,7 @@
                     {
                       "id": "U4402",
                       "title": "Creación de Optional vacío",
-                      "description": "Deducir el argumento de tipo de Optional.empty según el destino o su ausencia con var.",
+                      "description": "Crea un contenedor vacío con `Optional.empty()` y deduce el argumento de tipo que se infiere con un destino explícito o al declarar la variable mediante `var`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16457,7 +16457,7 @@
                     {
                       "id": "U4403",
                       "title": "Fábricas con valor",
-                      "description": "Determinar el resultado de of y ofNullable cuando el argumento es nulo o está presente.",
+                      "description": "Compara `Optional.of(null)`, que lanza `NullPointerException`, con `Optional.ofNullable(null)`, que crea un contenedor vacío. Ambas fábricas conservan los valores no nulos.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16467,7 +16467,7 @@
                     {
                       "id": "U4404",
                       "title": "Consulta de presencia",
-                      "description": "Predecir isPresent e isEmpty sin confundir ausencia con un valor presente vacío, cero o false.",
+                      "description": "Consulta la presencia mediante `isPresent()` e `isEmpty()` sin confundir un contenedor vacío con uno que almacena una cadena vacía, cero o `false`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16477,7 +16477,7 @@
                     {
                       "id": "U4405",
                       "title": "Semántica basada en valores",
-                      "description": "Comparar contenedores por su contenido y descartar el uso de identidad de referencia para reconocer un Optional vacío.",
+                      "description": "Comprende la semántica basada en valores de `Optional`: utiliza `equals()` para comparar contenido y evita `==` o la sincronización sobre sus instancias.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16500,7 +16500,7 @@
                     {
                       "id": "U4406",
                       "title": "Extracción sin alternativa",
-                      "description": "Deducir el valor o NoSuchElementException de get y orElseThrow sin argumentos.",
+                      "description": "Extrae un valor con `get()` u `orElseThrow()` sin argumentos y reconoce cuándo ambos métodos lanzan `NoSuchElementException`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16511,7 +16511,7 @@
                     {
                       "id": "U4407",
                       "title": "Excepción suministrada bajo demanda",
-                      "description": "Determinar cuándo orElseThrow invoca el proveedor y qué excepción comprobada debe tratar el llamador.",
+                      "description": "Utiliza `orElseThrow(proveedor)` para crear una excepción únicamente cuando falta el valor. Comprueba qué excepciones comprobadas permite inferir el tipo de excepción del proveedor.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16523,7 +16523,7 @@
                     {
                       "id": "U4408",
                       "title": "Alternativa inmediata con orElse",
-                      "description": "Identificar los efectos de evaluar el argumento incluso cuando el contenedor ya contiene un valor.",
+                      "description": "Descubre por qué el argumento de `orElse()` se evalúa siempre, aunque el contenedor ya tenga un valor y no necesite la alternativa.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16534,7 +16534,7 @@
                     {
                       "id": "U4409",
                       "title": "Alternativa diferida con orElseGet",
-                      "description": "Distinguir la evaluación del argumento Supplier de la ejecución de get y reconocer cuándo se admite un resultado null.",
+                      "description": "Distingue evaluar el argumento `Supplier` de `orElseGet()` de ejecutar su `get()`, que solo se invoca en ausencia del valor. La alternativa suministrada puede ser `null`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16545,7 +16545,7 @@
                     {
                       "id": "U4410",
                       "title": "Proveedor nulo y ejecución condicional",
-                      "description": "Distinguir el fallo de orElseGet al necesitar un proveedor nulo del fallo inmediato al evaluar un argumento que crea una referencia ligada a null.",
+                      "description": "Compara `orElseGet(null)`, que falla únicamente si necesita el proveedor, con una referencia ligada a un receptor nulo, que falla al crearla aunque el contenedor tenga valor.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16562,7 +16562,7 @@
                     {
                       "id": "U4411",
                       "title": "Acción con ifPresent",
-                      "description": "Determinar si se ejecuta el consumidor y reconocer que la operación no devuelve otro Optional.",
+                      "description": "Ejecuta una acción mediante `ifPresent()` solo cuando el contenedor tiene un valor, y reconoce que el método retorna `void` en lugar de otro `Optional`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16573,7 +16573,7 @@
                     {
                       "id": "U4412",
                       "title": "Rama vacía de ifPresentOrElse",
-                      "description": "Seleccionar entre Consumer y Runnable según presencia y localizar un posible fallo por acción nula en la rama elegida.",
+                      "description": "Selecciona entre un `Consumer` y un `Runnable` con `ifPresentOrElse()` según la presencia del valor, y reconoce el fallo si la acción de la rama elegida es `null`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16596,7 +16596,7 @@
                     {
                       "id": "U4413",
                       "title": "Filtro de un valor opcional",
-                      "description": "Determinar cuándo filter conserva el contenido, lo descarta u omite evaluar la prueba.",
+                      "description": "Utiliza `filter()` para conservar o descartar un valor según un predicado y comprende por qué un contenedor vacío no ejecuta la prueba.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16607,7 +16607,7 @@
                     {
                       "id": "U4414",
                       "title": "Transformación con Optional.map",
-                      "description": "Deducir el tipo de salida y convertir un resultado null de la función en ausencia.",
+                      "description": "Transforma un valor presente con `Optional.map()`, deduce el nuevo tipo de contenido y descubre por qué un resultado `null` de la función se convierte en ausencia.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16618,7 +16618,7 @@
                     {
                       "id": "U4415",
                       "title": "Aplanamiento con Optional.flatMap",
-                      "description": "Resolver el tipo de una transformación que ya devuelve Optional y reconocer el rechazo de un contenedor devuelto como null.",
+                      "description": "Utiliza `Optional.flatMap()` para aplicar una función que ya devuelve un `Optional`, evitando envolverlo otra vez. Si la función devuelve una referencia `null` en lugar de un contenedor, se produce `NullPointerException`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16628,7 +16628,7 @@
                     {
                       "id": "U4416",
                       "title": "Alternativa con Optional.or",
-                      "description": "Determinar cuándo se solicita otro contenedor y distinguir su contrato no nulo del valor alternativo de orElseGet.",
+                      "description": "Utiliza `Optional.or()` para solicitar otro contenedor solo cuando el original está vacío y distingue su requisito de devolver un `Optional` no nulo del retorno de `orElseGet()`.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16639,7 +16639,7 @@
                     {
                       "id": "U4417",
                       "title": "Validación de funciones nulas",
-                      "description": "Localizar la validación del argumento funcional de filter, map, flatMap y or aunque no se ejecute su cuerpo.",
+                      "description": "Descubre por qué `filter()`, `map()`, `flatMap()` y `or()` rechazan un argumento funcional `null`, incluso cuando no necesitan ejecutar su cuerpo.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16650,7 +16650,7 @@
                     {
                       "id": "U4418",
                       "title": "Fallos en la transformación opcional",
-                      "description": "Seguir la propagación de una excepción de la función sin interpretarla como un contenedor vacío.",
+                      "description": "Sigue la propagación de una excepción lanzada por una función de transformación de `Optional` y comprende por qué no se convierte automáticamente en ausencia.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16661,7 +16661,7 @@
                     {
                       "id": "U4419",
                       "title": "Ausencia y valores anidados",
-                      "description": "Interpretar Optional.of(Optional.empty()) y determinar qué nivel de presencia examina isPresent antes de aplanar el resultado.",
+                      "description": "Interpreta `Optional.of(Optional.empty())` para distinguir la presencia del contenedor interno de la ausencia de su contenido, antes de aplanar ambos niveles.",
                       "kind": "F",
                       "objectiveIds": [],
                       "prerequisites": [
@@ -16673,7 +16673,7 @@
               ]
             }
           ],
-          "scope": "Optional<T> como contenedor de presencia o ausencia, empty, of, ofNullable, isPresent/isEmpty, get y orElseThrow, orElse frente a orElseGet (evaluación ansiosa y diferida), ifPresent, ifPresentOrElse, filter, map, flatMap y or; comportamiento ante null, excepciones y semántica basada en valores. Uso apropiado como retorno y evitar identidad o sincronización sobre Optional. Conversión a stream se completa en M45; variantes OptionalInt, OptionalLong y OptionalDouble en M46."
+          "scope": "Aprende a expresar la presencia o ausencia de un resultado mediante `Optional<T>`. Crea y consulta contenedores, compara alternativas inmediatas y diferidas y utiliza acciones, filtros, transformaciones y aplanamiento. Comprende los contratos ante `null`, la propagación de excepciones y la semántica basada en valores, evitando depender de identidad o sincronización. La conversión a streams continúa en M45 y los opcionales primitivos en M46."
         },
         {
           "id": "M45",
@@ -16690,7 +16690,7 @@
                     {
                       "id": "U4501",
                       "title": "Stream de una colección",
-                      "description": "Identificar el tipo de elemento que expone Collection.stream y distinguir el recorrido de una copia almacenada.",
+                      "description": "Crea un stream con `Collection.stream()`, identifica el tipo de sus elementos y comprende por qué no representa una copia almacenada de la colección.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16703,7 +16703,7 @@
                     {
                       "id": "U4502",
                       "title": "Valores con Stream.of",
-                      "description": "Deducir el tipo y número de elementos al pasar valores individuales o un arreglo de referencias como varargs.",
+                      "description": "Utiliza `Stream.of()` para crear una secuencia a partir de valores individuales o de un arreglo de referencias y deduce cuántos elementos contiene y de qué tipo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16715,7 +16715,7 @@
                     {
                       "id": "U4503",
                       "title": "Secuencias vacías y nulos",
-                      "description": "Contrastar empty, ofNullable y of al pasar una referencia tipada nula y distinguir el caso de un arreglo varargs nulo.",
+                      "description": "Compara `Stream.empty()`, `Stream.ofNullable((String) null)` y `Stream.of((String) null)`: distingue cero elementos de un elemento nulo y reconoce el fallo al proporcionar un arreglo varargs nulo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16727,7 +16727,7 @@
                     {
                       "id": "U4504",
                       "title": "Intervalo de Arrays.stream",
-                      "description": "Determinar qué referencias de un arreglo se recorren y validar los límites de inicio inclusivo y fin exclusivo.",
+                      "description": "Utiliza `Arrays.stream()` con un intervalo de índices para recorrer parte de un arreglo de referencias, respetando el inicio incluido y el fin excluido.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16740,7 +16740,7 @@
                     {
                       "id": "U4505",
                       "title": "Conversión de Optional a stream",
-                      "description": "Deducir el tipo y la cardinalidad de Optional.stream sin extraer manualmente el valor.",
+                      "description": "Convierte un `Optional` en un stream de cero o un elemento mediante `stream()`, sin extraer manualmente el valor.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16753,7 +16753,7 @@
                     {
                       "id": "U4506",
                       "title": "Construcción con Stream.Builder",
-                      "description": "Seguir accept o add hasta build y detectar reutilización ilegal del constructor una vez finalizado.",
+                      "description": "Utiliza `Stream.Builder` para incorporar elementos mediante `accept()` o `add()` y finalizar con `build()`. Reconoce el `IllegalStateException` al intentar añadir elementos o construir otra vez tras finalizar.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16772,7 +16772,7 @@
                     {
                       "id": "U4507",
                       "title": "Etapas de un pipeline",
-                      "description": "Distinguir la fuente, las operaciones intermedias diferidas y la operación terminal que inicia el procesamiento.",
+                      "description": "Identifica la fuente, las operaciones intermedias diferidas y la operación terminal de un pipeline, y comprende cuándo comienza realmente el procesamiento.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16785,7 +16785,7 @@
                     {
                       "id": "U4508",
                       "title": "Uso único de un stream",
-                      "description": "Detectar bifurcaciones o reutilizaciones ilegales de una etapa enlazada o consumida sin depender de que siempre se detecten.",
+                      "description": "Descubre por qué cada etapa de un stream solo puede enlazarse o consumirse una vez. Una reutilización puede lanzar `IllegalStateException`, pero no todos los usos incorrectos son detectables.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16797,7 +16797,7 @@
                     {
                       "id": "U4509",
                       "title": "Recorridos independientes",
-                      "description": "Distinguir un Supplier que crea un stream nuevo en cada llamada de uno que devuelve la misma instancia agotada.",
+                      "description": "Utiliza un `Supplier` para obtener un stream nuevo por cada recorrido y distingue esa estrategia de devolver repetidamente la misma instancia agotada.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16810,7 +16810,7 @@
                     {
                       "id": "U4510",
                       "title": "Orden de encuentro del stream",
-                      "description": "Determinar qué restricciones aporta la fuente al orden del resultado sin confundir orden definido con orden natural.",
+                      "description": "Comprende cómo la fuente determina el orden de encuentro de un stream, sin confundir un recorrido definido con una ordenación natural.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16823,7 +16823,7 @@
                     {
                       "id": "U4511",
                       "title": "No interferencia con la fuente",
-                      "description": "Distinguir cambios previos al recorrido de una colección de enlace tardío de una modificación durante su procesamiento.",
+                      "description": "Distingue modificar una colección de enlace tardío antes de comenzar la operación terminal de interferir con una fuente no concurrente mientras el pipeline la está procesando.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16836,7 +16836,7 @@
                     {
                       "id": "U4512",
                       "title": "Funciones sin estado",
-                      "description": "Reconocer una transformación cuyo resultado depende de estado externo mutable aunque la captura compile.",
+                      "description": "Identifica cuándo una función depende de estado externo mutable y deja de ser una transformación sin estado, aunque la captura de la referencia sea válida.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16855,7 +16855,7 @@
                     {
                       "id": "U4513",
                       "title": "Cierre del stream",
-                      "description": "Separar consumo terminal de close explícito y determinar cuándo se requiere gestionar la fuente mediante try con recursos.",
+                      "description": "Distingue ejecutar una operación terminal de cerrar un stream con `close()` y reconoce cuándo su fuente requiere un `try` con recursos.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16868,7 +16868,7 @@
                     {
                       "id": "U4514",
                       "title": "Acciones de onClose",
-                      "description": "Ordenar los manejadores por registro y distinguir el primer fallo propagado de los posteriores suprimidos salvo autosupresión.",
+                      "description": "Utiliza `onClose()` para registrar acciones ejecutadas en el orden de registro. Si varias lanzan excepciones, la primera se propaga y las posteriores se suprimen, excepto si son la misma instancia de la primera.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16893,7 +16893,7 @@
                     {
                       "id": "U4515",
                       "title": "Selección con Stream.filter",
-                      "description": "Determinar qué elementos pasan la prueba y cómo se conserva su tipo y orden relativo.",
+                      "description": "Selecciona elementos con `Stream.filter()`, conservando su tipo y el orden relativo de aquellos que satisfacen el predicado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16906,7 +16906,7 @@
                     {
                       "id": "U4516",
                       "title": "Proyección con Stream.map",
-                      "description": "Deducir el tipo y la correspondencia uno a uno incluso cuando la función produce null.",
+                      "description": "Transforma elementos con `Stream.map()`, deduce el tipo de salida y reconoce que cada entrada produce una salida, incluso si la función devuelve `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16919,7 +16919,7 @@
                     {
                       "id": "U4517",
                       "title": "Evaluación por elemento",
-                      "description": "Seguir la demanda de un elemento a través de filter y map antes de avanzar al siguiente en un recorrido secuencial sin etapas con estado.",
+                      "description": "Sigue cómo un elemento puede atravesar `filter()` y `map()` antes de avanzar al siguiente en un pipeline secuencial sin etapas con estado. Distingue este recorrido de ejecutar cada etapa sobre toda la fuente.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -16932,7 +16932,7 @@
                     {
                       "id": "U4518",
                       "title": "Descomposición con Stream.flatMap",
-                      "description": "Reconstruir el recorrido al sustituir cada elemento por cero o más elementos de un stream interno.",
+                      "description": "Utiliza `Stream.flatMap()` para reemplazar cada elemento por los cero o más elementos de un stream interno y obtener una sola secuencia.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -16945,7 +16945,7 @@
                     {
                       "id": "U4519",
                       "title": "Ciclo de vida del stream interno",
-                      "description": "Identificar el cierre de cada stream mapeado por flatMap y el tratamiento de una referencia interna null como stream vacío.",
+                      "description": "Comprende cómo `flatMap()` cierra cada stream interno tras procesarlo y por qué trata una referencia nula al stream interno como una secuencia vacía.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -16958,7 +16958,7 @@
                     {
                       "id": "U4520",
                       "title": "Eliminación de ausencias con Optional.stream",
-                      "description": "Deducir el tipo y orden tras aplanar una secuencia de Optional con una referencia de método.",
+                      "description": "Utiliza `flatMap(Optional::stream)` para eliminar ausencias de una secuencia de opcionales, deduciendo el tipo de sus elementos y el orden resultante.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -16972,7 +16972,7 @@
                     {
                       "id": "U4521",
                       "title": "Emisión con mapMulti",
-                      "description": "Seguir las llamadas al consumidor de salida para producir cero o varios resultados sin retenerlo fuera de la invocación.",
+                      "description": "Emite cero o varios resultados por entrada mediante `mapMulti()` y reconoce por qué no debes conservar el consumidor de salida fuera de la invocación que lo recibe.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -16985,7 +16985,7 @@
                     {
                       "id": "U4522",
                       "title": "Inferencia del elemento emitido",
-                      "description": "Determinar cuándo mapMulti infiere Object y cómo fijar el resultado con un argumento de tipo explícito.",
+                      "description": "Descubre cuándo una llamada a `mapMulti()` infiere `Object` como tipo emitido y cómo especificar un argumento de tipo mediante una expresión como `stream.<String>mapMulti(...)`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -16998,7 +16998,7 @@
                     {
                       "id": "U4523",
                       "title": "Composición con Stream.concat",
-                      "description": "Deducir el tipo común y el orden de dos secuencias concatenadas y reconocer que ambas quedan vinculadas.",
+                      "description": "Combina dos secuencias con `Stream.concat()` y deduce su tipo común. El resultado recorre primero una fuente y luego la otra, conserva un orden definido si ambas lo tienen y enlaza los dos streams de entrada.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17011,7 +17011,7 @@
                     {
                       "id": "U4524",
                       "title": "Cierre de una concatenación",
-                      "description": "Determinar qué manejadores se activan al cerrar el resultado aunque no se haya recorrido la segunda fuente.",
+                      "description": "Sigue qué acciones de cierre se ejecutan al cerrar el resultado de `Stream.concat()`, aunque la segunda fuente no haya llegado a recorrerse.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17030,7 +17030,7 @@
                     {
                       "id": "U4525",
                       "title": "Unicidad con distinct",
-                      "description": "Determinar qué representante se conserva por equals en un stream ordenado y qué garantía se pierde sin orden.",
+                      "description": "Utiliza `distinct()` para eliminar duplicados según `equals()`. En streams ordenados se conserva la primera ocurrencia; en streams sin orden no hay garantía sobre el representante elegido.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17043,7 +17043,7 @@
                     {
                       "id": "U4526",
                       "title": "Orden natural con sorted",
-                      "description": "Predecir el orden y localizar el posible ClassCastException durante el procesamiento de elementos no comparables.",
+                      "description": "Ordena elementos mediante `sorted()` con su orden natural y reconoce cuándo procesar elementos no comparables puede provocar `ClassCastException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17056,7 +17056,7 @@
                     {
                       "id": "U4527",
                       "title": "Orden personalizado con sorted",
-                      "description": "Distinguir los empates del comparador de la igualdad y determinar cuándo la ordenación es estable.",
+                      "description": "Aplica un comparador con `sorted(comparador)`, distingue sus empates de la igualdad y comprende cuándo se conserva la posición relativa de los elementos empatados.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17069,7 +17069,7 @@
                     {
                       "id": "U4528",
                       "title": "Recorte con limit",
-                      "description": "Determinar el máximo de elementos emitidos y distinguir límite cero de argumento negativo.",
+                      "description": "Utiliza `limit()` para acotar la cantidad de elementos emitidos y distingue pedir cero elementos de proporcionar un límite negativo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17081,7 +17081,7 @@
                     {
                       "id": "U4529",
                       "title": "Descarte con skip",
-                      "description": "Determinar el sufijo resultante y distinguir saltar más elementos de los disponibles de un argumento negativo.",
+                      "description": "Utiliza `skip()` para descartar los primeros elementos y reconoce qué sucede cuando solicitas más elementos de los disponibles o una cantidad negativa.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17093,7 +17093,7 @@
                     {
                       "id": "U4530",
                       "title": "Composición de ventanas",
-                      "description": "Deducir qué posiciones de una fuente ordenada se conservan al intercambiar skip y limit.",
+                      "description": "Compara el resultado de aplicar `skip()` antes o después de `limit()` para seleccionar diferentes intervalos de una fuente ordenada.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17106,7 +17106,7 @@
                     {
                       "id": "U4531",
                       "title": "Prefijo con takeWhile",
-                      "description": "Localizar la primera prueba falsa en un stream ordenado y distinguir el prefijo de una selección global.",
+                      "description": "Utiliza `takeWhile()` para conservar el prefijo que satisface una condición hasta la primera prueba falsa, sin confundirlo con un filtro global.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17119,7 +17119,7 @@
                     {
                       "id": "U4532",
                       "title": "Resto con dropWhile",
-                      "description": "Determinar el primer elemento retenido y por qué se conservan coincidencias posteriores.",
+                      "description": "Utiliza `dropWhile()` para descartar un prefijo y descubre por qué, después de la primera prueba falsa, pueden conservarse elementos que sí cumplen la condición.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17131,7 +17131,7 @@
                     {
                       "id": "U4533",
                       "title": "Prefijos sin orden definido",
-                      "description": "Delimitar los resultados permitidos de takeWhile y dropWhile cuando solo parte de una fuente no ordenada satisface el predicado.",
+                      "description": "Comprende que `takeWhile()` puede tomar cualquier subconjunto de los elementos coincidentes y `dropWhile()` descartar cualquier subconjunto de ellos, si solo parte de un stream sin orden satisface el predicado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17155,7 +17155,7 @@
                     {
                       "id": "U4534",
                       "title": "Recurrencia con iterate",
-                      "description": "Calcular los primeros valores de la versión de dos argumentos desde la semilla y distinguirla de la aplicación inicial del operador.",
+                      "description": "Genera una sucesión con `Stream.iterate(semilla, operador)` y calcula los primeros elementos, comenzando por la semilla antes de aplicar el operador.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17168,7 +17168,7 @@
                     {
                       "id": "U4535",
                       "title": "Iteración condicionada",
-                      "description": "Determinar cuándo la variante con hasNext excluye la semilla o detiene la emisión antes del primer fallo.",
+                      "description": "Utiliza la variante de `Stream.iterate()` con predicado para controlar cuándo se emiten valores, incluso cuando la semilla no supera la primera prueba.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17181,7 +17181,7 @@
                     {
                       "id": "U4536",
                       "title": "Producción con generate",
-                      "description": "Identificar las llamadas al proveedor requeridas por una demanda acotada y la ausencia de orden de encuentro garantizado.",
+                      "description": "Genera elementos bajo demanda con `Stream.generate()` y comprende cuándo se invoca su proveedor y por qué la fuente no garantiza un orden de encuentro.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17194,7 +17194,7 @@
                     {
                       "id": "U4537",
                       "title": "Terminación según el orden de etapas",
-                      "description": "Detectar cuándo un límite posterior no basta para terminar ante una ordenación global o un filtro sin suficientes coincidencias.",
+                      "description": "Reconoce cuándo el orden de las etapas impide terminar un stream infinito, aunque exista un `limit()` posterior a una ordenación global o a un filtro sin suficientes coincidencias.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17214,7 +17214,7 @@
                     {
                       "id": "U4538",
                       "title": "Acciones terminales",
-                      "description": "Distinguir el compromiso de orden de forEachOrdered de la libertad de forEach sin atribuir orden a una fuente que carece de él.",
+                      "description": "Compara `forEach()` con `forEachOrdered()`: el segundo garantiza el orden de encuentro si está definido; ninguno crea un orden natural para una fuente que carece de él.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17227,7 +17227,7 @@
                     {
                       "id": "U4539",
                       "title": "Cardinalidad con count",
-                      "description": "Deducir el resultado long tras cambios de cardinalidad y reconocer el cero para una fuente vacía.",
+                      "description": "Calcula la cantidad final de elementos mediante `count()`, cuyo retorno es `long`, teniendo en cuenta las etapas que añaden o eliminan elementos y las fuentes vacías.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17239,7 +17239,7 @@
                     {
                       "id": "U4540",
                       "title": "Observación con peek",
-                      "description": "Identificar cuándo una optimización de count puede omitir peek y por qué no debe dependerse de ese efecto.",
+                      "description": "Descubre por qué `count()` puede calcular el tamaño sin ejecutar `peek()` y por qué no debes depender de los efectos secundarios de esa operación.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17252,7 +17252,7 @@
                     {
                       "id": "U4541",
                       "title": "Selección con findFirst y findAny",
-                      "description": "Deducir la presencia o ausencia del Optional de findFirst y findAny y localizar el fallo cuando el elemento elegido es null.",
+                      "description": "Utiliza `findFirst()` para seleccionar el primer elemento según el orden de encuentro y `findAny()` para permitir cualquier elemento. Ambos devuelven un `Optional` vacío en ausencia y lanzan `NullPointerException` si seleccionan `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17265,7 +17265,7 @@
                     {
                       "id": "U4542",
                       "title": "Extremos de Stream",
-                      "description": "Obtener el Optional de min o max según el comparador y detectar el fallo si el extremo seleccionado es null.",
+                      "description": "Utiliza `min()` y `max()` con un comparador para obtener extremos en un `Optional` y reconoce qué ocurre cuando el stream está vacío o el extremo seleccionado es `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17284,7 +17284,7 @@
                     {
                       "id": "U4543",
                       "title": "Cuantificadores sobre streams",
-                      "description": "Identificar qué resultado de la prueba permite decidir anyMatch, allMatch o noneMatch sin seguir recorriendo.",
+                      "description": "Identifica qué resultado del predicado permite que `anyMatch()`, `allMatch()` o `noneMatch()` tomen una decisión sin recorrer más elementos.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17296,7 +17296,7 @@
                     {
                       "id": "U4544",
                       "title": "Verdad vacía",
-                      "description": "Deducir el resultado de las tres pruebas sin invocar el predicado sobre una fuente vacía.",
+                      "description": "Comprende la verdad vacía: en un stream vacío, `anyMatch()` devuelve `false`, mientras `allMatch()` y `noneMatch()` devuelven `true`, sin invocar el predicado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17308,7 +17308,7 @@
                     {
                       "id": "U4545",
                       "title": "Cortocircuito y fuentes infinitas",
-                      "description": "Distinguir una decisión alcanzable con un testigo finito de otra que exigiría agotar la fuente.",
+                      "description": "Distingue las pruebas sobre streams infinitos que pueden decidirse al encontrar un elemento determinante de las que necesitarían recorrer una fuente que nunca termina.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17321,7 +17321,7 @@
                     {
                       "id": "U4546",
                       "title": "Efectos observables antes del cortocircuito",
-                      "description": "Determinar qué elementos pueden quedar sin pasar por peek cuando findFirst ya dispone de un resultado y distinguirlo de la omisión de etapas por optimización.",
+                      "description": "Sigue qué elementos pueden quedar sin pasar por `peek()` cuando `findFirst()` ya ha obtenido su resultado y distingue ese cortocircuito de la eliminación de etapas por optimización.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17341,7 +17341,7 @@
                     {
                       "id": "U4547",
                       "title": "Arreglo de salida",
-                      "description": "Distinguir Object[] de toArray con generador de arreglo tipado y detectar componentes incompatibles.",
+                      "description": "Compara `toArray()`, que devuelve `Object[]`, con `toArray(String[]::new)`, que genera un arreglo tipado. Reconoce el `ArrayStoreException` si algún elemento no es compatible con el componente.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17355,7 +17355,7 @@
                     {
                       "id": "U4548",
                       "title": "Lista de salida de Stream.toList",
-                      "description": "Identificar el orden y el tipo estático de la lista no modificable sin suponer una implementación concreta ni el rechazo de elementos null.",
+                      "description": "Obtén una lista no modificable con `Stream.toList()`, respetando el orden de encuentro si existe y sin asumir una implementación concreta ni el rechazo de elementos nulos.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17368,7 +17368,7 @@
                     {
                       "id": "U4549",
                       "title": "Extracción manual de un iterador de stream",
-                      "description": "Identificar iterator como operación terminal y separar la obtención del iterador del recorrido diferido con next sin reutilizar el stream.",
+                      "description": "Obtén un iterador con `Stream.iterator()` y distingue esta operación terminal del recorrido posterior mediante `next()`, sin intentar utilizar de nuevo el stream.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17383,7 +17383,7 @@
               ]
             }
           ],
-          "scope": "Fuentes de streams, Collection.stream, Arrays.stream, of, ofNullable, empty, builder, iterate, generate y concat; pipeline, evaluación diferida, consumo único, orden de encuentro, streams finitos e infinitos, cierre y onClose (recursos I/O en M54–M55). Operaciones intermedias filter, map, flatMap, mapMulti, distinct, sorted, peek, limit, skip, takeWhile y dropWhile; descomposición, concatenación y Optional.stream. Operaciones terminales forEach, forEachOrdered, count, min, max, findFirst/findAny, anyMatch/allMatch/noneMatch, toArray y toList; cortocircuito, vacíos, orden, efectos secundarios, no interferencia y optimización que puede omitir operaciones. Reducción general y collect en M47, conversiones primitivas en M46 y paralelismo en M53."
+          "scope": "Aprende a crear y procesar streams de objetos mediante pipelines de evaluación diferida. Explora fuentes finitas e infinitas, operaciones intermedias, aplanamiento, recortes, ordenación y operaciones terminales de búsqueda, consulta y materialización. Comprende el consumo único, el cierre, el orden de encuentro, el cortocircuito y las restricciones sobre efectos secundarios e interferencia. Los streams primitivos y colectores continúan en M46–M47, los recursos de entrada y salida en M54–M55 y el paralelismo en M53."
         },
         {
           "id": "M46",
@@ -17400,7 +17400,7 @@
                     {
                       "id": "U4601",
                       "title": "Elección de stream primitivo",
-                      "description": "Distinguir IntStream, LongStream y DoubleStream de Stream con wrappers y seleccionar of o empty sin boxing.",
+                      "description": "Elige entre `IntStream`, `LongStream` y `DoubleStream` para procesar números primitivos sin boxing, y utiliza sus fábricas `of()` y `empty()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17413,7 +17413,7 @@
                     {
                       "id": "U4602",
                       "title": "Arreglos de primitivos como fuente",
-                      "description": "Contrastar Arrays.stream sobre int[], long[] o double[] con Stream.of de un arreglo primitivo y detectar tipos sin sobrecarga.",
+                      "description": "Compara `Arrays.stream(new int[]{1, 2})`, que devuelve un `IntStream`, con `Stream.of(new int[]{1, 2})`, que contiene un solo arreglo. Reconoce las sobrecargas de `Arrays.stream()` para `int[]`, `long[]` y `double[]`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17426,7 +17426,7 @@
                     {
                       "id": "U4603",
                       "title": "Rangos enteros",
-                      "description": "Calcular cardinalidad y extremos de range y rangeClosed en IntStream y LongStream para límites iguales, crecientes o invertidos.",
+                      "description": "Calcula los elementos y la cardinalidad de `range()` y `rangeClosed()` en `IntStream` y `LongStream` para extremos iguales, crecientes o invertidos.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17438,7 +17438,7 @@
                     {
                       "id": "U4604",
                       "title": "Límite superior extremo",
-                      "description": "Explicar por qué incrementar el extremo inclusivo para simular rangeClosed con range puede desbordar el tipo.",
+                      "description": "Descubre por qué sumar uno al extremo superior para sustituir `rangeClosed()` por `range()` puede desbordar el tipo entero.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17451,7 +17451,7 @@
                     {
                       "id": "U4605",
                       "title": "Generadores especializados",
-                      "description": "Asociar iterate y generate de cada familia con el proveedor, predicado u operador primitivo correspondiente.",
+                      "description": "Relaciona `iterate()` y `generate()` de cada stream primitivo con sus operadores, predicados y proveedores especializados, como `IntUnaryOperator`, `IntPredicate` e `IntSupplier`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17471,7 +17471,7 @@
                     {
                       "id": "U4606",
                       "title": "Extracción numérica",
-                      "description": "Determinar el tipo resultante de mapToInt, mapToLong o mapToDouble desde objetos y localizar un unboxing nulo.",
+                      "description": "Extrae números primitivos de un stream de objetos con `mapToInt()`, `mapToLong()` o `mapToDouble()` y reconoce cuándo un unboxing de `null` provoca un fallo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17485,7 +17485,7 @@
                     {
                       "id": "U4607",
                       "title": "Transformación numérica",
-                      "description": "Distinguir map que mantiene la familia de mapToInt, mapToLong o mapToDouble que cambia el primitivo según la interfaz de partida.",
+                      "description": "Distingue `map()`, que conserva la familia primitiva, de las operaciones `mapToInt()`, `mapToLong()` y `mapToDouble()` disponibles para cambiarla.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17498,7 +17498,7 @@
                     {
                       "id": "U4608",
                       "title": "Ampliaciones especializadas",
-                      "description": "Validar las direcciones disponibles de asLongStream y asDoubleStream y reconocer pérdida de precisión desde long.",
+                      "description": "Comprueba que `IntStream` ofrece `asLongStream()` y `asDoubleStream()`, y `LongStream` ofrece `asDoubleStream()`. Reconoce que ampliar de `long` a `double` puede perder precisión.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17510,7 +17510,7 @@
                     {
                       "id": "U4609",
                       "title": "Retorno a objetos",
-                      "description": "Diferenciar boxed de mapToObj según se necesite el wrapper correspondiente u otra representación.",
+                      "description": "Convierte un stream primitivo en un stream de objetos con `boxed()` para obtener envolventes o con `mapToObj()` para generar otra representación.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17523,7 +17523,7 @@
                     {
                       "id": "U4610",
                       "title": "Descomposición desde objetos a primitivos",
-                      "description": "Elegir flatMapToInt, flatMapToLong o flatMapToDouble según el stream producido por cada elemento.",
+                      "description": "Utiliza `flatMapToInt()`, `flatMapToLong()` o `flatMapToDouble()` para descomponer cada objeto en cero o más valores de la familia primitiva correspondiente.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17536,7 +17536,7 @@
                     {
                       "id": "U4611",
                       "title": "Aplanamiento dentro de una familia numérica",
-                      "description": "Determinar la familia obligatoria del stream devuelto por flatMap en una fuente primitiva.",
+                      "description": "Comprueba que `flatMap()` de un stream primitivo recibe una transformación que devuelve un stream de esa misma familia numérica.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17549,7 +17549,7 @@
                     {
                       "id": "U4612",
                       "title": "Emisión múltiple primitiva",
-                      "description": "Reconocer el consumidor especializado de mapMulti y la restricción del tipo emitido a la familia de origen.",
+                      "description": "Emite varios resultados con `mapMulti()` de una familia primitiva, utilizando su consumidor especializado y conservando el tipo de los valores emitidos.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17562,7 +17562,7 @@
                     {
                       "id": "U4613",
                       "title": "Concatenación de streams numéricos",
-                      "description": "Validar las dos entradas de concat por familia y resolver una mezcla de tipos con una conversión previa.",
+                      "description": "Concatena dos streams de la misma familia mediante `concat()` y reconoce cuándo es necesario convertir una de las fuentes antes de combinarlas.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17581,7 +17581,7 @@
                     {
                       "id": "U4614",
                       "title": "Pruebas y acciones primitivas",
-                      "description": "Identificar las interfaces especializadas de filter, takeWhile, anyMatch y forEach y detectar el uso incompatible de un contrato genérico.",
+                      "description": "Identifica los predicados y consumidores primitivos utilizados en `filter()`, `takeWhile()`, `anyMatch()` y `forEach()`, distinguiéndolos de los contratos genéricos.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17594,7 +17594,7 @@
                     {
                       "id": "U4615",
                       "title": "Ordenación primitiva",
-                      "description": "Determinar cuándo hace falta boxed para ordenar con Comparator al no existir sorted con comparador en la familia primitiva.",
+                      "description": "Ordena valores primitivos con `sorted()` y descubre por qué necesitas `boxed()` u otra conversión a objetos si quieres utilizar un `Comparator` personalizado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17607,7 +17607,7 @@
                     {
                       "id": "U4616",
                       "title": "Ventanas sobre rangos numéricos",
-                      "description": "Determinar el tipo del resultado y los valores emitidos al aplicar recortes de prefijo a un rango con predicados primitivos.",
+                      "description": "Predice el tipo y los valores que resultan de aplicar operaciones de recorte de prefijos a un rango numérico mediante predicados especializados.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17621,7 +17621,7 @@
                     {
                       "id": "U4617",
                       "title": "Unicidad y orden de double",
-                      "description": "Determinar la posición de NaN y de los ceros con signo al combinar distinct y sorted en DoubleStream.",
+                      "description": "Comprende que `DoubleStream.distinct()` considera equivalentes los valores `NaN` y distingue `-0.0` de `0.0`; `sorted()` coloca el cero negativo antes del positivo y `NaN` al final.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17635,7 +17635,7 @@
                     {
                       "id": "U4618",
                       "title": "Materialización primitiva",
-                      "description": "Deducir el arreglo exacto de toArray y detectar el intento de invocar directamente toList en una fuente primitiva.",
+                      "description": "Obtén un arreglo primitivo mediante `toArray()` e identifica por qué estas familias no proporcionan directamente la operación `toList()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17660,7 +17660,7 @@
                     {
                       "id": "U4619",
                       "title": "Opcionales especializados",
-                      "description": "Relacionar findFirst y findAny con OptionalInt, OptionalLong u OptionalDouble y distinguirlos de Optional parametrizado.",
+                      "description": "Relaciona el resultado de `findFirst()` y `findAny()` con `OptionalInt`, `OptionalLong` u `OptionalDouble`, sin confundirlos con `Optional<T>`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17673,7 +17673,7 @@
                     {
                       "id": "U4620",
                       "title": "Extracción primitiva",
-                      "description": "Validar of, empty, getAsInt, getAsLong y getAsDouble y determinar cuándo falla orElseThrow en ausencia.",
+                      "description": "Crea opcionales primitivos con `of()` o `empty()` y extrae valores mediante `getAsInt()`, `getAsLong()` o `getAsDouble()`, según la familia. En ausencia, estos métodos y `orElseThrow()` sin argumentos lanzan `NoSuchElementException`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17685,7 +17685,7 @@
                     {
                       "id": "U4621",
                       "title": "Alternativas numéricas",
-                      "description": "Seleccionar orElse u orElseGet según el primitivo y el proveedor requerido sin confundir cero con ausencia.",
+                      "description": "Selecciona `orElse()` u `orElseGet()` según necesites un valor alternativo inmediato o un proveedor especializado, distinguiendo cero de ausencia.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17698,7 +17698,7 @@
                     {
                       "id": "U4633",
                       "title": "Presencia en opcionales primitivos",
-                      "description": "Distinguir isPresent e isEmpty y determinar cuándo se invoca el consumidor primitivo con ifPresent sin convertir el resultado a Optional de objetos.",
+                      "description": "Consulta la presencia de opcionales primitivos mediante `isPresent()` e `isEmpty()` y ejecuta acciones con `ifPresent()` sin convertir el valor en un objeto envolvente.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17712,7 +17712,7 @@
                     {
                       "id": "U4634",
                       "title": "Rama vacía en opcionales primitivos",
-                      "description": "Predecir qué acción ejecuta ifPresentOrElse en OptionalInt, OptionalLong u OptionalDouble y cuándo una acción nula de la rama seleccionada provoca NullPointerException.",
+                      "description": "Utiliza `ifPresentOrElse()` en opcionales primitivos para elegir entre su consumidor especializado y un `Runnable`, y reconoce el fallo si la acción seleccionada es `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17726,7 +17726,7 @@
                     {
                       "id": "U4622",
                       "title": "Retorno al stream especializado",
-                      "description": "Determinar la familia y cantidad de elementos de stream sobre un opcional primitivo y detectar la ausencia de map directo.",
+                      "description": "Convierte un opcional primitivo en un stream de cero o un valor con `stream()` y reconoce que estas clases no proporcionan directamente `map()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -17745,7 +17745,7 @@
                     {
                       "id": "U4623",
                       "title": "Suma y recuento",
-                      "description": "Deducir el tipo de sum frente al long de count y los valores neutros de las tres familias en vacío.",
+                      "description": "Compara el tipo de retorno de `sum()` en las tres familias con el `long` de `count()`, y predice los valores neutros de ambas operaciones en vacío.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17758,7 +17758,7 @@
                     {
                       "id": "U4624",
                       "title": "Desbordamiento de suma integral",
-                      "description": "Detectar cuándo ampliar antes de sum evita desbordamiento de int y por qué convertir el resultado después no lo corrige.",
+                      "description": "Descubre por qué `IntStream.asLongStream().sum()` puede evitar un desbordamiento de `int` y por qué `(long) stream.sum()` no corrige un resultado ya desbordado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17771,7 +17771,7 @@
                     {
                       "id": "U4625",
                       "title": "Suma en punto flotante",
-                      "description": "Reconocer el efecto del redondeo y la ausencia de un orden de suma garantizado en DoubleStream.sum.",
+                      "description": "Comprende por qué el redondeo y el orden de acumulación no garantizado pueden afectar al resultado de `DoubleStream.sum()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17784,7 +17784,7 @@
                     {
                       "id": "U4626",
                       "title": "Media numérica",
-                      "description": "Determinar el OptionalDouble de average incluso para fuentes integrales y distinguir la media cero del caso vacío.",
+                      "description": "Calcula una media mediante `average()` y reconoce por qué incluso un stream integral devuelve `OptionalDouble`, distinguiendo una media cero de una fuente vacía.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17797,7 +17797,7 @@
                     {
                       "id": "U4627",
                       "title": "Media y acumulación integral",
-                      "description": "Detectar cuándo el acumulador long de una media de LongStream puede desbordarse antes de producir el resultado double.",
+                      "description": "Analiza un límite de la implementación de JDK 21: `LongStream.average()` puede acumular valores en un `long` que se desborda antes de calcular el resultado `double`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17810,7 +17810,7 @@
                     {
                       "id": "U4628",
                       "title": "Extremos numéricos",
-                      "description": "Predecir el opcional de min o max sin comparador incluida la propagación de NaN y el criterio para ceros con signo.",
+                      "description": "Utiliza `min()` y `max()` para obtener extremos como opcionales primitivos. En `DoubleStream`, un `NaN` presente produce un extremo `NaN`, y `-0.0` se considera menor que `0.0`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17823,7 +17823,7 @@
                     {
                       "id": "U4629",
                       "title": "Infinitos en agregados flotantes",
-                      "description": "Identificar cuándo valores infinitos de signo opuesto producen NaN en suma o promedio sin convertir el resultado en ausencia.",
+                      "description": "Descubre por qué combinar infinito positivo y negativo puede producir `NaN` en `DoubleStream.sum()` y `average()`. La media de una fuente no vacía sigue estando presente aunque sea `NaN`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17842,7 +17842,7 @@
                     {
                       "id": "U4630",
                       "title": "Resumen por familia",
-                      "description": "Relacionar summaryStatistics con el tipo de resumen y sus accesores, incluido el acumulador long de IntSummaryStatistics.",
+                      "description": "Relaciona `summaryStatistics()` con el resumen correspondiente a cada familia y descubre qué accesores ofrece, incluido el acumulador `long` de `IntSummaryStatistics`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17855,7 +17855,7 @@
                     {
                       "id": "U4631",
                       "title": "Suma directa frente al resumen de enteros",
-                      "description": "Determinar cuándo IntStream.sum y el getSum de IntSummaryStatistics de los mismos valores difieren por el ancho del acumulador.",
+                      "description": "Compara `IntStream.sum()` con `IntSummaryStatistics.getSum()` para los mismos elementos y reconoce cuándo difieren por el ancho del acumulador.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17868,7 +17868,7 @@
                     {
                       "id": "U4632",
                       "title": "Resumen sin observaciones",
-                      "description": "Interpretar los centinelas de mínimo y máximo y el promedio cero según la familia usando getCount para detectar vacío.",
+                      "description": "Interpreta los centinelas de mínimo y máximo de cada clase de estadísticas cuando no hay elementos: extremos del tipo integral o infinitos en la familia `double`, y media cero. Utiliza `getCount()` para confirmar la ausencia.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17882,12 +17882,12 @@
               ]
             }
           ],
-          "scope": "IntStream, LongStream y DoubleStream, fábricas y rangos inclusivos/exclusivos cuando corresponda, conversiones mapToInt/mapToLong/mapToDouble, mapToObj, boxed, asLongStream/asDoubleStream, flatMap y mapMulti especializados, concatenación y operaciones intermedias y terminales equivalentes; sum, average, min, max, count, summaryStatistics y resultados para streams vacíos, desbordamiento y precisión. OptionalInt, OptionalLong y OptionalDouble, extracción y valores alternativos. Reducción y collect especializados se completan en M47; evitar repetir contratos comunes de M45. Incluir consultas de presencia y acciones especializadas con ifPresent e ifPresentOrElse sin duplicar las reglas de Optional de objetos."
+          "scope": "Procesa valores primitivos sin boxing mediante `IntStream`, `LongStream` y `DoubleStream`. Aprende a crear rangos, convertir familias, aplanar y materializar resultados, utilizar opcionales especializados y calcular sumas, medias, extremos y estadísticas. Comprende los valores de retorno en vacío y las limitaciones de precisión y desbordamiento. La reducción y acumulación especializadas continúan en M47."
         },
         {
           "id": "M47",
           "title": "Reducción, colectores, agrupación y particionamiento",
-          "scope": "Reduce con y sin identidad, sobrecarga de tres argumentos, asociatividad, identidad neutra y compatibilidad de acumulador y combinador; diferencias entre reducción de valores y acumulación mutable con collect, incluidas variantes primitivas. Collector y características básicas, supplier, accumulator, combiner y finisher; Collectors.toList, toSet, toCollection, toUnmodifiableList/Set/Map, toMap con claves duplicadas y función de fusión, joining, counting, summing, averaging, summarizing, minBy/maxBy, reducing, groupingBy, partitioningBy y colectores downstream (mapping, filtering, flatMapping, collectingAndThen, teeing). Tipos de resultado, diferencias entre Stream.toList y Collectors.toList, mutabilidad no garantizada para este último, resultados vacíos y orden; aplicar descomposición y concatenación de M45–M46 en ejercicios integradores. Fundamentos de reducción válidos para secuencial y paralelo; ejecución paralela, colectores concurrentes y restricciones de seguridad en M53.",
+          "scope": "Aprende a combinar elementos mediante `reduce()` y a acumularlos en contenedores con `collect()`, respetando identidad, asociatividad y compatibilidad de los componentes. Comprende `Collector` y sus características, y utiliza `Collectors` para crear listas, conjuntos y mapas, resolver duplicados, unir textos y calcular agregados. Explora agrupaciones, particiones y colectores posteriores, incluida la transformación final y `teeing()`. Integra los streams de M45–M46 y prepara las reglas de ejecución paralela de M53.",
           "topics": [
             {
               "id": "M47T1",
@@ -17900,7 +17900,7 @@
                     {
                       "id": "U4701",
                       "title": "Reducción sin identidad",
-                      "description": "Seguir reduce con BinaryOperator desde el primer elemento y distinguir los casos vacío y unitario mediante Optional.",
+                      "description": "Sigue `reduce(BinaryOperator)` desde el primer elemento. Comprende por qué una fuente vacía devuelve `Optional.empty()` y una fuente unitaria devuelve su único elemento sin combinarlo con otro.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17913,7 +17913,7 @@
                     {
                       "id": "U4702",
                       "title": "Resultado nulo de reduce",
-                      "description": "Detectar NullPointerException al intentar representar como Optional el resultado final null de la reducción sin identidad.",
+                      "description": "Reconoce por qué una reducción sin identidad que produce `null` como resultado final provoca `NullPointerException` al intentar devolverlo dentro de un `Optional`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17926,7 +17926,7 @@
                     {
                       "id": "U4703",
                       "title": "Reducción con identidad",
-                      "description": "Deducir el tipo directo del resultado y el valor devuelto en vacío al proporcionar una identidad inicial.",
+                      "description": "Utiliza `reduce(identidad, operador)` para obtener un resultado directo y comprende qué valor devuelve cuando el stream está vacío.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17938,7 +17938,7 @@
                     {
                       "id": "U4704",
                       "title": "Neutralidad de la identidad",
-                      "description": "Verificar que combinar la identidad con cualquier elemento conserve el elemento y detectar sesgos por semillas no neutras.",
+                      "description": "Comprueba que la identidad de `reduce()` sea neutra: combinarla con cualquier elemento debe devolver ese elemento. Reconoce por qué una semilla no neutra incumple el contrato aunque un recorrido secuencial parezca dar el resultado buscado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17950,7 +17950,7 @@
                     {
                       "id": "U4705",
                       "title": "Asociatividad del operador",
-                      "description": "Contrastar dos agrupaciones de los mismos operandos y detectar la falta de asociatividad de la resta o de ciertas sumas flotantes.",
+                      "description": "Verifica la asociatividad comparando distintas agrupaciones de los mismos operandos y descubre por qué operaciones como la resta o algunas sumas flotantes no la cumplen.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17963,7 +17963,7 @@
                     {
                       "id": "U4706",
                       "title": "Asociatividad frente a conmutatividad",
-                      "description": "Determinar por qué concatenar en orden admite reagrupar resultados sin permitir permutar los elementos.",
+                      "description": "Distingue asociatividad de conmutatividad: concatenar texto permite reagrupar resultados sin cambiar el orden de los elementos.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17982,7 +17982,7 @@
                     {
                       "id": "U4707",
                       "title": "Reducción de tres argumentos",
-                      "description": "Deducir el tipo U de la identidad, el acumulador de U y T y el combinador de dos resultados U.",
+                      "description": "Identifica los tres componentes de `reduce()` con resultado de tipo `U`: identidad `U`, acumulador `BiFunction<U, T, U>` y combinador `BinaryOperator<U>`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -17994,7 +17994,7 @@
                     {
                       "id": "U4708",
                       "title": "Compatibilidad del combinador",
-                      "description": "Comprobar que combinar un parcial con la reducción de un solo elemento desde la identidad equivale a acumular ese elemento directamente.",
+                      "description": "Comprueba la compatibilidad entre acumulador y combinador en una reducción de tres argumentos: `combiner.apply(u, accumulator.apply(identity, t))` debe equivaler a `accumulator.apply(u, t)`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18008,7 +18008,7 @@
                     {
                       "id": "U4709",
                       "title": "Identidad mutable compartida",
-                      "description": "Detectar cuándo modificar y devolver el mismo contenedor en reduce impide conservar una identidad neutra independiente.",
+                      "description": "Reconoce por qué mutar la identidad de `reduce()` y devolverla puede romper su neutralidad y hacer que varios parciales compartan estado. Para acumulación mutable, distingue el contrato de `collect()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18021,7 +18021,7 @@
                     {
                       "id": "U4710",
                       "title": "Reducción primitiva",
-                      "description": "Seleccionar el operador binario especializado y el retorno primitivo u opcional según se proporcione identidad sin asumir la sobrecarga genérica de tres argumentos.",
+                      "description": "Utiliza `IntBinaryOperator`, `LongBinaryOperator` o `DoubleBinaryOperator` con `reduce()` de la familia correspondiente. Distingue el resultado primitivo con identidad del opcional sin ella y reconoce que no existe la variante genérica de tres argumentos.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18047,7 +18047,7 @@
                     {
                       "id": "U4711",
                       "title": "Contenedores independientes",
-                      "description": "Determinar por qué cada invocación del proveedor de collect debe producir un contenedor mutable nuevo.",
+                      "description": "Comprende por qué el proveedor de `collect()` debe crear un contenedor mutable nuevo e independiente cada vez que se invoca.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18060,7 +18060,7 @@
                     {
                       "id": "U4712",
                       "title": "Acumulador de collect",
-                      "description": "Identificar qué cambia al recibir el contenedor y un elemento mediante BiConsumer y por qué se descarta el retorno de add.",
+                      "description": "Sigue cómo el `BiConsumer` acumulador de `collect()` modifica el contenedor al recibir cada elemento, sin aprovechar el valor que devuelve una llamada como `add()`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18073,7 +18073,7 @@
                     {
                       "id": "U4713",
                       "title": "Combinación mutable de parciales",
-                      "description": "Determinar cómo el tercer argumento de collect incorpora el segundo contenedor en el primero sin devolver un reemplazo.",
+                      "description": "Comprende cómo el combinador de la variante de tres argumentos de `collect()` incorpora un contenedor parcial en otro mediante una acción sin retorno.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18086,7 +18086,7 @@
                     {
                       "id": "U4714",
                       "title": "Collect en streams primitivos",
-                      "description": "Deducir la firma de ObjIntConsumer, ObjLongConsumer u ObjDoubleConsumer como acumulador y distinguirla del combinador de dos contenedores.",
+                      "description": "Utiliza `ObjIntConsumer`, `ObjLongConsumer` u `ObjDoubleConsumer` como acumulador de `collect()` en un stream primitivo y distingue su firma de la del combinador.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18105,7 +18105,7 @@
                     {
                       "id": "U4715",
                       "title": "Tipos de Collector",
-                      "description": "Identificar elemento T, acumulador A y resultado R en Collector<T,A,R> y distinguir la sobrecarga de Stream.collect que lo recibe.",
+                      "description": "Identifica el tipo de elemento `T`, el contenedor de acumulación `A` y el resultado `R` en `Collector<T, A, R>` y reconoce la sobrecarga de `collect()` que lo recibe.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18117,7 +18117,7 @@
                     {
                       "id": "U4716",
                       "title": "Combinador de Collector",
-                      "description": "Determinar qué contenedor devuelve BinaryOperator al fusionar parciales en contraste con el combinador de la llamada directa.",
+                      "description": "Distingue el combinador `BinaryOperator<A>` de `Collector`, que devuelve un contenedor combinado, del `BiConsumer<R, R>` de la variante directa de `collect()`, que modifica el primer contenedor sin retornar otro.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18129,7 +18129,7 @@
                     {
                       "id": "U4717",
                       "title": "Finalización de la acumulación",
-                      "description": "Seguir la conversión de A a R mediante finisher y reconocer cuándo IDENTITY_FINISH permite omitirla.",
+                      "description": "Sigue cómo el finalizador de un `Collector` convierte el contenedor `A` en el resultado `R` y reconoce cuándo `IDENTITY_FINISH` permite omitir esa transformación.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18141,7 +18141,7 @@
                     {
                       "id": "U4718",
                       "title": "Equivalencia de acumulaciones",
-                      "description": "Comprobar identidad con un contenedor vacío y equivalencia después de finalizar dos agrupaciones de una secuencia.",
+                      "description": "Comprueba la identidad y la asociatividad de un colector comparando resultados equivalentes después de aplicar su finalizador: combinar con un contenedor vacío o reagrupar la acumulación no debe alterar el resultado según el contrato.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18155,7 +18155,7 @@
                     {
                       "id": "U4719",
                       "title": "Características del colector",
-                      "description": "Distinguir la ausencia de compromiso de orden de UNORDERED de la capacidad de acumulación compartida de CONCURRENT sin deducir el modo de ejecución.",
+                      "description": "Distingue `UNORDERED`, que no exige preservar el orden de encuentro, de `CONCURRENT`, que permite acumular simultáneamente en un mismo contenedor, sin asumir que el stream se ejecutará en paralelo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18168,7 +18168,7 @@
                     {
                       "id": "U4720",
                       "title": "Construcción con Collector.of",
-                      "description": "Resolver las variantes con y sin finalizador según el tipo de resultado y el contrato de identidad.",
+                      "description": "Construye un colector con `Collector.of()` e identifica cuándo necesitas proporcionar un finalizador o puedes conservar el contenedor como resultado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18193,7 +18193,7 @@
                     {
                       "id": "U4721",
                       "title": "Collectors.toList frente a Stream.toList",
-                      "description": "Distinguir la mutabilidad no especificada de la lista recolectada de la prohibición de modificar el resultado terminal directo, conservando el orden de encuentro.",
+                      "description": "Compara `Collectors.toList()`, cuya mutabilidad no está garantizada, con `Stream.toList()`, cuyo resultado no admite modificaciones, considerando el orden de encuentro.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -18206,7 +18206,7 @@
                     {
                       "id": "U4722",
                       "title": "Inferencia al materializar una lista",
-                      "description": "Decidir si un Stream de un subtipo permite asignar el resultado a List de un supertipo con toList directo o con la inferencia de collect y Collectors.toList.",
+                      "description": "Compara asignar el resultado de un `Stream<Integer>` a `List<Number>` con `toList()` directo, que devuelve `List<Integer>`, y con `collect(Collectors.toList())`, cuya inferencia puede adaptar el tipo de resultado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -18218,7 +18218,7 @@
                     {
                       "id": "U4723",
                       "title": "Recolección con toSet",
-                      "description": "Predecir la eliminación de repetidos sin presuponer implementación, mutabilidad ni orden de iteración.",
+                      "description": "Utiliza `Collectors.toSet()` para consolidar elementos repetidos sin asumir el tipo de implementación, la mutabilidad ni el orden de recorrido del resultado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18231,7 +18231,7 @@
                     {
                       "id": "U4724",
                       "title": "Elección mediante toCollection",
-                      "description": "Validar un proveedor de colecciones nuevas y deducir cómo el contenedor elegido afecta al orden y a los duplicados.",
+                      "description": "Utiliza `Collectors.toCollection()` para elegir el contenedor de salida mediante un proveedor de instancias nuevas y predecir sus políticas de orden y duplicados.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -18244,7 +18244,7 @@
                     {
                       "id": "U4725",
                       "title": "Colectores no modificables de elementos",
-                      "description": "Comparar toUnmodifiableList y toUnmodifiableSet respecto de orden, duplicados y rechazo de null.",
+                      "description": "Compara `Collectors.toUnmodifiableList()`, que conserva el orden de encuentro y los duplicados, con `toUnmodifiableSet()`, que los consolida sin garantizar orden. Ambos rechazan elementos `null`.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18263,7 +18263,7 @@
                     {
                       "id": "U4726",
                       "title": "Proyección con toMap",
-                      "description": "Inferir tipos de clave y valor y detectar IllegalStateException ante claves duplicadas sin función de fusión.",
+                      "description": "Crea asociaciones a partir de elementos de un stream con `Collectors.toMap()`, deduce los tipos de clave y valor y reconoce `IllegalStateException` si hay claves duplicadas sin función de fusión.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18276,7 +18276,7 @@
                     {
                       "id": "U4727",
                       "title": "Mapa indexado por una propiedad",
-                      "description": "Relacionar un extractor de clave y Function.identity con las referencias conservadas como valores al recolectar objetos en un mapa.",
+                      "description": "Utiliza un extractor de clave y `Function.identity()` para indexar objetos en un mapa conservando sus referencias como valores.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18289,7 +18289,7 @@
                     {
                       "id": "U4728",
                       "title": "Resolución de colisiones",
-                      "description": "Aplicar un BinaryOperator a los valores asociados a una misma clave y determinar el efecto de una fusión que devuelve null.",
+                      "description": "Utiliza la función de fusión de `Collectors.toMap()` para resolver claves repetidas según el contrato de `Map.merge()`. Si la función devuelve `null`, se elimina la asociación en lugar de almacenar un valor nulo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18302,7 +18302,7 @@
                     {
                       "id": "U4729",
                       "title": "Valores nulos en la recolección de mapas",
-                      "description": "Distinguir el rechazo de un valor null producido por el extractor de toMap en el JDK 21 de la eliminación al devolver null desde la función de fusión.",
+                      "description": "Distingue un valor `null` generado por el extractor de `toMap()`, rechazado por la implementación de JDK 21, de una fusión que devuelve `null` para eliminar una asociación.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18314,7 +18314,7 @@
                     {
                       "id": "U4730",
                       "title": "Proveedor de mapas",
-                      "description": "Determinar cuándo la variante de cuatro argumentos permite exigir un LinkedHashMap o TreeMap en vez de suponer el orden del mapa predeterminado.",
+                      "description": "Utiliza la variante de cuatro argumentos de `toMap()` para solicitar explícitamente un `LinkedHashMap` o `TreeMap`, sin depender del orden del mapa predeterminado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18328,7 +18328,7 @@
                     {
                       "id": "U4731",
                       "title": "Mapa no modificable recolectado",
-                      "description": "Seleccionar la variante de toUnmodifiableMap para claves repetidas y distinguir el rechazo de claves o valores nulos.",
+                      "description": "Crea un mapa no modificable con `toUnmodifiableMap()`, elige una función de fusión si pueden repetirse claves y reconoce el rechazo de claves y valores nulos.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18346,7 +18346,7 @@
                     {
                       "id": "U4732",
                       "title": "Unión con joining",
-                      "description": "Calcular la secuencia resultante con delimitador, prefijo y sufijo incluidos los casos vacío y unitario.",
+                      "description": "Une textos con `Collectors.joining()` utilizando delimitador, prefijo y sufijo, y predice el resultado para cero, uno o varios elementos.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18371,7 +18371,7 @@
                     {
                       "id": "U4733",
                       "title": "Conteo recolectado",
-                      "description": "Distinguir el Long de counting del long de count e identificar su utilidad como resultado por grupo.",
+                      "description": "Distingue el resultado `Long` de `Collectors.counting()` del retorno `long` de `Stream.count()` y reconoce por qué el colector es útil para contar elementos por grupo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18384,7 +18384,7 @@
                     {
                       "id": "U4734",
                       "title": "Sumas por extractor",
-                      "description": "Seleccionar summingInt, summingLong o summingDouble y determinar el tipo, el neutro y el riesgo de desbordamiento.",
+                      "description": "Selecciona `summingInt()`, `summingLong()` o `summingDouble()` según el extractor de valores y reconoce el tipo de resultado, el valor neutro y el posible desbordamiento.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18398,7 +18398,7 @@
                     {
                       "id": "U4735",
                       "title": "Promedios recolectados",
-                      "description": "Contrastar el Double de averagingInt, averagingLong y averagingDouble con la ausencia que expresa average sobre un stream vacío.",
+                      "description": "Compara `Collectors.averagingInt()`, `averagingLong()` y `averagingDouble()`, que devuelven `Double` y producen `0.0` en vacío, con `average()` de un stream primitivo, que devuelve un `OptionalDouble` vacío.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18411,7 +18411,7 @@
                     {
                       "id": "U4736",
                       "title": "Estadísticas por extractor",
-                      "description": "Seleccionar summarizingInt, summarizingLong o summarizingDouble y deducir el tipo de resumen a partir del extractor.",
+                      "description": "Utiliza `summarizingInt()`, `summarizingLong()` o `summarizingDouble()` para generar estadísticas de los valores obtenidos de cada elemento.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18424,7 +18424,7 @@
                     {
                       "id": "U4737",
                       "title": "Extremos recolectados",
-                      "description": "Deducir el Optional producido por minBy o maxBy según el comparador y la presencia de elementos.",
+                      "description": "Obtén extremos con `Collectors.minBy()` o `maxBy()` y deduce el `Optional` resultante según el comparador y la presencia de elementos.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18437,7 +18437,7 @@
                     {
                       "id": "U4738",
                       "title": "Reducción como colector",
-                      "description": "Distinguir las variantes de reducing con y sin identidad y la que transforma cada entrada antes de combinarla.",
+                      "description": "Distingue las variantes de `Collectors.reducing()` con y sin identidad y la que transforma cada elemento antes de combinarlo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18455,7 +18455,7 @@
                     {
                       "id": "U4739",
                       "title": "Clasificación con groupingBy",
-                      "description": "Deducir el mapa de listas para claves generadas por el clasificador y distinguir orden dentro del grupo de orden de claves.",
+                      "description": "Utiliza `groupingBy()` para formar un mapa cuyas claves proceden del clasificador y cuyos valores son listas. Distingue el orden de encuentro dentro de los grupos del orden no garantizado de las claves.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18468,7 +18468,7 @@
                     {
                       "id": "U4740",
                       "title": "Agregado por grupo",
-                      "description": "Determinar el tipo de valor del mapa al sustituir la lista predeterminada por un colector posterior y reconocer claves ausentes.",
+                      "description": "Sustituye la lista predeterminada de `groupingBy()` por un colector posterior para calcular un resultado por grupo, y reconoce cuándo no se crea una clave.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18481,7 +18481,7 @@
                     {
                       "id": "U4741",
                       "title": "Agrupación anidada",
-                      "description": "Deducir el mapa de mapas que resulta de aplicar un segundo groupingBy como colector de cada grupo y distinguir claves externas e internas.",
+                      "description": "Aplica un segundo `groupingBy()` como colector posterior para formar un mapa de mapas y distinguir las claves de cada nivel de clasificación.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18493,7 +18493,7 @@
                     {
                       "id": "U4742",
                       "title": "Mapa de grupos personalizado",
-                      "description": "Aplicar la variante con fábrica de mapa y distinguir orden de claves de orden interno de los elementos.",
+                      "description": "Selecciona una fábrica de mapa en `groupingBy()` para controlar el contenedor de grupos, sin confundir su orden de claves con el de los elementos dentro de cada grupo.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18506,7 +18506,7 @@
                     {
                       "id": "U4743",
                       "title": "Partición binaria",
-                      "description": "Identificar las dos claves booleanas que produce partitioningBy incluso si una o ambas listas quedan vacías.",
+                      "description": "Utiliza `partitioningBy()` para dividir elementos según un predicado. El mapa contiene siempre las claves `true` y `false`, incluso si una o las dos particiones no reciben elementos.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18519,7 +18519,7 @@
                     {
                       "id": "U4744",
                       "title": "Reducción de particiones",
-                      "description": "Calcular el resultado posterior de cada partición vacía y contrastarlo con la ausencia de un grupo nunca creado.",
+                      "description": "Utiliza un colector posterior con `partitioningBy()` para calcular el resultado de cada partición, incluida una vacía, y contrástalo con un grupo que nunca se creó.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18532,7 +18532,7 @@
                     {
                       "id": "U4745",
                       "title": "Partición seguida de agrupación",
-                      "description": "Deducir el tipo de mapa anidado y distinguir una partición sin elementos de una clave de clasificación inexistente dentro de ella.",
+                      "description": "Combina `partitioningBy()` con `groupingBy()` para crear una clasificación anidada y distingue una partición vacía de una clave de grupo inexistente dentro de ella.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18556,7 +18556,7 @@
                     {
                       "id": "U4746",
                       "title": "Proyección con mapping",
-                      "description": "Deducir qué tipo recibe el colector posterior tras aplicar una transformación dentro de cada grupo.",
+                      "description": "Utiliza `Collectors.mapping()` para transformar cada elemento antes de entregarlo al colector posterior de su grupo y deduce el tipo que este recibe.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -18569,7 +18569,7 @@
                     {
                       "id": "U4747",
                       "title": "Filtrado con filtering",
-                      "description": "Distinguir una clave conservada con agregado vacío del grupo que desaparece al filtrar antes de clasificar.",
+                      "description": "Distingue filtrar antes de `groupingBy()` de aplicar `Collectors.filtering()` como colector posterior: la segunda opción conserva los grupos que se formaron aunque ninguno de sus elementos pase el filtro.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST1"
@@ -18582,7 +18582,7 @@
                     {
                       "id": "U4748",
                       "title": "Descomposición con flatMapping",
-                      "description": "Seguir los elementos de cada stream interno hasta el resultado del grupo original incluso si el flujo interno está vacío.",
+                      "description": "Utiliza `Collectors.flatMapping()` para aplanar streams internos dentro de cada grupo. Un stream interno vacío no aporta elementos y uno nulo se trata como vacío; los streams internos se cierran tras procesarse.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18595,7 +18595,7 @@
                     {
                       "id": "U4749",
                       "title": "Agregación de secuencias concatenadas",
-                      "description": "Determinar cómo la concatenación previa y el aplanamiento por grupo cambian los elementos que recibe un colector posterior sin crear grupos para entradas inexistentes.",
+                      "description": "Sigue cómo concatenar fuentes con `Stream.concat()` y aplanar elementos por grupo cambia la entrada del colector posterior, sin crear grupos para elementos inexistentes.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18614,7 +18614,7 @@
                     {
                       "id": "U4750",
                       "title": "Transformación con collectingAndThen",
-                      "description": "Determinar cuándo se aplica el finalizador añadido y cómo cambia el tipo final de cada valor agrupado.",
+                      "description": "Utiliza `collectingAndThen()` para aplicar una transformación final al resultado de otro colector y deduce cómo cambia el tipo de cada valor agrupado.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
@@ -18627,7 +18627,7 @@
                     {
                       "id": "U4751",
                       "title": "Resultados dobles con teeing",
-                      "description": "Deducir el resultado de fusionar con BiFunction las dos reducciones de la misma entrada, incluida la entrada vacía.",
+                      "description": "Utiliza `Collectors.teeing()` para enviar cada elemento a dos colectores y combinar sus resultados finales mediante una `BiFunction`. Incluso en vacío, la función recibe los resultados correspondientes de ambos colectores.",
                       "kind": "E",
                       "objectiveIds": [
                         "ST2"
